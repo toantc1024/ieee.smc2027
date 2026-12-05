@@ -24,3 +24,4 @@ for (const filename of ["page-tree-and-dnd.test.ts", "component-editor.test.ts",
 }
 require(path.join(__dirname, "website-builder", "selection-hover.integration.test.cjs"));
 require(path.join(__dirname, "website-builder", "nested-selection.integration.test.cjs"));
+require(path.join(__dirname, "website-builder", "header-sync.integration.test.cjs"));

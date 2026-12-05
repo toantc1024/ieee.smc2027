@@ -6,6 +6,9 @@ import { Footer } from "@/components/layout/Footer";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { Toaster } from "@/components/ui/sonner";
 import { UmamiTracker } from "@/modules/analytics";
+import { cmsService } from "@/services";
+import { withTimeout } from "@/lib";
+import { DEFAULT_HEADER_DATA, normalizeHeaderConfig } from "@/lib/header-config";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -139,11 +142,22 @@ const jsonLdEvent = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  let initialHeaderConfig = normalizeHeaderConfig(DEFAULT_HEADER_DATA);
+  try {
+    initialHeaderConfig = await withTimeout(
+      cmsService.getHeaderSetting(),
+      4000,
+      initialHeaderConfig
+    );
+  } catch {
+    // Fallback to normalized default header config when DB is unreachable
+  }
+
   return (
     <html
       lang="en"
@@ -157,8 +171,8 @@ export default function RootLayout({
         />
       </head>
       <body className="page-border-x min-h-full flex flex-col bg-white text-foreground font-sans selection:bg-blue-600 selection:text-white relative">
-        {/* Full-width HCMUTE styled header with topbar, sticky nav, and full-width mega menu */}
-        <Header />
+        {/* Full-width HCM-UTE styled header with topbar, sticky nav, and full-width mega menu */}
+        <Header initialConfig={initialHeaderConfig} />
 
         {/* Main Content */}
         <main className="grow w-full flex flex-col">{children}</main>

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import {
   prisma,
@@ -8,6 +9,12 @@ import {
   revalidatePagePaths,
 } from "@/lib";
 import { DEFAULT_FOOTER_CONFIG, normalizeFooterHref } from "@/lib/footer-config";
+
+export const dynamic = "force-dynamic";
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate",
+};
 
 const FOOTER_SETTING_KEY = "footer";
 
@@ -52,13 +59,19 @@ export async function GET() {
       where: { key: FOOTER_SETTING_KEY },
     });
     const footer = sanitizeFooterPayload(setting?.data);
-    return NextResponse.json({ success: true, footer });
+    return NextResponse.json(
+      { success: true, footer },
+      { headers: NO_STORE_HEADERS }
+    );
   } catch (error) {
     console.error("Error loading footer setting:", error);
-    return NextResponse.json({
-      success: true,
-      footer: DEFAULT_FOOTER_CONFIG,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        footer: DEFAULT_FOOTER_CONFIG,
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   }
 }
 
@@ -87,7 +100,13 @@ export async function PUT(request: Request) {
       },
     });
 
-    revalidatePagePaths("home");
+    try {
+      revalidatePath("/", "layout");
+      revalidatePagePaths("home");
+    } catch (revalidateErr) {
+      console.warn("[footer] revalidatePath warning:", revalidateErr);
+    }
+
     return apiSuccess({ footer: payload });
   } catch (error) {
     return apiError(error, 500);

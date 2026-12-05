@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   DEFAULT_HEADER_DATA,
   normalizeHeaderConfig,
@@ -36,8 +37,6 @@ import {
   ArrowLeft,
   PanelLeftClose,
   PanelLeftOpen,
-  PanelTop,
-  PanelBottom,
   Monitor,
   Tablet,
   Smartphone,
@@ -47,7 +46,6 @@ import {
   Save,
   ExternalLink,
   Loader2,
-  LayoutTemplate,
   CheckCircle2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -57,6 +55,7 @@ type StudioMode = "header" | "footer";
 
 export default function HeaderStudioPage() {
   useAutoMinimizeSidebar();
+  const router = useRouter();
 
   const [studioMode, setStudioMode] = useState<StudioMode>("header");
 
@@ -95,17 +94,32 @@ export default function HeaderStudioPage() {
   // Load persisted header & footer configs on mount
   useEffect(() => {
     let mounted = true;
-    setLoading(true);
     Promise.all([
-      fetch("/api/admin/header")
-        .then((res) => (res.ok ? res.json() : ({} as { header?: Partial<HeaderConfig> })))
-        .catch(() => ({} as { header?: Partial<HeaderConfig> })),
-      fetch("/api/footer")
+      fetch("/api/admin/header?strict=1", { cache: "no-store" })
+        .then(async (res) => {
+          const json = (await res.json().catch(() => ({}))) as {
+            header?: Partial<HeaderConfig>;
+            error?: string;
+          };
+          return { ok: res.ok, ...json };
+        })
+        .catch(() => ({
+          ok: false,
+          header: undefined as Partial<HeaderConfig> | undefined,
+          error: "Network error",
+        })),
+      fetch("/api/footer", { cache: "no-store" })
         .then((res) => (res.ok ? res.json() : ({} as { footer?: Partial<FooterConfigData> })))
         .catch(() => ({} as { footer?: Partial<FooterConfigData> })),
     ])
       .then(([headerRes, footerRes]) => {
         if (!mounted) return;
+        if (!headerRes.ok) {
+          toast.error(
+            headerRes.error ||
+              "Could not load saved Header configuration from database."
+          );
+        }
         const normalized = normalizeHeaderConfig(headerRes.header || DEFAULT_HEADER_DATA);
         setConfig(normalized);
         setSavedSnapshot(JSON.stringify(normalized));
@@ -323,7 +337,7 @@ export default function HeaderStudioPage() {
       name: "New Section",
       href: "/",
       type: "mega",
-      position: "left",
+      position: config.variant === "centered" ? "right" : "left",
       columns: [
         {
           id: `col-${Date.now()}`,
@@ -334,7 +348,6 @@ export default function HeaderStudioPage() {
               id: `sub-${Date.now()}`,
               title: "Section Overview",
               href: "/",
-              description: "Introduction and key details",
               icon: "Globe",
             },
           ],
@@ -391,7 +404,12 @@ export default function HeaderStudioPage() {
       const [moved] = next.splice(fromIndex, 1);
       if (!moved) return prev;
       next.splice(toIndex, 0, moved);
-      return { ...prev, navLinks: next };
+      const mid = Math.ceil(next.length / 2);
+      const synced = next.map((item, idx) => ({
+        ...item,
+        position: (idx < mid ? "left" : "right") as "left" | "right",
+      }));
+      return { ...prev, navLinks: synced };
     });
   };
 
@@ -604,6 +622,7 @@ export default function HeaderStudioPage() {
         const payload = normalizeHeaderConfig(config);
         const res = await fetch("/api/admin/header", {
           method: "POST",
+          cache: "no-store",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
@@ -612,14 +631,21 @@ export default function HeaderStudioPage() {
           toast.error(data.error || "Failed to save header settings.");
           return;
         }
-        setConfig(payload);
-        setSavedSnapshot(JSON.stringify(payload));
+        const savedHeader = normalizeHeaderConfig(data.header || payload);
+        setConfig(savedHeader);
+        setSavedSnapshot(JSON.stringify(savedHeader));
         window.dispatchEvent(
-          new CustomEvent("smc:header-updated", { detail: payload })
+          new CustomEvent("smc:header-updated", { detail: savedHeader })
         );
+        try {
+          window.localStorage.setItem(
+            "smc_header_sync_payload",
+            JSON.stringify({ ts: Date.now(), header: savedHeader })
+          );
+        } catch {}
         if (typeof BroadcastChannel !== "undefined") {
           const channel = new BroadcastChannel("smc_header_sync");
-          channel.postMessage(payload);
+          channel.postMessage(savedHeader);
           channel.close();
         }
       }
@@ -627,6 +653,7 @@ export default function HeaderStudioPage() {
       if (saveFooter) {
         const res = await fetch("/api/footer", {
           method: "PUT",
+          cache: "no-store",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(footerConfig),
         });
@@ -641,12 +668,20 @@ export default function HeaderStudioPage() {
         window.dispatchEvent(
           new CustomEvent("smc:footer-updated", { detail: savedFooter })
         );
+        try {
+          window.localStorage.setItem(
+            "smc_footer_sync_payload",
+            JSON.stringify(savedFooter)
+          );
+        } catch {}
         if (typeof BroadcastChannel !== "undefined") {
           const channel = new BroadcastChannel("smc_footer_sync");
           channel.postMessage(savedFooter);
           channel.close();
         }
       }
+
+      router.refresh();
 
       toast.success(
         saveHeader && saveFooter
@@ -661,9 +696,11 @@ export default function HeaderStudioPage() {
       setSaving(false);
     }
   };
-  saveRef.current = () => {
-    if (!saving) void handleSave();
-  };
+  useEffect(() => {
+    saveRef.current = () => {
+      if (!saving) void handleSave();
+    };
+  });
 
   const handleExportJson = () => {
     const data = studioMode === "footer" ? footerConfig : config;

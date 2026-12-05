@@ -1,11 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import type {
-  HeaderConfig,
-  NavColumnItem,
-  NavLinkItem,
-  NavPromoCard,
+import {
+  splitCenteredNavLinks,
+  buildMobileNavItems,
+  triggerHasMegaMenu,
+  type HeaderConfig,
+  type NavColumnItem,
+  type NavLinkItem,
+  type NavPromoCard,
 } from "@/lib/header-config";
 import { getNavIcon } from "@/lib/nav-icons";
 import { Button } from "@/components/ui/button";
@@ -224,6 +227,8 @@ export function VisualHeaderCanvas({
   const showLogo = config.showLogo !== false;
   const desktopLogo = config.logoUrl || "/logo/tagline.png";
   const mobileLogo = config.mobileLogoUrl || "/logo/square-logo.png";
+  const brandTitle = config.brand?.conferenceTitle || "IEEE SMC 2027";
+  const ctaLabel = config.ctaButton?.label || "Submit Paper";
 
   const handleCanvasDragOver = (e: React.DragEvent) => {
     const hasBlock =
@@ -262,7 +267,7 @@ export function VisualHeaderCanvas({
     const isViewing = activeTrigger?.id === item.id;
     const isEditingThis =
       selectedTarget?.type === "trigger" && selectedTarget.triggerId === item.id;
-    const isMega = item.type === "mega";
+    const isMega = triggerHasMegaMenu(item);
 
     return (
       <div
@@ -342,6 +347,7 @@ export function VisualHeaderCanvas({
   // Mobile / Tablet Frame Mockup
   if (viewport === "mobile" || viewport === "tablet") {
     const frameWidth = viewport === "mobile" ? "w-[390px]" : "w-[768px]";
+    const mobileNavItems = buildMobileNavItems(config);
 
     return (
       <div className="flex flex-col items-center py-6 px-4 select-none">
@@ -361,12 +367,18 @@ export function VisualHeaderCanvas({
               groupHoverClass="group-hover/mbar:border-[#115eff]/85 group-hover/mbar:opacity-100"
               cornerHoverClass="group-hover/mbar:opacity-100"
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={mobileLogo}
-              alt="IEEE SMC 2027"
-              className="h-10 w-auto object-contain"
-            />
+            {showLogo && mobileLogo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={mobileLogo}
+                alt={brandTitle}
+                className="h-10 w-auto object-contain"
+              />
+            ) : (
+              <span className="font-extrabold text-base text-foreground tracking-tight">
+                {brandTitle}
+              </span>
+            )}
 
             <div className="flex items-center gap-1.5">
               {config.mobileHeader?.showSearch !== false && (
@@ -393,27 +405,32 @@ export function VisualHeaderCanvas({
           {/* Mobile Drawer Content */}
           {mobileMenuOpen && (
             <div className="bg-white p-3.5 space-y-2 max-h-[680px] overflow-y-auto">
-              {config.navLinks.map((item) => {
+              {mobileNavItems.map((item) => {
+                const isExtraQuickLink = item.id.startsWith("mob-ql-");
                 const isActive = activeTrigger?.id === item.id;
                 const isEditingTrig =
                   selectedTarget?.type === "trigger" &&
                   selectedTarget.triggerId === item.id;
-                const isMega = item.type === "mega" && (item.columns?.length || 0) > 0;
+                const isMega = triggerHasMegaMenu(item);
                 return (
                   <div
                     key={item.id}
                     className="group/mtrig relative border-b border-slate-100 pb-1.5"
                   >
                     <AdminSquareFrame
-                      selected={isEditingTrig}
+                      selected={isExtraQuickLink ? isGeneralSelected : isEditingTrig}
                       groupHoverClass="group-hover/mtrig:border-[#115eff]/85 group-hover/mtrig:opacity-100"
                       cornerHoverClass="group-hover/mtrig:opacity-100"
                     />
                     <button
                       type="button"
                       onClick={() => {
-                        onSelectTrigger(item.id);
-                        onSelectTarget({ type: "trigger", triggerId: item.id });
+                        if (isExtraQuickLink) {
+                          onSelectTarget({ type: "general" });
+                        } else {
+                          onSelectTrigger(item.id);
+                          onSelectTarget({ type: "trigger", triggerId: item.id });
+                        }
                       }}
                       className={cn(
                         "w-full px-3.5 py-3 rounded-2xl flex items-center justify-between text-left cursor-pointer uppercase font-bold text-sm transition-colors",
@@ -437,6 +454,9 @@ export function VisualHeaderCanvas({
 
                     {isActive && isMega && (
                       <div className="mt-1.5 p-2 rounded-2xl bg-slate-50/70 border border-slate-200/60 space-y-2.5">
+                        {item.promoCard && (
+                          <CanvasPromoCardPreview promoCard={item.promoCard} />
+                        )}
                         {item.columns?.map((col) => (
                           <div
                             key={col.id}
@@ -460,44 +480,59 @@ export function VisualHeaderCanvas({
                                 {col.title}
                               </span>
                             </div>
-                            <div className="space-y-0.5 pl-1.5 border-l-2 border-primary/20 ml-2">
-                              {col.links.map((link) => {
-                                const IconComp = getNavIcon(link.icon);
-                                const isThisLink = selectedLinkId === link.id;
-                                return (
-                                  <div
-                                    key={link.id}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      onSelectTarget({
-                                        type: "column",
-                                        triggerId: item.id,
-                                        columnId: col.id,
-                                        linkId: link.id,
-                                      });
-                                    }}
-                                    className="group/mlink relative"
-                                  >
-                                    <AdminSquareFrame
-                                      selected={isThisLink}
-                                      groupHoverClass="group-hover/mlink:border-[#115eff] group-hover/mlink:opacity-100"
-                                      cornerHoverClass="group-hover/mlink:opacity-100"
-                                    />
-                                    <div className="group/item flex items-center gap-2 p-2 rounded-xl text-xs font-bold text-foreground hover:bg-primary hover:text-white transition-colors cursor-pointer">
-                                      <div className="size-6 rounded-lg bg-primary/10 text-primary group-hover/item:bg-white/20 group-hover/item:text-white flex items-center justify-center shrink-0">
-                                        <IconComp className="w-3.5 h-3.5" />
+                            {col.promoCard && col.promoPosition === "top" && (
+                              <div className="mb-2">
+                                <CanvasPromoCardPreview promoCard={col.promoCard} />
+                              </div>
+                            )}
+                            {col.type !== "promo-card" && (
+                              <div className="space-y-0.5 pl-1.5 border-l-2 border-primary/20 ml-2">
+                                {col.links.map((link) => {
+                                  const isThisLink = selectedLinkId === link.id;
+                                  return (
+                                    <div
+                                      key={link.id}
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        onSelectTarget({
+                                          type: "column",
+                                          triggerId: item.id,
+                                          columnId: col.id,
+                                          linkId: link.id,
+                                        });
+                                      }}
+                                      className="group/mlink relative"
+                                    >
+                                      <AdminSquareFrame
+                                        selected={isThisLink}
+                                        groupHoverClass="group-hover/mlink:border-[#115eff] group-hover/mlink:opacity-100"
+                                        cornerHoverClass="group-hover/mlink:opacity-100"
+                                      />
+                                      <div className="group/item flex items-center gap-2 p-2 rounded-xl text-xs font-bold text-foreground hover:bg-primary hover:text-white transition-colors cursor-pointer">
+                                        {link.icon && (
+                                          <div className="size-6 rounded-lg bg-primary/10 text-primary group-hover/item:bg-white/20 group-hover/item:text-white flex items-center justify-center shrink-0">
+                                            {React.createElement(getNavIcon(link.icon), {
+                                              className: "w-3.5 h-3.5",
+                                            })}
+                                          </div>
+                                        )}
+                                        <span className="truncate flex-1">{link.title}</span>
+                                        {(link.badge || link.featured) && (
+                                          <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-700 group-hover/item:bg-white/20 group-hover/item:text-white">
+                                            {link.badge || "Hot"}
+                                          </span>
+                                        )}
                                       </div>
-                                      <span className="truncate flex-1">{link.title}</span>
-                                      {link.badge && (
-                                        <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-700 group-hover/item:bg-white/20 group-hover/item:text-white">
-                                          {link.badge}
-                                        </span>
-                                      )}
                                     </div>
-                                  </div>
-                                );
-                              })}
-                            </div>
+                                  );
+                                })}
+                              </div>
+                            )}
+                            {col.promoCard && col.promoPosition !== "top" && (
+                              <div className="mt-2">
+                                <CanvasPromoCardPreview promoCard={col.promoCard} />
+                              </div>
+                            )}
                           </div>
                         ))}
                       </div>
@@ -506,13 +541,20 @@ export function VisualHeaderCanvas({
                 );
               })}
 
-              {ctaEnabled && (
-                <div className="pt-2 space-y-2 border-t border-slate-200/80">
-                  <div className="w-full h-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold uppercase shadow-xs">
-                    {config.ctaButton?.label || "Submit Paper"}
-                  </div>
+              <div className="pt-2 space-y-2 border-t border-slate-200/80">
+                <div className="w-full h-10 rounded-xl bg-white border border-primary text-primary flex items-center justify-center gap-1.5 text-xs font-bold uppercase shadow-2xs">
+                  <User className="w-3.5 h-3.5" />
+                  <span>Login</span>
                 </div>
-              )}
+                {ctaEnabled && (
+                  <div
+                    onClick={() => onSelectTarget({ type: "general" })}
+                    className="w-full h-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold uppercase shadow-xs cursor-pointer"
+                  >
+                    {ctaLabel}
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>
@@ -522,8 +564,8 @@ export function VisualHeaderCanvas({
 
   // Desktop Canvas Mockup (Matches live Header.tsx + HCM-UTE 1280px standard)
   const columns: NavColumnItem[] = activeTrigger?.columns || [];
-  const hasMegaCanvas = activeTrigger?.type === "mega";
-  const halfIndex = Math.ceil(config.navLinks.length / 2);
+  const hasMegaCanvas = activeTrigger?.type !== "link";
+  const { leftNavLinks, rightNavLinks } = splitCenteredNavLinks(config.navLinks);
 
   return (
     <div className="w-[1280px] mx-auto py-6 px-4 select-none">
@@ -628,92 +670,141 @@ export function VisualHeaderCanvas({
           {variant === "centered" ? (
             <>
               <nav className="flex items-center justify-start h-full gap-1 min-w-0">
-                {config.navLinks
-                  .slice(0, halfIndex)
-                  .map((item, navIdx) => renderTriggerButton(item, navIdx))}
+                {leftNavLinks.map((item) => {
+                  const navIdx = config.navLinks.findIndex((n) => n.id === item.id);
+                  return renderTriggerButton(item, navIdx);
+                })}
               </nav>
 
-              {showLogo ? (
+              <div
+                onClick={() => onSelectTarget({ type: "general" })}
+                title="Click to edit Brand Logo & Variant"
+                className="group/logo relative flex items-center justify-center shrink-0 cursor-pointer px-3 py-1.5"
+              >
+                <AdminSquareFrame
+                  selected={isGeneralSelected}
+                  groupHoverClass="group-hover/logo:border-[#115eff]/85 group-hover/logo:opacity-100"
+                  cornerHoverClass="group-hover/logo:opacity-100"
+                />
+                {showLogo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={desktopLogo}
+                    alt={brandTitle}
+                    className="h-12 w-auto max-w-[160px] object-contain"
+                  />
+                ) : (
+                  <span className="font-extrabold text-base text-foreground tracking-tight whitespace-nowrap">
+                    {brandTitle}
+                  </span>
+                )}
+              </div>
+
+              <div className="flex items-center justify-end h-full gap-2 min-w-0">
+                <nav className="flex items-center justify-end h-full gap-1 min-w-0">
+                  {rightNavLinks.map((item) => {
+                    const navIdx = config.navLinks.findIndex((n) => n.id === item.id);
+                    return renderTriggerButton(item, navIdx);
+                  })}
+                </nav>
+                {!showTopbar && ctaEnabled && (
+                  <span
+                    onClick={() => onSelectTarget({ type: "general" })}
+                    className="inline-flex items-center gap-1 h-8 px-3 text-xs font-bold uppercase bg-primary text-primary-foreground rounded-lg shadow-xs cursor-pointer shrink-0 whitespace-nowrap"
+                  >
+                    <span>{ctaLabel}</span>
+                    <ArrowUpRight className="size-3.5" />
+                  </span>
+                )}
+              </div>
+            </>
+          ) : variant === "stacked" ? (
+            <>
+              <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
                 <div
                   onClick={() => onSelectTarget({ type: "general" })}
                   title="Click to edit Brand Logo & Variant"
-                  className="group/logo relative flex items-center justify-center shrink-0 cursor-pointer px-3 py-1.5"
+                  className="group/logo relative flex items-center shrink-0 cursor-pointer p-1.5"
                 >
                   <AdminSquareFrame
                     selected={isGeneralSelected}
                     groupHoverClass="group-hover/logo:border-[#115eff]/85 group-hover/logo:opacity-100"
                     cornerHoverClass="group-hover/logo:opacity-100"
                   />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={desktopLogo}
-                    alt="IEEE SMC 2027"
-                    className="h-12 w-auto max-w-[160px] object-contain"
-                  />
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => onSelectTarget({ type: "general" })}
-                  className="px-2 py-1 border border-dashed border-slate-300 text-[10px] font-semibold text-slate-400 hover:border-[#115eff] hover:text-[#115eff] shrink-0 cursor-pointer"
-                >
-                  Logo Hidden
-                </button>
-              )}
-
-              <nav className="flex items-center justify-end h-full gap-1 min-w-0">
-                {config.navLinks
-                  .slice(halfIndex)
-                  .map((item, offset) =>
-                    renderTriggerButton(item, halfIndex + offset)
+                  {showLogo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={desktopLogo}
+                      alt={brandTitle}
+                      className="h-12 xl:h-13 w-auto object-contain"
+                    />
+                  ) : (
+                    <span className="font-extrabold text-lg text-foreground tracking-tight whitespace-nowrap">
+                      {brandTitle}
+                    </span>
                   )}
+                </div>
+
+                {!showTopbar && (
+                  <div
+                    onClick={() => onSelectTarget({ type: "general" })}
+                    className="flex items-center gap-2 shrink-0 cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-1.5 h-8 px-2.5 text-xs font-bold uppercase text-foreground rounded-lg">
+                      <User className="size-3.5" />
+                      <span>Login</span>
+                    </span>
+                    {ctaEnabled && (
+                      <span className="inline-flex items-center gap-1 h-8 px-3.5 text-xs font-bold uppercase bg-primary text-primary-foreground rounded-lg shadow-xs">
+                        <span>{ctaLabel}</span>
+                        <ArrowUpRight className="size-3.5" />
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <nav className="flex items-center justify-between gap-1 flex-wrap w-full">
+                {config.navLinks.map((item, navIdx) =>
+                  renderTriggerButton(item, navIdx)
+                )}
               </nav>
             </>
           ) : (
             <>
               {/* Left Logo Slot */}
-              {showLogo ? (
-                <div
-                  onClick={() => onSelectTarget({ type: "general" })}
-                  title="Click to edit Brand Logo & Variant"
-                  className={cn(
-                    "group/logo relative flex items-center shrink-0 cursor-pointer p-1.5",
-                    variant === "stacked" &&
-                      "justify-center w-full border-b border-slate-100 pb-2.5"
-                  )}
-                >
-                  <AdminSquareFrame
-                    selected={isGeneralSelected}
-                    groupHoverClass="group-hover/logo:border-[#115eff]/85 group-hover/logo:opacity-100"
-                    cornerHoverClass="group-hover/logo:opacity-100"
-                  />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
+              <div
+                onClick={() => onSelectTarget({ type: "general" })}
+                title="Click to edit Brand Logo & Variant"
+                className="group/logo relative flex items-center shrink-0 cursor-pointer p-1.5"
+              >
+                <AdminSquareFrame
+                  selected={isGeneralSelected}
+                  groupHoverClass="group-hover/logo:border-[#115eff]/85 group-hover/logo:opacity-100"
+                  cornerHoverClass="group-hover/logo:opacity-100"
+                />
+                {showLogo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={desktopLogo}
-                    alt="IEEE SMC 2027"
+                    alt={brandTitle}
                     className={cn(
                       "w-auto object-contain",
                       variant === "minimal" ? "h-10" : "h-12 xl:h-13"
                     )}
                   />
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => onSelectTarget({ type: "general" })}
-                  className="px-2 py-1 border border-dashed border-slate-300 text-[10px] font-semibold text-slate-400 hover:border-[#115eff] hover:text-[#115eff] shrink-0 cursor-pointer"
-                >
-                  Logo Hidden
-                </button>
-              )}
+                ) : (
+                  <span className="font-extrabold text-base xl:text-lg text-foreground tracking-tight whitespace-nowrap">
+                    {brandTitle}
+                  </span>
+                )}
+              </div>
 
               {/* Nav Triggers Row (HCM-UTE Solid Blue Hover + Admin Square Hover Frame) */}
               <nav
                 className={cn(
-                  "flex items-center gap-1 flex-wrap",
-                  variant !== "stacked" && "h-full",
+                  "flex items-center gap-1 flex-wrap h-full",
                   variant === "left-aligned" && "flex-1 justify-start",
-                  variant === "stacked" && "w-full justify-center",
                   variant === "minimal" && "flex-1 justify-end"
                 )}
               >
@@ -721,6 +812,25 @@ export function VisualHeaderCanvas({
                   renderTriggerButton(item, navIdx)
                 )}
               </nav>
+
+              {/* Fallback Login + CTA when TopBar is hidden (Matches Header.tsx 1:1) */}
+              {!showTopbar && variant !== "minimal" && (
+                <div
+                  onClick={() => onSelectTarget({ type: "general" })}
+                  className="flex items-center gap-2 shrink-0 cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-1.5 h-8 px-2.5 text-xs font-bold uppercase text-foreground rounded-lg">
+                    <User className="size-3.5" />
+                    <span>Login</span>
+                  </span>
+                  {ctaEnabled && (
+                    <span className="inline-flex items-center gap-1 h-8 px-3 text-xs font-bold uppercase bg-primary text-primary-foreground rounded-lg shadow-xs whitespace-nowrap">
+                      <span>{ctaLabel}</span>
+                      <ArrowUpRight className="size-3.5" />
+                    </span>
+                  )}
+                </div>
+              )}
             </>
           )}
         </div>
@@ -1237,7 +1347,11 @@ export function VisualHeaderCanvas({
                                         "group/item w-full flex items-start gap-2.5 py-3 px-5 rounded-none transition-colors duration-150",
                                         isLinkSelected
                                           ? "bg-primary text-white"
-                                          : "hover:bg-primary hover:text-white"
+                                          : cn(
+                                              "hover:bg-primary hover:text-white",
+                                              link.featured &&
+                                                "bg-primary/[0.04] border-l-2 border-primary"
+                                            )
                                       )}
                                     >
                                       {IconComp ? (
@@ -1266,7 +1380,7 @@ export function VisualHeaderCanvas({
                                         {link.title || "Untitled Link"}
                                       </span>
 
-                                      {link.badge && (
+                                      {(link.badge || link.featured) && (
                                         <span
                                           className={cn(
                                             "shrink-0 text-[9.5px] font-extrabold uppercase px-1.5 py-0.5 rounded-md mt-0.5",
@@ -1275,7 +1389,7 @@ export function VisualHeaderCanvas({
                                               : "bg-amber-500/15 text-amber-700 group-hover/item:bg-white/20 group-hover/item:text-white"
                                           )}
                                         >
-                                          {link.badge}
+                                          {link.badge || "Hot"}
                                         </span>
                                       )}
 

@@ -275,7 +275,6 @@ function LinksListEditor({
       id: `sub-${Date.now()}`,
       title: "New Navigation Link",
       href: "/",
-      description: "Short conference link description",
       icon: "Globe",
     };
     onChange([...links, newItem]);
@@ -468,15 +467,6 @@ function LinksListEditor({
                   <span className="text-[11px] text-slate-600">Featured</span>
                 </div>
               </div>
-
-              <Input
-                value={link.description || ""}
-                onChange={(e) =>
-                  updateLink(link.id, { description: e.target.value })
-                }
-                placeholder="Subtitle or brief description shown under link title"
-                className="h-8 text-xs bg-slate-50"
-              />
             </div>
           );
         })}
@@ -663,13 +653,17 @@ function ColumnInspector({
 /* ── Trigger Inspector ────────────────────────────────────────────────────── */
 function TriggerInspector({
   trigger,
+  variant,
   canDelete,
   onUpdateTrigger,
+  onSetCenteredSide,
   onDeleteTrigger,
 }: {
   trigger: NavLinkItem;
+  variant: HeaderVariant;
   canDelete: boolean;
   onUpdateTrigger: (patch: Partial<NavLinkItem>) => void;
+  onSetCenteredSide: (side: "left" | "right") => void;
   onDeleteTrigger: () => void;
 }) {
   return (
@@ -793,24 +787,89 @@ function TriggerInspector({
         </div>
       </div>
 
-      {/* Featured Right Sidebar Promo Card for Mega Menu */}
+      {variant === "centered" && (
+        <div className="flex items-center gap-2 text-xs">
+          <span className="font-semibold text-slate-600">Centered Logo Side:</span>
+          <button
+            type="button"
+            onClick={() => onSetCenteredSide("left")}
+            className={cn(
+              "px-2.5 py-1 rounded border text-xs font-semibold cursor-pointer",
+              trigger.position !== "right"
+                ? "bg-[#115eff] text-white border-[#115eff]"
+                : "bg-white text-slate-600 border-slate-200"
+            )}
+          >
+            Left of Logo
+          </button>
+          <button
+            type="button"
+            onClick={() => onSetCenteredSide("right")}
+            className={cn(
+              "px-2.5 py-1 rounded border text-xs font-semibold cursor-pointer",
+              trigger.position === "right"
+                ? "bg-[#115eff] text-white border-[#115eff]"
+                : "bg-white text-slate-600 border-slate-200"
+            )}
+          >
+            Right of Logo
+          </button>
+        </div>
+      )}
+
+      {/* Featured Sidebar Promo Card for Mega Menu */}
       {trigger.type === "mega" && (
-        <div>
+        <div className="space-y-2">
           {trigger.promoCard ? (
-            <PromoCardInspector
-              promoCard={trigger.promoCard}
-              onChange={(nextPromo) => onUpdateTrigger({ promoCard: nextPromo })}
-              onRemove={() => onUpdateTrigger({ promoCard: undefined })}
-              title="Right Sidebar Featured Promo Card"
-            />
+            <>
+              <div className="flex items-center gap-2 text-xs">
+                <span className="font-semibold text-slate-600">
+                  Featured Card Position:
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onUpdateTrigger({ promoCardPosition: "left" })}
+                  className={cn(
+                    "px-2.5 py-1 rounded border text-xs font-semibold cursor-pointer",
+                    trigger.promoCardPosition === "left"
+                      ? "bg-[#115eff] text-white border-[#115eff]"
+                      : "bg-white text-slate-600 border-slate-200"
+                  )}
+                >
+                  Left Edge
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onUpdateTrigger({ promoCardPosition: "right" })}
+                  className={cn(
+                    "px-2.5 py-1 rounded border text-xs font-semibold cursor-pointer",
+                    trigger.promoCardPosition !== "left"
+                      ? "bg-[#115eff] text-white border-[#115eff]"
+                      : "bg-white text-slate-600 border-slate-200"
+                  )}
+                >
+                  Right Edge
+                </button>
+              </div>
+              <PromoCardInspector
+                promoCard={trigger.promoCard}
+                onChange={(nextPromo) => onUpdateTrigger({ promoCard: nextPromo })}
+                onRemove={() => onUpdateTrigger({ promoCard: undefined })}
+                title={
+                  trigger.promoCardPosition === "left"
+                    ? "Left Sidebar Featured Promo Card"
+                    : "Right Sidebar Featured Promo Card"
+                }
+              />
+            </>
           ) : (
             <div className="p-3.5 rounded-lg border border-dashed border-slate-300 bg-slate-50/70 flex items-center justify-between">
               <div>
                 <div className="text-xs font-bold text-[#004776]">
-                  Right Sidebar Featured Promo Card
+                  Sidebar Featured Promo Card
                 </div>
                 <div className="text-[11px] text-slate-500">
-                  Add a featured spotlight card on the right edge of this mega menu.
+                  Add a featured spotlight card on the side of this mega menu.
                 </div>
               </div>
               <Button
@@ -1013,22 +1072,56 @@ function GeneralInspector({
           </div>
           <div>
             <Label className="text-[11px] text-slate-600 mb-1 block">
-              Brand Subtitle
+              Brand Fallback Title
             </Label>
             <Input
-              value={config.brand?.conferenceSubtitle || "Ho Chi Minh City"}
+              value={config.brand?.conferenceTitle ?? "IEEE SMC 2027"}
               onChange={(e) =>
                 onUpdateConfig((prev) => ({
                   ...prev,
                   brand: {
                     ...prev.brand,
-                    conferenceSubtitle: e.target.value,
+                    conferenceTitle: e.target.value,
                   },
                 }))
               }
-              className="h-8 text-xs bg-white"
+              placeholder="IEEE SMC 2027"
+              className="h-8 text-xs bg-white font-semibold"
             />
           </div>
+        </div>
+
+        {/* Mobile Search Bar */}
+        <div className="space-y-1.5 pt-1 border-t border-slate-200/70">
+          <div className="flex items-center justify-between">
+            <Label className="text-[11px] text-slate-600">Mobile Search Input</Label>
+            <Switch
+              checked={config.mobileHeader?.showSearch !== false}
+              onCheckedChange={(val) =>
+                onUpdateConfig((prev) => ({
+                  ...prev,
+                  mobileHeader: { ...prev.mobileHeader, showSearch: val },
+                }))
+              }
+              className="scale-90"
+            />
+          </div>
+          {config.mobileHeader?.showSearch !== false && (
+            <Input
+              value={config.mobileHeader?.searchPlaceholder ?? "Search..."}
+              onChange={(e) =>
+                onUpdateConfig((prev) => ({
+                  ...prev,
+                  mobileHeader: {
+                    ...prev.mobileHeader,
+                    searchPlaceholder: e.target.value,
+                  },
+                }))
+              }
+              placeholder="Search..."
+              className="h-8 text-xs bg-white"
+            />
+          )}
         </div>
       </div>
 
@@ -1431,6 +1524,7 @@ export function HeaderInspector({
     body = (
       <TriggerInspector
         trigger={trigger}
+        variant={config.variant || "left-aligned"}
         canDelete={config.navLinks.length > 1}
         onUpdateTrigger={(patch) =>
           onUpdateConfig((prev) => ({
@@ -1439,6 +1533,19 @@ export function HeaderInspector({
               n.id === trigger.id ? { ...n, ...patch } : n
             ),
           }))
+        }
+        onSetCenteredSide={(side) =>
+          onUpdateConfig((prev) => {
+            const updated = prev.navLinks.map((n) =>
+              n.id === trigger.id ? { ...n, position: side } : n
+            );
+            const leftGroup = updated.filter((n) => n.position !== "right");
+            const rightGroup = updated.filter((n) => n.position === "right");
+            return {
+              ...prev,
+              navLinks: [...leftGroup, ...rightGroup],
+            };
+          })
         }
         onDeleteTrigger={() => onDeleteTrigger(trigger.id)}
       />

@@ -389,27 +389,36 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
 /** Normalize legacy or partial HeaderConfig into a consistent studio-ready structure. */
 export function normalizeHeaderConfig(raw?: Partial<HeaderConfig> | null): HeaderConfig {
   const source = raw || {};
-  const rawLinks = Array.isArray(source.navLinks) && source.navLinks.length > 0
-    ? source.navLinks
-    : DEFAULT_HEADER_DATA.navLinks;
+  const rawLinks =
+    Array.isArray(source.navLinks) && source.navLinks.length > 0
+      ? source.navLinks
+      : DEFAULT_HEADER_DATA.navLinks;
 
   const normalizedLinks: NavLinkItem[] = rawLinks.map((link, index) => {
     const inferredPosition: "left" | "right" =
       link.position === "left" || link.position === "right"
         ? link.position
         : index < Math.ceil(rawLinks.length / 2)
-        ? "left"
-        : "right";
+          ? "left"
+          : "right";
 
     let columns: NavColumnItem[] = Array.isArray(link.columns)
       ? link.columns.map((col) => ({
           ...col,
-          type: col.type || (col.promoCard && (!col.links || col.links.length === 0) ? "promo-card" : "category-links"),
+          type:
+            col.type ||
+            (col.promoCard && (!col.links || col.links.length === 0)
+              ? "promo-card"
+              : "category-links"),
           links: Array.isArray(col.links) ? col.links : [],
         }))
       : [];
 
-    if (columns.length === 0 && Array.isArray(link.children) && link.children.length > 0) {
+    if (
+      columns.length === 0 &&
+      Array.isArray(link.children) &&
+      link.children.length > 0
+    ) {
       columns = [
         {
           id: `${link.id}-col-1`,
@@ -421,45 +430,159 @@ export function normalizeHeaderConfig(raw?: Partial<HeaderConfig> | null): Heade
     }
 
     const inferredType: "link" | "dropdown" | "mega" =
-      link.type || (columns.length > 0 ? "mega" : "link");
+      link.type ||
+      (columns.length > 0 || Boolean(link.promoCard) ? "mega" : "link");
 
     return {
       ...link,
+      href: link.href || "/",
       type: inferredType,
       position: inferredPosition,
       columns,
     };
   });
 
+  const mergedTopbar = {
+    ...DEFAULT_HEADER_DATA.topbar,
+    ...(source.topbar || {}),
+  };
+  const resolvedHotline =
+    source.topbar?.hotline !== undefined
+      ? source.topbar.hotline
+      : DEFAULT_HEADER_DATA.topbar?.hotline || "";
+  const resolvedHotlineRaw = resolvedHotline
+    ? resolvedHotline.replace(/[^+\d]/g, "") || resolvedHotline
+    : "";
+
   return {
     variant: source.variant || DEFAULT_HEADER_DATA.variant,
-    sticky: source.sticky !== undefined ? source.sticky : DEFAULT_HEADER_DATA.sticky,
-    showLogo: source.showLogo !== undefined ? source.showLogo : DEFAULT_HEADER_DATA.showLogo,
-    logoUrl: source.logoUrl || DEFAULT_HEADER_DATA.logoUrl,
-    logoHref: source.logoHref || DEFAULT_HEADER_DATA.logoHref,
-    mobileLogoUrl: source.mobileLogoUrl || DEFAULT_HEADER_DATA.mobileLogoUrl,
+    sticky:
+      source.sticky !== undefined ? source.sticky : DEFAULT_HEADER_DATA.sticky,
+    showLogo:
+      source.showLogo !== undefined
+        ? source.showLogo
+        : DEFAULT_HEADER_DATA.showLogo,
+    logoUrl:
+      source.logoUrl !== undefined && source.logoUrl !== ""
+        ? source.logoUrl
+        : DEFAULT_HEADER_DATA.logoUrl,
+    logoHref:
+      source.logoHref !== undefined && source.logoHref !== ""
+        ? source.logoHref
+        : DEFAULT_HEADER_DATA.logoHref,
+    mobileLogoUrl:
+      source.mobileLogoUrl !== undefined && source.mobileLogoUrl !== ""
+        ? source.mobileLogoUrl
+        : DEFAULT_HEADER_DATA.mobileLogoUrl,
     topbar: {
-      ...DEFAULT_HEADER_DATA.topbar,
-      ...(source.topbar || {}),
-      quickLinks:
-        Array.isArray(source.topbar?.quickLinks) && source.topbar.quickLinks.length > 0
-          ? source.topbar.quickLinks
-          : source.topbar?.quickLinks === undefined
-          ? DEFAULT_HEADER_DATA.topbar.quickLinks
-          : [],
+      ...mergedTopbar,
+      hotline: resolvedHotline,
+      hotlineRaw: resolvedHotlineRaw,
+      email:
+        source.topbar?.email !== undefined
+          ? source.topbar.email
+          : DEFAULT_HEADER_DATA.topbar?.email || "",
+      searchPlaceholder:
+        source.topbar?.searchPlaceholder !== undefined
+          ? source.topbar.searchPlaceholder
+          : DEFAULT_HEADER_DATA.topbar?.searchPlaceholder || "Search conference, tracks...",
+      quickLinks: Array.isArray(source.topbar?.quickLinks)
+        ? source.topbar.quickLinks
+        : DEFAULT_HEADER_DATA.topbar?.quickLinks || [],
     },
     brand: {
       ...DEFAULT_HEADER_DATA.brand,
       ...(source.brand || {}),
+      conferenceTitle:
+        source.brand?.conferenceTitle !== undefined
+          ? source.brand.conferenceTitle
+          : DEFAULT_HEADER_DATA.brand.conferenceTitle,
+      conferenceSubtitle:
+        source.brand?.conferenceSubtitle !== undefined
+          ? source.brand.conferenceSubtitle
+          : DEFAULT_HEADER_DATA.brand.conferenceSubtitle,
     },
     navLinks: normalizedLinks,
     ctaButton: {
       ...DEFAULT_HEADER_DATA.ctaButton,
       ...(source.ctaButton || {}),
+      label:
+        source.ctaButton?.label !== undefined
+          ? source.ctaButton.label
+          : DEFAULT_HEADER_DATA.ctaButton.label,
+      href: source.ctaButton?.href || DEFAULT_HEADER_DATA.ctaButton.href,
     },
     mobileHeader: {
       ...DEFAULT_HEADER_DATA.mobileHeader,
       ...(source.mobileHeader || {}),
+      searchPlaceholder:
+        source.mobileHeader?.searchPlaceholder !== undefined
+          ? source.mobileHeader.searchPlaceholder
+          : DEFAULT_HEADER_DATA.mobileHeader?.searchPlaceholder,
     },
   };
+}
+
+/**
+ * True when a navigation trigger should open a Mega Menu dropdown rather than
+ * act as a plain direct link. Shared 1:1 between Admin Canvas and Public Header.
+ */
+export function triggerHasMegaMenu(item: NavLinkItem): boolean {
+  return (
+    item.type !== "link" &&
+    ((Array.isArray(item.columns) && item.columns.length > 0) ||
+      (Array.isArray(item.children) && item.children.length > 0) ||
+      Boolean(item.promoCard))
+  );
+}
+
+/**
+ * Deterministic left/right split for Centered logo variant, shared 1:1
+ * between Admin VisualHeaderCanvas and Public Header.tsx.
+ */
+export function splitCenteredNavLinks(navLinks: NavLinkItem[]): {
+  leftNavLinks: NavLinkItem[];
+  rightNavLinks: NavLinkItem[];
+} {
+  const explicitLeft = navLinks.filter((i) => i.position === "left");
+  const explicitRight = navLinks.filter((i) => i.position === "right");
+  if (explicitLeft.length > 0 && explicitRight.length > 0) {
+    return { leftNavLinks: explicitLeft, rightNavLinks: explicitRight };
+  }
+  const mid = Math.ceil(navLinks.length / 2);
+  return {
+    leftNavLinks: navLinks.slice(0, mid),
+    rightNavLinks: navLinks.slice(mid),
+  };
+}
+
+/**
+ * Shared mobile navigation item list so mobile menu reflects admin triggers
+ * and topbar quick links without injecting hardcoded ghost links.
+ */
+export function buildMobileNavItems(config: HeaderConfig): NavLinkItem[] {
+  const baseLinks = Array.isArray(config.navLinks) ? config.navLinks : [];
+  const showTopbar = config.topbar?.enabled !== false;
+  const quickLinks =
+    showTopbar && Array.isArray(config.topbar?.quickLinks)
+      ? config.topbar.quickLinks
+      : [];
+
+  const existingHrefs = new Set(baseLinks.map((item) => item.href));
+  const extraQuickItems: NavLinkItem[] = quickLinks
+    .filter((ql) => ql.label && ql.href && !existingHrefs.has(ql.href))
+    .map((ql) => ({
+      id: `mob-ql-${ql.id}`,
+      name: ql.label,
+      href: ql.href,
+      type: "link" as const,
+      isExternal: Boolean(
+        ql.isExternal ||
+          ql.href.toLowerCase().includes(".pdf") ||
+          ql.href.startsWith("/api/images/") ||
+          ql.href.startsWith("http")
+      ),
+    }));
+
+  return [...baseLinks, ...extraQuickItems];
 }

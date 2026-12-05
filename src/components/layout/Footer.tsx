@@ -113,7 +113,6 @@ export function Footer(props: FooterProps = {}) {
 
   useEffect(() => {
     if (
-      isHiddenOnAdmin ||
       hasExplicitOverrides ||
       builderCtx ||
       typeof window === "undefined"
@@ -121,20 +120,40 @@ export function Footer(props: FooterProps = {}) {
       return;
     }
     let cancelled = false;
-    fetch("/api/footer")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!cancelled && data?.footer && typeof data.footer === "object") {
-          setRemoteConfig(data.footer);
-        }
-      })
-      .catch(() => {});
+
+    const loadFooter = () => {
+      fetch("/api/footer", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!cancelled && data?.footer && typeof data.footer === "object") {
+            setRemoteConfig(data.footer);
+          }
+        })
+        .catch(() => {});
+    };
+
+    if (!isHiddenOnAdmin) {
+      loadFooter();
+    }
 
     const onUpdated = (e: Event) => {
       const detail = (e as CustomEvent<Partial<FooterProps>>).detail;
       if (detail && !cancelled) setRemoteConfig(detail);
     };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "smc_footer_sync_payload" && e.newValue && !cancelled) {
+        try {
+          setRemoteConfig(JSON.parse(e.newValue));
+        } catch {}
+      }
+    };
+    const onFocus = () => {
+      if (!isHiddenOnAdmin && !cancelled) loadFooter();
+    };
+
     window.addEventListener("smc:footer-updated", onUpdated);
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("focus", onFocus);
 
     let channel: BroadcastChannel | null = null;
     if (typeof BroadcastChannel !== "undefined") {
@@ -147,6 +166,8 @@ export function Footer(props: FooterProps = {}) {
     return () => {
       cancelled = true;
       window.removeEventListener("smc:footer-updated", onUpdated);
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("focus", onFocus);
       channel?.close();
     };
   }, [isHiddenOnAdmin, hasExplicitOverrides, builderCtx]);

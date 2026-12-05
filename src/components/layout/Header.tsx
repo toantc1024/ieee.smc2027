@@ -33,6 +33,9 @@ import {
   NavPromoCard,
   DEFAULT_HEADER_DATA,
   normalizeHeaderConfig,
+  triggerHasMegaMenu,
+  splitCenteredNavLinks,
+  buildMobileNavItems,
 } from "@/lib/header-config";
 import { getNavIcon } from "@/lib/nav-icons";
 import { Badge } from "@/components/ui/badge";
@@ -434,10 +437,7 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
     };
   }, [activeItem?.id, columns]);
 
-  const columnsHavePromo = columns.some(
-    (c) => Boolean(c.promoCard) || c.type === "promo-card"
-  );
-  const showFeaturedPromo = Boolean(activeItem.promoCard && !columnsHavePromo);
+  const showFeaturedPromo = Boolean(activeItem.promoCard);
   const promoOnLeft = activeItem.promoCardPosition === "left";
 
   return (
@@ -497,7 +497,7 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
                     >
                       {/* Fixed Title Header */}
                       <div className={cn("relative pb-2 mb-2 shrink-0", colPadding)}>
-                        <h3 className="text-[13.5px] font-extrabold text-foreground dark:text-zinc-100 tracking-normal transition-colors">
+                        <h3 className="text-[13.5px] font-extrabold text-foreground dark:text-zinc-100 tracking-normal whitespace-pre-line transition-colors">
                           {col.title}
                         </h3>
                         <div
@@ -617,10 +617,7 @@ function NavItems({
     >
       {items.map((item, index) => {
         const globalIdx = allItems.findIndex((i) => i.id === item.id);
-        const hasMegaMenu =
-          item.type !== "link" &&
-          ((item.columns && item.columns.length > 0) ||
-            (item.children && item.children.length > 0));
+        const hasMegaMenu = triggerHasMegaMenu(item);
         const isDirectLink = !hasMegaMenu;
         const itemHref = item.href || "/";
 
@@ -902,10 +899,25 @@ function MobileCategoryBranch({
   );
 }
 
+const HEADER_SYNC_STORAGE_KEY = "smc_header_sync_payload";
+
+function extractStoredHeaderPayload(raw: unknown): Partial<HeaderConfig> | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const obj = raw as Record<string, unknown>;
+  if ("header" in obj && obj.header && typeof obj.header === "object") {
+    return obj.header as Partial<HeaderConfig>;
+  }
+  return obj as Partial<HeaderConfig>;
+}
+
 export function Header({
   previewInBuilder = false,
+  initialConfig,
+  configOverride,
 }: {
   previewInBuilder?: boolean;
+  initialConfig?: Partial<HeaderConfig>;
+  configOverride?: Partial<HeaderConfig>;
 } = {}) {
   const builderCtx = useContext(BuilderBlockContext);
   const pathname = usePathname();
@@ -937,8 +949,19 @@ export function Header({
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const switchTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  const [headerConfig, setHeaderConfig] =
-    useState<HeaderConfig>(DEFAULT_HEADER_DATA);
+  const [headerConfig, setHeaderConfig] = useState<HeaderConfig>(() =>
+    normalizeHeaderConfig(configOverride || initialConfig || DEFAULT_HEADER_DATA)
+  );
+  const [prevInitialJson, setPrevInitialJson] = useState<string>(() =>
+    initialConfig ? JSON.stringify(initialConfig) : ""
+  );
+  const nextInitialJson = initialConfig ? JSON.stringify(initialConfig) : "";
+  if (initialConfig && nextInitialJson !== prevInitialJson) {
+    setPrevInitialJson(nextInitialJson);
+    if (!configOverride) {
+      setHeaderConfig(normalizeHeaderConfig(initialConfig));
+    }
+  }
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentUser, setCurrentUser] = useState<{
     role?: string;
@@ -962,83 +985,111 @@ export function Header({
   }, [isHiddenOnAdmin]);
 
   useEffect(() => {
-    if (isHiddenOnAdmin) return;
-    fetch("/api/admin/header")
-      .then((res) => res.json())
-      .then((res) => {
-        if (res.header) {
-          setHeaderConfig(normalizeHeaderConfig(res.header));
-        }
-      })
-      .catch(() => {});
+    if (configOverride || typeof window === "undefined") return;
+    let cancelled = false;
+
+    const applyRemoteHeader = (
+      raw: unknown,
+      persistToStorage = false
+    ) => {
+      const extracted = extractStoredHeaderPayload(raw);
+      if (cancelled || !extracted) return;
+      const normalized = normalizeHeaderConfig(extracted);
+      setHeaderConfig(normalized);
+      if (persistToStorage) {
+        try {
+          window.localStorage.setItem(
+            HEADER_SYNC_STORAGE_KEY,
+            JSON.stringify({ ts: Date.now(), header: normalized })
+          );
+        } catch {}
+      }
+    };
+
+    const loadHeader = () => {
+      fetch("/api/admin/header", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((res) => {
+          if (res?.header && typeof res.header === "object") {
+            applyRemoteHeader(res.header, true);
+          }
+        })
+        .catch(() => {});
+    };
+
+    if (!isHiddenOnAdmin) {
+      loadHeader();
+    }
 
     const onUpdated = (e: Event) => {
       const detail = (e as CustomEvent<HeaderConfig>).detail;
-      if (detail) setHeaderConfig(normalizeHeaderConfig(detail));
+      if (detail) applyRemoteHeader(detail, true);
     };
+
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === HEADER_SYNC_STORAGE_KEY && e.newValue && !cancelled) {
+        try {
+          applyRemoteHeader(JSON.parse(e.newValue), false);
+        } catch {}
+      }
+    };
+
+    const onFocus = () => {
+      if (!isHiddenOnAdmin && !cancelled) loadHeader();
+    };
+
+    const onVisibilityChange = () => {
+      if (
+        document.visibilityState === "visible" &&
+        !isHiddenOnAdmin &&
+        !cancelled
+      ) {
+        loadHeader();
+      }
+    };
+
     window.addEventListener("smc:header-updated", onUpdated);
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     let channel: BroadcastChannel | null = null;
     if (typeof BroadcastChannel !== "undefined") {
       channel = new BroadcastChannel("smc_header_sync");
       channel.onmessage = (ev) => {
-        if (ev.data) setHeaderConfig(normalizeHeaderConfig(ev.data));
+        if (ev.data) applyRemoteHeader(ev.data, false);
       };
     }
 
     return () => {
+      cancelled = true;
       window.removeEventListener("smc:header-updated", onUpdated);
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       channel?.close();
     };
-  }, [isHiddenOnAdmin]);
+  }, [isHiddenOnAdmin, configOverride]);
 
-  const rawNavLinks = headerConfig.navLinks || DEFAULT_HEADER_DATA.navLinks;
-  const navLinks = useMemo(() => {
-    const hasHome = rawNavLinks.some(
-      (l) => l.href === "/" || l.id === "nav-home"
-    );
-    if (!hasHome) {
-      return [
-        {
-          id: "nav-home",
-          name: "Home",
-          href: "/",
-          type: "link" as const,
-          position: "left" as const,
-        },
-        ...rawNavLinks,
-      ];
-    }
-    return rawNavLinks;
-  }, [rawNavLinks]);
+  const effectiveConfig = useMemo(
+    () =>
+      configOverride ? normalizeHeaderConfig(configOverride) : headerConfig,
+    [configOverride, headerConfig]
+  );
 
-  const mobileNavItems = useMemo(() => {
-    const liveCfpHref =
-      headerConfig.topbar?.quickLinks?.find((q) => q.id === "top-cfp-pdf")
-        ?.href || CONFERENCE_INFO.cfpPdfUrl;
-    return [
-      ...navLinks,
-      {
-        id: "mob-news",
-        name: "News & Announcements",
-        href: "/#news",
-        type: "link" as const,
-      },
-      {
-        id: "mob-sponsors",
-        name: "Partnership & Exhibition",
-        href: "/#sponsors",
-        type: "link" as const,
-      },
-      {
-        id: "mob-cfp-pdf",
-        name: "Download Call for Papers",
-        href: liveCfpHref,
-        type: "link" as const,
-        isExternal: true,
-      },
-    ];
-  }, [navLinks, headerConfig.topbar?.quickLinks]);
+  const navLinks = useMemo(
+    () =>
+      Array.isArray(effectiveConfig.navLinks) &&
+      effectiveConfig.navLinks.length > 0
+        ? effectiveConfig.navLinks
+        : DEFAULT_HEADER_DATA.navLinks,
+    [effectiveConfig.navLinks]
+  );
+
+  const mobileNavItems = useMemo(
+    () => buildMobileNavItems(effectiveConfig),
+    [effectiveConfig]
+  );
 
   const filteredMobileNavItems = useMemo(() => {
     const q = mobileSearchFilter.trim().toLowerCase();
@@ -1053,48 +1104,47 @@ export function Header({
     });
   }, [mobileNavItems, mobileSearchFilter]);
 
-  const hotline = headerConfig.topbar?.hotline || CONFERENCE_INFO.hotline;
+  const hotline =
+    effectiveConfig.topbar?.hotline !== undefined
+      ? effectiveConfig.topbar.hotline
+      : CONFERENCE_INFO.hotline;
   const hotlineRaw =
-    headerConfig.topbar?.hotlineRaw || CONFERENCE_INFO.hotlineRaw;
-  const email = headerConfig.topbar?.email || CONFERENCE_INFO.contactEmail;
-  const showTopbar = headerConfig.topbar?.enabled !== false;
-  const showTopbarSearch = headerConfig.topbar?.showSearch !== false;
+    hotline.replace(/[^+\d]/g, "") ||
+    effectiveConfig.topbar?.hotlineRaw ||
+    CONFERENCE_INFO.hotlineRaw;
+  const email =
+    effectiveConfig.topbar?.email !== undefined
+      ? effectiveConfig.topbar.email
+      : CONFERENCE_INFO.contactEmail;
+  const showTopbar = effectiveConfig.topbar?.enabled !== false;
+  const showTopbarSearch = effectiveConfig.topbar?.showSearch !== false;
   const searchPlaceholder =
-    headerConfig.topbar?.searchPlaceholder || "Search conference, tracks...";
-  const topbarQuickLinks =
-    headerConfig.topbar?.quickLinks && headerConfig.topbar.quickLinks.length > 0
-      ? headerConfig.topbar.quickLinks
-      : DEFAULT_HEADER_DATA.topbar?.quickLinks || [];
-  const variant = headerConfig.variant || "left-aligned";
-  const isSticky = headerConfig.sticky !== false;
-  const showLogo = headerConfig.showLogo !== false;
+    effectiveConfig.topbar?.searchPlaceholder || "Search conference, tracks...";
+  const topbarQuickLinks = Array.isArray(effectiveConfig.topbar?.quickLinks)
+    ? effectiveConfig.topbar.quickLinks
+    : DEFAULT_HEADER_DATA.topbar?.quickLinks || [];
+  const variant = effectiveConfig.variant || "left-aligned";
+  const isSticky = effectiveConfig.sticky !== false;
+  const showLogo = effectiveConfig.showLogo !== false;
   const desktopLogoUrl =
-    headerConfig.logoUrl || DEFAULT_HEADER_DATA.logoUrl || "/logo/tagline.png";
+    effectiveConfig.logoUrl || DEFAULT_HEADER_DATA.logoUrl || "/logo/tagline.png";
   const mobileLogoUrl =
-    headerConfig.mobileLogoUrl ||
+    effectiveConfig.mobileLogoUrl ||
     DEFAULT_HEADER_DATA.mobileLogoUrl ||
     "/logo/square-logo.png";
-  const logoHref = headerConfig.logoHref || "/";
-  const brandTitle = headerConfig.brand?.conferenceTitle || "IEEE SMC 2027";
-  const ctaLabel = headerConfig.ctaButton?.label || "Submit Paper";
-  const ctaHref = headerConfig.ctaButton?.href || "/#cfp";
-  const showCta = headerConfig.ctaButton?.enabled !== false;
-  const showMobileSearch = headerConfig.mobileHeader?.showSearch !== false;
+  const logoHref = effectiveConfig.logoHref || "/";
+  const brandTitle = effectiveConfig.brand?.conferenceTitle || "IEEE SMC 2027";
+  const ctaLabel = effectiveConfig.ctaButton?.label || "Submit Paper";
+  const ctaHref = effectiveConfig.ctaButton?.href || "/#cfp";
+  const showCta = effectiveConfig.ctaButton?.enabled !== false;
+  const showMobileSearch = effectiveConfig.mobileHeader?.showSearch !== false;
   const mobileSearchPlaceholder =
-    headerConfig.mobileHeader?.searchPlaceholder || "Search...";
+    effectiveConfig.mobileHeader?.searchPlaceholder || "Search...";
 
-  const { leftNavLinks, rightNavLinks } = useMemo(() => {
-    const explicitRight = navLinks.filter((i) => i.position === "right");
-    const explicitLeft = navLinks.filter((i) => i.position === "left");
-    if (explicitRight.length > 0 && explicitLeft.length > 0) {
-      return { leftNavLinks: explicitLeft, rightNavLinks: explicitRight };
-    }
-    const mid = Math.ceil(navLinks.length / 2);
-    return {
-      leftNavLinks: navLinks.slice(0, mid),
-      rightNavLinks: navLinks.slice(mid),
-    };
-  }, [navLinks]);
+  const { leftNavLinks, rightNavLinks } = useMemo(
+    () => splitCenteredNavLinks(navLinks),
+    [navLinks]
+  );
 
   const portalHref = !isLoggedIn
     ? "/admin/login"
@@ -1258,11 +1308,7 @@ export function Header({
     if (!activeMenuId) return null;
     return (
       navLinks.find(
-        (link) =>
-          link.id === activeMenuId &&
-          link.type !== "link" &&
-          ((link.columns && link.columns.length > 0) ||
-            (link.children && link.children.length > 0))
+        (link) => link.id === activeMenuId && triggerHasMegaMenu(link)
       ) || null
     );
   }, [activeMenuId, navLinks]);
@@ -1577,57 +1623,104 @@ export function Header({
                     />
                   </Link>
                 ) : (
-                  <div />
+                  <Link
+                    href={logoHref}
+                    onClick={closeMenu}
+                    className="font-extrabold text-base xl:text-lg text-foreground tracking-tight whitespace-nowrap px-2 shrink-0"
+                  >
+                    {brandTitle}
+                  </Link>
                 )}
 
-                <nav className="flex items-center justify-end w-full h-full min-w-0 relative z-[60]">
-                  <NavItems
-                    items={rightNavLinks}
-                    allItems={navLinks}
-                    pathname={pathname}
-                    activeMenuId={activeMenuId}
-                    align="end"
-                    position="right"
-                    handleMouseEnter={handleMouseEnter}
-                    handleMouseLeave={handleMouseLeave}
-                    handleClick={handleClick}
-                    closeMenu={closeMenu}
-                  />
-                </nav>
+                <div className="flex items-center justify-end w-full h-full min-w-0 gap-2 relative z-[60]">
+                  <nav className="flex items-center justify-end h-full min-w-0">
+                    <NavItems
+                      items={rightNavLinks}
+                      allItems={navLinks}
+                      pathname={pathname}
+                      activeMenuId={activeMenuId}
+                      align="end"
+                      position="right"
+                      handleMouseEnter={handleMouseEnter}
+                      handleMouseLeave={handleMouseLeave}
+                      handleClick={handleClick}
+                      closeMenu={closeMenu}
+                    />
+                  </nav>
+                  {!showTopbar && (
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <Link
+                        href={portalHref}
+                        onClick={closeMenu}
+                        className="inline-flex items-center justify-center gap-1 h-8 px-2 text-xs font-bold uppercase text-foreground hover:bg-primary hover:text-primary-foreground rounded-lg transition-all whitespace-nowrap"
+                      >
+                        <User className="size-3.5 shrink-0" />
+                        <span>{portalLabel}</span>
+                      </Link>
+                      {showCta && (
+                        <a
+                          href={ctaHref}
+                          onClick={closeMenu}
+                          className="inline-flex items-center justify-center gap-1 h-8 px-3 text-xs font-bold uppercase text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg shadow-xs transition-all shrink-0 whitespace-nowrap"
+                        >
+                          <span>{ctaLabel}</span>
+                          <ArrowUpRight className="size-3.5 shrink-0" />
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
             ) : variant === "stacked" ? (
               <div className="hidden lg:flex flex-col w-full">
-                {showLogo && desktopLogoUrl && (
-                  <div className="py-2.5 border-b border-border/60 flex items-center justify-between">
-                    <Link
-                      href={logoHref}
-                      onClick={() => {
-                        closeMenu();
-                        if (logoHref === "/" && typeof window !== "undefined") {
-                          window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-                        }
-                      }}
-                      className="flex items-center shrink-0 focus:outline-none"
-                      aria-label={brandTitle}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                <div className="py-2.5 border-b border-border/60 flex items-center justify-between gap-4">
+                  <Link
+                    href={logoHref}
+                    onClick={() => {
+                      closeMenu();
+                      if (logoHref === "/" && typeof window !== "undefined") {
+                        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+                      }
+                    }}
+                    className="flex items-center shrink-0 focus:outline-none"
+                    aria-label={brandTitle}
+                  >
+                    {showLogo && desktopLogoUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={desktopLogoUrl}
                         alt={brandTitle}
                         className="navbar-logo h-12 xl:h-14 w-auto object-contain"
                       />
-                    </Link>
-                    {!showTopbar && showCta && (
-                      <a
-                        href={ctaHref}
-                        className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 text-xs font-bold uppercase text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg shadow-xs transition-all"
-                      >
-                        <span>{ctaLabel}</span>
-                        <ArrowUpRight className="size-3.5" />
-                      </a>
+                    ) : (
+                      <span className="font-extrabold text-lg text-foreground tracking-tight">
+                        {brandTitle}
+                      </span>
                     )}
-                  </div>
-                )}
+                  </Link>
+                  {!showTopbar && (
+                    <div className="flex items-center gap-2 shrink-0">
+                      <Link
+                        href={portalHref}
+                        onClick={closeMenu}
+                        className="inline-flex items-center justify-center gap-1.5 h-8 xl:h-9 px-2.5 xl:px-3 text-xs font-bold uppercase text-foreground hover:bg-primary hover:text-primary-foreground rounded-lg transition-all duration-150 select-none whitespace-nowrap"
+                      >
+                        <User className="size-3.5 shrink-0" />
+                        <span>{portalLabel}</span>
+                      </Link>
+                      {showCta && (
+                        <a
+                          href={ctaHref}
+                          onClick={closeMenu}
+                          className="inline-flex items-center justify-center gap-1.5 h-8 xl:h-9 px-3.5 text-xs font-bold uppercase text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg shadow-xs transition-all"
+                        >
+                          <span>{ctaLabel}</span>
+                          <ArrowUpRight className="size-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
                 <nav className="h-12 flex items-center justify-between w-full relative z-[60]">
                   <NavItems
                     items={navLinks}
@@ -1646,28 +1739,32 @@ export function Header({
             ) : (
               /* Left-Aligned (default HCM-UTE variant) & Minimal */
               <div className="hidden lg:flex items-center justify-start w-full h-[4.5rem] gap-4 xl:gap-6">
-                {showLogo && desktopLogoUrl && (
-                  <Link
-                    href={logoHref}
-                    onClick={() => {
-                      closeMenu();
-                      if (logoHref === "/" && typeof window !== "undefined") {
-                        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-                      }
-                    }}
-                    onMouseEnter={handleContentMouseEnter}
-                    onMouseLeave={handleMouseLeave}
-                    className="flex items-center justify-center focus:outline-none shrink-0 h-16 relative"
-                    aria-label={brandTitle}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                <Link
+                  href={logoHref}
+                  onClick={() => {
+                    closeMenu();
+                    if (logoHref === "/" && typeof window !== "undefined") {
+                      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+                    }
+                  }}
+                  onMouseEnter={handleContentMouseEnter}
+                  onMouseLeave={handleMouseLeave}
+                  className="flex items-center justify-center focus:outline-none shrink-0 h-16 relative"
+                  aria-label={brandTitle}
+                >
+                  {showLogo && desktopLogoUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={desktopLogoUrl}
                       alt={brandTitle}
                       className="navbar-logo h-12 xl:h-14 w-auto max-w-[210px] xl:max-w-[250px] object-contain"
                     />
-                  </Link>
-                )}
+                  ) : (
+                    <span className="font-extrabold text-base xl:text-lg text-foreground tracking-tight whitespace-nowrap">
+                      {brandTitle}
+                    </span>
+                  )}
+                </Link>
 
                 <nav
                   className={cn(
@@ -1819,9 +1916,7 @@ export function Header({
                             ]
                           : [];
                   const hasCols = cols.length > 0;
-                  const columnsHavePromo = cols.some((c) => Boolean(c.promoCard));
-                  const hasDirectPromo =
-                    Boolean(item.promoCard) && !columnsHavePromo;
+                  const hasDirectPromo = Boolean(item.promoCard);
                   const isDirectLink =
                     item.type === "link" || (!hasCols && !hasDirectPromo);
                   const isExpanded = mobileExpandedIds.has(item.id);

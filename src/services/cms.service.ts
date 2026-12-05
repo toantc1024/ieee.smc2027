@@ -4,7 +4,11 @@
  */
 
 import prisma from "@/lib/prisma";
-import { DEFAULT_HEADER_DATA } from "@/lib/header-config";
+import {
+  DEFAULT_HEADER_DATA,
+  normalizeHeaderConfig,
+  type HeaderConfig,
+} from "@/lib/header-config";
 import type { PostStatus } from "@/types";
 import type { Prisma } from "@prisma/client";
 
@@ -109,11 +113,14 @@ export class CmsService {
     return prisma.page.delete({ where: { id } });
   }
 
-  public async getHeaderSetting() {
+  public async getHeaderSetting(): Promise<HeaderConfig> {
     const setting = await prisma.setting.findUnique({
       where: { key: "header" },
     });
-    return setting?.data || DEFAULT_HEADER_DATA;
+    if (!setting || !setting.data || typeof setting.data !== "object") {
+      return normalizeHeaderConfig(DEFAULT_HEADER_DATA);
+    }
+    return normalizeHeaderConfig(setting.data as Partial<HeaderConfig>);
   }
 
   public async saveHeaderSetting(data: Prisma.InputJsonValue) {
