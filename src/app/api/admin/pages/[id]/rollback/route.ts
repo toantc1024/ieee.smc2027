@@ -1,3 +1,4 @@
+import { cmsService } from "@/services";
 import {
   prisma,
   requireAdminRequest,
@@ -7,6 +8,8 @@ import {
 } from "@/lib";
 import { formatPageRecord } from "../../route";
 import { syncSharedBlocksAcrossPages } from "@/lib/block-sync";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(
   request: Request,
@@ -98,6 +101,20 @@ export async function POST(
         },
       }),
     ]);
+
+    cmsService.setPageLkg({
+      id: updatedPage.id,
+      slug: updatedPage.slug,
+      title: updatedPage.title,
+      blocks: updatedPage.blocks,
+      content: updatedPage.content,
+      version: updatedPage.version,
+      is_published: updatedPage.isPublished,
+      meta_title: updatedPage.metaTitle,
+      meta_description: updatedPage.metaDescription,
+      created_at: updatedPage.createdAt.toISOString(),
+      updated_at: updatedPage.updatedAt.toISOString(),
+    });
 
     revalidatePagePaths(updatedPage.slug);
     await syncSharedBlocksAcrossPages(updatedPage.slug, restoredBlocks);

@@ -33,6 +33,7 @@ import {
   type FooterInspectorTarget,
 } from "./components/footer-studio-panel";
 import { useDragAutoScroll } from "./components/use-drag-auto-scroll";
+import { broadcastCmsUpdate } from "@/lib/cms-live-sync";
 import {
   ArrowLeft,
   PanelLeftClose,
@@ -648,6 +649,7 @@ export default function HeaderStudioPage() {
           channel.postMessage(savedHeader);
           channel.close();
         }
+        broadcastCmsUpdate("header");
       }
 
       if (saveFooter) {
@@ -679,6 +681,7 @@ export default function HeaderStudioPage() {
           channel.postMessage(savedFooter);
           channel.close();
         }
+        broadcastCmsUpdate("footer");
       }
 
       router.refresh();

@@ -9,9 +9,11 @@ import {
   Loader2,
   Pencil,
   Globe,
+  ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useBuilderStore } from "../../store/builder-store";
+import { broadcastCmsUpdate } from "@/lib/cms-live-sync";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -67,6 +69,7 @@ export function BuilderHeader({ onSave, saving = false }: BuilderHeaderProps) {
     try {
       const res = await fetch(`/api/admin/pages/${pageId}/publish`, {
         method: "POST",
+        cache: "no-store",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ isPublished: nextPublished }),
@@ -76,6 +79,10 @@ export function BuilderHeader({ onSave, saving = false }: BuilderHeaderProps) {
         throw new Error(json.error || "Failed to update publish status");
       }
       setPublished(nextPublished, json.page?.version);
+      broadcastCmsUpdate("page", {
+        id: json.page?.id || pageId,
+        slug: json.page?.slug || pageSlug,
+      });
       toast.success(
         nextPublished ? "Page published to live website" : "Page switched to draft"
       );
@@ -214,6 +221,18 @@ export function BuilderHeader({ onSave, saving = false }: BuilderHeaderProps) {
           />
           <span>{isPublished ? "Published" : "Draft"}</span>
         </div>
+
+        {/* Open Live / Draft Preview */}
+        <a
+          href={`/${pageSlug === "home" ? "" : pageSlug}${isPublished ? "" : "?preview=1"}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={isPublished ? "Open live page" : "Open draft preview"}
+          className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-blue-100/90 bg-white text-xs font-bold text-slate-700 hover:bg-blue-50/50 hover:border-blue-300 hover:text-[#115eff] transition-colors shrink-0"
+        >
+          <ExternalLink className="w-3.5 h-3.5" />
+          <span className="hidden md:inline">Live</span>
+        </a>
 
         {/* Publish / Unpublish Action */}
         <Button

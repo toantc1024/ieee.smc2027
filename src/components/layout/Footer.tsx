@@ -19,7 +19,9 @@ import {
 } from "@/modules/website-builder/utils/sub-item-path";
 import {
   DEFAULT_FOOTER_CONFIG,
+  normalizeFooterConfig,
   normalizeFooterHref,
+  type FooterConfigData,
   type FooterLinkItem,
   type FooterLinkGroup,
   type FooterSocialLink,
@@ -55,6 +57,7 @@ export interface FooterProps {
   copyrightText?: string;
   footerRightText?: string;
   previewInBuilder?: boolean;
+  initialConfig?: Partial<FooterConfigData>;
 }
 
 function renderSocialIcon(social: FooterSocialLink) {
@@ -103,8 +106,18 @@ export function Footer(props: FooterProps = {}) {
     !props.previewInBuilder &&
     !builderCtx;
   const [remoteConfig, setRemoteConfig] = useState<Partial<FooterProps> | null>(
-    null
+    () => (props.initialConfig ? normalizeFooterConfig(props.initialConfig) : null)
   );
+  const [prevInitialJson, setPrevInitialJson] = useState<string>(() =>
+    props.initialConfig ? JSON.stringify(props.initialConfig) : ""
+  );
+  const nextInitialJson = props.initialConfig
+    ? JSON.stringify(props.initialConfig)
+    : "";
+  if (props.initialConfig && nextInitialJson !== prevInitialJson) {
+    setPrevInitialJson(nextInitialJson);
+    setRemoteConfig(normalizeFooterConfig(props.initialConfig));
+  }
 
   const hasExplicitOverrides =
     props.linkGroups !== undefined ||
@@ -150,10 +163,20 @@ export function Footer(props: FooterProps = {}) {
     const onFocus = () => {
       if (!isHiddenOnAdmin && !cancelled) loadFooter();
     };
+    const onVisibilityChange = () => {
+      if (
+        document.visibilityState === "visible" &&
+        !isHiddenOnAdmin &&
+        !cancelled
+      ) {
+        loadFooter();
+      }
+    };
 
     window.addEventListener("smc:footer-updated", onUpdated);
     window.addEventListener("storage", onStorage);
     window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     let channel: BroadcastChannel | null = null;
     if (typeof BroadcastChannel !== "undefined") {
@@ -168,6 +191,7 @@ export function Footer(props: FooterProps = {}) {
       window.removeEventListener("smc:footer-updated", onUpdated);
       window.removeEventListener("storage", onStorage);
       window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       channel?.close();
     };
   }, [isHiddenOnAdmin, hasExplicitOverrides, builderCtx]);
@@ -191,7 +215,9 @@ export function Footer(props: FooterProps = {}) {
   const venueName = props.venueName ?? base.venueName;
   const address = props.address ?? base.address;
   const hotline = props.hotline ?? base.hotline;
-  const hotlineRaw = props.hotlineRaw ?? base.hotlineRaw;
+  const hotlineRaw = hotline
+    ? hotline.replace(/[^+\d]/g, "") || props.hotlineRaw || base.hotlineRaw
+    : "";
   const contactEmail = props.contactEmail ?? base.contactEmail;
   const rawLinkGroups =
     props.linkGroups !== undefined

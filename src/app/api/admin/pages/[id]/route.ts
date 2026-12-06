@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { cmsService } from "@/services";
 import {
   prisma,
   requireAdminRequest,
@@ -6,9 +7,16 @@ import {
   apiError,
   revalidatePagePaths,
 } from "@/lib";
+import { extractPageBlocks } from "@/lib/page-blocks";
 import { STANDARD_CONFERENCE_PAGES, normalizeSlug, formatPageRecord } from "../route";
 import { isValidPageParent } from "@/modules/website-builder/utils/page-tree";
 import { syncSharedBlocksAcrossPages } from "@/lib/block-sync";
+
+export const dynamic = "force-dynamic";
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate",
+};
 
 type PageBlockLike = {
   id?: string;
@@ -81,7 +89,10 @@ export async function GET(
       }
     }
 
-    return NextResponse.json({ page: formatPageRecord(page) });
+    return NextResponse.json(
+      { page: formatPageRecord(page) },
+      { headers: NO_STORE_HEADERS }
+    );
   } catch (error: unknown) {
     console.error("Error fetching page:", error);
     return apiError(error, 500);
@@ -251,6 +262,7 @@ async function handleUpdate(
     const changeSummary =
       body.changeSummary || body.change_summary || "Updated page content";
 
+    const previousBlocks = extractPageBlocks(existing);
     const [updatedPage] = await prisma.$transaction([
       prisma.page.update({
         where: { id: existing.id },
@@ -285,14 +297,35 @@ async function handleUpdate(
       }),
     ]);
 
+    cmsService.setPageLkg({
+      id: updatedPage.id,
+      slug: updatedPage.slug,
+      title: updatedPage.title,
+      blocks: updatedPage.blocks,
+      content: updatedPage.content,
+      version: updatedPage.version,
+      is_published: updatedPage.isPublished,
+      meta_title: updatedPage.metaTitle,
+      meta_description: updatedPage.metaDescription,
+      created_at: updatedPage.createdAt.toISOString(),
+      updated_at: updatedPage.updatedAt.toISOString(),
+    });
+
     revalidatePagePaths(slug);
     if (existing.slug !== slug) {
+      cmsService.removePageLkg(existing.id, existing.slug);
       revalidatePagePaths(existing.slug);
     }
 
-    await syncSharedBlocksAcrossPages(updatedPage.slug, updatedPage.blocks);
+    await syncSharedBlocksAcrossPages(
+      updatedPage.slug,
+      updatedPage.blocks,
+      previousBlocks
+    );
 
-    return apiSuccess({ page: formatPageRecord(updatedPage) }, 200);
+    const res = apiSuccess({ page: formatPageRecord(updatedPage) }, 200);
+    res.headers.set("Cache-Control", NO_STORE_HEADERS["Cache-Control"]);
+    return res;
   } catch (error: unknown) {
     console.error("Error updating page:", error);
     if (
@@ -364,6 +397,7 @@ export async function DELETE(
       }),
     ]);
 
+    cmsService.removePageLkg(existing.id, existing.slug);
     revalidatePagePaths(existing.slug);
 
     return apiSuccess({ message: "Page deleted successfully" });

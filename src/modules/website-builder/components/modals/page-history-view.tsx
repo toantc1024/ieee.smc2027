@@ -24,6 +24,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useBuilderStore } from "../../store/builder-store";
+import { broadcastCmsUpdate } from "@/lib/cms-live-sync";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -48,7 +49,9 @@ export function PageHistoryView() {
     if (!pageId) return;
     setLoading(true);
     try {
-      const res = await fetch(`/api/admin/pages/${pageId}`);
+      const res = await fetch(`/api/admin/pages/${pageId}`, {
+        cache: "no-store",
+      });
       const json = await res.json();
       if (res.ok && json.page?.histories) {
         setHistories(json.page.histories);
@@ -78,6 +81,7 @@ export function PageHistoryView() {
     try {
       const res = await fetch(`/api/admin/pages/${pageId}/rollback`, {
         method: "POST",
+        cache: "no-store",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ version: targetVer }),
       });
@@ -96,6 +100,10 @@ export function PageHistoryView() {
           isPublished: json.page.isPublished,
           content: json.page.content,
           blocks: json.page.blocks,
+        });
+        broadcastCmsUpdate("page", {
+          id: json.page.id,
+          slug: json.page.slug,
         });
       }
       fetchHistories();

@@ -8,7 +8,6 @@ import { Toaster } from "@/components/ui/sonner";
 import { UmamiTracker } from "@/modules/analytics";
 import { cmsService } from "@/services";
 import { withTimeout } from "@/lib";
-import { DEFAULT_HEADER_DATA, normalizeHeaderConfig } from "@/lib/header-config";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -147,15 +146,16 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  let initialHeaderConfig = normalizeHeaderConfig(DEFAULT_HEADER_DATA);
+  const fallbackLayout = cmsService.getCachedLayoutSettings();
+  let layoutSettings = fallbackLayout;
   try {
-    initialHeaderConfig = await withTimeout(
-      cmsService.getHeaderSetting(),
-      4000,
-      initialHeaderConfig
+    layoutSettings = await withTimeout(
+      cmsService.getLayoutSettings(),
+      15000,
+      fallbackLayout
     );
   } catch {
-    // Fallback to normalized default header config when DB is unreachable
+    // Fallback to last-known-good or normalized default layout settings when DB is unreachable
   }
 
   return (
@@ -172,7 +172,7 @@ export default async function RootLayout({
       </head>
       <body className="page-border-x min-h-full flex flex-col bg-white text-foreground font-sans selection:bg-blue-600 selection:text-white relative">
         {/* Full-width HCM-UTE styled header with topbar, sticky nav, and full-width mega menu */}
-        <Header initialConfig={initialHeaderConfig} />
+        <Header initialConfig={layoutSettings.header} />
 
         {/* Main Content */}
         <main className="grow w-full flex flex-col">{children}</main>
@@ -180,8 +180,8 @@ export default async function RootLayout({
         {/* Floating Move to Top button on scroll down */}
         <ScrollToTop />
 
-        {/* Full-width HCMUTE styled footer */}
-        <Footer />
+        {/* Full-width HCM-UTE styled footer */}
+        <Footer initialConfig={layoutSettings.footer} />
 
         <Toaster position="top-right" richColors />
         <UmamiTracker />

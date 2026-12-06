@@ -1,13 +1,16 @@
 import { revalidatePath } from "next/cache";
 
 /**
- * Invalidate Next.js cache for a page route across public and admin views.
+ * Invalidate Next.js cache for a page route across public and admin views,
+ * including catch-all `[...slug]` routes and RootLayout.
  */
 export function revalidatePagePaths(slug: string) {
   const cleanSlug = slug.replace(/^\/+|\/+$/g, "");
-  const publicPath = cleanSlug === "home" || cleanSlug === "" ? "/" : `/${cleanSlug}`;
+  const publicPath =
+    cleanSlug === "home" || cleanSlug === "" ? "/" : `/${cleanSlug}`;
 
   try {
+    revalidatePath("/", "layout");
     revalidatePath(publicPath);
     revalidatePath(publicPath, "page");
     revalidatePath("/admin/pages");
@@ -16,15 +19,19 @@ export function revalidatePagePaths(slug: string) {
       revalidatePath("/home", "page");
     }
   } catch (error) {
-    console.warn(`[revalidatePagePaths] Error revalidating ${publicPath}:`, error);
+    console.warn(
+      `[revalidatePagePaths] Error revalidating ${publicPath}:`,
+      error
+    );
   }
 }
 
 /**
- * Invalidate Next.js cache for posts across public news/post views and admin lists.
+ * Invalidate Next.js cache for posts across public news/post views, homepage, and admin lists.
  */
 export function revalidatePostPaths(slug?: string) {
   try {
+    revalidatePath("/", "layout");
     revalidatePath("/");
     revalidatePath("/", "page");
     revalidatePath("/news");
@@ -38,7 +45,9 @@ export function revalidatePostPaths(slug?: string) {
       revalidatePath(`/posts/${cleanSlug}`, "page");
     }
   } catch (error) {
-    console.warn(`[revalidatePostPaths] Error revalidating ${slug ?? "posts"}:`, error);
+    console.warn(
+      `[revalidatePostPaths] Error revalidating ${slug ?? "posts"}:`,
+      error
+    );
   }
 }
-

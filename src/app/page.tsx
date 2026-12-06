@@ -22,10 +22,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
   let homePage: Awaited<ReturnType<typeof cmsService.getPageByIdOrSlug>> = null;
 
   try {
+    const cachedHome =
+      typeof cmsService.getCachedPage === "function"
+        ? cmsService.getCachedPage("home")
+        : null;
     homePage = await withTimeout(
       cmsService.getPageByIdOrSlug("home"),
-      2500,
-      null
+      15000,
+      cachedHome
     );
   } catch (err) {
     console.error("Failed to fetch home page blocks via Prisma, using fallback", err);

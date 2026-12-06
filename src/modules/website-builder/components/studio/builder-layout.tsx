@@ -16,6 +16,7 @@ import { BuilderDndContext } from "./builder-dnd-context";
 import { PageInfoView } from "../modals/page-info-view";
 import { PageHistoryView } from "../modals/page-history-view";
 import { cn } from "@/lib/utils";
+import { broadcastCmsUpdate } from "@/lib/cms-live-sync";
 import { toast } from "sonner";
 
 export function BuilderLayout() {
@@ -74,6 +75,7 @@ export function BuilderLayout() {
     try {
       const res = await fetch(`/api/admin/pages/${pageId}`, {
         method: "PUT",
+        cache: "no-store",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -95,8 +97,14 @@ export function BuilderLayout() {
         throw new Error(json.error || "Failed to save page");
       }
 
+      broadcastCmsUpdate("page", {
+        id: json.page?.id || pageId,
+        slug: json.page?.slug || data.root.slug,
+      });
+
       if (useBuilderStore.getState().pageId === pageId) {
-        const hasNewerEdits = useBuilderStore.getState().data !== data;
+        const currentState = useBuilderStore.getState();
+        const hasNewerEdits = currentState.data !== data;
         markClean(json.page?.version, data);
         if (!hasNewerEdits && typeof window !== "undefined") {
           try {
@@ -105,7 +113,13 @@ export function BuilderLayout() {
             // Ignore storage errors
           }
         }
-        toast.success(hasNewerEdits ? "Page saved. Newer edits are still unsaved." : "Page saved successfully");
+        toast.success(
+          hasNewerEdits
+            ? "Page saved. Newer edits are still unsaved."
+            : currentState.isPublished
+              ? "Page saved and synced to live website"
+              : "Draft saved. Click Publish when ready to show publicly."
+        );
       }
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "Failed to save changes");

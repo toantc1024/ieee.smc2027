@@ -47,10 +47,14 @@ export default async function TravelPage({
   let page: Awaited<ReturnType<typeof cmsService.getPageByIdOrSlug>> = null;
 
   try {
+    const cached =
+      typeof cmsService.getCachedPage === "function"
+        ? cmsService.getCachedPage("travel")
+        : null;
     page = await withTimeout(
       cmsService.getPageByIdOrSlug("travel"),
-      2500,
-      null
+      15000,
+      cached
     );
   } catch (err) {
     console.error("Failed to fetch travel page blocks via Prisma, using fallback", err);
@@ -61,27 +65,28 @@ export default async function TravelPage({
     if (!canViewPage(page.is_published, preview, user?.role)) notFound();
 
     let blocks: PageBlock[] = [];
+    const contentRecord = page.content as unknown as { content?: PageBlock[] } | null;
     if (
-      page.content &&
-      typeof page.content === "object" &&
-      Array.isArray((page.content as any).content) &&
-      ((page.content as any).content.length > 0 || !Array.isArray(page.blocks) || page.blocks.length === 0)
+      contentRecord &&
+      typeof contentRecord === "object" &&
+      Array.isArray(contentRecord.content) &&
+      (contentRecord.content.length > 0 ||
+        !Array.isArray(page.blocks) ||
+        page.blocks.length === 0)
     ) {
-      blocks = (page.content as any).content as PageBlock[];
-    } else if (Array.isArray(page.blocks) && page.blocks.length > 0) {
+      blocks = contentRecord.content;
+    } else if (Array.isArray(page.blocks)) {
       blocks = page.blocks as unknown as PageBlock[];
     }
 
-    if (blocks.length > 0) {
-      return (
-        <div className="w-full flex flex-col">
-          {!page.is_published && isPreview && (
-            <DraftPreviewBanner version={page.version} />
-          )}
-          <PublicPageRenderer blocks={blocks} />
-        </div>
-      );
-    }
+    return (
+      <div className="w-full flex flex-col">
+        {!page.is_published && isPreview && (
+          <DraftPreviewBanner version={page.version} />
+        )}
+        <PublicPageRenderer blocks={blocks} />
+      </div>
+    );
   }
 
   return <TravelFallbackView />;

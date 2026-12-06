@@ -1,3 +1,4 @@
+import { cmsService } from "@/services";
 import {
   prisma,
   requireAdminRequest,
@@ -6,6 +7,8 @@ import {
   revalidatePagePaths,
 } from "@/lib";
 import { formatPageRecord } from "../../route";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(
   request: Request,
@@ -44,6 +47,20 @@ export async function POST(
         children: true,
         parent: true,
       },
+    });
+
+    cmsService.setPageLkg({
+      id: updated.id,
+      slug: updated.slug,
+      title: updated.title,
+      blocks: updated.blocks,
+      content: updated.content,
+      version: updated.version,
+      is_published: updated.isPublished,
+      meta_title: updated.metaTitle,
+      meta_description: updated.metaDescription,
+      created_at: updated.createdAt.toISOString(),
+      updated_at: updated.updatedAt.toISOString(),
     });
 
     revalidatePagePaths(updated.slug);

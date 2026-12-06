@@ -11,6 +11,12 @@ import {
 } from "@/lib";
 import { hydrateBlockPropsServer, hydrateBlocksServer } from "@/lib/cms-block-defaults";
 
+export const dynamic = "force-dynamic";
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate",
+};
+
 function makeBlock(
   id: string,
   type: string,
@@ -331,7 +337,7 @@ export async function GET(request: Request) {
       responsePayload.tree = buildPageTree(formattedPages);
     }
 
-    return NextResponse.json(responsePayload);
+    return NextResponse.json(responsePayload, { headers: NO_STORE_HEADERS });
   } catch (error: unknown) {
     console.error("Error fetching website pages:", error);
     return apiError(error, 500);

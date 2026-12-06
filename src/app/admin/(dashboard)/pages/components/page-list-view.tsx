@@ -55,6 +55,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
+import { broadcastCmsUpdate, subscribeCmsUpdates } from "@/lib/cms-live-sync";
 import { TemplateSelectionModal } from "./template-selection-modal";
 import { buildPageTree, type PageTreeNode as HierarchyNode } from "@/modules/website-builder/utils/page-tree";
 import { BulkActionBar } from "./bulk-action-bar";
@@ -110,22 +111,32 @@ export function PageListView() {
   }, [searchQuery]);
 
   // Fetch pages from API
-  const fetchPages = useCallback(async () => {
-    setLoading(true);
+  const fetchPages = useCallback(async (silent?: boolean | React.MouseEvent) => {
+    const isSilent = silent === true;
+    if (!isSilent) setLoading(true);
     try {
-      const res = await fetch("/api/admin/pages?view=flat");
+      const res = await fetch("/api/admin/pages?view=flat", {
+        cache: "no-store",
+      });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to load pages");
       setPages(Array.isArray(data.pages) ? data.pages : []);
     } catch (err: any) {
-      toast.error(err.message || "Failed to fetch website pages");
+      if (!isSilent) {
+        toast.error(err.message || "Failed to fetch website pages");
+      }
     } finally {
-      setLoading(false);
+      if (!isSilent) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
     fetchPages();
+    return subscribeCmsUpdates((msg) => {
+      if (msg.topic === "page") {
+        void fetchPages(true);
+      }
+    });
   }, [fetchPages]);
 
   // Use explicit parents and the reference builder's ordered hierarchy.
@@ -230,6 +241,7 @@ export function PageListView() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to delete page");
       toast.success("Page deleted successfully");
+      broadcastCmsUpdate("page", { id: target.id, slug: target.slug });
       fetchPages();
     } catch (err: any) {
       toast.error(err.message || "Failed to delete page");

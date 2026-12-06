@@ -1,5 +1,7 @@
 "use client";
 
+import { broadcastCmsUpdate } from "@/lib/cms-live-sync";
+
 export const POSTS_SYNC_CHANNEL = "smc2027_posts_sync";
 
 export interface PostVersionSnapshot {
@@ -33,5 +35,6 @@ export function broadcastPostSync(message: PostSyncMessage): void {
   } catch {
     // BroadcastChannel unavailable
   }
+  broadcastCmsUpdate("post", { id: message.id, slug: message.slug });
 }
 

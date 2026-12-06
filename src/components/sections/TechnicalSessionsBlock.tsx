@@ -12,6 +12,7 @@ import {
   type SessionItem,
 } from "@/components/program/TechnicalSessionCard";
 import { subItemAttr, useActiveBuilderSubIndex } from "@/modules/website-builder/utils/sub-item-path";
+import { subscribeCmsUpdates } from "@/lib/cms-live-sync";
 
 export const DEFAULT_TECHNICAL_SESSIONS: SessionItem[] = [
   {
@@ -133,20 +134,31 @@ export function TechnicalSessionsBlock({
       return;
     }
     let mounted = true;
-    setLoading(true);
-    fetch("/api/program/sessions", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (mounted && json?.success && Array.isArray(json.data?.sessions)) {
-          setSessions(json.data.sessions);
-        }
-      })
-      .catch(() => null)
-      .finally(() => {
-        if (mounted) setLoading(false);
-      });
+    const loadSessions = (showSpinner: boolean) => {
+      if (showSpinner) setLoading(true);
+      fetch("/api/program/sessions", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((json) => {
+          if (mounted && json?.success && Array.isArray(json.data?.sessions)) {
+            setSessions(json.data.sessions);
+          }
+        })
+        .catch(() => null)
+        .finally(() => {
+          if (mounted && showSpinner) setLoading(false);
+        });
+    };
+
+    loadSessions(true);
+    const unsubscribe = subscribeCmsUpdates((msg) => {
+      if (msg.topic === "sessions" || msg.topic === "page") {
+        loadSessions(false);
+      }
+    });
+
     return () => {
       mounted = false;
+      unsubscribe();
     };
   }, [syncFromDatabase, hasExplicitSessions, sessionsProp?.length]);
 

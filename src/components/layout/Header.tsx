@@ -40,6 +40,7 @@ import {
 import { getNavIcon } from "@/lib/nav-icons";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { subscribeCmsUpdates } from "@/lib/cms-live-sync";
 import { BuilderBlockContext } from "@/modules/website-builder/utils/sub-item-path";
 
 /* ─── Stripe Direction-Aware Animation Variants (Exact Smooth Ease from HCM-UTE) ─── */
@@ -926,6 +927,10 @@ export function Header({
     !previewInBuilder &&
     !builderCtx;
   const router = useRouter();
+  const routerRef = useRef(router);
+  useEffect(() => {
+    routerRef.current = router;
+  }, [router]);
   const headerRef = useRef<HTMLElement>(null);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -1061,8 +1066,24 @@ export function Header({
       };
     }
 
+    let refreshTimer: ReturnType<typeof setTimeout> | null = null;
+    const unsubscribeCms = subscribeCmsUpdates((msg) => {
+      if (cancelled) return;
+      if (msg.topic === "header" || msg.topic === "page") {
+        loadHeader();
+      }
+      if (!isHiddenOnAdmin) {
+        if (refreshTimer) clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(() => {
+          if (!cancelled) routerRef.current.refresh();
+        }, 80);
+      }
+    });
+
     return () => {
       cancelled = true;
+      if (refreshTimer) clearTimeout(refreshTimer);
+      unsubscribeCms();
       window.removeEventListener("smc:header-updated", onUpdated);
       window.removeEventListener("storage", onStorage);
       window.removeEventListener("focus", onFocus);

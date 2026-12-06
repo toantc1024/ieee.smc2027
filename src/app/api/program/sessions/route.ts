@@ -1,6 +1,9 @@
 import { Prisma } from "@prisma/client";
+import { cmsService } from "@/services";
 import { prisma, requireAdminRequest, apiSuccess, apiError, revalidatePagePaths } from "@/lib";
 import { extractPageBlocks } from "@/lib/page-blocks";
+
+export const dynamic = "force-dynamic";
 
 const PROGRAM_SESSIONS_KEY = "program_sessions";
 
@@ -132,10 +135,15 @@ export async function GET() {
 
     const sessions = Array.isArray(record.data) ? record.data : INITIAL_DB_SESSIONS;
 
-    return apiSuccess({
+    const res = apiSuccess({
       sessions,
       updatedAt: record.updatedAt,
     });
+    res.headers.set(
+      "Cache-Control",
+      "private, no-cache, no-store, max-age=0, must-revalidate"
+    );
+    return res;
   } catch (error: unknown) {
     return apiError(error, 500, "Failed to load technical sessions from database");
   }
@@ -190,7 +198,7 @@ export async function PUT(request: Request) {
           existingContent.root && typeof existingContent.root === "object"
             ? (existingContent.root as Record<string, unknown>)
             : {};
-        await prisma.page.update({
+        const savedSessionsPage = await prisma.page.update({
           where: { id: sessionsPage.id },
           data: {
             blocks: updatedBlocks as unknown as Prisma.InputJsonValue,
@@ -203,7 +211,21 @@ export async function PUT(request: Request) {
               },
               content: updatedBlocks,
             } as unknown as Prisma.InputJsonValue,
+            version: { increment: 1 },
           },
+        });
+        cmsService.setPageLkg({
+          id: savedSessionsPage.id,
+          slug: savedSessionsPage.slug,
+          title: savedSessionsPage.title,
+          blocks: savedSessionsPage.blocks,
+          content: savedSessionsPage.content,
+          version: savedSessionsPage.version,
+          is_published: savedSessionsPage.isPublished,
+          meta_title: savedSessionsPage.metaTitle,
+          meta_description: savedSessionsPage.metaDescription,
+          created_at: savedSessionsPage.createdAt.toISOString(),
+          updated_at: savedSessionsPage.updatedAt.toISOString(),
         });
       }
     }

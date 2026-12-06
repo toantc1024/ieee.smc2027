@@ -1,8 +1,13 @@
 import { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
+import { cmsService } from "@/services";
 import { revalidatePagePaths } from "@/lib/page-cache";
 import { extractPageBlocks } from "@/lib/page-blocks";
-import { DEFAULT_FOOTER_CONFIG, normalizeFooterHref } from "@/lib/footer-config";
+import {
+  DEFAULT_FOOTER_CONFIG,
+  normalizeFooterConfig,
+  normalizeFooterHref,
+} from "@/lib/footer-config";
 import { DEFAULT_HEADER_DATA, normalizeHeaderConfig } from "@/lib/header-config";
 
 export type PageBlockLike = {
@@ -26,7 +31,7 @@ export const SHARED_BLOCK_FAMILIES: readonly (readonly string[])[] = [
   ["ContactCards", "ContactSupportSection"],
   ["FAQ", "FaqAccordionSection"],
   ["Keynotes", "KeynoteSpeakersSection"],
-  ["ConferenceVideo", "ConferenceVideoSection"],
+  ["ConferenceVideo", "ConferenceVideoSection", "MediaGallerySection"],
   ["NewsList", "NewsGridSection"],
   ["ImportantDates", "ImportantDatesSection"],
   ["TracksExplorer", "ConferenceTracksSection"],
@@ -38,13 +43,13 @@ export const SHARED_BLOCK_FAMILIES: readonly (readonly string[])[] = [
   ["CfpBrochureBannerBlock"],
   ["SubmissionCountdown"],
   ["CfpSubscribe"],
-  ["VenueOverviewBlock", "Venue"],
+  ["VenueOverviewBlock", "Venue", "VenueLocationSection"],
   ["TransitLogisticsBlock"],
   ["VisitorInfoBlock"],
   ["CityAttractionsBlock"],
-  ["Sponsors", "SponsorsSection"],
+  ["Sponsors", "SponsorsSection", "SponsorshipSection"],
   ["RegistrationWizardBlock"],
-  ["RegistrationFeeTableBlock", "PaymentMethods"],
+  ["RegistrationFeeTableBlock", "PaymentMethods", "RegistrationFeesSection"],
   ["PaymentChannelsBlock"],
   ["VatInvoiceNoticeBlock"],
   ["ScheduleTimelineSection"],
@@ -139,6 +144,10 @@ export function applySharedBlockSyncToTargetBlocks(
   const sourceCfpPolicies = sourceByType.get("CfpPoliciesBlock");
   const sourceSubmissionCategories = sourceByType.get("SubmissionCategoriesBlock");
   const sourceCfpBrochure = sourceByType.get("CfpBrochureBannerBlock");
+  const sourceVenue =
+    sourceByType.get("Venue") || sourceByType.get("VenueLocationSection");
+  const sourceTransit = sourceByType.get("TransitLogisticsBlock");
+  const sourceAttractions = sourceByType.get("CityAttractionsBlock");
   const syncedCfpPdfUrl = extractCfpPdfUrl(sourceBlocks);
 
   const targetHasCommitteesSection = targetBlocks.some(
@@ -262,7 +271,38 @@ export function applySharedBlockSyncToTargetBlocks(
       }
     }
 
-    // 4. Propagate updated cfpPdfUrl to all CFP-linked blocks (including HeroCarousel / Hero / Footer links)
+    // 4. Bidirectional Venue (home) <-> TransitLogisticsBlock & CityAttractionsBlock (travel)
+    if (sourceVenue?.props) {
+      if (
+        type === "TransitLogisticsBlock" &&
+        !sourceTransit &&
+        Array.isArray(sourceVenue.props.transitCards)
+      ) {
+        nextProps.cards = structuredClone(sourceVenue.props.transitCards);
+      }
+      if (
+        type === "CityAttractionsBlock" &&
+        !sourceAttractions &&
+        Array.isArray(sourceVenue.props.attractions)
+      ) {
+        nextProps.attractions = structuredClone(sourceVenue.props.attractions);
+      }
+    }
+    if ((type === "Venue" || type === "VenueLocationSection") && !sourceVenue) {
+      if (sourceTransit?.props && Array.isArray(sourceTransit.props.cards)) {
+        nextProps.transitCards = structuredClone(sourceTransit.props.cards);
+      }
+      if (
+        sourceAttractions?.props &&
+        Array.isArray(sourceAttractions.props.attractions)
+      ) {
+        nextProps.attractions = structuredClone(
+          sourceAttractions.props.attractions
+        );
+      }
+    }
+
+    // 5. Propagate updated cfpPdfUrl to all CFP-linked blocks (including HeroCarousel / Hero / Footer links)
     if (syncedCfpPdfUrl) {
       if (
         type === "CallForPapers" ||
@@ -364,6 +404,49 @@ function normalizeFooterBlockProps(props: Record<string, unknown>): Record<strin
   };
 }
 
+/**
+ * Return only blocks from `currentBlocks` that were added or whose `props` changed
+ * relative to `previousBlocks`, preventing untouched blocks on a multi-section page
+ * from overwriting newer edits saved on another page.
+ */
+export function extractChangedSourceBlocks(
+  previousBlocks: unknown,
+  currentBlocks: unknown
+): PageBlockLike[] {
+  const curr = Array.isArray(currentBlocks)
+    ? (currentBlocks as PageBlockLike[])
+    : [];
+  if (!Array.isArray(previousBlocks)) return curr;
+  const prev = previousBlocks as PageBlockLike[];
+
+  const prevById = new Map<string, PageBlockLike>();
+  const prevByFamily = new Map<number, PageBlockLike>();
+  const prevByType = new Map<string, PageBlockLike>();
+
+  for (const b of prev) {
+    if (!b || typeof b !== "object") continue;
+    if (b.id) prevById.set(b.id, b);
+    if (b.type) {
+      prevByType.set(b.type, b);
+      const fam = TYPE_TO_FAMILY_INDEX.get(b.type);
+      if (fam !== undefined && !prevByFamily.has(fam)) {
+        prevByFamily.set(fam, b);
+      }
+    }
+  }
+
+  return curr.filter((b) => {
+    if (!b || typeof b !== "object" || !b.type) return false;
+    const fam = TYPE_TO_FAMILY_INDEX.get(b.type);
+    const match =
+      (b.id ? prevById.get(b.id) : undefined) ||
+      prevByType.get(b.type) ||
+      (fam !== undefined ? prevByFamily.get(fam) : undefined);
+    if (!match) return true;
+    return JSON.stringify(match.props || {}) !== JSON.stringify(b.props || {});
+  });
+}
+
 async function persistUpdatedPageBlocks(
   targetPage: { id: string; slug: string; title: string; blocks: unknown; content: unknown },
   updatedBlocks: PageBlockLike[]
@@ -377,20 +460,37 @@ async function persistUpdatedPageBlocks(
       ? (existingContent.root as Record<string, unknown>)
       : {};
 
-  await prisma.page.update({
+  const nextContent = {
+    ...existingContent,
+    root: {
+      ...existingRoot,
+      title: existingRoot.title || targetPage.title,
+      slug: targetPage.slug,
+    },
+    content: updatedBlocks,
+  };
+
+  const saved = await prisma.page.update({
     where: { id: targetPage.id },
     data: {
       blocks: updatedBlocks as unknown as Prisma.InputJsonValue,
-      content: {
-        ...existingContent,
-        root: {
-          ...existingRoot,
-          title: existingRoot.title || targetPage.title,
-          slug: targetPage.slug,
-        },
-        content: updatedBlocks,
-      } as unknown as Prisma.InputJsonValue,
+      content: nextContent as unknown as Prisma.InputJsonValue,
+      version: { increment: 1 },
     },
+  });
+
+  cmsService.setPageLkg({
+    id: saved.id,
+    slug: saved.slug,
+    title: saved.title,
+    blocks: saved.blocks,
+    content: saved.content,
+    version: saved.version,
+    is_published: saved.isPublished,
+    meta_title: saved.metaTitle,
+    meta_description: saved.metaDescription,
+    created_at: saved.createdAt.toISOString(),
+    updated_at: saved.updatedAt.toISOString(),
   });
 
   revalidatePagePaths(targetPage.slug);
@@ -402,20 +502,31 @@ async function persistUpdatedPageBlocks(
  */
 export async function syncSharedBlocksAcrossPages(
   sourceSlug: string,
-  savedBlocks: unknown
+  savedBlocks: unknown,
+  previousBlocks?: unknown
 ): Promise<void> {
-  const blockList = Array.isArray(savedBlocks)
+  const fullBlockList = Array.isArray(savedBlocks)
     ? (savedBlocks as PageBlockLike[])
     : [];
+  const blockList =
+    previousBlocks !== undefined
+      ? extractChangedSourceBlocks(previousBlocks, fullBlockList)
+      : fullBlockList;
+
+  if (blockList.length === 0) {
+    return;
+  }
+
   const normalizedSource = sourceSlug.replace(/^\/+|\/+$/g, "");
 
-  // 1. Universal shared-block propagation across ALL other pages
+  // 1. Universal shared-block propagation across ALL other pages (parallelized)
   const otherPages = await prisma.page.findMany({
     where: { slug: { not: normalizedSource } },
     select: { id: true, slug: true, title: true, blocks: true, content: true },
   });
 
   let propagatedCfpPdfUrl: string | undefined;
+  const pendingWrites: Promise<void>[] = [];
 
   for (const page of otherPages) {
     const pageBlocks = extractPageBlocks(page) as PageBlockLike[];
@@ -425,8 +536,12 @@ export async function syncSharedBlocksAcrossPages(
     );
     if (syncedCfpPdfUrl) propagatedCfpPdfUrl = syncedCfpPdfUrl;
     if (changed) {
-      await persistUpdatedPageBlocks(page, updated);
+      pendingWrites.push(persistUpdatedPageBlocks(page, updated));
     }
+  }
+
+  if (pendingWrites.length > 0) {
+    await Promise.all(pendingWrites);
   }
 
   // 2. Propagate updated cfpPdfUrl to global Header & Footer settings
@@ -444,34 +559,26 @@ export async function syncSharedBlocksAcrossPages(
       return ql;
     });
     if (headerChanged) {
-      await prisma.setting.upsert({
-        where: { key: "header" },
-        update: {
-          data: {
-            ...normalizedHeader,
-            topbar: { ...normalizedHeader.topbar, quickLinks: nextQuickLinks },
-          } as unknown as Prisma.InputJsonValue,
-        },
-        create: {
-          key: "header",
-          data: {
-            ...normalizedHeader,
-            topbar: { ...normalizedHeader.topbar, quickLinks: nextQuickLinks },
-          } as unknown as Prisma.InputJsonValue,
-        },
-      });
+      const updatedHeader = {
+        ...normalizedHeader,
+        topbar: { ...normalizedHeader.topbar, quickLinks: nextQuickLinks },
+      };
+      await cmsService.saveHeaderSetting(
+        updatedHeader as unknown as Prisma.InputJsonValue
+      );
     }
 
     const footerSetting = await prisma.setting.findUnique({ where: { key: "footer" } });
     if (footerSetting?.data && typeof footerSetting.data === "object") {
       const fData = footerSetting.data as Record<string, unknown>;
       if (fData.cfpPdfUrl !== propagatedCfpPdfUrl) {
-        await prisma.setting.update({
-          where: { key: "footer" },
-          data: {
-            data: { ...fData, cfpPdfUrl: propagatedCfpPdfUrl } as unknown as Prisma.InputJsonValue,
-          },
+        const updatedFooter = normalizeFooterConfig({
+          ...fData,
+          cfpPdfUrl: propagatedCfpPdfUrl,
         });
+        await cmsService.saveFooterSetting(
+          updatedFooter as unknown as Prisma.InputJsonValue
+        );
       }
     }
     revalidatePagePaths("home");
@@ -485,14 +592,9 @@ export async function syncSharedBlocksAcrossPages(
   );
   if (footerBlock?.props) {
     const normalizedFooter = normalizeFooterBlockProps(footerBlock.props);
-    await prisma.setting.upsert({
-      where: { key: "footer" },
-      update: { data: normalizedFooter as unknown as Prisma.InputJsonValue },
-      create: {
-        key: "footer",
-        data: normalizedFooter as unknown as Prisma.InputJsonValue,
-      },
-    });
+    await cmsService.saveFooterSetting(
+      normalizedFooter as unknown as Prisma.InputJsonValue
+    );
     revalidatePagePaths("home");
   }
 

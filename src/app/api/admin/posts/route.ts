@@ -13,6 +13,8 @@ import {
 } from "@/lib/post-versioning";
 import { revalidatePostPaths } from "@/lib/page-cache";
 
+export const dynamic = "force-dynamic";
+
 const NO_STORE_HEADERS = {
   "Cache-Control": "no-store, no-cache, must-revalidate",
 };

@@ -20,7 +20,10 @@ export function PageParentPicker() {
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
-    fetch("/api/admin/pages?view=flat", { signal: controller.signal })
+    fetch("/api/admin/pages?view=flat", {
+      signal: controller.signal,
+      cache: "no-store",
+    })
       .then((response) => {
         if (!response.ok) throw new Error("Unable to load pages");
         return response.json();

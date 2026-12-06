@@ -38,10 +38,14 @@ export default async function ProgramSessionsPage({
   let page: Awaited<ReturnType<typeof cmsService.getPageByIdOrSlug>> = null;
 
   try {
+    const cached =
+      typeof cmsService.getCachedPage === "function"
+        ? cmsService.getCachedPage("program/sessions")
+        : null;
     page = await withTimeout(
       cmsService.getPageByIdOrSlug("program/sessions"),
-      2500,
-      null
+      15000,
+      cached
     );
   } catch (err) {
     console.error("Failed to fetch program/sessions page blocks, using fallback", err);
@@ -52,40 +56,37 @@ export default async function ProgramSessionsPage({
     if (!canViewPage(page.is_published, preview, user?.role)) notFound();
 
     let blocks = extractPageBlocks(page);
-
-    if (blocks.length > 0) {
-      const needsDbSessions = blocks.some(
-        (b) =>
-          b.type === "TechnicalSessionsBlock" &&
-          (!Array.isArray(b.props?.sessions) || b.props.sessions.length === 0)
-      );
-      if (needsDbSessions) {
-        try {
-          const setting = await prisma.setting.findUnique({
-            where: { key: "program_sessions" },
-          });
-          if (Array.isArray(setting?.data) && setting.data.length > 0) {
-            blocks = blocks.map((b) =>
-              b.type === "TechnicalSessionsBlock" &&
-              (!Array.isArray(b.props?.sessions) || b.props.sessions.length === 0)
-                ? { ...b, props: { ...(b.props || {}), sessions: setting.data } }
-                : b
-            );
-          }
-        } catch {
-          // Non-fatal fallback
+    const needsDbSessions = blocks.some(
+      (b) =>
+        b.type === "TechnicalSessionsBlock" &&
+        (!Array.isArray(b.props?.sessions) || b.props.sessions.length === 0)
+    );
+    if (needsDbSessions) {
+      try {
+        const setting = await prisma.setting.findUnique({
+          where: { key: "program_sessions" },
+        });
+        if (Array.isArray(setting?.data) && setting.data.length > 0) {
+          blocks = blocks.map((b) =>
+            b.type === "TechnicalSessionsBlock" &&
+            (!Array.isArray(b.props?.sessions) || b.props.sessions.length === 0)
+              ? { ...b, props: { ...(b.props || {}), sessions: setting.data } }
+              : b
+          );
         }
+      } catch {
+        // Non-fatal fallback
       }
-
-      return (
-        <div className="w-full flex flex-col">
-          {!page.is_published && isPreview && (
-            <DraftPreviewBanner version={page.version} />
-          )}
-          <PublicPageRenderer blocks={blocks} />
-        </div>
-      );
     }
+
+    return (
+      <div className="w-full flex flex-col">
+        {!page.is_published && isPreview && (
+          <DraftPreviewBanner version={page.version} />
+        )}
+        <PublicPageRenderer blocks={blocks} />
+      </div>
+    );
   }
 
   return <ProgramSessionsFallbackView />;

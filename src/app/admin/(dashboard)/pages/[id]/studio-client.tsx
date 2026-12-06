@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { BuilderLayout, useBuilderStore } from "@/modules/website-builder";
+import { subscribeCmsUpdates } from "@/lib/cms-live-sync";
 import { toast } from "sonner";
 import { AlertCircle } from "lucide-react";
 import Link from "next/link";
@@ -21,6 +22,7 @@ export function StudioClient({ pageId }: { pageId: string }) {
       try {
         const res = await fetch(`/api/admin/pages/${pageId}`, {
           credentials: "include",
+          cache: "no-store",
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Failed to load page data");
@@ -37,19 +39,50 @@ export function StudioClient({ pageId }: { pageId: string }) {
             blocks: data.page.blocks,
           });
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         if (mounted) {
-          setError(err.message || "Failed to initialize visual studio");
-          toast.error(err.message || "Failed to initialize visual studio");
+          const message =
+            err instanceof Error ? err.message : "Failed to initialize visual studio";
+          setError(message);
+          toast.error(message);
         }
       } finally {
         if (mounted) setLoading(false);
       }
     }
 
-    loadPage();
+    void loadPage();
+
+    // Keep shared blocks synchronized if another Studio tab saves while this tab has no unsaved edits
+    const unsubscribe = subscribeCmsUpdates((msg) => {
+      if (!mounted || msg.topic !== "page") return;
+      const store = useBuilderStore.getState();
+      if (store.isDirty) return;
+      if (msg.id && msg.id === store.pageId) return;
+      fetch(`/api/admin/pages/${pageId}`, {
+        credentials: "include",
+        cache: "no-store",
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!mounted || !data?.page || useBuilderStore.getState().isDirty) return;
+          initPage({
+            id: data.page.id,
+            title: data.page.title,
+            slug: data.page.slug,
+            parentId: data.page.parentId,
+            version: data.page.version,
+            isPublished: data.page.isPublished,
+            content: data.page.content,
+            blocks: data.page.blocks,
+          });
+        })
+        .catch(() => {});
+    });
+
     return () => {
       mounted = false;
+      unsubscribe();
     };
   }, [pageId, initPage]);
 

@@ -38,10 +38,14 @@ export default async function RegistrationPage({
   let page: Awaited<ReturnType<typeof cmsService.getPageByIdOrSlug>> = null;
 
   try {
+    const cached =
+      typeof cmsService.getCachedPage === "function"
+        ? cmsService.getCachedPage("registration")
+        : null;
     page = await withTimeout(
       cmsService.getPageByIdOrSlug("registration"),
-      2500,
-      null
+      15000,
+      cached
     );
   } catch (err) {
     console.error("Failed to fetch registration page blocks, using fallback", err);
@@ -52,16 +56,14 @@ export default async function RegistrationPage({
     if (!canViewPage(page.is_published, preview, user?.role)) notFound();
 
     const blocks = extractPageBlocks(page);
-    if (blocks.length > 0) {
-      return (
-        <div className="w-full flex flex-col">
-          {!page.is_published && isPreview && (
-            <DraftPreviewBanner version={page.version} />
-          )}
-          <PublicPageRenderer blocks={blocks} />
-        </div>
-      );
-    }
+    return (
+      <div className="w-full flex flex-col">
+        {!page.is_published && isPreview && (
+          <DraftPreviewBanner version={page.version} />
+        )}
+        <PublicPageRenderer blocks={blocks} />
+      </div>
+    );
   }
 
   return <RegistrationFallbackView />;
