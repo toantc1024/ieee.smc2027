@@ -59,17 +59,17 @@ export default async function ProgramSessionsPage({
     const needsDbSessions = blocks.some(
       (b) =>
         b.type === "TechnicalSessionsBlock" &&
-        (!Array.isArray(b.props?.sessions) || b.props.sessions.length === 0)
+        !Array.isArray(b.props?.sessions)
     );
     if (needsDbSessions) {
       try {
         const setting = await prisma.setting.findUnique({
           where: { key: "program_sessions" },
         });
-        if (Array.isArray(setting?.data) && setting.data.length > 0) {
+        if (Array.isArray(setting?.data)) {
           blocks = blocks.map((b) =>
             b.type === "TechnicalSessionsBlock" &&
-            (!Array.isArray(b.props?.sessions) || b.props.sessions.length === 0)
+            !Array.isArray(b.props?.sessions)
               ? { ...b, props: { ...(b.props || {}), sessions: setting.data } }
               : b
           );

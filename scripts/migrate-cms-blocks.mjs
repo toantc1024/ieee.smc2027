@@ -454,7 +454,7 @@ function migrateSinglePage(page, sessionsFromDb) {
       b.type === "TechnicalSessionsBlock" &&
       Array.isArray(sessionsFromDb) &&
       sessionsFromDb.length > 0 &&
-      (!Array.isArray(nextProps.sessions) || nextProps.sessions.length === 0)
+      !Array.isArray(nextProps.sessions)
     ) {
       nextProps.sessions = clone(sessionsFromDb);
     }

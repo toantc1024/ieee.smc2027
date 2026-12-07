@@ -15,6 +15,8 @@ const inter = Inter({
   display: "swap",
 });
 
+export const dynamic = "force-dynamic";
+
 export const viewport: Viewport = {
   themeColor: "#115eff",
   width: "device-width",
@@ -148,14 +150,16 @@ export default async function RootLayout({
 }>) {
   const fallbackLayout = cmsService.getCachedLayoutSettings();
   let layoutSettings = fallbackLayout;
-  try {
-    layoutSettings = await withTimeout(
-      cmsService.getLayoutSettings(),
-      15000,
-      fallbackLayout
-    );
-  } catch {
-    // Fallback to last-known-good or normalized default layout settings when DB is unreachable
+  if (!process.env.NEXT_PHASE) {
+    try {
+      layoutSettings = await withTimeout(
+        cmsService.getLayoutSettings(),
+        5000,
+        fallbackLayout
+      );
+    } catch {
+      // Fallback to last-known-good or normalized default layout settings when DB is unreachable
+    }
   }
 
   return (

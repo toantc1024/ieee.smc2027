@@ -1,7 +1,6 @@
-import { neon } from "@neondatabase/serverless";
-import env from "@/config/env";
+import prisma from "./prisma";
 
-export const sql = neon(env.database.url);
+export { prisma };
 
 export interface UserRecord {
   id: string;

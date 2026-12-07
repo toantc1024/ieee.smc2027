@@ -71,6 +71,7 @@ services:
     environment:
       NODE_ENV: development
       APP_ENV: development
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/ieee_smc_2027?schema=public
       MINIO_ENDPOINT: minio
       MINIO_PORT: 9000
     volumes:

@@ -10,7 +10,7 @@ const prisma = new PrismaClient({
 });
 
 async function importAll() {
-  const backupPath = '/root/backups/ieee_smc_2027_neon_data_backup.json';
+  const backupPath = process.env.BACKUP_PATH || '/root/backups/ieee_smc_2027_data_backup.json';
   if (!fs.existsSync(backupPath)) {
     throw new Error('Backup file not found at: ' + backupPath);
   }
