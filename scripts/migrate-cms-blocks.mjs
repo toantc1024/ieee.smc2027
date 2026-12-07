@@ -153,7 +153,6 @@ const CORE_DEFAULTS = {
   },
   CommitteesSection: {
     title: "Organizing Committee",
-    titleAccent: "& Leadership",
     subtitle:
       "International Steering & Organizing Committees for IEEE SMC 2027 in Ho Chi Minh City, Vietnam",
     autoplayDelay: 3500,

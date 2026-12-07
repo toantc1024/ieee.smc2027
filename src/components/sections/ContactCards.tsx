@@ -97,7 +97,7 @@ export interface ContactCardsProps {
 
 export function ContactCards({
   title = "Contact Us",
-  titleAccent = "& Get in Touch",
+  titleAccent,
   subtitle = "Have questions regarding paper submissions, proposals, or conference participation? We are here to assist you.",
   email = CONFERENCE_INFO.contactEmail,
   location = "Ho Chi Minh City, Vietnam",
@@ -135,6 +135,14 @@ export function ContactCards({
     setTimeout(() => setCopiedKey(null), 2000);
   };
 
+  const trimmedAccent =
+    typeof titleAccent === "string" ? titleAccent.trim() : undefined;
+  const hasCustomAccent = Boolean(
+    trimmedAccent && trimmedAccent !== "& Get in Touch"
+  );
+  const resolvedAccent =
+    titleAccent === undefined ? "& Get in Touch" : trimmedAccent || "";
+
   return (
     <SectionContainer id="contact" fullWidthBg="bg-slate-50/50">
       <div className="relative overflow-hidden px-4 sm:px-6 pt-10 sm:pt-14 pb-4 sm:pb-6 w-full">
@@ -142,7 +150,12 @@ export function ContactCards({
 
         <div className="space-y-3 w-full relative z-10">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2] w-full">
-            {title.includes("&") ? (
+            {hasCustomAccent ? (
+              <>
+                <span className="block text-[#004776]">{title}</span>
+                <span className="block text-[#115eff]">{trimmedAccent}</span>
+              </>
+            ) : title.includes("&") ? (
               <>
                 <span className="block text-[#004776]">{title.split("&")[0].trim()}</span>
                 <span className="block text-[#115eff]">&amp; {title.split("&").slice(1).join("&").trim()}</span>
@@ -150,8 +163,8 @@ export function ContactCards({
             ) : (
               <>
                 <span className="block text-[#004776]">{title}</span>
-                {titleAccent && (
-                  <span className="block text-[#115eff]">{titleAccent}</span>
+                {resolvedAccent && (
+                  <span className="block text-[#115eff]">{resolvedAccent}</span>
                 )}
               </>
             )}

@@ -59,7 +59,7 @@ export default async function ProgramSessionsPage({
     const needsDbSessions = blocks.some(
       (b) =>
         b.type === "TechnicalSessionsBlock" &&
-        !Array.isArray(b.props?.sessions)
+        b.props?.syncFromDatabase !== false
     );
     if (needsDbSessions) {
       try {
@@ -69,7 +69,7 @@ export default async function ProgramSessionsPage({
         if (Array.isArray(setting?.data)) {
           blocks = blocks.map((b) =>
             b.type === "TechnicalSessionsBlock" &&
-            !Array.isArray(b.props?.sessions)
+            b.props?.syncFromDatabase !== false
               ? { ...b, props: { ...(b.props || {}), sessions: setting.data } }
               : b
           );

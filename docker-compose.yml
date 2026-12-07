@@ -72,6 +72,8 @@ services:
       - "${APP_PORT:-3002}:3000"
     env_file:
       - .env
+    volumes:
+      - uploads_prod_data:/app/public/uploads
     environment:
       NODE_ENV: production
       APP_ENV: production
@@ -107,3 +109,4 @@ networks:
 volumes:
   postgres_prod_data:
   minio_prod_data:
+  uploads_prod_data:

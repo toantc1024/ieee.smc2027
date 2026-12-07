@@ -33,8 +33,9 @@ export function NewsList({
   items: itemsProp,
 }: NewsListProps) {
   const router = useRouter();
-  const hasExplicitItems = itemsProp !== undefined;
+  const hasExplicitItems = Array.isArray(itemsProp) && itemsProp.length > 0;
   const [fetchedItems, setItems] = useState<NewsItem[]>([]);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState<boolean>(() => !hasExplicitItems);
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
@@ -85,7 +86,7 @@ export function NewsList({
                 category: p.category || "Announcements",
                 summary: p.summary || p.title,
                 content: p.content,
-                image: p.coverImage || "/news/keynote-hoi-thao.jpg",
+                image: p.coverImage || "",
                 viewCount: p.views || 0,
                 externalUrl: p.slug ? `#${p.slug}` : undefined,
                 slug: p.slug || p.id,
@@ -584,18 +585,26 @@ export function NewsList({
                         }}
                         className="block relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-slate-100"
                       >
-                        {news.image ? (
+                        {news.image && !failedImages[news.id] ? (
                           <Image
                             src={news.image}
                             alt={news.title}
                             fill
                             unoptimized
+                            onError={() =>
+                              setFailedImages((prev) => ({ ...prev, [news.id]: true }))
+                            }
                             className="object-cover transition-transform duration-200 will-change-transform group-hover/card:scale-[1.03]"
                             sizes="(max-width: 640px) 85vw, (max-width: 1024px) 350px, 380px"
                           />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary to-[#004776]">
-                            <span className="text-xl font-bold text-white/30">IEEE SMC</span>
+                          <div className="flex h-full w-full items-center justify-center p-6 bg-gradient-to-br from-blue-50 via-white to-blue-100/70">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src="/logo/ieee-smc-2027-conference-lockup-transparent.png"
+                              alt="IEEE SMC 2027"
+                              className="max-h-full max-w-full object-contain opacity-90 transition-transform duration-200 group-hover/card:scale-[1.03]"
+                            />
                           </div>
                         )}
                         {news.category && (

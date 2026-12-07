@@ -823,7 +823,7 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
       defaultValue: DEFAULT_EDITABLE_ATTRACTIONS,
       defaultItem: {
         id: "new-place",
-        image: "/images/saigon/opera-house.jpg",
+        image: "/images/attractions/post-office.jpg",
         name: "New Landmark",
         vietnameseName: "",
         description: "Short overview of this landmark near District 1.",
@@ -1119,7 +1119,7 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
       itemLabelKey: "title",
       defaultValue: buildDefaultContactCards({}),
       defaultItem: {
-        iconImage: "/assets/3d/mail-contact-3d.png",
+        iconImage: "/assets/3d-icons/email__3d-icon.jpg",
         eyebrow: "Secretariat Support",
         title: "New Support Contact",
         description: "Contact channel details for participants.",
@@ -1603,7 +1603,7 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
       defaultValue: DEFAULT_EDITABLE_ATTRACTIONS,
       defaultItem: {
         id: "new-place",
-        image: "/images/saigon/opera-house.jpg",
+        image: "/images/attractions/post-office.jpg",
         name: "New City Attraction",
         vietnameseName: "",
         description: "Summary of this landmark near the venue.",

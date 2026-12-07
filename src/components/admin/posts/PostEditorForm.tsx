@@ -439,6 +439,34 @@ export function PostEditorForm({
     }
   };
 
+  // Keyboard shortcut Cmd/Ctrl+S: save while preserving current status (PUBLISHED stays PUBLISHED, DRAFT stays DRAFT)
+  const saveCurrentStatusRef = useRef<() => void>(() => {});
+  useEffect(() => {
+    saveCurrentStatusRef.current = () => {
+      if (!isSaving) {
+        void handleSave(status);
+      }
+    };
+  });
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        saveCurrentStatusRef.current();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const categoryOptions = React.useMemo(() => {
+    if (category && !POST_CATEGORIES.includes(category)) {
+      return [category, ...POST_CATEGORIES];
+    }
+    return POST_CATEGORIES;
+  }, [category]);
+
   return (
     <div className="h-full flex flex-col overflow-hidden bg-background select-none font-sans">
       {/* ── Top Header Bar ── */}
@@ -527,64 +555,79 @@ export function PostEditorForm({
 
           {/* Header Action Buttons */}
           <div className="flex items-center gap-2 shrink-0 ml-auto">
-            {/* Direct Preview to Full Post Page (No modal dialog) */}
+            {/* Open Live Public Page (or Draft Preview on /news/[slug]?preview=1) */}
             <Button
               type="button"
               size="sm"
               variant="outline"
               onClick={() => {
-                if (initialData?.id) {
+                const activeSlug = slug.trim();
+                if (activeSlug && (isEditMode || initialData?.id)) {
+                  const previewSuffix = status === "PUBLISHED" ? "" : "?preview=1";
+                  window.open(`/news/${encodeURIComponent(activeSlug)}${previewSuffix}`, "_blank");
+                } else if (initialData?.id) {
                   window.open(`/admin/posts/${initialData.id}`, "_blank");
-                } else if (slug) {
-                  window.open(`/news/${slug}`, "_blank");
                 } else {
-                  toast.info("Please enter a title or save draft first to preview.");
+                  toast.info("Please save the post first to preview its page.");
                 }
               }}
               className="h-9 px-3.5 gap-1.5 cursor-pointer text-xs sm:text-sm font-semibold shrink-0 whitespace-nowrap bg-white hover:bg-slate-50 border-slate-200 text-slate-700 rounded-lg shadow-sm"
-              title="Open full post page in new tab"
+              title="Open public post page in new tab"
             >
               <Eye className="size-4 text-[#115eff]" />
               <span>View Page</span>
             </Button>
 
-            {/* Save Draft Button */}
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => handleSave("DRAFT")}
-              disabled={isSaving}
-              className="h-9 px-3.5 gap-1.5 cursor-pointer text-xs sm:text-sm font-semibold shrink-0 whitespace-nowrap bg-white hover:bg-slate-50 border-slate-200 shadow-sm text-slate-700 rounded-lg"
-            >
-              <Save className="size-4" />
-              <span>Save Draft</span>
-            </Button>
-
-            {/* Publish / Unpublish Button (Red for Unpublish, Blue for Publish - No Yellow) */}
             {status === "PUBLISHED" ? (
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() => handleSave("DRAFT")}
-                disabled={isSaving}
-                className="h-9 px-4 gap-1.5 cursor-pointer text-xs sm:text-sm font-semibold shrink-0 whitespace-nowrap border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 hover:text-rose-800 rounded-lg shadow-sm"
-              >
-                <EyeOff className="size-4" />
-                <span>Unpublish</span>
-              </Button>
+              <>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => handleSave("DRAFT")}
+                  disabled={isSaving}
+                  className="h-9 px-3.5 gap-1.5 cursor-pointer text-xs sm:text-sm font-semibold shrink-0 whitespace-nowrap border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 hover:text-rose-800 rounded-lg shadow-sm"
+                >
+                  <EyeOff className="size-4" />
+                  <span>Unpublish</span>
+                </Button>
+
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => handleSave("PUBLISHED")}
+                  disabled={isSaving}
+                  className="h-9 px-4 gap-1.5 cursor-pointer text-xs sm:text-sm font-semibold shrink-0 whitespace-nowrap bg-[#115eff] hover:bg-[#0a4de6] text-white rounded-lg shadow-sm"
+                >
+                  <Save className="size-4" />
+                  <span>Save Changes</span>
+                </Button>
+              </>
             ) : (
-              <Button
-                type="button"
-                size="sm"
-                onClick={() => handleSave("PUBLISHED")}
-                disabled={isSaving}
-                className="h-9 px-4 gap-1.5 cursor-pointer text-xs sm:text-sm font-semibold shrink-0 whitespace-nowrap bg-[#115eff] hover:bg-[#0a4de6] text-white rounded-lg shadow-sm"
-              >
-                <Rocket className="size-4" />
-                <span>Publish Post</span>
-              </Button>
+              <>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => handleSave("DRAFT")}
+                  disabled={isSaving}
+                  className="h-9 px-3.5 gap-1.5 cursor-pointer text-xs sm:text-sm font-semibold shrink-0 whitespace-nowrap bg-white hover:bg-slate-50 border-slate-200 shadow-sm text-slate-700 rounded-lg"
+                >
+                  <Save className="size-4" />
+                  <span>Save Draft</span>
+                </Button>
+
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => handleSave("PUBLISHED")}
+                  disabled={isSaving}
+                  className="h-9 px-4 gap-1.5 cursor-pointer text-xs sm:text-sm font-semibold shrink-0 whitespace-nowrap bg-[#115eff] hover:bg-[#0a4de6] text-white rounded-lg shadow-sm"
+                >
+                  <Rocket className="size-4" />
+                  <span>Publish Post</span>
+                </Button>
+              </>
             )}
           </div>
         </div>
@@ -798,7 +841,7 @@ export function PostEditorForm({
                       onChange={(e) => setCategory(e.target.value)}
                       className="w-full h-10 px-3 text-sm bg-white border border-slate-200 rounded-lg font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#115eff]/20 focus:border-[#115eff] cursor-pointer"
                     >
-                      {POST_CATEGORIES.map((cat) => (
+                      {categoryOptions.map((cat) => (
                         <option key={cat} value={cat}>
                           {cat}
                         </option>

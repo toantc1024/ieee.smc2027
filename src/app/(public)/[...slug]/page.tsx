@@ -1,7 +1,8 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { prisma } from "@/lib";
+import { prisma, withTimeout } from "@/lib";
+import { cmsService } from "@/services";
 import { getCurrentUser } from "@/lib/auth";
 import { canViewPage } from "@/lib/page-access";
 import { extractPageBlocks } from "@/lib/page-blocks";
@@ -15,6 +16,23 @@ function resolveSlugPath(slugSegments: string[] | undefined): string {
   return (slugSegments || []).map((s) => decodeURIComponent(s)).join("/");
 }
 
+async function fetchPageWithLkg(slug: string) {
+  const cached =
+    typeof cmsService.getCachedPage === "function"
+      ? cmsService.getCachedPage(slug)
+      : null;
+  let dbLookupCompleted = false;
+  const page = await withTimeout(
+    cmsService.getPageByIdOrSlug(slug).then((res) => {
+      dbLookupCompleted = true;
+      return res;
+    }),
+    15000,
+    cached
+  );
+  return { page, dbLookupCompleted };
+}
+
 export async function generateMetadata({
   params,
   searchParams,
@@ -26,11 +44,10 @@ export async function generateMetadata({
   const slug = resolveSlugPath(slugSegments);
   const { preview } = await searchParams;
 
-  const page = await prisma.page.findFirst({
-    where: {
-      OR: [{ slug }, { id: slug }],
-    },
-  });
+  const { page } = await fetchPageWithLkg(slug).catch(() => ({
+    page: null,
+    dbLookupCompleted: false,
+  }));
 
   if (!page) {
     const std = STANDARD_CONFERENCE_PAGES.find(
@@ -48,10 +65,10 @@ export async function generateMetadata({
   }
 
   const user =
-    !page.isPublished && (preview === "true" || preview === "1")
+    !page.is_published && (preview === "true" || preview === "1")
       ? await getCurrentUser()
       : null;
-  if (!canViewPage(page.isPublished, preview, user?.role)) {
+  if (!canViewPage(page.is_published, preview, user?.role)) {
     return {
       title: "Page Not Found | IEEE SMC 2027",
       robots: { index: false, follow: false },
@@ -59,18 +76,18 @@ export async function generateMetadata({
   }
 
   return {
-    title: page.metaTitle || `${page.title} | IEEE SMC 2027`,
+    title: page.meta_title || `${page.title} | IEEE SMC 2027`,
     description:
-      page.metaDescription ||
+      page.meta_description ||
       "Official Conference Website for IEEE SMC 2027 in Ho Chi Minh City, Vietnam",
     openGraph: {
-      title: page.metaTitle || `${page.title} | IEEE SMC 2027`,
+      title: page.meta_title || `${page.title} | IEEE SMC 2027`,
       description:
-        page.metaDescription ||
+        page.meta_description ||
         "Official Conference Website for IEEE SMC 2027 in Ho Chi Minh City, Vietnam",
       type: "website",
     },
-    ...(!page.isPublished ? { robots: { index: false, follow: false } } : {}),
+    ...(!page.is_published ? { robots: { index: false, follow: false } } : {}),
   };
 }
 
@@ -86,18 +103,20 @@ export default async function PublicPage({
   const { preview } = await searchParams;
   const isPreview = preview === "true" || preview === "1";
 
-  let page = await prisma.page.findFirst({
-    where: {
-      OR: [{ slug }, { id: slug }],
-    },
-  });
+  const { page: initialPage, dbLookupCompleted } = await fetchPageWithLkg(
+    slug
+  ).catch(() => ({
+    page: null,
+    dbLookupCompleted: false,
+  }));
+  let page = initialPage;
 
-  if (!page) {
+  if (!page && dbLookupCompleted) {
     const stdPage = STANDARD_CONFERENCE_PAGES.find(
       (p) => p.id === slug || p.slug === slug
     );
     if (stdPage) {
-      page = await prisma.page.create({
+      const created = await prisma.page.create({
         data: {
           id: stdPage.id,
           slug: stdPage.slug,
@@ -113,13 +132,29 @@ export default async function PublicPage({
           version: 1,
         },
       });
-    } else {
-      notFound();
+      page = {
+        id: created.id,
+        slug: created.slug,
+        title: created.title,
+        blocks: created.blocks,
+        content: created.content,
+        version: created.version,
+        is_published: created.isPublished,
+        meta_title: created.metaTitle,
+        meta_description: created.metaDescription,
+        created_at: created.createdAt.toISOString(),
+        updated_at: created.updatedAt.toISOString(),
+      };
+      cmsService.setPageLkg(page);
     }
   }
 
-  const user = !page.isPublished && isPreview ? await getCurrentUser() : null;
-  if (!canViewPage(page.isPublished, preview, user?.role)) {
+  if (!page) {
+    notFound();
+  }
+
+  const user = !page.is_published && isPreview ? await getCurrentUser() : null;
+  if (!canViewPage(page.is_published, preview, user?.role)) {
     notFound();
   }
 
@@ -127,7 +162,7 @@ export default async function PublicPage({
 
   return (
     <div className="w-full flex flex-col">
-      {!page.isPublished && isPreview && (
+      {!page.is_published && isPreview && (
         <DraftPreviewBanner version={page.version} />
       )}
 

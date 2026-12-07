@@ -109,10 +109,12 @@ export function PostPreviewDialog({
           </div>
 
           {/* Content Body */}
-          <div
-            className="prose prose-sm max-w-none text-slate-800 leading-relaxed pt-2 border-t border-slate-100"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
+          <div className="tiptap-content-wrapper pt-2 border-t border-slate-100">
+            <div
+              className="tiptap post-reader prose prose-slate prose-sm sm:prose-base max-w-none text-slate-800 leading-[1.8]"
+              dangerouslySetInnerHTML={{ __html: post.content }}
+            />
+          </div>
         </article>
 
         <DialogFooter className="pt-4 border-t border-slate-100 flex items-center justify-between sm:justify-between">

@@ -38,6 +38,7 @@ import {
   buildMobileNavItems,
 } from "@/lib/header-config";
 import { getNavIcon } from "@/lib/nav-icons";
+import { isExternalOrFileHref } from "@/lib/footer-config";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { subscribeCmsUpdates } from "@/lib/cms-live-sync";
@@ -94,7 +95,7 @@ export const PromoCardBlock = React.memo(function PromoCardBlock({
   className?: string;
 }) {
   const resolvedHref = promoCard.href || "/#cfp";
-  const isHttp = resolvedHref.startsWith("http");
+  const isHttp = isExternalOrFileHref(resolvedHref);
 
   return (
     <a
@@ -296,7 +297,7 @@ const StripeMenuItem = React.memo(function StripeMenuItem({
   hasAnyIconInCol?: boolean;
 }) {
   const hasIcon = Boolean(link.icon);
-  const isExternal = Boolean(link.isExternal || link.href?.startsWith("http"));
+  const isExternal = isExternalOrFileHref(link.href || "", link.isExternal);
   const isWordWrap = link.wordWrap ?? true;
   const labelText = link.title || "";
   const lines = labelText ? labelText.split("\n") : [];
@@ -668,7 +669,7 @@ function NavItems({
             onMouseLeave={handleMouseLeave}
           >
             {isDirectLink ? (
-              item.isExternal || itemHref.startsWith("http") ? (
+              isExternalOrFileHref(itemHref, item.isExternal) ? (
                 <a
                   href={itemHref}
                   target="_blank"
@@ -734,7 +735,7 @@ function MobilePromoCard({
   onClose: () => void;
 }) {
   const resolvedHref = promo.href || "/#cfp";
-  const isExt = resolvedHref.startsWith("http");
+  const isExt = isExternalOrFileHref(resolvedHref);
 
   const cardContent = (
     <div className="group/promo relative flex flex-col overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/[0.04] to-primary/[0.09] shadow-sm hover:shadow-md transition-all my-1.5">
@@ -800,7 +801,7 @@ function MobileLinkItem({
   onClose: () => void;
 }) {
   const hasIcon = Boolean(link.icon);
-  const isExt = Boolean(link.isExternal || link.href?.startsWith("http"));
+  const isExt = isExternalOrFileHref(link.href || "", link.isExternal);
 
   const inner = (
     <div
@@ -1406,14 +1407,13 @@ export function Header({
               {topbarQuickLinks.length > 0 && (
                 <div className="hidden lg:flex items-center shrink-0">
                   {topbarQuickLinks.map((ql, idx) => {
-                    const isExtOrPdf =
-                      ql.isExternal ||
-                      ql.href.toLowerCase().includes(".pdf") ||
+                    const isExtOrPdf = isExternalOrFileHref(ql.href, ql.isExternal);
+                    const isFileDownload =
+                      /\.(?:pdf|zip|docx?|pptx?|xlsx?|tex)(?:[?#]|$)/i.test(ql.href) ||
                       ql.href.startsWith("/api/images/");
                     const chip = (
                       <span className="flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-semibold hover:bg-primary-foreground/10 transition-colors whitespace-nowrap">
-                        {(ql.href.toLowerCase().includes(".pdf") ||
-                          ql.href.startsWith("/api/images/")) && (
+                        {isFileDownload && (
                           <FileDown className="w-3 h-3 text-primary-foreground/85 shrink-0" />
                         )}
                         <span>{ql.label}</span>
@@ -1480,6 +1480,8 @@ export function Header({
               {showCta && (
                 <a
                   href={ctaHref}
+                  target={isExternalOrFileHref(ctaHref) ? "_blank" : undefined}
+                  rel={isExternalOrFileHref(ctaHref) ? "noopener noreferrer" : undefined}
                   className="inline-flex items-center justify-center gap-1 h-7 sm:h-8 px-2.5 xl:px-3 text-[11px] sm:text-xs font-bold uppercase bg-white text-primary hover:bg-blue-50 rounded-lg shadow-2xs transition-all shrink-0 select-none whitespace-nowrap"
                 >
                   <span>{ctaLabel}</span>
@@ -1681,6 +1683,8 @@ export function Header({
                       {showCta && (
                         <a
                           href={ctaHref}
+                          target={isExternalOrFileHref(ctaHref) ? "_blank" : undefined}
+                          rel={isExternalOrFileHref(ctaHref) ? "noopener noreferrer" : undefined}
                           onClick={closeMenu}
                           className="inline-flex items-center justify-center gap-1 h-8 px-3 text-xs font-bold uppercase text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg shadow-xs transition-all shrink-0 whitespace-nowrap"
                         >
@@ -1732,6 +1736,8 @@ export function Header({
                       {showCta && (
                         <a
                           href={ctaHref}
+                          target={isExternalOrFileHref(ctaHref) ? "_blank" : undefined}
+                          rel={isExternalOrFileHref(ctaHref) ? "noopener noreferrer" : undefined}
                           onClick={closeMenu}
                           className="inline-flex items-center justify-center gap-1.5 h-8 xl:h-9 px-3.5 text-xs font-bold uppercase text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg shadow-xs transition-all"
                         >
@@ -1821,6 +1827,8 @@ export function Header({
                     {showCta && (
                       <a
                         href={ctaHref}
+                        target={isExternalOrFileHref(ctaHref) ? "_blank" : undefined}
+                        rel={isExternalOrFileHref(ctaHref) ? "noopener noreferrer" : undefined}
                         onClick={closeMenu}
                         className="inline-flex items-center justify-center gap-1 h-8 xl:h-9 px-3 xl:px-3.5 text-xs font-bold uppercase text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg shadow-xs transition-all duration-150 select-none whitespace-nowrap"
                       >
@@ -1943,8 +1951,9 @@ export function Header({
                   const isExpanded = mobileExpandedIds.has(item.id);
 
                   if (isDirectLink) {
-                    const isExt = Boolean(
-                      item.isExternal || item.href?.startsWith("http")
+                    const isExt = isExternalOrFileHref(
+                      item.href || "",
+                      item.isExternal
                     );
                     if (isExt) {
                       return (
@@ -2063,6 +2072,8 @@ export function Header({
               {showCta && (
                 <a
                   href={ctaHref}
+                  target={isExternalOrFileHref(ctaHref) ? "_blank" : undefined}
+                  rel={isExternalOrFileHref(ctaHref) ? "noopener noreferrer" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full h-11 inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm uppercase rounded-xl shadow-sm transition-colors cursor-pointer"
                 >

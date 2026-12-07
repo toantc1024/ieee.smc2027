@@ -131,6 +131,39 @@ export function normalizeFooterHref(href?: string): string {
   return raw;
 }
 
+export function isExternalOrFileHref(href?: string, explicitExternal?: boolean): boolean {
+  if (explicitExternal) return true;
+  const h = (href || "").trim();
+  if (!h) return false;
+  if (
+    h.startsWith("http://") ||
+    h.startsWith("https://") ||
+    h.startsWith("mailto:") ||
+    h.startsWith("tel:") ||
+    h.startsWith("/api/images/")
+  ) {
+    return true;
+  }
+  return /\.(?:pdf|zip|rar|7z|doc|docx|ppt|pptx|xls|xlsx|tex)(?:$|[?#])/i.test(h);
+}
+
+export function inferFooterSocialPlatform(
+  name?: string,
+  href?: string
+): NonNullable<FooterSocialLink["platform"]> {
+  const combined = `${name || ""} ${href || ""}`.toLowerCase();
+  if (combined.includes("facebook") || combined.includes("fb.com")) {
+    return "facebook";
+  }
+  if (combined.includes("youtube") || combined.includes("youtu.be")) {
+    return "youtube";
+  }
+  if (combined.includes("ieeesmc.org") || /\bsmc\b/.test(combined)) {
+    return "smc";
+  }
+  return "globe";
+}
+
 /**
  * Normalize partial or persisted Footer JSON into a complete FooterConfigData,
  * preserving intentional empty strings/arrays and deriving `hotlineRaw` from `hotline`.
@@ -156,28 +189,52 @@ export function normalizeFooterConfig(raw?: unknown): FooterConfigData {
     ? resolvedHotline.replace(/[^+\d]/g, "") || resolvedHotline
     : "";
 
-  const linkGroups: FooterLinkGroup[] = Array.isArray(src.linkGroups)
-    ? src.linkGroups.map((group) => ({
-        heading: typeof group?.heading === "string" ? group.heading : "",
-        links: Array.isArray(group?.links)
-          ? group.links.map((link) => ({
-              label: typeof link?.label === "string" ? link.label : "",
-              href:
-                typeof link?.href === "string"
-                  ? normalizeFooterHref(link.href)
-                  : "/",
-            }))
-          : [],
-      }))
+  const resolvedCfpPdfUrl =
+    typeof src.cfpPdfUrl === "string" && src.cfpPdfUrl.trim()
+      ? src.cfpPdfUrl
+      : DEFAULT_FOOTER_CONFIG.cfpPdfUrl;
+
+  const sourceGroups = Array.isArray(src.linkGroups)
+    ? src.linkGroups
     : DEFAULT_FOOTER_CONFIG.linkGroups;
 
+  const linkGroups: FooterLinkGroup[] = sourceGroups.map((group) => ({
+    heading: typeof group?.heading === "string" ? group.heading : "",
+    links: Array.isArray(group?.links)
+      ? group.links.map((link) => {
+          const rawHref =
+            typeof link?.href === "string"
+              ? normalizeFooterHref(link.href)
+              : "/";
+          const isStaticDefaultCfp =
+            rawHref === "/cfp-ieee-smc-2027.pdf" ||
+            rawHref === "/CFP - IEEE SMC 2027.pdf";
+          return {
+            label: typeof link?.label === "string" ? link.label : "",
+            href:
+              isStaticDefaultCfp && resolvedCfpPdfUrl
+                ? resolvedCfpPdfUrl
+                : rawHref,
+          };
+        })
+      : [],
+  }));
+
   const socialLinks: FooterSocialLink[] = Array.isArray(src.socialLinks)
-    ? src.socialLinks.map((social) => ({
-        name: typeof social?.name === "string" ? social.name : "Website",
-        href: typeof social?.href === "string" ? social.href : "#",
-        ...(social?.platform ? { platform: social.platform } : {}),
-      }))
-    : DEFAULT_FOOTER_CONFIG.socialLinks;
+    ? src.socialLinks.map((social) => {
+        const rec = (social || {}) as unknown as Record<string, unknown>;
+        const name =
+          typeof social?.name === "string"
+            ? social.name
+            : typeof rec.label === "string"
+              ? rec.label
+              : "Website";
+        const href = typeof social?.href === "string" ? social.href : "#";
+        const platform =
+          social?.platform || inferFooterSocialPlatform(name, href);
+        return { name, href, platform };
+      })
+    : DEFAULT_FOOTER_CONFIG.socialLinks.map((s) => ({ ...s }));
 
   return {
     badgeText:
@@ -208,10 +265,7 @@ export function normalizeFooterConfig(raw?: unknown): FooterConfigData {
       typeof src.cfpButtonLabel === "string"
         ? src.cfpButtonLabel
         : DEFAULT_FOOTER_CONFIG.cfpButtonLabel,
-    cfpPdfUrl:
-      typeof src.cfpPdfUrl === "string" && src.cfpPdfUrl.trim()
-        ? src.cfpPdfUrl
-        : DEFAULT_FOOTER_CONFIG.cfpPdfUrl,
+    cfpPdfUrl: resolvedCfpPdfUrl,
     portalButtonLabel:
       typeof src.portalButtonLabel === "string"
         ? src.portalButtonLabel

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useContext } from "react";
 import Link from "next/link";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
@@ -11,7 +11,11 @@ import {
   TechnicalSessionCard,
   type SessionItem,
 } from "@/components/program/TechnicalSessionCard";
-import { subItemAttr, useActiveBuilderSubIndex } from "@/modules/website-builder/utils/sub-item-path";
+import {
+  BuilderBlockContext,
+  subItemAttr,
+  useActiveBuilderSubIndex,
+} from "@/modules/website-builder/utils/sub-item-path";
 import { subscribeCmsUpdates } from "@/lib/cms-live-sync";
 
 export const DEFAULT_TECHNICAL_SESSIONS: SessionItem[] = [
@@ -109,13 +113,21 @@ export function TechnicalSessionsBlock({
   ctaButtonUrl = "/registration",
   showCta = true,
 }: TechnicalSessionsBlockProps) {
+  const isInsideBuilder = Boolean(useContext(BuilderBlockContext));
   const hasExplicitSessions = Array.isArray(sessionsProp);
-  const [sessions, setSessions] = useState<SessionItem[]>(() =>
-    hasExplicitSessions ? sessionsProp : DEFAULT_TECHNICAL_SESSIONS
+  const [fetchedSessions, setFetchedSessions] = useState<SessionItem[] | null>(
+    null
   );
-  const [loading, setLoading] = useState(
-    Boolean(syncFromDatabase && !hasExplicitSessions)
+  const [isFetching, setIsFetching] = useState(
+    Boolean(!isInsideBuilder && syncFromDatabase && !hasExplicitSessions)
   );
+  const sessions = isInsideBuilder
+    ? hasExplicitSessions
+      ? sessionsProp
+      : DEFAULT_TECHNICAL_SESSIONS
+    : fetchedSessions ??
+      (hasExplicitSessions ? sessionsProp : DEFAULT_TECHNICAL_SESSIONS);
+  const loading = !isInsideBuilder && syncFromDatabase && isFetching && !hasExplicitSessions && fetchedSessions === null;
   const [selectedTrack, setSelectedTrack] = useState<string>("ALL");
   const [selectedDay, setSelectedDay] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -123,33 +135,27 @@ export function TechnicalSessionsBlock({
   const activeSubIndex = useActiveBuilderSubIndex("sessions", sessions.length);
 
   useEffect(() => {
-    if (Array.isArray(sessionsProp)) {
-      setSessions(sessionsProp);
-    }
-  }, [sessionsProp]);
-
-  useEffect(() => {
-    if (!syncFromDatabase || (hasExplicitSessions && sessionsProp.length > 0)) {
-      setLoading(false);
+    if (isInsideBuilder || !syncFromDatabase) {
       return;
     }
     let mounted = true;
-    const loadSessions = (showSpinner: boolean) => {
-      if (showSpinner) setLoading(true);
+    const loadSessions = (trackSpinner: boolean) => {
       fetch("/api/program/sessions", { cache: "no-store" })
         .then((res) => (res.ok ? res.json() : null))
         .then((json) => {
           if (mounted && json?.success && Array.isArray(json.data?.sessions)) {
-            setSessions(json.data.sessions);
+            setFetchedSessions(json.data.sessions);
           }
         })
         .catch(() => null)
         .finally(() => {
-          if (mounted && showSpinner) setLoading(false);
+          if (mounted && trackSpinner) setIsFetching(false);
         });
     };
 
-    loadSessions(true);
+    if (!hasExplicitSessions || (sessionsProp?.length ?? 0) === 0) {
+      loadSessions(!hasExplicitSessions);
+    }
     const unsubscribe = subscribeCmsUpdates((msg) => {
       if (msg.topic === "sessions" || msg.topic === "page") {
         loadSessions(false);
@@ -160,14 +166,7 @@ export function TechnicalSessionsBlock({
       mounted = false;
       unsubscribe();
     };
-  }, [syncFromDatabase, hasExplicitSessions, sessionsProp?.length]);
-
-  useEffect(() => {
-    if (activeSubIndex !== null && sessions[activeSubIndex]) {
-      const targetId = sessions[activeSubIndex].id || String(activeSubIndex);
-      setExpandedIds((prev) => ({ ...prev, [targetId]: true }));
-    }
-  }, [activeSubIndex, sessions]);
+  }, [isInsideBuilder, syncFromDatabase, hasExplicitSessions, sessionsProp?.length]);
 
   const days = useMemo(() => {
     const map = new Map<string, string>();
@@ -201,7 +200,7 @@ export function TechnicalSessionsBlock({
   }, [sessions, selectedTrack, selectedDay, searchQuery]);
 
   const toggleExpand = (id: string) => {
-    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+    setExpandedIds((prev) => ({ ...prev, [id]: !(prev[id] ?? true) }));
   };
 
   return (
@@ -262,7 +261,8 @@ export function TechnicalSessionsBlock({
                 const effectiveIdx = origIdx >= 0 ? origIdx : sIdx;
                 const key = session.id || String(effectiveIdx);
                 const isExpanded =
-                  expandedIds[key] !== undefined ? expandedIds[key] : true;
+                  activeSubIndex === effectiveIdx ||
+                  (expandedIds[key] !== undefined ? expandedIds[key] : true);
 
                 return (
                   <div

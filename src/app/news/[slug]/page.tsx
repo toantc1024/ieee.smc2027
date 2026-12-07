@@ -17,15 +17,19 @@ import {
   Tag,
 } from "lucide-react";
 import { prisma } from "@/lib";
+import { getCurrentUser } from "@/lib/auth";
+import { cmsService } from "@/services";
 import { PostStatus } from "@prisma/client";
 import { CONFERENCE_INFO, IMPORTANT_DATES } from "@/data/conference";
 import { extractPageBlocks } from "@/lib/page-blocks";
 import { DEFAULT_NEWS_ITEMS } from "@/data/news-data";
+import { DraftPreviewBanner } from "@/components/shared/draft-preview-banner";
 import { NewsDetailToolbar, NewsDetailShareBar } from "./news-detail-client";
 import { GridPattern } from "@/components/ui/grid-pattern";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ preview?: string }>;
 }
 
 export const dynamic = "force-dynamic";
@@ -72,12 +76,20 @@ async function getLiveConferenceMeta() {
 
   let milestones = defaultMilestones;
   let cfpPdfUrl = CONFERENCE_INFO.cfpPdfUrl;
+  let contactEmail = CONFERENCE_INFO.contactEmail;
 
   try {
-    const pages = await prisma.page.findMany({
-      where: { slug: { in: ["home", "submissions"] } },
-      select: { slug: true, blocks: true, content: true },
-    });
+    const [pages, footerSetting] = await Promise.all([
+      prisma.page.findMany({
+        where: { slug: { in: ["home", "submissions"] } },
+        select: { slug: true, blocks: true, content: true },
+      }),
+      cmsService.getFooterSetting().catch(() => null),
+    ]);
+
+    if (footerSetting?.contactEmail?.trim()) {
+      contactEmail = footerSetting.contactEmail.trim();
+    }
 
     for (const p of pages) {
       const blocks = extractPageBlocks(p);
@@ -123,16 +135,16 @@ async function getLiveConferenceMeta() {
     // Fall back silently to static CONFERENCE_INFO & IMPORTANT_DATES
   }
 
-  return { milestones, cfpPdfUrl };
+  return { milestones, cfpPdfUrl, contactEmail };
 }
 
-async function getPostData(slug: string) {
+async function getPostData(slug: string, allowDraftPreview = false) {
   try {
     // 1. Lookup in PostgreSQL
     const post = await prisma.post.findFirst({
       where: {
         OR: [{ slug }, { id: slug }],
-        status: PostStatus.PUBLISHED,
+        ...(allowDraftPreview ? {} : { status: PostStatus.PUBLISHED }),
       },
       include: {
         author: {
@@ -145,13 +157,12 @@ async function getPostData(slug: string) {
     });
 
     if (post) {
-      // Real view tracking: Increment view count on each visit in PostgreSQL
-      prisma.post
-        .update({
-          where: { id: post.id },
-          data: { views: { increment: 1 } },
-        })
-        .catch(() => {});
+      // Increment view count on public published visits without mutating updated_at
+      if (!allowDraftPreview && post.status === PostStatus.PUBLISHED) {
+        prisma.$executeRaw`UPDATE "posts" SET "views" = COALESCE("views", 0) + 1 WHERE "id" = ${post.id}`.catch(
+          () => {}
+        );
+      }
 
       // Fetch 4 related posts
       const related = await prisma.post.findMany({
@@ -182,7 +193,11 @@ async function getPostData(slug: string) {
           content: post.content,
           coverImage: post.coverImage,
           category: post.category,
-          views: (post.views || 0) + 1,
+          status: post.status,
+          views:
+            !allowDraftPreview && post.status === PostStatus.PUBLISHED
+              ? (post.views || 0) + 1
+              : post.views || 0,
           publishedAt: post.publishedAt?.toISOString() || post.createdAt.toISOString(),
           updatedAt: post.updatedAt.toISOString(),
           authorName: post.author?.name || "IEEE SMC 2027 Organizing Committee",
@@ -238,6 +253,7 @@ async function getPostData(slug: string) {
         content: defaultItem.content,
         coverImage: defaultItem.image || null,
         category: defaultItem.category,
+        status: PostStatus.PUBLISHED,
         views: defaultItem.viewCount || 1420,
         publishedAt: `${defaultItem.year}-${defaultItem.month}-${defaultItem.day}`,
         updatedAt: undefined,
@@ -277,10 +293,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function PublicPostDetailPage({ params }: PageProps) {
+export default async function PublicPostDetailPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
+  const resolvedSearch = searchParams ? await searchParams : undefined;
+  const wantsPreview =
+    resolvedSearch?.preview === "1" || resolvedSearch?.preview === "true";
+  const currentUser = wantsPreview ? await getCurrentUser() : null;
+  const allowDraftPreview = wantsPreview && currentUser?.role === "ADMIN";
+
   const [data, liveMeta] = await Promise.all([
-    getPostData(slug),
+    getPostData(slug, allowDraftPreview),
     getLiveConferenceMeta(),
   ]);
 
@@ -289,7 +311,7 @@ export default async function PublicPostDetailPage({ params }: PageProps) {
   }
 
   const { post, relatedPosts } = data;
-  const { milestones, cfpPdfUrl } = liveMeta;
+  const { milestones, cfpPdfUrl, contactEmail } = liveMeta;
 
   const formattedDate = new Date(post.publishedAt).toLocaleDateString("en-US", {
     year: "numeric",
@@ -302,11 +324,14 @@ export default async function PublicPostDetailPage({ params }: PageProps) {
   const wordCount = plainText.trim().split(/\s+/).filter(Boolean).length;
   const readingTimeMin = Math.max(1, Math.ceil(wordCount / 220));
 
-  const coverImage = post.coverImage || "/carousel/hero-desktop.jpg";
+  const coverImage = post.coverImage?.trim() || null;
 
   return (
     <div className="w-full bg-[#f8fafc]/40 font-sans text-slate-800 min-h-screen">
-      {/* ── 0. High-Resolution Hero Cover Image (Edge-to-Edge 16:9 Ratio) ── */}
+      {post.status !== PostStatus.PUBLISHED && allowDraftPreview && (
+        <DraftPreviewBanner />
+      )}
+      {/* ── 0. High-Resolution Hero Cover Image (Edge-to-Edge 16:9 Ratio, only when post has a cover image) ── */}
       {coverImage && (
         <section className="relative z-20 w-full overflow-hidden bg-slate-950 border-0 p-0 m-0">
           <div className="relative w-full aspect-[16/9] max-h-[75vh]">
@@ -452,15 +477,17 @@ export default async function PublicPostDetailPage({ params }: PageProps) {
             )}
 
             {/* Authentic Academic Article Reader (Strict Line-Height 1.8 & Academic Typography) */}
-            <div
-              className="tiptap post-reader prose prose-slate sm:prose-lg max-w-none text-slate-800 leading-[1.8] font-sans prose-headings:font-bold prose-headings:text-[#004776] prose-headings:tracking-tight prose-a:text-primary prose-a:font-semibold hover:prose-a:underline prose-img:rounded-sm prose-img:border prose-img:border-slate-200 prose-blockquote:border-l-primary prose-blockquote:bg-blue-50/40 prose-blockquote:p-4 prose-blockquote:rounded-r-sm prose-table:border prose-table:border-slate-200 prose-th:bg-slate-50 prose-th:text-[#004776] prose-th:font-semibold"
-              dangerouslySetInnerHTML={{
-                __html:
-                  post.content.includes("<") && post.content.includes(">")
-                    ? post.content
-                    : `<p>${post.content}</p>`,
-              }}
-            />
+            <div className="tiptap-content-wrapper">
+              <div
+                className="tiptap post-reader prose prose-slate sm:prose-lg max-w-none text-slate-800 leading-[1.8] font-sans prose-headings:font-bold prose-headings:text-[#004776] prose-headings:tracking-tight prose-a:text-primary prose-a:font-semibold hover:prose-a:underline prose-img:rounded-sm prose-img:border prose-img:border-slate-200 prose-blockquote:border-l-primary prose-blockquote:bg-blue-50/40 prose-blockquote:p-4 prose-blockquote:rounded-r-sm prose-table:border prose-table:border-slate-200 prose-th:bg-slate-50 prose-th:text-[#004776] prose-th:font-semibold"
+                dangerouslySetInnerHTML={{
+                  __html:
+                    post.content.includes("<") && post.content.includes(">")
+                      ? post.content
+                      : `<p>${post.content}</p>`,
+                }}
+              />
+            </div>
 
             {/* Article Subject Tags */}
             <div className="pt-6 border-t border-slate-200/75 flex flex-wrap items-center gap-2">
@@ -491,10 +518,10 @@ export default async function PublicPostDetailPage({ params }: PageProps) {
                     IEEE SMC 2027 Organizing Secretariat
                   </h4>
                   <p className="text-xs sm:text-sm text-slate-600 mt-0.5 font-normal">
-                    Ho Chi Minh City University of Technology and Education (HCM-UTE)
+                    Ho Chi Minh City University of Technology and Engineering
                   </p>
                   <p className="text-xs text-slate-500 mt-0.5 font-normal">
-                    Contact: <span className="text-primary font-medium">smc2027@hcmute.edu.vn</span>
+                    Contact: <span className="text-primary font-medium">{contactEmail}</span>
                   </p>
                 </div>
               </div>
@@ -718,8 +745,13 @@ export default async function PublicPostDetailPage({ params }: PageProps) {
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                           />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#115eff] to-[#004776]">
-                            <span className="text-base sm:text-lg font-semibold text-white/40">IEEE SMC</span>
+                          <div className="flex h-full w-full items-center justify-center p-6 bg-gradient-to-br from-blue-50 via-white to-blue-100/70">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src="/logo/ieee-smc-2027-conference-lockup-transparent.png"
+                              alt="IEEE SMC 2027"
+                              className="max-h-full max-w-full object-contain opacity-90"
+                            />
                           </div>
                         )}
                       </Link>

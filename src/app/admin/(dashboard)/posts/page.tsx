@@ -54,8 +54,14 @@ interface PostItem {
 export const POST_CATEGORIES = [
   "Announcements",
   "Call for Papers",
+  "Keynote",
   "Keynotes & Speakers",
+  "Partnership",
+  "Program",
+  "Deadline",
   "Workshops",
+  "Special Sessions",
+  "Venue",
   "General News",
 ];
 

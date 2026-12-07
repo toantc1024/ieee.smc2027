@@ -545,7 +545,7 @@ export default function PostDetailPage({
           )}
 
           {/* Main Body Content (Strict HCMUTE Reader Style: line-height 1.8) */}
-          <article className="pt-4">
+          <article className="tiptap-content-wrapper pt-4">
             <div
               className="tiptap post-reader prose prose-slate sm:prose-lg max-w-none text-slate-800 leading-[1.8] font-sans text-base sm:text-lg prose-headings:font-bold prose-headings:text-[#004776] prose-headings:tracking-tight prose-a:text-[#115eff] prose-a:font-semibold hover:prose-a:underline prose-img:rounded-xl prose-img:border prose-img:border-slate-200 prose-blockquote:border-l-[#115eff] prose-blockquote:bg-blue-50/40 prose-blockquote:p-4 prose-blockquote:rounded-r-xl prose-table:border prose-table:border-slate-200"
               dangerouslySetInnerHTML={{ __html: post.content }}

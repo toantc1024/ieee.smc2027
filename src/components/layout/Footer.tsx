@@ -19,6 +19,7 @@ import {
 } from "@/modules/website-builder/utils/sub-item-path";
 import {
   DEFAULT_FOOTER_CONFIG,
+  isExternalOrFileHref,
   normalizeFooterConfig,
   normalizeFooterHref,
   type FooterConfigData,
@@ -332,11 +333,19 @@ export function Footer(props: FooterProps = {}) {
                 </a>
               </div>
 
-              {(secondaryDescription || universityNote) && (
-                <p className="text-white/95 text-sm leading-relaxed mb-6">
-                  {secondaryDescription || universityNote}
+              {universityNote && (
+                <p className="text-white font-semibold text-sm leading-snug mb-2">
+                  {universityNote}
                 </p>
               )}
+
+              {secondaryDescription && (
+                <p className="text-white/90 text-sm leading-relaxed mb-6">
+                  {secondaryDescription}
+                </p>
+              )}
+
+              {!secondaryDescription && universityNote && <div className="mb-4" />}
 
               <div className="space-y-3 text-sm">
                 {(venueName || address) && (
@@ -420,12 +429,7 @@ export function Footer(props: FooterProps = {}) {
                     <ul className="space-y-2">
                       {(group.links || []).map((link, lIdx) => {
                         const resolvedHref = normalizeFooterHref(link.href);
-                        const isExternal =
-                          resolvedHref.startsWith("http://") ||
-                          resolvedHref.startsWith("https://") ||
-                          resolvedHref.startsWith("mailto:") ||
-                          resolvedHref.startsWith("tel:") ||
-                          resolvedHref.endsWith(".pdf");
+                        const isExternal = isExternalOrFileHref(resolvedHref);
                         return (
                           <li
                             key={`${link.label}-${lIdx}`}

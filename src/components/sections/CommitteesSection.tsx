@@ -714,6 +714,14 @@ export function CommitteesSection({
         ? groups.filter(Boolean)
         : [];
 
+  const trimmedAccent =
+    typeof titleAccent === "string" ? titleAccent.trim() : undefined;
+  const hasCustomAccent = Boolean(
+    trimmedAccent && trimmedAccent !== "& Leadership"
+  );
+  const resolvedAccent =
+    titleAccent === undefined ? "& Leadership" : trimmedAccent || "";
+
   return (
     <SectionContainer id="committees" fullWidthBg="bg-white">
       {/* 1. Page / Section Header */}
@@ -722,10 +730,10 @@ export function CommitteesSection({
 
         <div className="space-y-3 w-full relative z-10">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2]">
-            {titleAccent ? (
+            {hasCustomAccent ? (
               <>
                 <span className="block text-[#004776]">{title}</span>
-                <span className="block text-[#115eff]">{titleAccent}</span>
+                <span className="block text-[#115eff]">{trimmedAccent}</span>
               </>
             ) : title.includes("&") ? (
               <>
@@ -739,7 +747,9 @@ export function CommitteesSection({
             ) : (
               <>
                 <span className="block text-[#004776]">{title}</span>
-                <span className="block text-[#115eff]">&amp; Leadership</span>
+                {resolvedAccent && (
+                  <span className="block text-[#115eff]">{resolvedAccent}</span>
+                )}
               </>
             )}
           </h1>

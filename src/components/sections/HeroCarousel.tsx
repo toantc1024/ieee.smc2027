@@ -240,8 +240,13 @@ export function HeroCarousel({
         onTouchEnd={handleTouchEnd}
       >
         {slides.map((slide, index) => {
-          const desktopSrc = slide.image || DEFAULT_CAROUSEL_SLIDES[0].image;
-          const isUnoptimizedDesktop = /^(?:\/api\/|https?:\/\/|blob:|data:)/i.test(desktopSrc);
+          const desktopSrc =
+            slide.image === undefined
+              ? DEFAULT_CAROUSEL_SLIDES[0].image
+              : slide.image.trim();
+          const isUnoptimizedDesktop = desktopSrc
+            ? /^(?:\/api\/|https?:\/\/|blob:|data:)/i.test(desktopSrc)
+            : false;
           const isUnoptimizedMobile = slide.mobileImage ? /^(?:\/api\/|https?:\/\/|blob:|data:)/i.test(slide.mobileImage) : false;
           return (
             <div
@@ -251,19 +256,28 @@ export function HeroCarousel({
               }}
               className="absolute inset-0"
             >
-              <Image
-                src={desktopSrc}
-                alt={slide.title || "Hero banner"}
-                fill
-                unoptimized={isUnoptimizedDesktop}
-                className={cn(
-                  "object-cover object-[center_35%] md:object-center",
-                  slide.mobileImage ? "hidden md:block" : ""
-                )}
-                priority={index === 0}
-                quality={75}
-                sizes={slide.mobileImage ? "(min-width: 768px) 100vw, 1px" : "100vw"}
-              />
+              {desktopSrc ? (
+                <Image
+                  src={desktopSrc}
+                  alt={slide.title || "Hero banner"}
+                  fill
+                  unoptimized={isUnoptimizedDesktop}
+                  className={cn(
+                    "object-cover object-[center_35%] md:object-center",
+                    slide.mobileImage ? "hidden md:block" : ""
+                  )}
+                  priority={index === 0}
+                  quality={75}
+                  sizes={slide.mobileImage ? "(min-width: 768px) 100vw, 1px" : "100vw"}
+                />
+              ) : (
+                <div
+                  className={cn(
+                    "absolute inset-0 bg-gradient-to-br from-[#002b49] via-[#004776] to-[#0b1f3a]",
+                    slide.mobileImage ? "hidden md:block" : ""
+                  )}
+                />
+              )}
               {slide.mobileImage && (
                 <Image
                   src={slide.mobileImage}

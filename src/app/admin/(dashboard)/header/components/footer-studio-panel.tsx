@@ -246,6 +246,42 @@ export function FooterPalette({
   );
 }
 
+/* ── Social Icon Renderer (Matches live Footer.tsx 1:1) ──────────────────── */
+function renderFooterSocialIcon(social: FooterSocialLink) {
+  const platform =
+    social.platform ||
+    (social.href?.includes("facebook")
+      ? "facebook"
+      : social.href?.includes("youtube")
+        ? "youtube"
+        : social.href?.includes("ieeesmc")
+          ? "smc"
+          : "globe");
+
+  if (platform === "facebook") {
+    return (
+      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+      </svg>
+    );
+  }
+  if (platform === "youtube") {
+    return (
+      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+      </svg>
+    );
+  }
+  if (platform === "smc") {
+    return (
+      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+      </svg>
+    );
+  }
+  return <Globe className="w-4 h-4" />;
+}
+
 /* ── Crisp Square Hover / Selection Frame for Admin Footer Canvas ─────────── */
 function FooterSquareFrame({
   selected,
@@ -332,62 +368,72 @@ export function VisualFooterCanvas({
         />
 
         {/* Top Banner: Host University & CFP Action Bar */}
-        <div
-          onClick={() => onSelectTarget({ type: "banner" })}
-          title="Click to edit Top CFP Banner"
-          className={cn(
-            "relative z-10 px-6 py-7 border-b border-white/20 cursor-pointer transition-all group/banner",
-            viewport === "desktop"
-              ? "grid grid-cols-12 gap-6 items-center"
-              : "flex flex-col gap-5",
-            isBannerSelected ? "bg-white/10" : "hover:bg-white/5"
-          )}
-        >
-          <FooterSquareFrame
-            selected={isBannerSelected}
-            groupHoverClass="group-hover/banner:border-white group-hover/banner:opacity-100"
-            cornerHoverClass="group-hover/banner:opacity-100"
-          />
-          <span className="absolute top-2.5 right-3 z-30 inline-flex items-center gap-1 px-2 py-0.5 rounded-none bg-black/35 text-[10px] font-bold text-white opacity-0 group-hover/banner:opacity-100 transition-opacity">
-            <SlidersHorizontal className="w-3 h-3" />
-            Edit Banner
-          </span>
-
-          <div className={viewport === "desktop" ? "col-span-8" : ""}>
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white/15 border border-white/25 text-xs font-semibold text-white mb-2.5">
-              <span>{config.badgeText}</span>
-              <span className="text-white/50">•</span>
-              <span>{config.datesText}</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
-              {config.heading}
-            </h3>
-            <p className="mt-1.5 text-sm text-white/90 max-w-2xl leading-relaxed">
-              {config.description}
-            </p>
-          </div>
-
+        {(config.heading || config.cfpButtonLabel || config.portalButtonLabel || isBannerSelected) && (
           <div
+            onClick={() => onSelectTarget({ type: "banner" })}
+            title="Click to edit Top CFP Banner"
             className={cn(
-              "flex flex-col gap-2.5",
-              viewport === "desktop" ? "col-span-4" : ""
+              "relative z-10 px-6 py-7 border-b border-white/20 cursor-pointer transition-all group/banner",
+              viewport === "desktop"
+                ? "grid grid-cols-12 gap-6 items-center"
+                : "flex flex-col gap-5",
+              isBannerSelected ? "bg-white/10" : "hover:bg-white/5"
             )}
           >
-            {config.cfpButtonLabel && (
-              <div className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white text-blue-700 font-bold text-sm rounded-lg shadow-sm">
-                <FileDown className="w-4 h-4 text-blue-700" />
-                <span>{config.cfpButtonLabel}</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </div>
-            )}
-            {config.portalButtonLabel && (
-              <div className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-white/10 border border-white/25 text-white font-semibold text-sm rounded-lg">
-                <Globe className="w-4 h-4" />
-                <span>{config.portalButtonLabel}</span>
-              </div>
-            )}
+            <FooterSquareFrame
+              selected={isBannerSelected}
+              groupHoverClass="group-hover/banner:border-white group-hover/banner:opacity-100"
+              cornerHoverClass="group-hover/banner:opacity-100"
+            />
+            <span className="absolute top-2.5 right-3 z-30 inline-flex items-center gap-1 px-2 py-0.5 rounded-none bg-black/35 text-[10px] font-bold text-white opacity-0 group-hover/banner:opacity-100 transition-opacity">
+              <SlidersHorizontal className="w-3 h-3" />
+              Edit Banner
+            </span>
+
+            <div className={viewport === "desktop" ? "col-span-8" : ""}>
+              {(config.badgeText || config.datesText) && (
+                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white/15 border border-white/25 text-xs font-semibold text-white mb-2.5">
+                  {config.badgeText && <span>{config.badgeText}</span>}
+                  {config.badgeText && config.datesText && (
+                    <span className="text-white/50">•</span>
+                  )}
+                  {config.datesText && <span>{config.datesText}</span>}
+                </div>
+              )}
+              {config.heading && (
+                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
+                  {config.heading}
+                </h3>
+              )}
+              {config.description && (
+                <p className="mt-1.5 text-sm text-white/90 max-w-2xl leading-relaxed">
+                  {config.description}
+                </p>
+              )}
+            </div>
+
+            <div
+              className={cn(
+                "flex flex-col gap-2.5",
+                viewport === "desktop" ? "col-span-4" : ""
+              )}
+            >
+              {config.cfpButtonLabel && (
+                <div className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white text-blue-700 font-bold text-sm rounded-lg shadow-sm">
+                  <FileDown className="w-4 h-4 text-blue-700" />
+                  <span>{config.cfpButtonLabel}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </div>
+              )}
+              {config.portalButtonLabel && (
+                <div className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-white/10 border border-white/25 text-white font-semibold text-sm rounded-lg">
+                  <Globe className="w-4 h-4" />
+                  <span>{config.portalButtonLabel}</span>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Main Footer Content Grid (Matches 4+8 col HCM-UTE layout) */}
         <div
@@ -426,70 +472,88 @@ export function VisualFooterCanvas({
               />
             </div>
 
-            <p className="text-white/95 text-sm leading-relaxed">
-              {config.secondaryDescription || config.universityNote}
-            </p>
+            {config.universityNote && (
+              <p className="text-white font-semibold text-sm leading-snug">
+                {config.universityNote}
+              </p>
+            )}
+
+            {config.secondaryDescription && (
+              <p className="text-white/90 text-sm leading-relaxed">
+                {config.secondaryDescription}
+              </p>
+            )}
 
             <div className="space-y-2.5 text-sm text-white/95 pt-1">
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-white mt-0.5 shrink-0" />
-                <span>
-                  {config.venueName}, {config.address}
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-white shrink-0" />
-                <span>{config.hotline}</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-white shrink-0" />
-                <span>{config.contactEmail}</span>
-              </div>
+              {(config.venueName || config.address) && (
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-white mt-0.5 shrink-0" />
+                  <span>
+                    {config.venueName}
+                    {config.venueName && config.address ? `, ${config.address}` : config.address}
+                  </span>
+                </div>
+              )}
+              {config.hotline && (
+                <div className="flex items-center gap-3">
+                  <Phone className="w-4 h-4 text-white shrink-0" />
+                  <span>{config.hotline}</span>
+                </div>
+              )}
+              {config.contactEmail && (
+                <div className="flex items-center gap-3">
+                  <Mail className="w-4 h-4 text-white shrink-0" />
+                  <span>{config.contactEmail}</span>
+                </div>
+              )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-2">
-              {config.socialLinks.map((social, idx) => (
-                <span
-                  key={`${social.name}-${idx}`}
-                  draggable
-                  onDragStart={(e) => {
-                    e.stopPropagation();
-                    setDragSocialIdx(idx);
-                    e.dataTransfer.setData("application/x-footer-social", String(idx));
-                    e.dataTransfer.effectAllowed = "move";
-                  }}
-                  onDragOver={(e) => {
-                    if (dragSocialIdx !== null && dragSocialIdx !== idx) {
-                      e.preventDefault();
+            {config.socialLinks.length > 0 && (
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                {config.socialLinks.map((social, idx) => (
+                  <span
+                    key={`${social.name}-${idx}`}
+                    draggable
+                    title={social.name}
+                    onDragStart={(e) => {
                       e.stopPropagation();
-                      setDragOverSocialIdx(idx);
-                    }
-                  }}
-                  onDragLeave={() => {
-                    if (dragOverSocialIdx === idx) setDragOverSocialIdx(null);
-                  }}
-                  onDrop={(e) => {
-                    if (dragSocialIdx !== null && dragSocialIdx !== idx) {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      onReorderSocialLinks(dragSocialIdx, idx);
-                    }
-                    setDragSocialIdx(null);
-                    setDragOverSocialIdx(null);
-                  }}
-                  onDragEnd={() => {
-                    setDragSocialIdx(null);
-                    setDragOverSocialIdx(null);
-                  }}
-                  className={cn(
-                    "px-2.5 py-1 rounded-[var(--radius)] bg-white/10 border border-white/20 text-xs font-medium text-white cursor-grab active:cursor-grabbing transition-all",
-                    dragOverSocialIdx === idx && "ring-2 ring-white"
-                  )}
-                >
-                  {social.name}
-                </span>
-              ))}
-            </div>
+                      setDragSocialIdx(idx);
+                      e.dataTransfer.setData("application/x-footer-social", String(idx));
+                      e.dataTransfer.effectAllowed = "move";
+                    }}
+                    onDragOver={(e) => {
+                      if (dragSocialIdx !== null && dragSocialIdx !== idx) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setDragOverSocialIdx(idx);
+                      }
+                    }}
+                    onDragLeave={() => {
+                      if (dragOverSocialIdx === idx) setDragOverSocialIdx(null);
+                    }}
+                    onDrop={(e) => {
+                      if (dragSocialIdx !== null && dragSocialIdx !== idx) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onReorderSocialLinks(dragSocialIdx, idx);
+                      }
+                      setDragSocialIdx(null);
+                      setDragOverSocialIdx(null);
+                    }}
+                    onDragEnd={() => {
+                      setDragSocialIdx(null);
+                      setDragOverSocialIdx(null);
+                    }}
+                    className={cn(
+                      "p-2 rounded-[var(--radius)] bg-white/10 border border-white/20 text-white cursor-grab active:cursor-grabbing transition-all hover:bg-white/20",
+                      dragOverSocialIdx === idx && "ring-2 ring-white"
+                    )}
+                  >
+                    {renderFooterSocialIcon(social)}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Right Columns: Draggable Categorized Navigation Links (col-span-8) */}
@@ -1015,15 +1079,40 @@ export function FooterInspector({
           <div className="space-y-1.5 max-h-44 overflow-y-auto pr-0.5">
             {config.socialLinks.map((social, idx) => (
               <div key={idx} className="flex items-center gap-1.5">
+                <select
+                  value={social.platform || "globe"}
+                  onChange={(e) =>
+                    updateSocial(idx, {
+                      platform: e.target.value as FooterSocialLink["platform"],
+                    })
+                  }
+                  className="h-7 px-1.5 text-xs rounded-md border border-slate-200 bg-white text-slate-700 font-medium shrink-0"
+                  title="Social icon"
+                >
+                  <option value="globe">Globe</option>
+                  <option value="facebook">Facebook</option>
+                  <option value="youtube">YouTube</option>
+                  <option value="smc">IEEE SMC</option>
+                </select>
                 <Input
                   value={social.name}
                   onChange={(e) => updateSocial(idx, { name: e.target.value })}
                   placeholder="Name"
-                  className="h-7 text-xs bg-white w-28"
+                  className="h-7 text-xs bg-white w-24"
                 />
                 <Input
                   value={social.href}
-                  onChange={(e) => updateSocial(idx, { href: e.target.value })}
+                  onChange={(e) => {
+                    const nextHref = e.target.value;
+                    const inferred: FooterSocialLink["platform"] = nextHref.includes("facebook")
+                      ? "facebook"
+                      : nextHref.includes("youtube") || nextHref.includes("youtu.be")
+                        ? "youtube"
+                        : nextHref.includes("ieeesmc")
+                          ? "smc"
+                          : "globe";
+                    updateSocial(idx, { href: nextHref, platform: inferred });
+                  }}
                   placeholder="https://..."
                   className="h-7 text-xs font-mono bg-white flex-1"
                 />

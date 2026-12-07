@@ -42,14 +42,11 @@ export async function GET(
       );
     }
 
-    // Increment view count asynchronously on initial load, never during background polling
+    // Increment view count asynchronously on initial load without mutating updated_at
     if (!isPoll) {
-      prisma.post
-        .update({
-          where: { id: post.id },
-          data: { views: { increment: 1 } },
-        })
-        .catch(() => {});
+      prisma.$executeRaw`UPDATE "posts" SET "views" = COALESCE("views", 0) + 1 WHERE "id" = ${post.id}`.catch(
+        () => {}
+      );
     }
 
     const { version } = await getPostVersionMeta(post.id, post);

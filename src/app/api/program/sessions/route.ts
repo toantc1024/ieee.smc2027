@@ -172,11 +172,10 @@ export async function PUT(request: Request) {
       },
     });
 
-    const sessionsPage = await prisma.page.findFirst({
-      where: { slug: "program/sessions" },
+    const allPages = await prisma.page.findMany({
       select: { id: true, slug: true, title: true, blocks: true, content: true },
     });
-    if (sessionsPage) {
+    for (const sessionsPage of allPages) {
       const currentBlocks = extractPageBlocks(sessionsPage);
       let pageChanged = false;
       const updatedBlocks = currentBlocks.map((b) => {
@@ -227,6 +226,7 @@ export async function PUT(request: Request) {
           created_at: savedSessionsPage.createdAt.toISOString(),
           updated_at: savedSessionsPage.updatedAt.toISOString(),
         });
+        revalidatePagePaths(sessionsPage.slug);
       }
     }
     revalidatePagePaths("program/sessions");
