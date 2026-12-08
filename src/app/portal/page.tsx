@@ -343,12 +343,22 @@ function PortalContent() {
                     Update your profile information, track details, and paper presentation details below.
                   </p>
                 </div>
-                <Link href="/registration">
-                  <Button variant="ute" size="sm">
-                    Register for Conference Pass
-                    <ChevronRight className="size-4 ml-1" />
-                  </Button>
-                </Link>
+                <div className="flex flex-wrap items-center gap-2">
+                  {sessionUser?.role === "ADMIN" && (
+                    <Link href="/admin">
+                      <Button variant="outline" size="sm" className="border-blue-200 text-[#115eff] hover:bg-blue-50">
+                        Admin Dashboard
+                        <ChevronRight className="size-4 ml-1" />
+                      </Button>
+                    </Link>
+                  )}
+                  <Link href="/registration">
+                    <Button variant="ute" size="sm">
+                      Register for Conference Pass
+                      <ChevronRight className="size-4 ml-1" />
+                    </Button>
+                  </Link>
+                </div>
               </div>
             </Card>
 

@@ -1,5 +1,7 @@
 import { NextRequest } from "next/server";
 import {
+  ensureDatabaseAdmins,
+  BOOTSTRAP_ADMIN_EMAILS,
   getUserPasswordHash,
   verifyPassword,
   hashPassword,
@@ -30,6 +32,7 @@ export async function POST(req: NextRequest) {
     }
 
     const defaultName = name || email.split("@")[0].replace(/[._-]/g, " ");
+    await ensureDatabaseAdmins();
 
     const existingUser = await prisma.user.findUnique({
       where: { email },
@@ -86,7 +89,7 @@ export async function POST(req: NextRequest) {
         data: {
           email,
           name: defaultName,
-          role: Role.USER,
+          role: BOOTSTRAP_ADMIN_EMAILS.has(email) ? Role.ADMIN : Role.USER,
           provider: "email",
           passwordHash,
           profileData: {

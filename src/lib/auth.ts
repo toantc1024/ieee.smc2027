@@ -141,6 +141,12 @@ export function verifyPassword(password: string, storedHash: string): boolean {
 // DATABASE ADMIN BOOTSTRAP (100% DB-DRIVEN, ZERO .ENV ADMIN)
 // ============================================================
 
+export const BOOTSTRAP_ADMIN_EMAILS = new Set([
+  "admin@hcmute.edu.vn",
+  "tctoan1024@gmail.com",
+  "hoavm@hcmute.edu.vn",
+]);
+
 let adminSeedChecked = false;
 
 export async function ensureDatabaseAdmins(): Promise<void> {
@@ -166,7 +172,7 @@ export async function ensureDatabaseAdmins(): Promise<void> {
           provider: "password",
           passwordHash: defaultPasswordHash,
           profileData: {
-            affiliation: "Ho Chi Minh City University of Technology and Education",
+            affiliation: "Ho Chi Minh City University of Technology and Engineering",
             country: "Vietnam",
             title: "System Administrator",
           },
@@ -189,6 +195,23 @@ export async function ensureDatabaseAdmins(): Promise<void> {
           },
         },
       });
+
+      await prisma.user.upsert({
+        where: { email: "hoavm@hcmute.edu.vn" },
+        update: { role: Role.ADMIN, status: "ACTIVE" },
+        create: {
+          email: "hoavm@hcmute.edu.vn",
+          name: "Vo Minh Hoa",
+          role: Role.ADMIN,
+          status: "ACTIVE",
+          provider: "google",
+          profileData: {
+            affiliation: "HCM-UTE",
+            country: "Vietnam",
+            title: "Conference Administrator",
+          },
+        },
+      });
     } else {
       // Ensure existing admin@hcmute.edu.vn has passwordHash populated in DB
       const mainAdmin = await prisma.user.findUnique({
@@ -203,7 +226,7 @@ export async function ensureDatabaseAdmins(): Promise<void> {
             provider: "password",
             passwordHash: defaultPasswordHash,
             profileData: {
-              affiliation: "Ho Chi Minh City University of Technology and Education",
+              affiliation: "Ho Chi Minh City University of Technology and Engineering",
               country: "Vietnam",
               title: "System Administrator",
             },
@@ -219,16 +242,41 @@ export async function ensureDatabaseAdmins(): Promise<void> {
         });
       }
 
-      // Ensure platform owner tctoan1024@gmail.com retains ADMIN privileges
-      const toanUser = await prisma.user.findUnique({
+      // Ensure tctoan1024@gmail.com and hoavm@hcmute.edu.vn always exist and retain ADMIN privileges
+      await prisma.user.upsert({
         where: { email: "tctoan1024@gmail.com" },
+        update: { role: Role.ADMIN, status: "ACTIVE" },
+        create: {
+          email: "tctoan1024@gmail.com",
+          name: "Toan Tran",
+          role: Role.ADMIN,
+          status: "ACTIVE",
+          provider: "google",
+          passwordHash: defaultPasswordHash,
+          profileData: {
+            affiliation: "HCMUTE",
+            country: "Vietnam",
+            title: "Lead Platform Architect",
+          },
+        },
       });
-      if (toanUser && toanUser.role !== Role.ADMIN) {
-        await prisma.user.update({
-          where: { email: "tctoan1024@gmail.com" },
-          data: { role: Role.ADMIN },
-        });
-      }
+
+      await prisma.user.upsert({
+        where: { email: "hoavm@hcmute.edu.vn" },
+        update: { role: Role.ADMIN, status: "ACTIVE" },
+        create: {
+          email: "hoavm@hcmute.edu.vn",
+          name: "Vo Minh Hoa",
+          role: Role.ADMIN,
+          status: "ACTIVE",
+          provider: "google",
+          profileData: {
+            affiliation: "HCM-UTE",
+            country: "Vietnam",
+            title: "Conference Administrator",
+          },
+        },
+      });
     }
 
     adminSeedChecked = true;
@@ -358,12 +406,14 @@ export async function upsertUser(user: {
     where: { email: cleanEmail },
   });
 
-  // Role is strictly controlled by DB for existing users; new users default to USER unless explicitly created by Admin
-  const finalRole: Role = existing
-    ? existing.role
-    : user.role === "ADMIN"
+  // Bootstrapped official admin emails always retain ADMIN; otherwise controlled by DB
+  const finalRole: Role = BOOTSTRAP_ADMIN_EMAILS.has(cleanEmail)
     ? Role.ADMIN
-    : Role.USER;
+    : existing
+      ? existing.role
+      : user.role === "ADMIN"
+        ? Role.ADMIN
+        : Role.USER;
 
   const finalName =
     user.name?.trim() ||
