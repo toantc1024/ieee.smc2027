@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { PostStatus } from "@prisma/client";
 import {
   prisma,
+  slugify,
   requireAdminRequest,
   apiSuccess,
   apiError,
@@ -73,7 +74,10 @@ export async function PATCH(
       return apiError("Post not found", 404);
     }
 
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return apiError("Invalid JSON body", 400);
+    }
     const {
       title,
       slug,
@@ -83,11 +87,14 @@ export async function PATCH(
       category,
       status,
       restoreVersion,
-    } = body;
+    } = body as Record<string, unknown>;
 
     const data: Record<string, unknown> = {};
 
     if (typeof restoreVersion === "number") {
+      if (!Number.isInteger(restoreVersion) || restoreVersion < 1) {
+        return apiError("Invalid version number", 400);
+      }
       const meta = await getPostVersionMeta(id, existingPost);
       const target = meta.histories.find((h) => h.version === restoreVersion);
       if (!target) {
@@ -107,27 +114,55 @@ export async function PATCH(
         data.status = PostStatus.DRAFT;
       }
     } else {
-      if (title !== undefined) data.title = title.trim();
-      if (slug !== undefined && slug.trim()) {
-        const cleanSlug = slug.trim().toLowerCase();
-        const duplicate = await prisma.post.findFirst({
-          where: {
-            slug: cleanSlug,
-            NOT: { id },
-          },
-        });
-        if (duplicate) {
-          return apiError(
-            "A post with this URL slug already exists. Please choose a different slug.",
-            400
-          );
+      if (title !== undefined) {
+        if (typeof title !== "string" || !title.trim()) {
+          return apiError("Post title cannot be empty", 400);
         }
-        data.slug = cleanSlug;
+        data.title = title.trim();
       }
-      if (summary !== undefined) data.summary = summary ? summary.trim() : null;
-      if (content !== undefined) data.content = content;
-      if (coverImage !== undefined) data.coverImage = coverImage || null;
-      if (category !== undefined) data.category = category;
+      if (slug !== undefined) {
+        if (typeof slug !== "string") {
+          return apiError("Invalid slug format", 400);
+        }
+        if (slug.trim()) {
+          const cleanSlug = slugify(slug.trim());
+          if (!cleanSlug) {
+            return apiError("Invalid URL slug", 400);
+          }
+          const duplicate = await prisma.post.findFirst({
+            where: {
+              slug: cleanSlug,
+              NOT: { id },
+            },
+          });
+          if (duplicate) {
+            return apiError(
+              "A post with this URL slug already exists. Please choose a different slug.",
+              400
+            );
+          }
+          data.slug = cleanSlug;
+        }
+      }
+      if (summary !== undefined) {
+        data.summary =
+          typeof summary === "string" && summary.trim() ? summary.trim() : null;
+      }
+      if (content !== undefined) {
+        if (typeof content !== "string" || !content.trim() || content.trim() === "<p></p>") {
+          return apiError("Post content cannot be empty", 400);
+        }
+        data.content = content;
+      }
+      if (coverImage !== undefined) {
+        data.coverImage =
+          typeof coverImage === "string" && coverImage.trim()
+            ? coverImage.trim()
+            : null;
+      }
+      if (category !== undefined && typeof category === "string" && category.trim()) {
+        data.category = category.trim();
+      }
       if (status !== undefined) {
         if (status === "PUBLISHED") {
           data.status = PostStatus.PUBLISHED;
@@ -180,9 +215,12 @@ export async function DELETE(
       where: { id },
       select: { slug: true },
     });
+    if (!existing) {
+      return apiError("Post not found", 404);
+    }
     await prisma.post.delete({ where: { id } });
     await deletePostVersionMeta(id);
-    revalidatePostPaths(existing?.slug);
+    revalidatePostPaths(existing.slug);
     return apiSuccess({});
   } catch (error: unknown) {
     console.error("Error deleting post:", error);

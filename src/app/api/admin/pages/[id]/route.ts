@@ -109,8 +109,14 @@ async function handleUpdate(
   try {
     const { id } = await paramsPromise;
     const body = await request.json().catch(() => null);
-    if (!body || typeof body !== "object") {
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
       return apiError("Invalid JSON body", 400);
+    }
+    if (body.title !== undefined && typeof body.title !== "string") {
+      return apiError("Page title must be a string", 400);
+    }
+    if (body.slug !== undefined && typeof body.slug !== "string") {
+      return apiError("Page slug must be a string", 400);
     }
 
     let existing = await prisma.page.findFirst({
@@ -158,10 +164,16 @@ async function handleUpdate(
       );
     }
 
-    const title = (body.title !== undefined ? body.title : existing.title) || existing.title;
+    const title =
+      (typeof body.title === "string" && body.title.trim()
+        ? body.title.trim()
+        : existing.title) || existing.title;
     let slug = existing.slug;
-    if (body.slug) {
+    if (typeof body.slug === "string" && body.slug.trim()) {
       slug = normalizeSlug(body.slug);
+      if (!slug) {
+        return apiError("Invalid page slug", 400);
+      }
       if (slug !== existing.slug) {
         const slugConflict = await prisma.page.findFirst({
           where: {

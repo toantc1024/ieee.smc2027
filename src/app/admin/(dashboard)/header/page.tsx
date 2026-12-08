@@ -12,6 +12,7 @@ import {
 } from "@/lib/header-config";
 import {
   DEFAULT_FOOTER_CONFIG,
+  normalizeFooterConfig,
   type FooterConfigData,
 } from "@/lib/footer-config";
 import { useAutoMinimizeSidebar } from "@/components/ui/sidebar";
@@ -48,6 +49,7 @@ import {
   ExternalLink,
   Loader2,
   CheckCircle2,
+  AlertTriangle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -67,15 +69,16 @@ export default function HeaderStudioPage() {
     JSON.stringify(normalizeHeaderConfig(DEFAULT_HEADER_DATA))
   );
 
-  const [footerConfig, setFooterConfig] = useState<FooterConfigData>(() => ({
-    ...DEFAULT_FOOTER_CONFIG,
-  }));
+  const [footerConfig, setFooterConfig] = useState<FooterConfigData>(() =>
+    normalizeFooterConfig(DEFAULT_FOOTER_CONFIG)
+  );
   const [savedFooterSnapshot, setSavedFooterSnapshot] = useState<string>(() =>
-    JSON.stringify(DEFAULT_FOOTER_CONFIG)
+    JSON.stringify(normalizeFooterConfig(DEFAULT_FOOTER_CONFIG))
   );
   const [footerTarget, setFooterTarget] = useState<FooterInspectorTarget>(null);
 
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
   const [paletteOpen, setPaletteOpen] = useState(true);
@@ -92,65 +95,74 @@ export default function HeaderStudioPage() {
 
   useDragAutoScroll(canvasScrollRef, { active: true });
 
+  const loadLayoutSettings = useCallback(async () => {
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const [headerRes, footerRes] = await Promise.all([
+        fetch("/api/admin/header?strict=1", { cache: "no-store" })
+          .then(async (res) => {
+            const json = (await res.json().catch(() => ({}))) as {
+              header?: Partial<HeaderConfig>;
+              error?: string;
+            };
+            return { ok: res.ok, ...json };
+          })
+          .catch(() => ({
+            ok: false,
+            header: undefined as Partial<HeaderConfig> | undefined,
+            error: "Network error loading Header settings.",
+          })),
+        fetch("/api/footer?strict=1", { cache: "no-store" })
+          .then(async (res) => {
+            const json = (await res.json().catch(() => ({}))) as {
+              footer?: Partial<FooterConfigData>;
+              error?: string;
+            };
+            return { ok: res.ok, ...json };
+          })
+          .catch(() => ({
+            ok: false,
+            footer: undefined as Partial<FooterConfigData> | undefined,
+            error: "Network error loading Footer settings.",
+          })),
+      ]);
+
+      if (!headerRes.ok || !footerRes.ok) {
+        const errMsg =
+          headerRes.error ||
+          footerRes.error ||
+          "Could not load saved layout settings from database.";
+        setLoadError(errMsg);
+        toast.error(errMsg);
+      }
+
+      const normalized = normalizeHeaderConfig(
+        headerRes.header || DEFAULT_HEADER_DATA
+      );
+      setConfig(normalized);
+      setSavedSnapshot(JSON.stringify(normalized));
+      const firstMega =
+        normalized.navLinks.find((l) => l.type === "mega") ||
+        normalized.navLinks[0];
+      if (firstMega) {
+        setActiveTriggerId(firstMega.id);
+      }
+
+      const normalizedFooter = normalizeFooterConfig(
+        footerRes.footer || DEFAULT_FOOTER_CONFIG
+      );
+      setFooterConfig(normalizedFooter);
+      setSavedFooterSnapshot(JSON.stringify(normalizedFooter));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   // Load persisted header & footer configs on mount
   useEffect(() => {
-    let mounted = true;
-    Promise.all([
-      fetch("/api/admin/header?strict=1", { cache: "no-store" })
-        .then(async (res) => {
-          const json = (await res.json().catch(() => ({}))) as {
-            header?: Partial<HeaderConfig>;
-            error?: string;
-          };
-          return { ok: res.ok, ...json };
-        })
-        .catch(() => ({
-          ok: false,
-          header: undefined as Partial<HeaderConfig> | undefined,
-          error: "Network error",
-        })),
-      fetch("/api/footer", { cache: "no-store" })
-        .then((res) => (res.ok ? res.json() : ({} as { footer?: Partial<FooterConfigData> })))
-        .catch(() => ({} as { footer?: Partial<FooterConfigData> })),
-    ])
-      .then(([headerRes, footerRes]) => {
-        if (!mounted) return;
-        if (!headerRes.ok) {
-          toast.error(
-            headerRes.error ||
-              "Could not load saved Header configuration from database."
-          );
-        }
-        const normalized = normalizeHeaderConfig(headerRes.header || DEFAULT_HEADER_DATA);
-        setConfig(normalized);
-        setSavedSnapshot(JSON.stringify(normalized));
-        const firstMega =
-          normalized.navLinks.find((l) => l.type === "mega") || normalized.navLinks[0];
-        if (firstMega) {
-          setActiveTriggerId(firstMega.id);
-        }
-
-        const mergedFooter: FooterConfigData = {
-          ...DEFAULT_FOOTER_CONFIG,
-          ...(footerRes.footer || {}),
-          linkGroups: Array.isArray(footerRes.footer?.linkGroups)
-            ? footerRes.footer.linkGroups
-            : DEFAULT_FOOTER_CONFIG.linkGroups,
-          socialLinks: Array.isArray(footerRes.footer?.socialLinks)
-            ? footerRes.footer.socialLinks
-            : DEFAULT_FOOTER_CONFIG.socialLinks,
-        };
-        setFooterConfig(mergedFooter);
-        setSavedFooterSnapshot(JSON.stringify(mergedFooter));
-      })
-      .finally(() => {
-        if (mounted) setLoading(false);
-      });
-
-    return () => {
-      mounted = false;
-    };
-  }, []);
+    void loadLayoutSettings();
+  }, [loadLayoutSettings]);
 
   // Auto-scale desktop 1260px artboard to fit center workspace cleanly
   useEffect(() => {
@@ -184,6 +196,17 @@ export default function HeaderStudioPage() {
   }, [footerConfig, savedFooterSnapshot]);
 
   const isDirty = isHeaderDirty || isFooterDirty;
+
+  // Guard against accidental tab close or refresh when unsaved changes exist
+  useEffect(() => {
+    if (!isDirty) return;
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [isDirty]);
 
   // Keyboard shortcut Cmd/Ctrl+S to save changes immediately
   const saveRef = useRef<() => void>(() => {});
@@ -664,7 +687,9 @@ export default function HeaderStudioPage() {
           toast.error(data.error || "Failed to save footer settings.");
           return;
         }
-        const savedFooter: FooterConfigData = data.data?.footer || data.footer || footerConfig;
+        const savedFooter: FooterConfigData = normalizeFooterConfig(
+          data.data?.footer || data.footer || footerConfig
+        );
         setFooterConfig(savedFooter);
         setSavedFooterSnapshot(JSON.stringify(savedFooter));
         window.dispatchEvent(
@@ -731,16 +756,7 @@ export default function HeaderStudioPage() {
       const text = await file.text();
       const parsed = JSON.parse(text);
       if (studioMode === "footer") {
-        const merged: FooterConfigData = {
-          ...DEFAULT_FOOTER_CONFIG,
-          ...parsed,
-          linkGroups: Array.isArray(parsed.linkGroups)
-            ? parsed.linkGroups
-            : DEFAULT_FOOTER_CONFIG.linkGroups,
-          socialLinks: Array.isArray(parsed.socialLinks)
-            ? parsed.socialLinks
-            : DEFAULT_FOOTER_CONFIG.socialLinks,
-        };
+        const merged = normalizeFooterConfig(parsed);
         setFooterConfig(merged);
         setFooterTarget(null);
         toast.success("Imported footer JSON. Click Save Changes to publish.");
@@ -762,28 +778,48 @@ export default function HeaderStudioPage() {
 
   const handleResetDefaults = () => {
     if (studioMode === "footer") {
-      setFooterConfig({ ...DEFAULT_FOOTER_CONFIG });
+      const previousFooter = structuredClone(footerConfig);
+      setFooterConfig(normalizeFooterConfig(DEFAULT_FOOTER_CONFIG));
       setFooterTarget(null);
-      toast.info("Restored default IEEE SMC 2027 footer template.");
+      toast.info("Restored default IEEE SMC 2027 footer template.", {
+        action: {
+          label: "Undo",
+          onClick: () => setFooterConfig(previousFooter),
+        },
+      });
       return;
     }
+    const previousHeader = structuredClone(config);
     const fresh = normalizeHeaderConfig(DEFAULT_HEADER_DATA);
     setConfig(fresh);
     const firstMega =
       fresh.navLinks.find((l) => l.type === "mega") || fresh.navLinks[0];
     if (firstMega) setActiveTriggerId(firstMega.id);
     setSelectedTarget(null);
-    toast.info("Restored default IEEE SMC 2027 header template.");
+    toast.info("Restored default IEEE SMC 2027 header template.", {
+      action: {
+        label: "Undo",
+        onClick: () => setConfig(previousHeader),
+      },
+    });
   };
 
   return (
     <div className="h-full w-full flex flex-col bg-slate-100 overflow-hidden">
       {/* Studio Top Toolbar */}
-      <header className="h-13 shrink-0 bg-white border-b border-slate-200 px-3 sm:px-4 flex items-center justify-between gap-3 z-30">
+      <header className="h-13 min-h-[52px] shrink-0 bg-white border-b border-slate-200 px-3 sm:px-4 flex items-center justify-between gap-2.5 overflow-x-auto [scrollbar-width:none] z-30">
         {/* Left Controls */}
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-2 shrink-0">
           <Link
             href="/admin/pages"
+            onClick={(e) => {
+              if (
+                isDirty &&
+                !window.confirm("Discard unsaved changes and leave Layout Studio?")
+              ) {
+                e.preventDefault();
+              }
+            }}
             className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-[#115eff] transition-colors shrink-0"
             title="Back to Pages"
           >
@@ -841,50 +877,50 @@ export default function HeaderStudioPage() {
           </div>
         </div>
 
-        {/* Center Viewport Controls */}
-        <div className="hidden xl:flex items-center gap-2">
+        {/* Center Viewport Controls (accessible from md+ laptops & tablets) */}
+        <div className="hidden md:flex items-center gap-2 shrink-0">
           <div className="inline-flex rounded-md bg-slate-100 p-0.5 border border-slate-200/80">
             <button
               type="button"
               onClick={() => setViewport("desktop")}
               title="Desktop Viewport"
               className={cn(
-                "px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1 cursor-pointer",
+                "px-2 xl:px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1 cursor-pointer",
                 viewport === "desktop"
                   ? "bg-white text-[#115eff] shadow-2xs"
                   : "text-slate-500 hover:text-slate-800"
               )}
             >
               <Monitor className="w-3.5 h-3.5" />
-              <span>Desktop</span>
+              <span className="hidden 2xl:inline">Desktop</span>
             </button>
             <button
               type="button"
               onClick={() => setViewport("tablet")}
               title="Tablet Viewport"
               className={cn(
-                "px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1 cursor-pointer",
+                "px-2 xl:px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1 cursor-pointer",
                 viewport === "tablet"
                   ? "bg-white text-[#115eff] shadow-2xs"
                   : "text-slate-500 hover:text-slate-800"
               )}
             >
               <Tablet className="w-3.5 h-3.5" />
-              <span>Tablet</span>
+              <span className="hidden 2xl:inline">Tablet</span>
             </button>
             <button
               type="button"
               onClick={() => setViewport("mobile")}
               title="Mobile Viewport"
               className={cn(
-                "px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1 cursor-pointer",
+                "px-2 xl:px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1 cursor-pointer",
                 viewport === "mobile"
                   ? "bg-white text-[#115eff] shadow-2xs"
                   : "text-slate-500 hover:text-slate-800"
               )}
             >
               <Smartphone className="w-3.5 h-3.5" />
-              <span>Mobile</span>
+              <span className="hidden 2xl:inline">Mobile</span>
             </button>
           </div>
         </div>
@@ -977,6 +1013,29 @@ export default function HeaderStudioPage() {
           </Button>
         </div>
       </header>
+
+      {loadError && (
+        <div
+          role="alert"
+          className="shrink-0 bg-amber-50 border-b border-amber-200 px-4 py-2 flex items-center justify-between gap-3 text-xs text-amber-900"
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+            <span className="font-medium truncate">
+              {loadError} Showing fallback template; retry before saving to avoid overwriting live settings.
+            </span>
+          </div>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={() => void loadLayoutSettings()}
+            className="h-7 px-2.5 text-xs font-semibold border-amber-300 bg-white hover:bg-amber-100 text-amber-900 shrink-0"
+          >
+            Retry
+          </Button>
+        </div>
+      )}
 
       {/* Main Studio Body: Full-height Left Palette + Right Column (Canvas + Fluid Bottom Inspector like VS Code) */}
       <div className="flex-1 flex min-h-0 overflow-hidden">

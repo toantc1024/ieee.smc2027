@@ -439,6 +439,17 @@ export function PostEditorForm({
     }
   };
 
+  // Warn before closing or refreshing browser tab when post has unsaved edits
+  useEffect(() => {
+    if (!isDirty) return;
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [isDirty]);
+
   // Keyboard shortcut Cmd/Ctrl+S: save while preserving current status (PUBLISHED stays PUBLISHED, DRAFT stays DRAFT)
   const saveCurrentStatusRef = useRef<() => void>(() => {});
   useEffect(() => {

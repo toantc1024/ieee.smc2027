@@ -361,6 +361,11 @@ function CommitteeCard({
           <div className="relative w-full h-full flex items-end justify-center z-10 p-0 pointer-events-none select-none">
             {hasPhoto ? (
               <Image
+                ref={(imgEl) => {
+                  if (imgEl && imgEl.complete && imgEl.naturalWidth === 0) {
+                    setFailedPhoto(photo || null);
+                  }
+                }}
                 src={photo}
                 alt={name}
                 fill

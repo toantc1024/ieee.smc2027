@@ -99,11 +99,11 @@ describe("Tier 4: Real-World Conference Management Scenarios", { concurrency: 1 
     });
     assert.strictEqual(publishRes.status, 200, "Step 3: Page publishing should succeed");
 
-    // Step 4: Public client verifies published page is accessible
+    // Step 4: Public client verifies published page is accessible on its public URL
     const publicClient = new TestHttpClient();
-    const publicRes = await publicClient.get(`/api/admin/pages/${slug}`);
+    const publicRes = await publicClient.get(`/${slug}`);
     assert.strictEqual(publicRes.status, 200, "Step 4: Public page must return 200 OK");
-    assert.strictEqual(publicRes.data?.page?.title, initialPayload.title);
+    assert.ok(publicRes.text.includes("Workshop Call for Papers"));
 
     // Step 5: Admin unpublishes page at conference conclusion
     const unpublishRes = await adminClient.put(`/api/admin/pages/${slug}`, {

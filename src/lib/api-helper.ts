@@ -18,8 +18,19 @@ export function apiError(
   status = 500,
   fallbackMessage = "Internal Server Error"
 ): NextResponse {
-  const message = extractErrorMessage(error, fallbackMessage);
-  return NextResponse.json({ error: message }, { status });
+  if (typeof error === "string" && error.trim()) {
+    return NextResponse.json({ error: error.trim() }, { status });
+  }
+  const rawMessage = extractErrorMessage(error, fallbackMessage);
+  const isInternalStack =
+    status >= 500 ||
+    rawMessage.includes("__TURBOPACK__") ||
+    rawMessage.includes("invocation in") ||
+    rawMessage.includes("PrismaClient") ||
+    rawMessage.length > 260;
+
+  const safeMessage = isInternalStack ? fallbackMessage : rawMessage;
+  return NextResponse.json({ error: safeMessage }, { status });
 }
 
 /**

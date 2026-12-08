@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { cmsService } from "@/services";
 import {
+  prisma,
   requireAdminRequest,
   apiError,
   revalidatePagePaths,
@@ -21,8 +22,22 @@ const NO_STORE_HEADERS = {
   Expires: "0",
 };
 
-export async function GET() {
+export async function GET(request: Request) {
+  const url = new URL(request.url);
+  const strict = url.searchParams.get("strict") === "1";
+
   try {
+    if (strict) {
+      const setting = await prisma.setting.findUnique({
+        where: { key: "footer" },
+      });
+      const footer = normalizeFooterConfig(setting?.data);
+      cmsService.setFooterLkg(footer);
+      return NextResponse.json(
+        { success: true, persisted: Boolean(setting), footer },
+        { headers: NO_STORE_HEADERS }
+      );
+    }
     const footer = await cmsService.getFooterSetting();
     return NextResponse.json(
       { success: true, footer },
@@ -30,10 +45,22 @@ export async function GET() {
     );
   } catch (error) {
     console.error("Error loading footer setting:", error);
+    const fallback = normalizeFooterConfig(DEFAULT_FOOTER_CONFIG);
+    if (strict) {
+      return NextResponse.json(
+        {
+          success: false,
+          persisted: false,
+          error: "Unable to load footer settings from database.",
+          footer: fallback,
+        },
+        { status: 503, headers: NO_STORE_HEADERS }
+      );
+    }
     return NextResponse.json(
       {
         success: true,
-        footer: normalizeFooterConfig(DEFAULT_FOOTER_CONFIG),
+        footer: fallback,
       },
       { headers: NO_STORE_HEADERS }
     );

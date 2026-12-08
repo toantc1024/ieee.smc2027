@@ -245,16 +245,16 @@ export function SortableBlock({
         </div>
       )}
 
-      {/* Top-Left Floating Blue Action Toolbar */}
+      {/* Top-Right Floating Blue Action Toolbar (keeps top-left section headings unobstructed) */}
       {(isSelected || isHovered) && !isDragging && (
         <div
-          className="absolute top-1.5 left-1.5 z-[70] flex items-center gap-1.5 h-9 bg-blue-600 text-white rounded-lg px-3 py-1.5 shadow-lg shadow-blue-600/35 border border-blue-400/80 select-none"
+          className="absolute top-1.5 right-1.5 z-[70] flex items-center gap-1.5 h-9 bg-blue-600 text-white rounded-lg px-3 py-1.5 shadow-lg shadow-blue-600/35 border border-blue-400/80 select-none"
           data-builder-toolbar
           data-builder-controls
           onPointerDown={(event) => event.stopPropagation()}
           style={{
             transform: counterScale !== 1 ? `scale(${counterScale})` : undefined,
-            transformOrigin: "top left",
+            transformOrigin: "top right",
           }}
           onClick={(e) => e.stopPropagation()}
         >
@@ -263,6 +263,10 @@ export function SortableBlock({
             ref={setActivatorNodeRef}
             {...attributes}
             {...listeners}
+            onClick={(e) => {
+              e.stopPropagation();
+              selectBlock(block.id);
+            }}
             className="flex items-center gap-2 px-1.5 py-1 text-white font-bold select-none shrink-0 cursor-grab active:cursor-grabbing touch-none"
             title="Drag to reorder block"
           >

@@ -94,9 +94,9 @@ describe("Tier 1: Build & Route Verification", { concurrency: 1 }, () => {
     const createRes = await adminClient.post("/api/admin/pages", payload);
     assert.ok([200, 201].includes(createRes.status));
 
-    // Fetch via public API or page route
-    const publicRes = await client.get(`/api/admin/pages/${payload.slug}`);
+    // Fetch via actual public page route
+    const publicRes = await client.get(`/${payload.slug}`);
     assert.strictEqual(publicRes.status, 200);
-    assert.strictEqual(publicRes.data?.page?.title, payload.title);
+    assert.ok(publicRes.text.includes(payload.title));
   });
 });

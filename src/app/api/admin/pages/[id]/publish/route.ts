@@ -6,7 +6,7 @@ import {
   apiError,
   revalidatePagePaths,
 } from "@/lib";
-import { formatPageRecord } from "../../route";
+import { STANDARD_CONFERENCE_PAGES, formatPageRecord } from "../../route";
 
 export const dynamic = "force-dynamic";
 
@@ -19,14 +19,36 @@ export async function POST(
 
   try {
     const { id } = await params;
-    const existing = await prisma.page.findFirst({
+    let existing = await prisma.page.findFirst({
       where: {
         OR: [{ id }, { slug: id }],
       },
     });
 
     if (!existing) {
-      return apiError("Page not found", 404);
+      const stdPage = STANDARD_CONFERENCE_PAGES.find(
+        (p) => p.id === id || p.slug === id
+      );
+      if (stdPage) {
+        existing = await prisma.page.create({
+          data: {
+            id: stdPage.id,
+            slug: stdPage.slug,
+            title: stdPage.title,
+            blocks: stdPage.blocks,
+            content: {
+              root: { title: stdPage.title, slug: stdPage.slug },
+              content: stdPage.blocks,
+            },
+            isPublished: true,
+            metaTitle: stdPage.metaTitle,
+            metaDescription: stdPage.metaDescription,
+            version: 1,
+          },
+        });
+      } else {
+        return apiError("Page not found", 404);
+      }
     }
 
     const body = await request.json().catch(() => ({}));

@@ -13,12 +13,24 @@ export async function POST(request: Request) {
   if (errorResponse) return errorResponse;
 
   try {
-    const formData = await request.formData();
-    const file = formData.get("file") as File | null;
+    const formData = await request.formData().catch(() => null);
+    if (!formData) {
+      return apiError("Invalid multipart form-data upload request", 400);
+    }
+    const rawFile = formData.get("file");
     const folder = (formData.get("folder") as StorageFolder | null) || "public/uploads";
 
-    if (!file) {
+    if (
+      !rawFile ||
+      typeof rawFile === "string" ||
+      typeof (rawFile as File).arrayBuffer !== "function"
+    ) {
       return apiError("No file provided", 400);
+    }
+    const file = rawFile as File;
+
+    if (file.size === 0) {
+      return apiError("Uploaded file cannot be empty", 400);
     }
 
     if (file.size > MAX_MEDIA_FILE_SIZE_BYTES) {

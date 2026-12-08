@@ -20,7 +20,9 @@
     "docker:prod:up": "docker compose -f docker-compose.yml up -d --build",
     "docker:prod:down": "docker compose -f docker-compose.yml down",
     "test:post-editor": "node tests/posts/run-advanced-tests.cjs",
-    "test:website-builder": "node tests/run-website-builder.cjs && node tests/website-builder/homepage-render.test.cjs && node tests/website-builder/public-page-sync.test.cjs"
+    "test:website-builder": "node tests/run-website-builder.cjs && node tests/website-builder/homepage-render.test.cjs && node tests/website-builder/public-page-sync.test.cjs",
+    "test:stress:api": "npx tsx tests/stress/hard-api-edge-stress.ts",
+    "test:playwright": "npx tsx tests/stress/playwright-ui-journey.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -90,6 +92,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.4",
     "jsdom": "26.1.0",
+    "playwright-core": "^1.65.2",
     "prisma": "^6.4.1",
     "tailwindcss": "^4",
     "typescript": "^5"

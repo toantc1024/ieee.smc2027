@@ -2,7 +2,6 @@
 
 import React, { useMemo, useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { Toaster } from "@/components/ui/sonner";
 import type { SessionUser } from "@/lib/auth";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import {
@@ -111,7 +110,6 @@ export function SimpleAdminLayout({ user, children }: SimpleAdminLayoutProps) {
             </div>
           </main>
         </SidebarInset>
-        <Toaster position="top-right" richColors />
       </SidebarProvider>
     </div>
   );

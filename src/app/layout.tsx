@@ -187,7 +187,7 @@ export default async function RootLayout({
         {/* Full-width HCM-UTE styled footer */}
         <Footer initialConfig={layoutSettings.footer} />
 
-        <Toaster position="top-right" richColors />
+        <Toaster position="bottom-right" richColors closeButton />
         <UmamiTracker />
       </body>
     </html>

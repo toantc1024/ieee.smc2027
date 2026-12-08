@@ -209,12 +209,12 @@ export async function ensureDatabaseAdmins(): Promise<void> {
             },
           },
         });
-      } else if (!mainAdmin.passwordHash) {
+      } else if (!mainAdmin.passwordHash || mainAdmin.role !== Role.ADMIN) {
         await prisma.user.update({
           where: { email: "admin@hcmute.edu.vn" },
           data: {
             role: Role.ADMIN,
-            passwordHash: defaultPasswordHash,
+            passwordHash: mainAdmin.passwordHash || defaultPasswordHash,
           },
         });
       }

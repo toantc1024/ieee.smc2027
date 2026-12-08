@@ -73,15 +73,9 @@ describe("Tier 2: Build & Route Boundary & Corner Cases", { concurrency: 1 }, ()
       is_published: false,
     });
 
-    // Public request to unpublished page should not be accessible as published
-    const publicRes = await client.get(`/api/admin/pages/${payload.slug}`);
-    if (publicRes.status === 200) {
-      // If endpoint returns page, its publication flag must accurately be false
-      const page = publicRes.data?.page;
-      assert.strictEqual(page?.is_published ?? page?.isPublished, false);
-    } else {
-      assert.strictEqual(publicRes.status, 404);
-    }
+    // Public request to unpublished page route must return 404
+    const publicRes = await client.get(`/${payload.slug}`);
+    assert.strictEqual(publicRes.status, 404);
   });
 
   test("T2.4.4: Unauthenticated admin dashboard access redirects to /admin/login", async () => {

@@ -6,7 +6,8 @@ import {
   apiError,
   revalidatePagePaths,
 } from "@/lib";
-import { formatPageRecord } from "../../route";
+import { STANDARD_CONFERENCE_PAGES, formatPageRecord } from "../../route";
+import { extractPageBlocks } from "@/lib/page-blocks";
 import { syncSharedBlocksAcrossPages } from "@/lib/block-sync";
 
 export const dynamic = "force-dynamic";
@@ -20,14 +21,46 @@ export async function POST(
 
   try {
     const { id } = await params;
-    const existing = await prisma.page.findFirst({
+    let existing = await prisma.page.findFirst({
       where: {
         OR: [{ id }, { slug: id }],
       },
     });
 
     if (!existing) {
-      return apiError("Page not found", 404);
+      const stdPage = STANDARD_CONFERENCE_PAGES.find(
+        (p) => p.id === id || p.slug === id
+      );
+      if (stdPage) {
+        existing = await prisma.page.create({
+          data: {
+            id: stdPage.id,
+            slug: stdPage.slug,
+            title: stdPage.title,
+            blocks: stdPage.blocks,
+            content: {
+              root: { title: stdPage.title, slug: stdPage.slug },
+              content: stdPage.blocks,
+            },
+            isPublished: true,
+            metaTitle: stdPage.metaTitle,
+            metaDescription: stdPage.metaDescription,
+            version: 1,
+            histories: {
+              create: {
+                version: 1,
+                content: {
+                  root: { title: stdPage.title, slug: stdPage.slug },
+                  content: stdPage.blocks,
+                },
+                changeSummary: "Standard conference seed page",
+              },
+            },
+          },
+        });
+      } else {
+        return apiError("Page not found", 404);
+      }
     }
 
     const body = await request.json().catch(() => ({}));
@@ -39,15 +72,25 @@ export async function POST(
 
     let historySnapshot = null;
     if (historyId) {
+      if (typeof historyId !== "string") {
+        return apiError("Invalid historyId", 400);
+      }
       historySnapshot = await prisma.pageHistory.findUnique({
         where: { id: historyId },
       });
+      if (historySnapshot && historySnapshot.pageId !== existing.id) {
+        return apiError("Page history snapshot does not belong to this page", 400);
+      }
     } else if (version !== undefined) {
+      const parsedVersion = Number(version);
+      if (!Number.isInteger(parsedVersion) || parsedVersion < 1) {
+        return apiError("Invalid rollback version number", 400);
+      }
       historySnapshot = await prisma.pageHistory.findUnique({
         where: {
           pageId_version: {
             pageId: existing.id,
-            version: Number(version),
+            version: parsedVersion,
           },
         },
       });
@@ -76,6 +119,7 @@ export async function POST(
     const newVersion = existing.version + 1;
     const changeSummary = `Rolled back to revision v${historySnapshot.version}`;
 
+    const previousBlocks = extractPageBlocks(existing);
     const [updatedPage] = await prisma.$transaction([
       prisma.page.update({
         where: { id: existing.id },
@@ -117,7 +161,11 @@ export async function POST(
     });
 
     revalidatePagePaths(updatedPage.slug);
-    await syncSharedBlocksAcrossPages(updatedPage.slug, restoredBlocks);
+    await syncSharedBlocksAcrossPages(
+      updatedPage.slug,
+      restoredBlocks,
+      previousBlocks
+    );
 
     return apiSuccess({
       page: formatPageRecord(updatedPage),

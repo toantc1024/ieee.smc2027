@@ -141,9 +141,16 @@ function AdminLoginForm() {
   };
 
   /* ── Password Login (Auto-creates account if not existing) ── */
-  const handlePasswordLogin = async (e: React.FormEvent) => {
+  const handlePasswordLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!email || !password || loading) return;
+    const form = e.currentTarget;
+    const domEmail = (form.querySelector("#signin-email") as HTMLInputElement | null)?.value || "";
+    const domPassword = (form.querySelector("#signin-password") as HTMLInputElement | null)?.value || "";
+    const resolvedEmail = (email || domEmail).trim();
+    const resolvedPassword = password || domPassword;
+    if (!resolvedEmail || !resolvedPassword || loading) return;
+    if (!email && domEmail) setEmail(domEmail);
+    if (!password && domPassword) setPassword(domPassword);
     setLoading(true);
     clearMessages();
 
@@ -151,7 +158,7 @@ function AdminLoginForm() {
       const res = await fetch("/api/auth/login-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: resolvedEmail, password: resolvedPassword }),
       });
       const data = await res.json();
       if (res.ok) {
@@ -421,7 +428,10 @@ function AdminLoginForm() {
 
             {/* Error & Success Feedback */}
             {errorMessage && (
-              <div className="flex items-start gap-2 p-3 bg-rose-50 border border-rose-200 rounded-lg text-rose-800 text-xs leading-relaxed">
+              <div
+                role="alert"
+                className="flex items-start gap-2 p-3 bg-rose-50 border border-rose-200 rounded-lg text-rose-800 text-xs leading-relaxed"
+              >
                 <AlertCircle className="size-4 shrink-0 mt-0.5 text-rose-600" />
                 <div>{errorMessage}</div>
               </div>

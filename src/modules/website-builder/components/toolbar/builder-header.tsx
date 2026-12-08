@@ -113,6 +113,14 @@ export function BuilderHeader({ onSave, saving = false }: BuilderHeaderProps) {
       <div className="flex items-center gap-2.5 flex-1 min-w-[200px] max-w-xl">
         <Link
           href="/admin/pages"
+          onClick={(e) => {
+            if (
+              isDirty &&
+              !window.confirm("Discard unsaved changes and leave Page Studio?")
+            ) {
+              e.preventDefault();
+            }
+          }}
           className="h-8 w-8 rounded-lg border border-blue-100/90 bg-white text-slate-600 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50/40 flex items-center justify-center transition-colors shrink-0"
           title="Back to Pages"
         >
@@ -209,18 +217,30 @@ export function BuilderHeader({ onSave, saving = false }: BuilderHeaderProps) {
 
       {/* Right: Status Pill + Publish/Unpublish + Save */}
       <div className="flex items-center gap-2 shrink-0">
-        {/* Published / Draft Status Dot Pill */}
+        {/* Published / Draft Status Dot Pill (visible across laptop & desktop viewports) */}
         <div
-          className="hidden xl:flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-blue-100/90 bg-white text-xs font-bold text-slate-800"
+          className={cn(
+            "hidden sm:flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-xs font-bold",
+            isPublished
+              ? "border-emerald-200 bg-emerald-50/60 text-emerald-800"
+              : "border-amber-200 bg-amber-50/70 text-amber-800"
+          )}
         >
           <span
             className={cn(
               "w-2 h-2 rounded-full",
-              isPublished ? "bg-emerald-600" : "bg-slate-400"
+              isPublished ? "bg-emerald-600" : "bg-amber-500"
             )}
           />
           <span>{isPublished ? "Published" : "Draft"}</span>
         </div>
+
+        {isDirty && (
+          <div className="hidden md:flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-rose-200 bg-rose-50 text-xs font-bold text-rose-700">
+            <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
+            <span>Unsaved</span>
+          </div>
+        )}
 
         {/* Open Live / Draft Preview */}
         <a

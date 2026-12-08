@@ -8,7 +8,7 @@
  */
 
 import { E2E_CONFIG } from "../config";
-import { ensureServerRunning } from "./server-manager";
+import { ensureServerRunning, isServerRunning } from "./server-manager";
 
 let serverReadyChecked = false;
 
@@ -77,7 +77,11 @@ export class TestHttpClient {
     options: RequestOptions = {}
   ): Promise<HttpResponse<T>> {
     if (!serverReadyChecked) {
-      await ensureServerRunning();
+      const isLocal =
+        this.baseUrl.includes("localhost") || this.baseUrl.includes("127.0.0.1");
+      if (isLocal && !(await isServerRunning(this.baseUrl))) {
+        await ensureServerRunning();
+      }
       serverReadyChecked = true;
     }
 

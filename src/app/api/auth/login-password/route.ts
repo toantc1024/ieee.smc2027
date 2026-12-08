@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import {
+  ensureDatabaseAdmins,
   getUserPasswordHash,
   verifyPassword,
   hashPassword,
@@ -14,16 +15,28 @@ import {
 } from "@/lib";
 import { Role } from "@prisma/client";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const email = normalizeEmail(body?.email);
-    const password = body?.password?.trim();
-    const name = body?.name?.trim();
-    const conferenceRole = body?.conferenceRole || "SUBMITTER";
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return apiError("Invalid JSON body", 400);
+    }
+    const email = normalizeEmail(typeof body.email === "string" ? body.email : "");
+    const password = typeof body.password === "string" ? body.password.trim() : "";
+    const name = typeof body.name === "string" ? body.name.trim() : "";
+    const conferenceRole =
+      typeof body.conferenceRole === "string" && body.conferenceRole.trim()
+        ? body.conferenceRole.trim()
+        : "SUBMITTER";
 
     if (!email || !password) {
       return apiError("Please enter both Email and Password", 400);
+    }
+
+    if (!EMAIL_REGEX.test(email)) {
+      return apiError("Please enter a valid email address", 400);
     }
 
     if (password.length < 6) {
@@ -31,6 +44,7 @@ export async function POST(req: NextRequest) {
     }
 
     const { ip, device } = extractClientInfo(req);
+    await ensureDatabaseAdmins();
 
     const existingUser = await prisma.user.findUnique({
       where: { email },
@@ -45,23 +59,42 @@ export async function POST(req: NextRequest) {
       const newHash = hashPassword(password);
       const defaultName = name || email.split("@")[0].replace(/[._-]/g, " ");
 
-      const created = await prisma.user.create({
-        data: {
-          email,
-          name: defaultName,
-          role: Role.USER,
-          status: "ACTIVE",
-          provider: "password",
-          passwordHash: newHash,
-          lastLoginAt: new Date(),
-          lastLoginIp: ip,
-          lastLoginDevice: device,
-          sessionVersion: 1,
-          profileData: {
-            conferenceRole,
+      let created;
+      try {
+        created = await prisma.user.create({
+          data: {
+            email,
+            name: defaultName,
+            role: Role.USER,
+            status: "ACTIVE",
+            provider: "password",
+            passwordHash: newHash,
+            lastLoginAt: new Date(),
+            lastLoginIp: ip,
+            lastLoginDevice: device,
+            sessionVersion: 1,
+            profileData: {
+              conferenceRole,
+            },
           },
-        },
-      });
+        });
+      } catch (createErr: unknown) {
+        if (
+          typeof createErr === "object" &&
+          createErr !== null &&
+          "code" in createErr &&
+          (createErr as { code: string }).code === "P2002"
+        ) {
+          const racedUser = await prisma.user.findUnique({ where: { email } });
+          if (racedUser && racedUser.passwordHash && verifyPassword(password, racedUser.passwordHash)) {
+            created = racedUser;
+          } else {
+            return apiError("Account already exists. Please sign in again.", 409);
+          }
+        } else {
+          throw createErr;
+        }
+      }
 
       userIdToTrack = created.id;
       userSessionVersion = created.sessionVersion;

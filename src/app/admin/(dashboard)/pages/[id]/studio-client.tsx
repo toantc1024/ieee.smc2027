@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { BuilderLayout, useBuilderStore } from "@/modules/website-builder";
 import { subscribeCmsUpdates } from "@/lib/cms-live-sync";
 import { toast } from "sonner";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, RotateCw } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,9 +14,8 @@ export function StudioClient({ pageId }: { pageId: string }) {
   const [error, setError] = useState<string | null>(null);
   const initPage = useBuilderStore((s) => s.initPage);
 
-  useEffect(() => {
-    let mounted = true;
-    async function loadPage() {
+  const loadPage = useCallback(
+    async (isMountedCheck?: () => boolean) => {
       setLoading(true);
       setError(null);
       try {
@@ -27,7 +26,7 @@ export function StudioClient({ pageId }: { pageId: string }) {
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Failed to load page data");
 
-        if (mounted && data.page) {
+        if ((!isMountedCheck || isMountedCheck()) && data.page) {
           initPage({
             id: data.page.id,
             title: data.page.title,
@@ -40,18 +39,22 @@ export function StudioClient({ pageId }: { pageId: string }) {
           });
         }
       } catch (err: unknown) {
-        if (mounted) {
+        if (!isMountedCheck || isMountedCheck()) {
           const message =
             err instanceof Error ? err.message : "Failed to initialize visual studio";
           setError(message);
           toast.error(message);
         }
       } finally {
-        if (mounted) setLoading(false);
+        if (!isMountedCheck || isMountedCheck()) setLoading(false);
       }
-    }
+    },
+    [pageId, initPage]
+  );
 
-    void loadPage();
+  useEffect(() => {
+    let mounted = true;
+    void loadPage(() => mounted);
 
     // Keep shared blocks synchronized if another Studio tab saves while this tab has no unsaved edits
     const unsubscribe = subscribeCmsUpdates((msg) => {
@@ -84,7 +87,7 @@ export function StudioClient({ pageId }: { pageId: string }) {
       mounted = false;
       unsubscribe();
     };
-  }, [pageId, initPage]);
+  }, [pageId, initPage, loadPage]);
 
   if (loading) {
     return (
@@ -149,11 +152,22 @@ export function StudioClient({ pageId }: { pageId: string }) {
         </div>
         <h3 className="text-lg font-bold text-slate-900">Page Load Error</h3>
         <p className="text-sm text-slate-500 max-w-md">{error}</p>
-        <Link href="/admin/pages">
-          <Button variant="outline" size="sm">
-            Back to Pages List
+        <div className="flex items-center gap-2.5">
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => void loadPage()}
+            className="bg-[#115eff] hover:bg-[#0a4de6] text-white gap-1.5"
+          >
+            <RotateCw className="w-3.5 h-3.5" />
+            Retry
           </Button>
-        </Link>
+          <Link href="/admin/pages">
+            <Button variant="outline" size="sm">
+              Back to Pages List
+            </Button>
+          </Link>
+        </div>
       </div>
     );
   }

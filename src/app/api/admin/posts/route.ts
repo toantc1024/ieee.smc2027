@@ -58,7 +58,10 @@ export async function POST(request: Request) {
   if (errorResponse) return errorResponse;
 
   try {
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return apiError("Invalid JSON body", 400);
+    }
 
     const {
       title,
@@ -68,34 +71,74 @@ export async function POST(request: Request) {
       coverImage,
       category = "General",
       status = "DRAFT",
-    } = body;
+    } = body as Record<string, unknown>;
 
-    if (!title || !content) {
+    const cleanTitle = typeof title === "string" ? title.trim() : "";
+    const cleanContent = typeof content === "string" ? content.trim() : "";
+
+    if (!cleanTitle || !cleanContent || cleanContent === "<p></p>") {
       return apiError("Post title and content cannot be empty", 400);
     }
 
-    const baseSlug = slugify(slug || title) || `post-${Date.now()}`;
-    const existingSlug = await prisma.post.findUnique({
-      where: { slug: baseSlug },
-      select: { id: true },
-    });
-    const finalSlug = existingSlug
-      ? `${baseSlug}-${Date.now().toString().slice(-4)}`
-      : baseSlug;
+    const rawSlugInput =
+      typeof slug === "string" && slug.trim() ? slug.trim() : cleanTitle;
+    const baseSlug = slugify(rawSlugInput) || `post-${Date.now()}`;
 
-    const newPost = await prisma.post.create({
-      data: {
-        title,
-        slug: finalSlug,
-        summary: summary || null,
-        content,
-        coverImage: coverImage || null,
-        category,
-        status: status === "PUBLISHED" ? PostStatus.PUBLISHED : PostStatus.DRAFT,
-        publishedAt: status === "PUBLISHED" ? new Date() : null,
-        authorId: user.id,
-      },
-    });
+    const resolvedStatus =
+      status === "PUBLISHED"
+        ? PostStatus.PUBLISHED
+        : status === "ARCHIVED"
+          ? PostStatus.ARCHIVED
+          : PostStatus.DRAFT;
+
+    let newPost = null;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const candidateSlug =
+        attempt === 0
+          ? baseSlug
+          : `${baseSlug}-${Date.now().toString().slice(-4)}-${Math.random()
+              .toString(36)
+              .slice(2, 6)}`;
+      try {
+        newPost = await prisma.post.create({
+          data: {
+            title: cleanTitle,
+            slug: candidateSlug,
+            summary:
+              typeof summary === "string" && summary.trim()
+                ? summary.trim()
+                : null,
+            content: content as string,
+            coverImage:
+              typeof coverImage === "string" && coverImage.trim()
+                ? coverImage.trim()
+                : null,
+            category:
+              typeof category === "string" && category.trim()
+                ? category.trim()
+                : "General",
+            status: resolvedStatus,
+            publishedAt:
+              resolvedStatus === PostStatus.PUBLISHED ? new Date() : null,
+            authorId: user.id,
+          },
+        });
+        break;
+      } catch (err: unknown) {
+        const isUniqueCollision =
+          typeof err === "object" &&
+          err !== null &&
+          "code" in err &&
+          (err as { code: string }).code === "P2002";
+        if (!isUniqueCollision || attempt === 3) {
+          throw err;
+        }
+      }
+    }
+
+    if (!newPost) {
+      return apiError("Unable to generate unique post slug", 409);
+    }
 
     const { version, histories } = await recordPostVersion(newPost, user.email);
     revalidatePostPaths(newPost.slug);

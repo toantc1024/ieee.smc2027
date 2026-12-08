@@ -9,9 +9,14 @@ import {
 import { requireAdminRequest, apiSuccess, apiError } from "@/lib";
 import type { ParticipantType, PaymentStatus, UnstructuredRegistrationFormData } from "@/types";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return apiError("Invalid JSON body.", 400);
+    }
     const {
       fullName,
       email,
@@ -29,34 +34,60 @@ export async function POST(req: NextRequest) {
       paymentMethod = "PAYOO_VIETQR",
       currency = "VND",
       formData,
-    } = body;
+    } = body as Record<string, unknown>;
 
-    if (!fullName || !email || !affiliation || !country || !participantType) {
+    const cleanFullName = typeof fullName === "string" ? fullName.trim() : "";
+    const cleanEmail = typeof email === "string" ? email.trim() : "";
+    const cleanAffiliation = typeof affiliation === "string" ? affiliation.trim() : "";
+    const cleanCountry = typeof country === "string" ? country.trim() : "";
+    const cleanParticipantType =
+      typeof participantType === "string" ? participantType.trim() : "";
+
+    if (
+      !cleanFullName ||
+      !cleanEmail ||
+      !cleanAffiliation ||
+      !cleanCountry ||
+      !cleanParticipantType
+    ) {
       return apiError(
         "Please provide Full Name, Email, Affiliation, Country, and Delegate Category.",
         400
       );
     }
 
+    if (!EMAIL_REGEX.test(cleanEmail)) {
+      return apiError("Please provide a valid email address.", 400);
+    }
+
     const session = await authService.getSession();
     const registration = await registrationService.createRegistration({
       userId: session?.user?.id || null,
-      fullName,
-      email,
-      phone,
-      affiliation,
-      country,
-      participantType: participantType as ParticipantType,
-      paperId,
-      paperTitle,
-      passportNumber,
-      needsVisaSupport,
-      dietaryRequirement,
-      travelNotes,
-      avatarUrl,
-      paymentMethod,
-      currency,
-      formData: (formData || {}) as UnstructuredRegistrationFormData,
+      fullName: cleanFullName,
+      email: cleanEmail,
+      phone: typeof phone === "string" ? phone.trim() : undefined,
+      affiliation: cleanAffiliation,
+      country: cleanCountry,
+      participantType: cleanParticipantType as ParticipantType,
+      paperId: typeof paperId === "string" ? paperId.trim() : undefined,
+      paperTitle: typeof paperTitle === "string" ? paperTitle.trim() : undefined,
+      passportNumber:
+        typeof passportNumber === "string" ? passportNumber.trim() : undefined,
+      needsVisaSupport: Boolean(needsVisaSupport),
+      dietaryRequirement:
+        typeof dietaryRequirement === "string" ? dietaryRequirement.trim() : undefined,
+      travelNotes: typeof travelNotes === "string" ? travelNotes.trim() : undefined,
+      avatarUrl: typeof avatarUrl === "string" ? avatarUrl.trim() : undefined,
+      paymentMethod:
+        paymentMethod === "PAYOO_CARD" ||
+        paymentMethod === "VIETQR" ||
+        paymentMethod === "CARD"
+          ? paymentMethod
+          : "PAYOO_VIETQR",
+      currency: currency === "USD" ? "USD" : "VND",
+      formData: (formData && typeof formData === "object" && !Array.isArray(formData)
+        ? formData
+        : {}) as UnstructuredRegistrationFormData,
     });
 
     const payment = paymentService.buildVietQrPaymentInfo(

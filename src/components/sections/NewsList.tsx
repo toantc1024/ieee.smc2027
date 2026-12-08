@@ -587,6 +587,19 @@ export function NewsList({
                       >
                         {news.image && !failedImages[news.id] ? (
                           <Image
+                            ref={(imgEl) => {
+                              if (
+                                imgEl &&
+                                imgEl.complete &&
+                                imgEl.naturalWidth === 0 &&
+                                !failedImages[news.id]
+                              ) {
+                                setFailedImages((prev) => ({
+                                  ...prev,
+                                  [news.id]: true,
+                                }));
+                              }
+                            }}
                             src={news.image}
                             alt={news.title}
                             fill

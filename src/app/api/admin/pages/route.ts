@@ -350,12 +350,25 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json().catch(() => null);
-    if (!body || typeof body !== "object") {
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
       return apiError("Invalid JSON body", 400);
     }
 
-    const title = (body.title || "New Page").trim();
-    const rawSlug = body.slug || body.id || `page-${Date.now()}`;
+    if (body.title !== undefined && typeof body.title !== "string") {
+      return apiError("Page title must be a string", 400);
+    }
+    if (body.slug !== undefined && typeof body.slug !== "string") {
+      return apiError("Page slug must be a string", 400);
+    }
+
+    const title = (typeof body.title === "string" && body.title.trim()
+      ? body.title
+      : "New Page"
+    ).trim();
+    const rawSlug =
+      (typeof body.slug === "string" && body.slug.trim()) ||
+      (typeof body.id === "string" && body.id.trim()) ||
+      `page-${Date.now()}`;
     const slug = normalizeSlug(rawSlug);
 
     if (!slug) {
@@ -382,6 +395,20 @@ export async function POST(request: Request) {
             metaDescription: body.metaDescription ?? body.meta_description ?? "",
           },
         });
+        cmsService.setPageLkg({
+          id: updated.id,
+          slug: updated.slug,
+          title: updated.title,
+          blocks: updated.blocks,
+          content: updated.content,
+          version: updated.version,
+          is_published: updated.isPublished,
+          meta_title: updated.metaTitle,
+          meta_description: updated.metaDescription,
+          created_at: updated.createdAt.toISOString(),
+          updated_at: updated.updatedAt.toISOString(),
+        });
+        revalidatePagePaths(slug);
         return apiSuccess({ page: formatPageRecord(updated) }, 200);
       }
       return apiError(`A page with slug '${slug}' already exists`, 409);
@@ -393,11 +420,26 @@ export async function POST(request: Request) {
       body.content && typeof body.content === "object"
         ? { ...body.content, content: blocks }
         : { root: { title, slug }, content: blocks };
-    const pageId = body.id || crypto.randomUUID();
+    const pageId =
+      typeof body.id === "string" && body.id.trim()
+        ? body.id.trim()
+        : crypto.randomUUID();
     const isPublished = body.isPublished ?? body.is_published ?? true;
     const metaTitle = body.metaTitle ?? body.meta_title ?? title;
     const metaDescription = body.metaDescription ?? body.meta_description ?? "";
-    const parentId = body.parentId || null;
+    const parentId =
+      typeof body.parentId === "string" && body.parentId.trim()
+        ? body.parentId.trim()
+        : null;
+    if (parentId) {
+      const parentExists = await prisma.page.findUnique({
+        where: { id: parentId },
+        select: { id: true },
+      });
+      if (!parentExists) {
+        return apiError("Parent page does not exist", 400);
+      }
+    }
     const orderIndex = typeof body.orderIndex === "number" ? body.orderIndex : 0;
     const templateId = body.templateId || null;
 
@@ -428,6 +470,19 @@ export async function POST(request: Request) {
       }),
     ]);
 
+    cmsService.setPageLkg({
+      id: createdPage.id,
+      slug: createdPage.slug,
+      title: createdPage.title,
+      blocks: createdPage.blocks,
+      content: createdPage.content,
+      version: createdPage.version,
+      is_published: createdPage.isPublished,
+      meta_title: createdPage.metaTitle,
+      meta_description: createdPage.metaDescription,
+      created_at: createdPage.createdAt.toISOString(),
+      updated_at: createdPage.updatedAt.toISOString(),
+    });
     revalidatePagePaths(slug);
 
     return apiSuccess({ page: formatPageRecord(createdPage) }, 201);

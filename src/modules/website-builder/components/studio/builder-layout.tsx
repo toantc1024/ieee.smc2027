@@ -39,11 +39,61 @@ export function BuilderLayout() {
 
   const [saving, setSaving] = useState(false);
   const [mobilePanel, setMobilePanel] = useState<"blocks" | "canvas" | "inspector">("canvas");
+  const [recoverableDraft, setRecoverableDraft] = useState<{
+    blocks: typeof data.content;
+    savedAt: number;
+  } | null>(null);
 
   useEffect(() => {
     window.addEventListener("keydown", handleBuilderShortcut);
     return () => window.removeEventListener("keydown", handleBuilderShortcut);
   }, []);
+
+  // Warn before closing or reloading tab when unsaved changes exist
+  useEffect(() => {
+    if (!isDirty) return;
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [isDirty]);
+
+  // Offer recovery if an unsaved local draft exists from an interrupted session
+  useEffect(() => {
+    if (!pageId || typeof window === "undefined") {
+      setRecoverableDraft(null);
+      return;
+    }
+    try {
+      const raw = window.localStorage.getItem(`smc2027_page_draft_${pageId}`);
+      if (!raw) {
+        setRecoverableDraft(null);
+        return;
+      }
+      const parsed = JSON.parse(raw) as {
+        blocks?: typeof data.content;
+        savedAt?: number;
+      };
+      if (
+        Array.isArray(parsed?.blocks) &&
+        JSON.stringify(parsed.blocks) !== JSON.stringify(data.content)
+      ) {
+        setRecoverableDraft({
+          blocks: parsed.blocks,
+          savedAt: typeof parsed.savedAt === "number" ? parsed.savedAt : Date.now(),
+        });
+      } else {
+        window.localStorage.removeItem(`smc2027_page_draft_${pageId}`);
+        setRecoverableDraft(null);
+      }
+    } catch {
+      setRecoverableDraft(null);
+    }
+    // Check once when pageId initializes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pageId]);
 
   // Auto-backup unsaved Visual Studio edits locally so work is never lost on network/auth interruption
   useEffect(() => {
@@ -134,6 +184,46 @@ export function BuilderLayout() {
     <div className="flex flex-col h-full w-full bg-slate-100 overflow-hidden select-none">
       {/* Top Main Navigation Header */}
       <BuilderHeader onSave={handleSave} saving={saving} />
+
+      {/* Interrupted Session Local Draft Recovery Banner */}
+      {recoverableDraft && !isDirty && (
+        <div
+          role="region"
+          aria-label="Unsaved draft recovery"
+          className="shrink-0 bg-blue-50 border-b border-blue-200 px-4 py-2 flex items-center justify-between gap-3 text-xs text-[#004776]"
+        >
+          <span className="font-medium truncate">
+            An unsaved local draft was found from your previous editing session.
+          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                applySavedLayout(recoverableDraft.blocks);
+                setRecoverableDraft(null);
+                toast.success("Restored unsaved local draft");
+              }}
+              className="h-7 px-2.5 rounded-md bg-[#115eff] hover:bg-[#0a4de6] text-white font-bold cursor-pointer transition-colors"
+            >
+              Restore Draft
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (pageId && typeof window !== "undefined") {
+                  try {
+                    window.localStorage.removeItem(`smc2027_page_draft_${pageId}`);
+                  } catch {}
+                }
+                setRecoverableDraft(null);
+              }}
+              className="h-7 px-2.5 rounded-md border border-blue-200 bg-white hover:bg-blue-100/60 text-slate-700 font-semibold cursor-pointer transition-colors"
+            >
+              Discard
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Auxiliary View: Page Info & SEO */}
       {studioTab === "info" && (
