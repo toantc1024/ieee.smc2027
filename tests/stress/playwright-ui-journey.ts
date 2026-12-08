@@ -153,11 +153,11 @@ async function main() {
 
       for (const route of publicRoutes) {
         const res = await page.goto(`${BASE_URL}${route}`, {
-          waitUntil: "networkidle",
+          waitUntil: "load",
           timeout: 30000,
         });
         assert.ok(res && res.status() < 400, `GET ${route} returned ${res?.status()}`);
-        await page.waitForTimeout(200);
+        await page.waitForTimeout(400);
         await auditPageVisualHealth(page, `Desktop ${route}`);
       }
 
@@ -177,15 +177,15 @@ async function main() {
       await page.setViewportSize({ width: 390, height: 844 });
       for (const route of ["/", "/committees", "/submissions", "/news"]) {
         await page.goto(`${BASE_URL}${route}`, {
-          waitUntil: "networkidle",
+          waitUntil: "load",
           timeout: 30000,
         });
-        await page.waitForTimeout(200);
+        await page.waitForTimeout(350);
         await auditPageVisualHealth(page, `Mobile 390px ${route}`);
       }
 
       // Open Mobile Navigation Drawer on /
-      await page.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
+      await page.goto(`${BASE_URL}/`, { waitUntil: "load", timeout: 30000 });
       const menuBtn = page.locator('button[aria-label="Open navigation menu"]');
       await menuBtn.waitFor({ state: "visible", timeout: 10000 });
       await menuBtn.click();
