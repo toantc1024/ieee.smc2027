@@ -84,7 +84,88 @@ const stripeContentVariants: Variants = {
   }),
 };
 
-/* ─── Reusable HCM-UTE Promo Card Block (Dot Pattern Default, Solid Primary Blue + White UTE Flower on Hover) ─── */
+function isCompactDropdownItem(item: NavLinkItem): boolean {
+  if (!triggerHasMegaMenu(item)) return false;
+  if (item.promoCard) return false;
+  const cols =
+    item.columns && item.columns.length > 0
+      ? item.columns
+      : item.children && item.children.length > 0
+        ? [{ id: `${item.id}-col`, title: item.name, links: item.children }]
+        : [];
+  if (cols.some((c) => Boolean(c.promoCard))) return false;
+  if (item.type === "dropdown") return true;
+  return cols.length <= 1;
+}
+
+/* ─── Crisp Solid Anchored Dropdown Menu (Zero Pastel, Zero Clutter) ─── */
+function CompactSolidDropdown({
+  item,
+  closeMenu,
+  alignRight = false,
+}: {
+  item: NavLinkItem;
+  closeMenu: () => void;
+  alignRight?: boolean;
+}) {
+  const flatLinks: NavSubItem[] =
+    item.columns && item.columns.length > 0
+      ? item.columns.flatMap((c) => c.links || [])
+      : item.children || [];
+
+  if (flatLinks.length === 0) return null;
+
+  return (
+    <div
+      className={cn(
+        "absolute top-full z-[80] pt-0 min-w-[244px] max-w-[310px]",
+        alignRight ? "right-0" : "left-0"
+      )}
+    >
+      <div className="bg-white border border-slate-200 border-t-2 border-t-[#115eff] rounded-b-[4px] shadow-[0_14px_30px_-8px_rgba(4,21,39,0.16)] py-1 divide-y divide-slate-100 overflow-hidden">
+        {flatLinks.map((link) => {
+          const isExt = isExternalOrFileHref(link.href || "", link.isExternal);
+          const row = (
+            <div className="group/ddrow w-full px-4 py-2.5 flex items-center justify-between gap-3 text-[13.5px] font-semibold text-[#003359] hover:bg-[#115eff] hover:text-white transition-colors duration-100 select-none">
+              <span className="leading-snug">{link.title}</span>
+              {isExt ? (
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover/ddrow:opacity-100" />
+              ) : null}
+            </div>
+          );
+
+          if (isExt) {
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+                className="block no-underline focus:outline-none"
+              >
+                {row}
+              </a>
+            );
+          }
+
+          return (
+            <Link
+              key={link.id}
+              href={link.href || "/"}
+              onClick={closeMenu}
+              className="block no-underline focus:outline-none"
+            >
+              {row}
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ─── Reusable HCM-UTE Promo Card Block (Solid Blue + White UTE Flower on Hover) ─── */
 export const PromoCardBlock = React.memo(function PromoCardBlock({
   promoCard,
   closeMenu,
@@ -104,9 +185,9 @@ export const PromoCardBlock = React.memo(function PromoCardBlock({
       rel={isHttp ? "noopener noreferrer" : undefined}
       onClick={closeMenu}
       className={cn(
-        "group/promo relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 dark:border-zinc-800",
-        "bg-white dark:bg-zinc-950 hover:bg-primary dark:hover:bg-primary hover:border-primary dark:hover:border-primary",
-        "shadow-sm hover:shadow-xl hover:shadow-primary/25 transition-all duration-300 transform-gpu cursor-pointer",
+        "group/promo relative flex flex-col overflow-hidden rounded-[4px] border border-slate-200/90",
+        "bg-white hover:bg-[#115eff] hover:border-[#115eff]",
+        "transition-colors duration-200 cursor-pointer",
         className
       )}
     >
@@ -197,8 +278,8 @@ const FeaturedPromoColumn = React.memo(function FeaturedPromoColumn({
         <h3 className="text-[13px] font-bold text-foreground dark:text-zinc-200 tracking-normal whitespace-nowrap">
           {promoCard.badge || "Spotlight"}
         </h3>
-        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-slate-200/80 dark:bg-zinc-800 rounded-full" />
-        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-blue-600 via-indigo-500 to-red-500 rounded-full scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)]" />
+        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-slate-200/80" />
+        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#115eff] scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-200" />
       </div>
 
       <PromoCardBlock promoCard={promoCard} closeMenu={closeMenu} />
@@ -319,13 +400,13 @@ const StripeMenuItem = React.memo(function StripeMenuItem({
       )}
     >
       {hasIcon ? (
-        <div className="size-6 rounded-lg bg-primary/10 text-primary group-hover/item:bg-white/20 group-hover/item:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors shadow-2xs">
+        <div className="size-5 text-[#003359]/75 group-hover/item:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors">
           {React.createElement(getNavIcon(link.icon), {
             className: "w-3.5 h-3.5",
           })}
         </div>
       ) : hasAnyIconInCol ? (
-        <div className="size-6 shrink-0" aria-hidden="true" />
+        <div className="size-5 shrink-0" aria-hidden="true" />
       ) : null}
 
       <div className="flex-1 flex flex-col min-w-0 text-left">
@@ -357,8 +438,8 @@ const StripeMenuItem = React.memo(function StripeMenuItem({
       </div>
 
       {(link.badge || link.featured) && (
-        <span className="shrink-0 text-[9.5px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 group-hover/item:bg-white/20 group-hover/item:text-white transition-colors mt-0.5">
-          {link.badge || "Hot"}
+        <span className="shrink-0 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-[3px] bg-[#003359] text-white group-hover/item:bg-white group-hover/item:text-[#115eff] transition-colors mt-0.5">
+          {link.badge || "Featured"}
         </span>
       )}
 
@@ -514,7 +595,7 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
                         />
                         <div
                           className={cn(
-                            "absolute bottom-0 h-[1.5px] bg-gradient-to-r from-blue-600 via-indigo-500 to-red-500 rounded-full scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)]",
+                            "absolute bottom-0 h-[1.5px] bg-[#115eff] scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-200",
                             isFirst
                               ? "left-3.5 xl:left-5 right-4 xl:right-6"
                               : isLast
@@ -644,11 +725,15 @@ function NavItems({
               : "";
 
         const triggerClasses = cn(
-          "group/btn inline-flex items-center justify-center gap-0.5 lg:gap-1 font-bold uppercase text-[11px] lg:text-[11.5px] xl:text-xs 2xl:text-sm px-1.5 lg:px-2 xl:px-2.5 2xl:px-3 h-8 xl:h-9 rounded-lg transition-all duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
+          "group/btn inline-flex items-center justify-center gap-0.5 lg:gap-1 font-bold uppercase text-[11px] lg:text-[11.5px] xl:text-[12px] px-2 lg:px-2.5 xl:px-3 h-8 xl:h-9 rounded-[4px] transition-colors duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
           isActive
-            ? "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 hover:text-primary-foreground hover:shadow-md"
-            : "text-foreground dark:text-white hover:bg-primary hover:text-primary-foreground hover:shadow-sm"
+            ? "bg-[#115eff] text-white hover:bg-[#0b4be0] hover:text-white"
+            : "text-[#003359] hover:bg-[#115eff] hover:text-white"
         );
+
+        const isCompactDropdown = isCompactDropdownItem(item);
+        const alignDropdownRight =
+          globalIdx >= Math.max(4, allItems.length - 2);
 
         return (
           <div
@@ -697,7 +782,10 @@ function NavItems({
               <button
                 type="button"
                 onClick={() => {
-                  if (hasMegaMenu) {
+                  if (activeMenuId === item.id && itemHref && itemHref !== "#") {
+                    closeMenu();
+                    router.push(itemHref);
+                  } else if (hasMegaMenu) {
                     handleClick(item.id, globalIdx >= 0 ? globalIdx : index);
                   } else if (itemHref) {
                     router.push(itemHref);
@@ -709,15 +797,23 @@ function NavItems({
                 <span>{item.name}</span>
                 <ChevronDown
                   className={cn(
-                    "w-3 h-3 xl:w-3.5 xl:h-3.5 transition-transform duration-200",
+                    "w-3 h-3 xl:w-3.5 xl:h-3.5 transition-transform duration-150",
                     activeMenuId === item.id
-                      ? "rotate-180 text-primary-foreground"
+                      ? "rotate-180 text-white"
                       : isActive
-                        ? "text-primary-foreground"
-                        : "text-foreground/80 dark:text-slate-300 group-hover/btn:text-primary-foreground"
+                        ? "text-white"
+                        : "text-[#003359]/75 group-hover/btn:text-white"
                   )}
                 />
               </button>
+            )}
+
+            {isCompactDropdown && activeMenuId === item.id && (
+              <CompactSolidDropdown
+                item={item}
+                closeMenu={closeMenu}
+                alignRight={alignDropdownRight}
+              />
             )}
           </div>
         );
@@ -1452,17 +1548,17 @@ export function Header({
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
-                  className="text-primary-foreground/90 hover:text-white bg-white/10 hover:bg-white/18 focus-visible:bg-white/25 border border-white/20 hover:border-white/35 transition-all h-8 min-w-[150px] sm:min-w-[180px] lg:min-w-[210px] px-3.5 rounded-full hidden sm:flex items-center justify-between gap-2 text-xs font-medium shrink-0 cursor-pointer shadow-2xs select-none"
+                  className="text-white/95 hover:text-white bg-white/12 hover:bg-white/20 border border-white/25 hover:border-white/40 transition-colors h-7.5 min-w-[140px] lg:min-w-[175px] px-3 rounded-[4px] hidden sm:flex items-center justify-between gap-2 text-xs font-medium shrink-0 cursor-pointer select-none"
                   title={searchPlaceholder}
                   aria-label={searchPlaceholder}
                 >
-                  <span className="flex items-center gap-2 min-w-0">
+                  <span className="flex items-center gap-1.5 min-w-0">
                     <Search className="w-3.5 h-3.5 text-white/90 shrink-0" />
                     <span className="truncate text-white/95">
                       {searchPlaceholder}
                     </span>
                   </span>
-                  <kbd className="hidden lg:inline-flex items-center text-[10px] font-semibold text-white/90 bg-black/25 border border-white/15 rounded px-1.5 py-0.5 ml-1.5 shrink-0">
+                  <kbd className="hidden lg:inline-flex items-center text-[10px] font-semibold text-white/90 bg-black/20 border border-white/15 rounded-[3px] px-1.5 py-0.5 ml-1 shrink-0">
                     ⌘K
                   </kbd>
                 </button>
@@ -1470,7 +1566,7 @@ export function Header({
 
               <Link
                 href={portalHref}
-                className="inline-flex items-center justify-center gap-1.5 h-7 sm:h-8 xl:h-9 px-2 sm:px-2.5 xl:px-3.5 text-[11px] sm:text-xs xl:text-sm font-bold uppercase text-white hover:bg-white/15 rounded-lg transition-all shrink-0 select-none whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 h-7.5 px-2.5 text-xs font-bold uppercase text-white hover:bg-white/15 rounded-[4px] transition-colors shrink-0 select-none whitespace-nowrap"
                 title={portalLabel}
               >
                 <User className="size-3.5 shrink-0" />
@@ -1482,7 +1578,7 @@ export function Header({
                   href={ctaHref}
                   target={isExternalOrFileHref(ctaHref) ? "_blank" : undefined}
                   rel={isExternalOrFileHref(ctaHref) ? "noopener noreferrer" : undefined}
-                  className="inline-flex items-center justify-center gap-1 h-7 sm:h-8 px-2.5 xl:px-3 text-[11px] sm:text-xs font-bold uppercase bg-white text-primary hover:bg-blue-50 rounded-lg shadow-2xs transition-all shrink-0 select-none whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1 h-7.5 px-3 text-xs font-bold uppercase bg-white text-[#115eff] hover:bg-slate-100 rounded-[4px] transition-colors shrink-0 select-none whitespace-nowrap"
                 >
                   <span>{ctaLabel}</span>
                   <ArrowUpRight className="size-3.5 shrink-0" />
@@ -1784,7 +1880,7 @@ export function Header({
                     <img
                       src={desktopLogoUrl}
                       alt={brandTitle}
-                      className="navbar-logo h-12 xl:h-14 w-auto max-w-[210px] xl:max-w-[250px] object-contain"
+                      className="navbar-logo h-11 xl:h-12 w-auto max-w-[185px] xl:max-w-[215px] object-contain"
                     />
                   ) : (
                     <span className="font-extrabold text-base xl:text-lg text-foreground tracking-tight whitespace-nowrap">
@@ -1794,17 +1890,14 @@ export function Header({
                 </Link>
 
                 <nav
-                  className={cn(
-                    "flex items-center flex-1 h-full min-w-0 relative z-[60]",
-                    variant === "minimal" ? "justify-end" : "justify-start"
-                  )}
+                  className="flex items-center justify-end flex-1 h-full min-w-0 relative z-[60]"
                 >
                   <NavItems
                     items={navLinks}
                     allItems={navLinks}
                     pathname={pathname}
                     activeMenuId={activeMenuId}
-                    align={variant === "minimal" ? "end" : "start"}
+                    align="end"
                     position="all"
                     handleMouseEnter={handleMouseEnter}
                     handleMouseLeave={handleMouseLeave}
@@ -1844,9 +1937,9 @@ export function Header({
           <div className="navbar-bottom-line absolute bottom-0 left-0 right-0 h-px bg-border/50" />
         </header>
 
-        {/* ── Full-Width Mega Menu Dropdown (Aligned to --site-width boundaries) ── */}
+        {/* ── Full-Width Mega Menu Dropdown (ONLY for multi-column / promo-card mega items) ── */}
         <AnimatePresence>
-          {Boolean(activeItem) && activeItem && (
+          {Boolean(activeItem) && activeItem && !isCompactDropdownItem(activeItem) && (
             <div
               className="absolute left-0 right-0 top-full z-50 pointer-events-none"
               onMouseEnter={handleContentMouseEnter}
@@ -1866,7 +1959,7 @@ export function Header({
                     y: -4,
                     transition: { duration: 0.08, ease: "easeOut" },
                   }}
-                  className="w-full bg-white dark:bg-card border-x border-b border-border rounded-b-2xl shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08),-8px_15px_25px_-10px_rgba(0,0,0,0.05),8px_15px_25px_-10px_rgba(0,0,0,0.05)] overflow-hidden will-change-[transform,opacity] max-h-[calc(100vh-5.5rem)] flex flex-col"
+                  className="w-full bg-white border-x border-b border-slate-200 border-t-2 border-t-[#115eff] rounded-b-[4px] shadow-[0_18px_36px_-10px_rgba(4,21,39,0.14)] overflow-hidden will-change-[transform,opacity] max-h-[calc(100vh-5.5rem)] flex flex-col"
                 >
                   <DynamicHeightMenu
                     activeItem={activeItem}
@@ -1881,9 +1974,9 @@ export function Header({
         </AnimatePresence>
       </div>
 
-      {/* ── Background Overlay for Desktop Mega Menu (Matches NavbarOverlay 1:1) ── */}
+      {/* ── Background Overlay for Desktop Mega Menu (ONLY for full-width mega menus) ── */}
       <AnimatePresence>
-        {Boolean(activeItem) && (
+        {Boolean(activeItem) && activeItem && !isCompactDropdownItem(activeItem) && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{

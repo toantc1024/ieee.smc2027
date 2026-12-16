@@ -85,12 +85,10 @@ export interface HeaderConfig {
 }
 
 export const TOPBAR_NAV_ITEMS: TopbarQuickLink[] = [
-  { id: "top-news", label: "News", href: "/#news" },
-  { id: "top-sponsors", label: "Partnership & Exhibition", href: "/#sponsors" },
   {
     id: "top-cfp-pdf",
-    label: "CFP PDF",
-    href: "/cfp-ieee-smc-2027.pdf",
+    label: "CFP Brochure (PDF)",
+    href: "/CFP - IEEE SMC 2027.pdf",
     isExternal: true,
   },
 ];
@@ -110,7 +108,7 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
     hostBadgeText: "Host: HCM-UTE Vietnam",
     societyBadgeText: "IEEE SMC Society",
     showSearch: true,
-    searchPlaceholder: "Search conference, tracks...",
+    searchPlaceholder: "Search...",
     quickLinks: TOPBAR_NAV_ITEMS,
   },
   brand: {
@@ -119,7 +117,7 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
   },
   mobileHeader: {
     showSearch: true,
-    searchPlaceholder: "Search tracks, authors, venue, CFP...",
+    searchPlaceholder: "Search conference...",
   },
   navLinks: [
     {
@@ -130,259 +128,175 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
       position: "left",
     },
     {
-      id: "nav-committees",
-      name: "Committees",
-      href: "/committees",
+      id: "nav-news",
+      name: "News",
+      href: "/news",
       type: "link",
       position: "left",
     },
     {
+      id: "nav-committees",
+      name: "Committees",
+      href: "/committees",
+      type: "dropdown",
+      position: "left",
+      columns: [
+        {
+          id: "col-committees",
+          title: "Committees",
+          type: "category-links",
+          links: [
+            {
+              id: "sub-comm-org",
+              title: "Organizing Committee",
+              href: "/committees",
+            },
+            {
+              id: "sub-comm-steering",
+              title: "Advisory & Steering Board",
+              href: "/committees#committees",
+            },
+          ],
+        },
+      ],
+    },
+    {
       id: "nav-submissions",
       name: "Submissions",
-      href: "/#cfp",
-      type: "mega",
+      href: "/submissions",
+      type: "dropdown",
       position: "left",
       columns: [
         {
           id: "col-cfp-info",
-          title: "Call for Papers & Deadlines",
+          title: "Submissions",
           type: "category-links",
           links: [
+            {
+              id: "sub-cfp-deadlines",
+              title: "Important Dates",
+              href: "/submissions#dates",
+            },
             {
               id: "sub-cfp-call",
               title: "Call for Papers",
-              href: "/#cfp",
-              description: "Submission guidelines, topics of interest, and publishing standards",
-              icon: "FileText",
-              badge: "Open",
-              wordWrap: true,
+              href: "/submissions",
             },
             {
-              id: "sub-cfp-sessions",
-              title: "Special Sessions & Workshops",
-              href: "/#tracks",
-              description: "Proposals for specialized symposiums and workshop tracks",
-              icon: "BookOpen",
-              wordWrap: true,
+              id: "sub-cfp-special",
+              title: "Call for Special Sessions",
+              href: "/call-for-special-sessions",
             },
             {
-              id: "sub-cfp-deadlines",
-              title: "Important Deadlines",
-              href: "/#dates",
-              description: "Paper submission, acceptance notification, and final camera-ready dates",
-              icon: "Calendar",
-              wordWrap: true,
+              id: "sub-cfp-workshops",
+              title: "Call for Workshops & Tutorials",
+              href: "/call-for-workshops",
             },
-          ],
-        },
-        {
-          id: "col-cfp-resources",
-          title: "Author Guidelines & Portals",
-          type: "category-links",
-          links: [
             {
               id: "sub-cfp-templates",
               title: "Manuscript Templates",
-              href: "/#templates",
-              description: "Download official IEEE double-column conference formats",
-              icon: "FileDown",
-              wordWrap: true,
+              href: "/submissions#templates",
             },
             {
               id: "sub-cfp-portal",
-              title: "Online Submission Portals",
-              href: "/submissions",
-              description: "Official submission links, formatting guidelines & templates",
-              icon: "ExternalLink",
-              badge: "Portals",
-              wordWrap: true,
-            },
-            {
-              id: "sub-cfp-policy",
-              title: "IEEE Xplore Digital Library Policy",
-              href: "https://www.ieee.org/",
-              description: "Conference proceedings indexed in IEEE Xplore, EI, Scopus",
-              icon: "Globe",
-              isExternal: true,
-              wordWrap: true,
+              title: "PaperCept Submission Portal",
+              href: "/submissions#submission-portals",
             },
           ],
         },
       ],
-      promoCard: {
-        title: "Online Submission Portal",
-        description: "Submit original manuscripts and special session papers for IEEE SMC 2027.",
-        image: "/assets/cta-background.webp",
-        href: "/submissions",
-        badge: "Submission Portal",
-        ctaText: "Submit Paper",
-      },
     },
     {
       id: "nav-program",
       name: "Program",
-      href: "/program/sessions",
-      type: "mega",
+      href: "/program",
+      type: "dropdown",
       position: "right",
       columns: [
         {
-          id: "col-track-pillars",
-          title: "3 Technical Pillars",
+          id: "col-program",
+          title: "Program",
           type: "category-links",
           links: [
-            {
-              id: "sub-track-sse",
-              title: "Systems Science & Engineering",
-              href: "/program/sessions?track=SSE",
-              description: "Autonomous robotics, smart grids, control theory, complex systems",
-              icon: "Cpu",
-              wordWrap: true,
-            },
-            {
-              id: "sub-track-cyb",
-              title: "Cybernetics",
-              href: "/program/sessions?track=CYB",
-              description: "Artificial intelligence, deep learning, biomedical cybernetics",
-              icon: "Bot",
-              wordWrap: true,
-            },
-            {
-              id: "sub-track-hms",
-              title: "Human-Machine Systems",
-              href: "/program/sessions?track=HMS",
-              description: "Brain-machine interfaces, collaborative teaming, AR/VR",
-              icon: "UserCheck",
-              wordWrap: true,
-            },
-          ],
-        },
-        {
-          id: "col-program-schedule",
-          title: "Schedule & Highlights",
-          type: "category-links",
-          links: [
-            {
-              id: "sub-prog-parallel",
-              title: "Technical Sessions Schedule",
-              href: "/program/sessions",
-              description: "Detailed schedule of parallel technical sessions by hall and time slot",
-              icon: "Layers",
-              badge: "Parallel",
-              wordWrap: true,
-            },
             {
               id: "sub-prog-keynotes",
-              title: "Plenary & Keynote Speakers",
-              href: "/#dates",
-              description: "Distinguished global keynote presentations and panel debates",
-              icon: "Award",
-              wordWrap: true,
+              title: "Keynote Speakers",
+              href: "/program#keynotes",
             },
             {
-              id: "sub-prog-dates",
-              title: "5-Day Technical Program",
-              href: "/#dates",
-              description: "Master conference schedule, opening ceremony, and gala banquet",
-              icon: "Calendar",
-              wordWrap: true,
+              id: "sub-prog-glance",
+              title: "Schedule at a Glance",
+              href: "/program/sessions#schedule",
+            },
+            {
+              id: "sub-prog-sessions",
+              title: "Technical Sessions",
+              href: "/program/sessions",
+            },
+            {
+              id: "sub-prog-tracks",
+              title: "Technical Tracks & Pillars",
+              href: "/program#tracks",
             },
           ],
         },
       ],
-      promoCard: {
-        title: "Parallel Sessions Schedule",
-        description: "Explore the technical presentations across Systems Science, Cybernetics, and HMS.",
-        image: "/assets/cta-background.webp",
-        href: "/program/sessions",
-        badge: "Technical Scope",
-        ctaText: "Browse Schedule",
-      },
+    },
+    {
+      id: "nav-registration",
+      name: "Registration",
+      href: "/registration",
+      type: "link",
+      position: "right",
     },
     {
       id: "nav-travel",
-      name: "Travel & Accommodation",
+      name: "Travel & Venue",
       href: "/travel",
-      type: "mega",
+      type: "dropdown",
       position: "right",
       columns: [
         {
-          id: "col-venue-hotel",
-          title: "Hotel & Conference Venue",
+          id: "col-travel",
+          title: "Travel & Venue",
           type: "category-links",
           links: [
             {
-              id: "sub-venue-sheraton",
-              title: "Sheraton Saigon Grand Opera Hotel",
+              id: "sub-venue-hotel",
+              title: "Venue & Accommodation",
               href: "/travel#venue",
-              description: "88 Dong Khoi, District 1, Ho Chi Minh City, Vietnam",
-              icon: "Building2",
-              wordWrap: true,
-            },
-            {
-              id: "sub-venue-rooms",
-              title: "Conference Halls & Accommodation",
-              href: "/travel",
-              description: "Special delegate room rates and conference session floor plans",
-              icon: "Home",
-              wordWrap: true,
-            },
-            {
-              id: "sub-venue-transport",
-              title: "Airport & Local Transit",
-              href: "/travel",
-              description: "Airport pickup, taxi advice, Metro Line 1, and city transit",
-              icon: "MapPin",
-              wordWrap: true,
-            },
-          ],
-        },
-        {
-          id: "col-venue-saigon",
-          title: "City Sights & Travel Guide",
-          type: "category-links",
-          links: [
-            {
-              id: "sub-venue-attractions",
-              title: "Must-Visit Places in Saigon",
-              href: "/travel#travel-attractions",
-              description: "Ben Thanh Market, Post Office, Notre Dame, Cu Chi Tunnels & more",
-              icon: "Compass",
-              badge: "8 Sights",
-              wordWrap: true,
             },
             {
               id: "sub-venue-visa",
-              title: "Vietnam e-Visa & Entry Requirements",
-              href: "/travel",
-              description: "Official guide on 90-day multiple entry electronic visas",
-              icon: "FileText",
-              wordWrap: true,
+              title: "Visa Information",
+              href: "/visa-information",
             },
             {
-              id: "sub-venue-explore",
-              title: "Explore Ho Chi Minh City",
-              href: "/travel",
-              description: "Dynamic economic, cultural, and innovation hub of Vietnam",
-              icon: "Globe",
-              wordWrap: true,
+              id: "sub-venue-transit",
+              title: "Airport & Local Transit",
+              href: "/travel#transit-logistics",
+            },
+            {
+              id: "sub-venue-sights",
+              title: "Ho Chi Minh City Guide",
+              href: "/travel#travel-attractions",
             },
           ],
         },
       ],
-      promoCard: {
-        title: "Must-Visit Places in Ho Chi Minh City",
-        description: "Discover iconic landmarks including Ben Thanh Market, Central Post Office, and Cu Chi Tunnels.",
-        image: "/images/attractions/post-office.jpg",
-        href: "/travel",
-        badge: "Host Destination",
-        ctaText: "Explore Sights",
-      },
+    },
+    {
+      id: "nav-partners",
+      name: "Partnership",
+      href: "/partnership-exhibition",
+      type: "link",
+      position: "right",
     },
   ],
   ctaButton: {
     enabled: true,
     label: "Submit Paper",
-    href: "/#cfp",
+    href: "/submissions",
   },
 };
 
@@ -431,7 +345,11 @@ export function normalizeHeaderConfig(raw?: Partial<HeaderConfig> | null): Heade
 
     const inferredType: "link" | "dropdown" | "mega" =
       link.type ||
-      (columns.length > 0 || Boolean(link.promoCard) ? "mega" : "link");
+      (Boolean(link.promoCard) || columns.length > 1
+        ? "mega"
+        : columns.length === 1
+          ? "dropdown"
+          : "link");
 
     return {
       ...link,
