@@ -205,25 +205,25 @@ export function TechnicalSessionsBlock({
 
   return (
     <div className="w-full bg-slate-50/70 pb-16">
-      <div className="bg-white border-b border-slate-200">
+      <div className="bg-white border-b border-slate-200/90">
         <SectionContainer
           id="sessions-header"
           fullWidthBg="bg-white"
-          className="py-10 sm:py-14"
+          borderBottom={false}
+          className="py-12 sm:py-16"
         >
-          <div className="max-w-4xl space-y-3">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-              {title.includes("&") ? (
-                <>
-                  <span className="text-[#004776]">{title.split("&")[0].trim()} </span>
-                  <span className="text-[#115eff]">&amp; {title.split("&").slice(1).join("&").trim()}</span>
-                </>
-              ) : (
-                <span className="text-[#004776]">{title}</span>
-              )}
+          <div className="max-w-3xl space-y-2.5 px-4 sm:px-6">
+            <div className="w-8 h-[2px] bg-[#115eff]" />
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+              Technical Program
+            </p>
+            <h1 className="text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+              {title}
             </h1>
             {subtitle && (
-              <p className="text-base sm:text-lg text-slate-600">{subtitle}</p>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                {subtitle}
+              </p>
             )}
           </div>
         </SectionContainer>

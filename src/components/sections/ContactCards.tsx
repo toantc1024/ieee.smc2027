@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Copy, Check, ExternalLink } from "lucide-react";
+import { Copy, Check, ExternalLink, Globe, Mail, MapPin } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { CONFERENCE_INFO } from "@/data/conference";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
@@ -59,7 +59,7 @@ export function buildDefaultContactCards({
       eyebrow: "Location",
       title: location,
       description:
-        "Official host city offering vibrant innovation, cultural heritage, and world-class hospitality in Vietnam.",
+        "Official host city offering scientific innovation, cultural heritage, and international hospitality in Vietnam.",
       primaryValue: venue,
       secondaryValue: address,
       copyValue: `${venue}, ${address}`,
@@ -98,7 +98,7 @@ export interface ContactCardsProps {
 export function ContactCards({
   title = "Contact Us",
   titleAccent,
-  subtitle = "Have questions regarding paper submissions, proposals, or conference participation? We are here to assist you.",
+  subtitle = "Have questions regarding paper submissions, proposals, or conference participation? Our secretariat is ready to assist.",
   email = CONFERENCE_INFO.contactEmail,
   location = "Ho Chi Minh City, Vietnam",
   venue = CONFERENCE_INFO.venue,
@@ -143,105 +143,112 @@ export function ContactCards({
   const resolvedAccent =
     titleAccent === undefined ? "& Get in Touch" : trimmedAccent || "";
 
-  return (
-    <SectionContainer id="contact" fullWidthBg="bg-slate-50/50">
-      <div className="relative overflow-hidden px-4 sm:px-6 pt-10 sm:pt-14 pb-4 sm:pb-6 w-full">
-        <div className="corner-dot-tr opacity-75 pointer-events-none" />
+  const fallbackIcons = [Mail, MapPin, Globe];
 
-        <div className="space-y-3 w-full relative z-10">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2] w-full">
+  return (
+    <SectionContainer id="contact" fullWidthBg="bg-[#F8FAFC]">
+      <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        {/* Swiss Editorial Header */}
+        <div className="space-y-2.5 max-w-2xl pb-8 sm:pb-10">
+          <div className="w-8 h-[2px] bg-[#115eff]" />
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+            Conference Secretariat
+          </p>
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15]">
             {hasCustomAccent ? (
               <>
-                <span className="block text-[#004776]">{title}</span>
-                <span className="block text-[#115eff]">{trimmedAccent}</span>
+                <span className="text-[#003359]">{title} </span>
+                <span className="text-[#115eff]">{trimmedAccent}</span>
               </>
             ) : title.includes("&") ? (
               <>
-                <span className="block text-[#004776]">{title.split("&")[0].trim()}</span>
-                <span className="block text-[#115eff]">&amp; {title.split("&").slice(1).join("&").trim()}</span>
+                <span className="text-[#003359]">
+                  {title.split("&")[0].trim()}{" "}
+                </span>
+                <span className="text-[#115eff]">
+                  &amp; {title.split("&").slice(1).join("&").trim()}
+                </span>
               </>
             ) : (
               <>
-                <span className="block text-[#004776]">{title}</span>
+                <span className="text-[#003359]">{title}</span>
                 {resolvedAccent && (
-                  <span className="block text-[#115eff]">{resolvedAccent}</span>
+                  <span className="text-[#115eff]"> {resolvedAccent}</span>
                 )}
               </>
             )}
           </h2>
-          <p className="text-sm sm:text-base lg:text-[17px] text-[#004776]/80 font-medium max-w-2xl">
-            {subtitle}
-          </p>
+          {subtitle && (
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              {subtitle}
+            </p>
+          )}
         </div>
-      </div>
 
-      <div className="px-4 sm:px-6 py-8 sm:py-12">
         {resolvedCards.length === 0 ? (
-          <div className="rounded-md border border-dashed border-blue-200 bg-white p-8 text-center text-sm text-slate-500">
+          <div className="rounded-[4px] border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
             No contact cards added yet.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {resolvedCards.map((card, idx) => {
               const copyKey = `contact-${idx}`;
+              const FallbackIcon = fallbackIcons[idx % fallbackIcons.length];
+              const showCustomImage =
+                card.iconImage && !card.iconImage.startsWith("/assets/3d");
+
               return (
                 <div
                   key={idx}
                   {...subItemAttr(["cards", idx])}
-                  className="relative overflow-hidden bg-white border border-border/80 ring-1 ring-border/50 hover:border-primary hover:bg-primary rounded-xl shadow-2xs hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+                  className="relative overflow-hidden bg-white border border-slate-200/90 hover:border-[#115eff] hover:bg-[#115eff] rounded-[4px] transition-colors duration-200 flex flex-col justify-between group"
                 >
-                  <div className="corner-grid-tr opacity-40 group-hover:opacity-0 transition-opacity duration-300 pointer-events-none" />
-                  <div className="corner-dot-bl opacity-30 group-hover:opacity-0 transition-opacity duration-300 pointer-events-none" />
-
-                  <div
-                    className="absolute inset-0 bg-dot-pattern-white opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"
-                    style={{
-                      maskImage: "radial-gradient(ellipse at top right, black 20%, transparent 80%)",
-                      WebkitMaskImage: "radial-gradient(ellipse at top right, black 20%, transparent 80%)",
-                    }}
-                  />
                   <Image
                     src="/assets/flower-ute-white.png"
                     alt=""
-                    width={240}
-                    height={240}
+                    width={220}
+                    height={220}
                     unoptimized
-                    className="pointer-events-none absolute -bottom-16 -right-16 z-[1] rotate-[25deg] select-none opacity-0 transition-opacity duration-300 group-hover:opacity-20"
+                    className="pointer-events-none absolute -bottom-16 -right-16 z-[1] rotate-[20deg] select-none opacity-0 transition-opacity duration-200 group-hover:opacity-[0.14]"
                     aria-hidden="true"
                   />
 
                   <div className="p-6 sm:p-7 relative z-10 flex-1 flex flex-col justify-between">
                     <div>
-                      {card.iconImage && (
-                        <div className="w-16 h-16 rounded-sm bg-white shadow-sm border border-blue-50 flex items-center justify-center p-1.5 overflow-hidden mb-5 group-hover:scale-105 group-hover:shadow-md transition-all duration-300">
-                          <Image
-                            src={card.iconImage}
-                            alt={card.title}
-                            width={60}
-                            height={60}
-                            unoptimized
-                            className="w-full h-full object-contain rounded-sm"
-                          />
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="w-10 h-10 rounded-[4px] bg-[#F4F7FB] border border-slate-200/90 group-hover:bg-white/15 group-hover:border-white/25 text-[#115eff] group-hover:text-white flex items-center justify-center transition-colors">
+                          {showCustomImage ? (
+                            <Image
+                              src={card.iconImage!}
+                              alt={card.title}
+                              width={28}
+                              height={28}
+                              unoptimized
+                              className="w-7 h-7 object-contain"
+                            />
+                          ) : (
+                            <FallbackIcon className="w-5 h-5" />
+                          )}
                         </div>
-                      )}
+                        {card.eyebrow && (
+                          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400 group-hover:text-sky-100 transition-colors">
+                            {card.eyebrow}
+                          </span>
+                        )}
+                      </div>
 
-                      {card.eyebrow && (
-                        <div className="text-xs sm:text-sm font-bold text-slate-500 group-hover:!text-blue-100 mb-1.5 transition-colors duration-300">
-                          {card.eyebrow}
-                        </div>
-                      )}
-                      <h3 className="text-lg sm:text-xl font-bold text-[#004776] group-hover:!text-white mb-2 leading-snug transition-colors duration-300">
+                      <h3 className="text-lg font-bold text-[#003359] group-hover:text-white mb-2 leading-snug transition-colors">
                         {card.title}
                       </h3>
-                      <p className="text-sm sm:text-base text-slate-600 group-hover:!text-white/90 leading-relaxed mb-4 transition-colors duration-300">
+                      <p className="text-sm text-slate-600 group-hover:text-white/90 leading-relaxed mb-4 transition-colors">
                         {card.description}
                       </p>
 
                       {card.primaryValue && (
-                        <div className="p-3.5 bg-blue-50/40 border border-blue-100/90 rounded-sm text-sm sm:text-base font-semibold text-[#004776] break-all mb-2 group-hover:bg-white/10 group-hover:border-white/25 group-hover:!text-white transition-all duration-300">
-                          <span className="group-hover:!text-white block">{card.primaryValue}</span>
+                        <div className="p-3.5 bg-[#F8FAFC] border border-slate-200/90 rounded-[4px] font-mono text-xs sm:text-[13px] font-semibold text-[#003359] break-all group-hover:bg-white/12 group-hover:border-white/25 group-hover:text-white transition-colors">
+                          <span className="block">{card.primaryValue}</span>
                           {card.secondaryValue && (
-                            <span className="block text-slate-500 group-hover:!text-blue-100 mt-1 transition-colors duration-300 text-xs sm:text-sm font-normal break-normal">
+                            <span className="block font-sans text-slate-500 group-hover:text-sky-100 mt-1 transition-colors text-xs font-normal break-normal">
                               {card.secondaryValue}
                             </span>
                           )}
@@ -250,35 +257,46 @@ export function ContactCards({
                     </div>
                   </div>
 
-                  <div className="w-full border-t border-blue-100/80 group-hover:border-white/20 transition-colors duration-300" />
-
-                  <div className="p-4 sm:px-6 sm:py-4 bg-blue-50/35 group-hover:bg-white/5 transition-colors duration-300 relative z-10">
-                    <div className="grid grid-cols-2 gap-3 w-full">
+                  <div className="p-4 sm:px-6 bg-[#F8FAFC] group-hover:bg-white/8 border-t border-slate-200/85 group-hover:border-white/20 transition-colors relative z-10">
+                    <div className="grid grid-cols-2 gap-2.5 w-full">
                       <a
                         href={card.actionUrl || "#"}
-                        target={card.actionUrl?.startsWith("http") ? "_blank" : undefined}
-                        rel={card.actionUrl?.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className="w-full inline-flex items-center justify-center gap-1.5 min-h-[46px] py-2.5 px-3 rounded-sm text-sm sm:text-[15px] font-bold bg-white text-[#115eff] border border-blue-100/90 hover:bg-blue-50 group-hover:bg-white group-hover:!text-[#115eff] group-hover:border-white shadow-2xs group-hover:shadow transition-all duration-300"
+                        target={
+                          card.actionUrl?.startsWith("http")
+                            ? "_blank"
+                            : undefined
+                        }
+                        rel={
+                          card.actionUrl?.startsWith("http")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
+                        className="w-full inline-flex items-center justify-center gap-1.5 min-h-[40px] py-2 px-3 rounded-[4px] text-xs sm:text-sm font-semibold bg-white text-[#115eff] border border-slate-200/90 hover:border-[#115eff] group-hover:border-white transition-colors"
                       >
                         <span>{card.actionLabel || "Open"}</span>
-                        <ExternalLink className="w-4 h-4" />
+                        <ExternalLink className="w-3.5 h-3.5" />
                       </a>
 
                       <button
                         type="button"
                         onClick={() =>
-                          handleCopy(copyKey, card.copyValue || card.primaryValue)
+                          handleCopy(
+                            copyKey,
+                            card.copyValue || card.primaryValue
+                          )
                         }
-                        className="w-full inline-flex items-center justify-center gap-1.5 min-h-[46px] py-2.5 px-3 rounded-sm text-sm sm:text-[15px] font-bold bg-white text-[#004776] border border-blue-100/90 hover:bg-blue-50/70 group-hover:bg-white/20 group-hover:!text-white group-hover:border-white/30 group-hover:hover:bg-white/30 shadow-2xs transition-all duration-300 cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-1.5 min-h-[40px] py-2 px-3 rounded-[4px] text-xs sm:text-sm font-semibold bg-white text-[#003359] border border-slate-200/90 hover:bg-slate-50 group-hover:bg-white/15 group-hover:text-white group-hover:border-white/30 group-hover:hover:bg-white/25 transition-colors cursor-pointer"
                       >
                         {copiedKey === copyKey ? (
                           <>
-                            <Check className="w-4 h-4 text-emerald-600 group-hover:!text-emerald-300" />
-                            <span className="text-emerald-600 group-hover:!text-emerald-300">Copied</span>
+                            <Check className="w-3.5 h-3.5 text-emerald-600 group-hover:text-emerald-300" />
+                            <span className="text-emerald-700 group-hover:text-emerald-300">
+                              Copied
+                            </span>
                           </>
                         ) : (
                           <>
-                            <Copy className="w-4 h-4" />
+                            <Copy className="w-3.5 h-3.5" />
                             <span>{card.copyButtonLabel || "Copy"}</span>
                           </>
                         )}

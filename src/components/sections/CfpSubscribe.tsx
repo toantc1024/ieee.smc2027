@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { CheckCircle2, ArrowRight, Loader2, AlertCircle } from "lucide-react";
+import { SectionContainer } from "@/components/layout/SectionContainer";
 
 export interface CfpSubscribeProps {
   title?: string;
@@ -48,62 +49,69 @@ export function CfpSubscribe({
   };
 
   return (
-    <section className="w-full bg-gradient-to-r from-blue-700 via-[#115eff] to-blue-900 text-white relative overflow-hidden">
-      {/* High-Tech Corner Grid (Top-Right) & Dot (Bottom-Left) Accents */}
-      <div className="corner-grid-dark-tr opacity-30" />
-      <div className="corner-dot-dark-bl opacity-35" />
-
-      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
-        <div className="w-full border-x border-white/20 px-4 sm:px-6 py-8 sm:py-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            <div className="lg:col-span-7">
-              <h3 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-                {title}
-              </h3>
-            <p className="mt-2 text-sm sm:text-base text-blue-100 font-normal max-w-xl leading-relaxed">
-              {subtitle}
+    <SectionContainer
+      id="subscribe"
+      fullWidthBg="bg-[#061A33] text-white"
+      borderColor="border-white/12"
+    >
+      <div className="px-4 sm:px-6 py-10 sm:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-2.5">
+            <div className="w-8 h-[2px] bg-sky-400" />
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-sky-300">
+              Official Dispatch
             </p>
+            <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white">
+              {title}
+            </h3>
+            {subtitle && (
+              <p className="text-sm sm:text-[15px] text-slate-300 max-w-xl leading-relaxed">
+                {subtitle}
+              </p>
+            )}
           </div>
 
           <div className="lg:col-span-5">
             {submitted ? (
-              <div className="p-6 bg-white/10 backdrop-blur-xs border border-white/25 rounded-sm flex items-center gap-3.5">
-                <CheckCircle2 className="w-6 h-6 text-emerald-300 shrink-0" />
-                <div className="text-sm text-blue-100">
-                  <span className="font-bold text-white block text-base">Subscription Confirmed!</span>
+              <div className="p-5 bg-white/[0.07] border border-white/18 rounded-[4px] flex items-center gap-3.5">
+                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                <div className="text-xs sm:text-sm text-slate-200">
+                  <span className="font-bold text-white block text-sm sm:text-base">
+                    Subscription Confirmed
+                  </span>
                   {successMessage} <em>{email}</em>.
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-2.5">
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="flex flex-col sm:flex-row gap-2.5">
                   <input
                     type="email"
                     required
+                    aria-label="Email address for conference updates"
                     disabled={submitting}
-                    placeholder="Enter your email address..."
+                    placeholder="Enter your institutional email..."
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
                       if (errorMsg) setErrorMsg(null);
                     }}
-                    className="grow px-4 py-3.5 bg-white/15 backdrop-blur-xs border border-white/25 text-white text-sm sm:text-base rounded-sm focus:outline-none focus:border-white focus:bg-white/20 placeholder:text-blue-200 min-h-[52px] disabled:opacity-60"
+                    className="grow px-4 py-2.5 bg-white/[0.07] border border-white/20 text-white text-sm rounded-[4px] focus:outline-none focus:border-sky-400 focus:bg-white/[0.11] placeholder:text-slate-400 min-h-[46px] disabled:opacity-60"
                   />
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="min-h-[52px] px-8 py-3.5 bg-white hover:bg-blue-50 text-[#115eff] font-bold text-base rounded-sm transition-all shadow-md hover:shadow-lg shrink-0 flex items-center justify-center gap-2.5 disabled:opacity-60 cursor-pointer"
+                    className="min-h-[46px] px-6 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-[4px] transition-colors shrink-0 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                   >
                     {submitting ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-[#115eff]" />
+                      <Loader2 className="w-4 h-4 animate-spin" />
                     ) : null}
                     <span>{submitting ? "Subscribing..." : buttonLabel}</span>
-                    {!submitting && <ArrowRight className="w-4 h-4 text-[#115eff]" />}
+                    {!submitting && <ArrowRight className="w-4 h-4" />}
                   </button>
                 </div>
                 {errorMsg && (
-                  <p className="flex items-center gap-1.5 text-xs text-rose-100 font-medium">
+                  <p className="flex items-center gap-1.5 text-xs text-rose-200 font-medium">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     <span>{errorMsg}</span>
                   </p>
@@ -111,10 +119,8 @@ export function CfpSubscribe({
               </form>
             )}
           </div>
-
         </div>
       </div>
-    </div>
-  </section>
-);
+    </SectionContainer>
+  );
 }

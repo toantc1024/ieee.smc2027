@@ -21,21 +21,23 @@ export function VatInvoiceNoticeBlock({
   emailSubject = "IEEE SMC 2027 VAT Invoice Request",
 }: VatInvoiceNoticeBlockProps) {
   return (
-    <SectionContainer id="vat-invoice" fullWidthBg="bg-slate-50/50">
-      <div className="px-4 sm:px-6 pb-12 pt-4">
-        <div className="p-5 sm:p-7 bg-white border border-blue-100/90 rounded-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-xs">
-          <div className="flex items-start gap-4">
-            <div className="p-2.5 rounded-sm bg-blue-50 text-[#115eff] border border-blue-100 shrink-0">
-              <Receipt className="w-6 h-6" />
+    <SectionContainer id="vat-invoice" fullWidthBg="bg-white">
+      <div className="px-4 sm:px-6 py-8">
+        <div className="p-5 sm:p-6 bg-[#F8FAFC] border border-slate-200/90 rounded-[4px] flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div className="flex items-start gap-3.5">
+            <div className="w-10 h-10 rounded-[4px] bg-white text-[#115eff] border border-slate-200/90 flex items-center justify-center shrink-0">
+              <Receipt className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-lg sm:text-xl font-bold text-[#004776]">
+              <h4 className="text-base sm:text-lg font-bold text-[#003359]">
                 {title}
               </h4>
-              <p className="text-sm sm:text-base text-slate-600 mt-1 max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
                 {description}{" "}
                 {email && (
-                  <strong className="text-[#115eff] font-semibold">{email}</strong>
+                  <strong className="font-mono text-[#115eff] font-semibold">
+                    {email}
+                  </strong>
                 )}
               </p>
             </div>
@@ -46,7 +48,7 @@ export function VatInvoiceNoticeBlock({
               href={`mailto:${email || CONFERENCE_INFO.contactEmail}?subject=${encodeURIComponent(
                 emailSubject || "IEEE SMC 2027 VAT Invoice Request"
               )}`}
-              className="shrink-0 min-h-[46px] px-6 py-2.5 bg-white hover:bg-slate-50 text-[#115eff] font-bold text-sm sm:text-base rounded-[0.26rem] border border-[#115eff] transition-colors whitespace-nowrap flex items-center justify-center"
+              className="shrink-0 min-h-[40px] px-5 py-2 bg-white hover:bg-[#115eff] text-[#003359] hover:text-white font-semibold text-sm rounded-[4px] border border-slate-300 hover:border-[#115eff] transition-colors whitespace-nowrap flex items-center justify-center"
             >
               {buttonLabel}
             </a>
@@ -56,4 +58,3 @@ export function VatInvoiceNoticeBlock({
     </SectionContainer>
   );
 }
-

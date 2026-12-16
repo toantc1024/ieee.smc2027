@@ -27,7 +27,7 @@ export interface FAQProps {
 
 export function FAQ({
   items = FAQS,
-  title = "Frequently Asked Questions & Help",
+  title = "Frequently Asked Questions",
   subtitle = "Author & Attendee Assistance • Conference Policies & Guidance",
   footerPrompt = "Have an inquiry not answered above regarding registration, visas, or special sessions?",
   contactButtonLabel = "Contact Conference Secretariat",
@@ -51,7 +51,9 @@ export function FAQ({
   const categories = [
     "All",
     ...Array.from(
-      new Set(safeItems.map((item) => item.category || "General").filter(Boolean))
+      new Set(
+        safeItems.map((item) => item.category || "General").filter(Boolean)
+      )
     ),
   ];
 
@@ -72,116 +74,120 @@ export function FAQ({
 
   return (
     <SectionContainer id="faq" fullWidthBg="bg-white">
-      {/* Section Header matching standard HCMUTE 2-line headline style */}
-      <div className="relative overflow-hidden px-4 sm:px-6 pt-10 sm:pt-14 pb-4 sm:pb-6 w-full">
-        {/* Subtle HCMUTE Royal Blue Dot Pattern in Top-Right Corner */}
-        <div className="corner-dot-tr opacity-75 pointer-events-none" />
-
-        <div className="space-y-3 w-full relative z-10">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2] w-full">
-            {title.includes("&") ? (
-              <>
-                <span className="block text-[#004776]">{title.split("&")[0].trim()}</span>
-                <span className="block text-[#115eff]">& {title.split("&").slice(1).join("&").trim()}</span>
-              </>
-            ) : (
-              <span className="block text-[#004776]">{title}</span>
-            )}
-          </h2>
-          <p className="text-sm sm:text-base lg:text-[17px] text-[#004776]/80 font-medium">
-            {subtitle}
+      <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        {/* Swiss Editorial Header */}
+        <div className="space-y-2.5 max-w-2xl pb-8">
+          <div className="w-8 h-[2px] bg-[#115eff]" />
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+            Delegate Reference
           </p>
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+            {title}
+          </h2>
+          {subtitle && (
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              {subtitle}
+            </p>
+          )}
         </div>
-      </div>
 
-      {/* Category Tabs: Full Width Divider */}
-      <div className="px-4 sm:px-6 py-3.5 border-b border-blue-100/85 bg-blue-50/35 flex flex-wrap items-center gap-2.5">
-        <span className="text-xs sm:text-sm font-bold text-[#004776] mr-1">Category:</span>
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setActiveCategory(cat)}
-            className={`min-h-[40px] px-4 py-2 text-xs sm:text-sm font-bold rounded-[0.26rem] transition-colors cursor-pointer ${
-              activeCategory === cat
-                ? "bg-[#115eff] text-white shadow-2xs"
-                : "bg-white hover:bg-blue-50 text-[#004776] border border-blue-100/90"
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-
-      {/* FAQ Accordion List: Aligned in Columns for Exact Text Alignment */}
-      <div className="divide-y divide-blue-100/70 bg-white">
-        {filteredFaqs.length === 0 ? (
-          <div className="px-4 sm:px-6 py-8 text-center text-sm text-slate-500">
-            No FAQ entries available.
-          </div>
-        ) : (
-          filteredFaqs.map((faq) => {
-            const isOpen = openIndex === faq.origIdx;
-            return (
-              <div
-                key={faq.origIdx}
-                {...subItemAttr(["items", faq.origIdx])}
-                className="px-4 sm:px-6 py-5 sm:py-6 transition-colors hover:bg-blue-50/30"
+        {/* Architectural Ledger Frame */}
+        <div className="border border-slate-200/90 rounded-[4px] overflow-hidden bg-white">
+          {/* Category Filter Bar */}
+          <div className="px-4 sm:px-6 py-3.5 border-b border-slate-200/90 bg-[#F8FAFC] flex flex-wrap items-center gap-2">
+            <span className="font-mono text-xs font-semibold text-[#003359] mr-1">
+              Category:
+            </span>
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`min-h-[34px] px-3 py-1.5 text-xs font-semibold rounded-[4px] transition-colors cursor-pointer ${
+                  activeCategory === cat
+                    ? "bg-[#115eff] text-white"
+                    : "bg-white hover:bg-[#115eff] text-[#003359] hover:text-white border border-slate-200/90 hover:border-[#115eff]"
+                }`}
               >
-                <button
-                  onClick={() => toggleFaq(faq.origIdx)}
-                  className="w-full text-left flex items-start justify-between gap-4 focus:outline-none cursor-pointer"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5 flex-1 min-w-0">
-                    {/* Category Tag in a fixed-width column to make all questions and answers align */}
-                    <div className="w-24 sm:w-28 shrink-0 pt-0.5">
-                      <span className="inline-flex items-center justify-center w-full text-xs sm:text-sm font-bold text-[#115eff] bg-blue-50 border border-blue-200 px-2 py-1 rounded-md text-center">
-                        {faq.category}
-                      </span>
-                    </div>
-
-                    {/* Question & Answer aligned together in column */}
-                    <div className="flex-1 min-w-0">
-                      <span className="text-base sm:text-[17px] font-bold text-[#004776] leading-snug block">
-                        {faq.question}
-                      </span>
-                      {isOpen && (
-                        <div className="mt-3.5 text-sm sm:text-base text-slate-700 leading-relaxed font-normal border-t border-blue-50 pt-3 animate-in fade-in duration-200">
-                          {faq.answer}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="text-slate-400 p-1 shrink-0 mt-0.5">
-                    {isOpen ? (
-                      <ChevronUp className="w-5 h-5 text-[#115eff]" />
-                    ) : (
-                      <ChevronDown className="w-5 h-5" />
-                    )}
-                  </div>
-                </button>
-              </div>
-            );
-          })
-        )}
-      </div>
-
-      {/* Contact Prompt Footer */}
-      {showFooterPrompt && (
-        <div className="px-4 sm:px-6 py-6 sm:py-7 bg-blue-50/35 border-t border-blue-100/85 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 text-sm sm:text-base text-[#004776] font-medium">
-            <HelpCircle className="w-5 h-5 text-[#115eff] shrink-0" />
-            <span>{footerPrompt}</span>
+                {cat}
+              </button>
+            ))}
           </div>
-          <a
-            href={`mailto:${contactEmail || CONFERENCE_INFO.contactEmail}`}
-            className="inline-flex items-center gap-2 min-h-[48px] px-6 py-2.5 bg-[#115eff] hover:bg-blue-700 text-white text-sm sm:text-base font-bold rounded-[0.26rem] transition-all shadow-sm"
-          >
-            <Mail className="w-4 h-4" />
-            <span>{contactButtonLabel}</span>
-          </a>
+
+          {/* FAQ Accordion Rows */}
+          <div className="divide-y divide-slate-200/85 bg-white">
+            {filteredFaqs.length === 0 ? (
+              <div className="px-4 sm:px-6 py-8 text-center text-sm text-slate-500">
+                No FAQ entries available.
+              </div>
+            ) : (
+              filteredFaqs.map((faq) => {
+                const isOpen = openIndex === faq.origIdx;
+                return (
+                  <div
+                    key={faq.origIdx}
+                    {...subItemAttr(["items", faq.origIdx])}
+                    className={`px-4 sm:px-6 py-5 transition-colors ${
+                      isOpen ? "bg-[#F8FAFC]/80" : "hover:bg-slate-50/60"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => toggleFaq(faq.origIdx)}
+                      aria-expanded={isOpen}
+                      className="w-full text-left flex items-start justify-between gap-4 focus:outline-none cursor-pointer"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-start gap-2.5 sm:gap-6 flex-1 min-w-0">
+                        <div className="w-28 sm:w-32 shrink-0 pt-0.5">
+                          <span className="inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#115eff]">
+                            {faq.category}
+                          </span>
+                        </div>
+
+                        <div className="flex-1 min-w-0 max-w-[70ch]">
+                          <span className="text-[15.5px] sm:text-base font-bold text-[#003359] leading-snug block">
+                            {faq.question}
+                          </span>
+                          {isOpen && (
+                            <div className="mt-3 text-sm sm:text-[15px] text-slate-600 leading-[1.72] border-t border-slate-200/80 pt-3">
+                              {faq.answer}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="text-slate-400 p-1 shrink-0 mt-0.5">
+                        {isOpen ? (
+                          <ChevronUp className="w-4.5 h-4.5 text-[#115eff]" />
+                        ) : (
+                          <ChevronDown className="w-4.5 h-4.5" />
+                        )}
+                      </div>
+                    </button>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {/* Secretariat Assistance Footer */}
+          {showFooterPrompt && (
+            <div className="px-4 sm:px-6 py-5 bg-[#F8FAFC] border-t border-slate-200/90 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#003359] font-medium">
+                <HelpCircle className="w-4.5 h-4.5 text-[#115eff] shrink-0" />
+                <span>{footerPrompt}</span>
+              </div>
+              <a
+                href={`mailto:${contactEmail || CONFERENCE_INFO.contactEmail}`}
+                className="inline-flex items-center gap-2 min-h-[40px] px-5 py-2 bg-[#115eff] hover:bg-[#0b4be0] text-white text-sm font-semibold rounded-[4px] transition-colors"
+              >
+                <Mail className="w-4 h-4" />
+                <span>{contactButtonLabel}</span>
+              </a>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </SectionContainer>
   );
 }

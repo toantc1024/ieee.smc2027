@@ -59,7 +59,8 @@ export const SPONSORS: SponsorItem[] = [
 function SponsorLogoBadge({ type }: { type: SponsorItem["logoType"] }) {
   if (type === "hcmute") {
     return (
-      <div className="w-12 h-12 relative flex items-center justify-center mb-3">
+      <div className="w-11 h-11 relative flex items-center justify-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/logo/square-logo.png"
           alt="HCM-UTE Emblem"
@@ -71,23 +72,23 @@ function SponsorLogoBadge({ type }: { type: SponsorItem["logoType"] }) {
 
   if (type === "ieee" || type === "ieee-smc") {
     return (
-      <div className="w-12 h-12 rounded-[0.26rem] bg-blue-50 border border-blue-200/80 flex items-center justify-center text-[#115eff] mb-3 group-hover:bg-[#115eff] group-hover:text-white transition-colors">
-        <IeeeIcon className="w-7 h-7" />
+      <div className="w-11 h-11 rounded-[4px] bg-[#F4F7FB] border border-slate-200/90 flex items-center justify-center text-[#115eff] group-hover:bg-[#115eff] group-hover:text-white group-hover:border-[#115eff] transition-colors">
+        <IeeeIcon className="w-6 h-6" />
       </div>
     );
   }
 
   if (type === "ieee-cis" || type === "ieee-ras") {
     return (
-      <div className="w-12 h-12 rounded-[0.26rem] bg-blue-50 border border-blue-200/80 flex items-center justify-center text-[#115eff] mb-3 group-hover:bg-[#115eff] group-hover:text-white transition-colors">
-        <Award className="w-6 h-6" />
+      <div className="w-11 h-11 rounded-[4px] bg-[#F4F7FB] border border-slate-200/90 flex items-center justify-center text-[#115eff] group-hover:bg-[#115eff] group-hover:text-white group-hover:border-[#115eff] transition-colors">
+        <Award className="w-5 h-5" />
       </div>
     );
   }
 
   return (
-    <div className="w-12 h-12 rounded-[0.26rem] bg-blue-50/70 border border-blue-100/90 flex items-center justify-center text-[#004776] mb-3 group-hover:border-[#115eff] group-hover:text-[#115eff] transition-colors">
-      <Building2 className="w-6 h-6" />
+    <div className="w-11 h-11 rounded-[4px] bg-[#F4F7FB] border border-slate-200/90 flex items-center justify-center text-[#003359] group-hover:bg-[#115eff] group-hover:text-white group-hover:border-[#115eff] transition-colors">
+      <Building2 className="w-5 h-5" />
     </div>
   );
 }
@@ -104,126 +105,129 @@ export interface SponsorsProps {
 
 export function Sponsors({
   sponsors = SPONSORS,
-  title = "Sponsors & Partners & Supporting Societies",
-  subtitle = "Partners & Organizing Institutions Supporting IEEE SMC 2027",
-  prospectusLabel = "Download Sponsorship Prospectus",
+  title = "Sponsors, Partners & Supporting Societies",
+  subtitle = "Organizing institutions and technical co-sponsors supporting IEEE SMC 2027",
+  prospectusLabel = "Sponsorship Prospectus",
   prospectusUrl = `mailto:${CONFERENCE_INFO.contactEmail}`,
   showSocietyBanner = true,
   societyBannerLabel = "Official Technical Co-Sponsorship & Society Affiliation",
 }: SponsorsProps) {
   const safeSponsors = Array.isArray(sponsors) ? sponsors : SPONSORS;
+  const displayTitle =
+    title === "Sponsors & Partners & Supporting Societies"
+      ? "Sponsors, Partners & Supporting Societies"
+      : title;
 
   return (
-    <SectionContainer id="sponsors" fullWidthBg="bg-white">
-      
-      {/* Section Header matching standard HCMUTE 2-line headline style */}
-      <div className="relative overflow-hidden px-4 sm:px-6 pt-10 sm:pt-14 pb-4 sm:pb-6 w-full">
-        {/* Subtle HCMUTE Royal Blue Dot Pattern in Top-Right Corner */}
-        <div className="corner-dot-tr opacity-75 pointer-events-none" />
-
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 relative z-10 w-full">
-          <div className="space-y-3 flex-1">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2] w-full">
-              {title === "Sponsors & Partners & Supporting Societies" ? (
-                <>
-                  <span className="block text-[#004776]">Sponsors & Partners</span>
-                  <span className="block text-[#115eff]">& Supporting Societies</span>
-                </>
-              ) : title.includes("&") ? (
-                <>
-                  <span className="block text-[#004776]">{title.split("&")[0].trim()}</span>
-                  <span className="block text-[#115eff]">& {title.split("&").slice(1).join("&").trim()}</span>
-                </>
-              ) : (
-                <span className="block text-[#004776]">{title}</span>
-              )}
-            </h2>
-            <p className="text-sm sm:text-base lg:text-[17px] text-[#004776]/80 font-medium">
-              {subtitle}
+    <SectionContainer id="sponsors" fullWidthBg="bg-[#F8FAFC]">
+      <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        {/* Swiss Editorial Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-10">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="w-8 h-[2px] bg-[#115eff]" />
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+              Institutional Partners
             </p>
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+              {displayTitle}
+            </h2>
+            {subtitle && (
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                {subtitle}
+              </p>
+            )}
           </div>
-        
-        {prospectusLabel && (
-          <a
-            href={prospectusUrl || `mailto:${CONFERENCE_INFO.contactEmail}`}
-            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 sm:px-6 py-3 bg-[#115eff] hover:bg-[#0a4de6] text-white font-bold text-sm sm:text-[15px] rounded-sm transition-all shadow-sm hover:shadow-md self-start md:self-auto"
-          >
-            <span>{prospectusLabel}</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
-        )}
-      </div>
-    </div>
 
-      {/* Sponsors Grid: Content aligned with header */}
-      <div className="px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-        {/* Official Society Co-Sponsorship Banner Lockup */}
-        {showSocietyBanner && (
-          <div className="w-full p-5 sm:p-8 bg-blue-50/40 border border-blue-100/90 rounded-sm flex flex-col items-center justify-center text-center">
-            <span className="text-xs sm:text-sm font-bold text-[#004776]/75 mb-4">
-              {societyBannerLabel}
-            </span>
-            <IeeeSmc2027LogoGroup variant="transparent" height={72} priority />
-          </div>
-        )}
+          {prospectusLabel && (
+            <a
+              href={prospectusUrl || `mailto:${CONFERENCE_INFO.contactEmail}`}
+              className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-[4px] transition-colors self-start md:self-auto shrink-0"
+            >
+              <span>{prospectusLabel}</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          )}
+        </div>
 
-        {safeSponsors.length === 0 ? (
-          <p className="py-6 text-center text-sm text-slate-500">No sponsors listed yet.</p>
-        ) : (
-          <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {safeSponsors.map((s, index) => {
-              const cardContent = (
-                <>
-                  {s.logo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={s.logo} alt={s.name || s.shortName} className="mb-3 h-12 w-full object-contain" />
-                  ) : (
-                    <SponsorLogoBadge type={s.logoType || "ieee"} />
-                  )}
+        {/* Official Society Co-Sponsorship Lockup + Architectural Partner Matrix */}
+        <div className="border border-slate-200/90 rounded-[4px] overflow-hidden bg-white">
+          {showSocietyBanner && (
+            <div className="w-full px-6 py-8 sm:py-9 bg-white border-b border-slate-200/90 flex flex-col items-center justify-center text-center">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400 mb-4">
+                {societyBannerLabel}
+              </span>
+              <IeeeSmc2027LogoGroup
+                variant="transparent"
+                height={72}
+                priority
+              />
+            </div>
+          )}
 
-                  <div className="w-full pt-2 border-t border-blue-50">
-                    <div className="text-sm sm:text-base font-bold text-[#004776] group-hover:text-[#115eff] transition-colors leading-snug">
-                      {s.shortName || s.name}
+          {safeSponsors.length === 0 ? (
+            <p className="py-8 text-center text-sm text-slate-500">
+              No sponsors listed yet.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/90">
+              {safeSponsors.map((s, index) => {
+                const cardContent = (
+                  <>
+                    <div className="mb-4 flex items-center justify-center">
+                      {s.logo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={s.logo}
+                          alt={s.name || s.shortName}
+                          className="h-11 w-full object-contain"
+                        />
+                      ) : (
+                        <SponsorLogoBadge type={s.logoType || "ieee"} />
+                      )}
                     </div>
-                    <div className="mt-1 text-xs text-slate-600 font-medium line-clamp-2">
-                      {s.type}
-                    </div>
-                  </div>
-                </>
-              );
 
-              if (s.url) {
+                    <div className="w-full pt-3 border-t border-slate-100">
+                      <div className="text-sm font-bold text-[#003359] group-hover:text-[#115eff] transition-colors leading-snug">
+                        {s.shortName || s.name}
+                      </div>
+                      <div className="mt-1 font-mono text-[11px] text-slate-500 leading-relaxed">
+                        {s.type}
+                      </div>
+                    </div>
+                  </>
+                );
+
+                if (s.url) {
+                  return (
+                    <a
+                      key={index}
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={s.name || s.shortName}
+                      {...subItemAttr(["sponsors", index])}
+                      className="p-5 sm:p-6 bg-white hover:bg-[#F8FAFC] text-center flex flex-col items-center justify-between min-h-[175px] transition-colors group"
+                    >
+                      {cardContent}
+                    </a>
+                  );
+                }
+
                 return (
-                  <a
+                  <div
                     key={index}
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     title={s.name || s.shortName}
                     {...subItemAttr(["sponsors", index])}
-                    className="p-5 bg-blue-50/35 border border-blue-100/90 rounded-sm text-center flex flex-col items-center justify-between min-h-[190px] sm:min-h-[215px] hover:border-[#115eff] hover:bg-white hover:shadow-md transition-all group"
+                    className="p-5 sm:p-6 bg-white hover:bg-[#F8FAFC] text-center flex flex-col items-center justify-between min-h-[175px] transition-colors group"
                   >
                     {cardContent}
-                  </a>
+                  </div>
                 );
-              }
-
-              return (
-                <div
-                  key={index}
-                  title={s.name || s.shortName}
-                  {...subItemAttr(["sponsors", index])}
-                  className="p-5 bg-blue-50/35 border border-blue-100/90 rounded-sm text-center flex flex-col items-center justify-between min-h-[190px] sm:min-h-[215px] hover:border-[#115eff] hover:bg-white hover:shadow-md transition-all group"
-                >
-                  {cardContent}
-                </div>
-              );
-            })}
-          </div>
-        )}
+              })}
+            </div>
+          )}
+        </div>
       </div>
-
     </SectionContainer>
   );
 }
-
