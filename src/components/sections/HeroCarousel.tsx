@@ -227,7 +227,7 @@ export function HeroCarousel({
   return (
     <div
       className={cn(
-        "relative z-20 w-full overflow-hidden bg-slate-950 group/carousel flex flex-col hero-carousel-height select-none",
+        "relative z-20 w-full overflow-hidden bg-[#041527] border-b border-slate-200/90 group/carousel flex flex-col hero-carousel-height select-none",
         className
       )}
     >
@@ -300,25 +300,25 @@ export function HeroCarousel({
 
         {/* Hero Slide Content Narrative Overlay (Disabled by default, hero image stays clean) */}
         {showOverlayText && (
-          <div className="absolute inset-0 z-10 pointer-events-none flex items-center">
+          <div className="absolute inset-0 z-10 pointer-events-none flex items-end pb-10 sm:pb-14 lg:pb-16">
             <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)]">
-              <div className="max-w-3xl space-y-3.5 sm:space-y-4 pointer-events-auto">
+              <div className="max-w-3xl space-y-4 pointer-events-auto border-l-2 border-[#115eff] pl-5 sm:pl-6">
                 {activeSlideData.badge && (
-                  <span className="inline-flex items-center px-3 py-1 rounded-[0.26rem] bg-[#115eff]/85 border border-white/25 text-xs font-bold text-white backdrop-blur-xs shadow-xs">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-[3px] bg-white/12 border border-white/25 font-mono text-[11px] uppercase tracking-[0.08em] font-semibold text-white backdrop-blur-xs">
                     {activeSlideData.badge}
                   </span>
                 )}
-                <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1] drop-shadow-md">
-                  {activeSlideData.title}{" "}
+                <h2 className="text-3xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-[-0.025em] leading-[1.08]">
+                  {activeSlideData.title}
                   {activeSlideData.highlight && (
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-200 to-white block sm:inline">
+                    <span className="block text-sky-200 font-editorial italic font-normal mt-1">
                       {activeSlideData.highlight}
                     </span>
                   )}
                 </h2>
 
                 {activeSlideData.subtitle && (
-                  <p className="text-sm sm:text-base lg:text-lg text-slate-200 max-w-2xl font-normal leading-relaxed drop-shadow-sm">
+                  <p className="text-sm sm:text-base lg:text-[17px] text-slate-200 max-w-2xl font-normal leading-relaxed">
                     {activeSlideData.subtitle}
                   </p>
                 )}
@@ -328,7 +328,7 @@ export function HeroCarousel({
                   {activeSlideData.primaryAction && (
                     <Link
                       href={activeSlideData.primaryAction.href}
-                      className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 bg-[#115eff] hover:bg-[#0a4de6] text-white font-bold text-sm sm:text-base rounded-[0.26rem] transition-all shadow-md hover:shadow-lg active:scale-95"
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-[4px] transition-[background-color,transform] active:scale-[0.99]"
                     >
                       <span>{activeSlideData.primaryAction.label}</span>
                       <ArrowRight className="w-4 h-4" />
@@ -338,7 +338,7 @@ export function HeroCarousel({
                   {activeSlideData.secondaryAction && (
                     <Link
                       href={activeSlideData.secondaryAction.href}
-                      className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 bg-white/20 hover:bg-white/30 text-white font-semibold text-sm sm:text-base rounded-[0.26rem] border border-white/30 backdrop-blur-md transition-all shadow-sm active:scale-95"
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-white/12 hover:bg-white/22 text-white font-semibold text-sm rounded-[4px] border border-white/30 backdrop-blur-sm transition-[background-color,border-color,transform] active:scale-[0.99]"
                     >
                       <span>{activeSlideData.secondaryAction.label}</span>
                     </Link>
@@ -426,8 +426,8 @@ export function HeroCarousel({
               </div>
             )}
 
-            {/* Right: Chevron Navigation Controls with glassmorphism, aligned with two-side margin */}
-            <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 opacity-90 sm:opacity-0 sm:group-hover/carousel:opacity-100 sm:translate-y-1 sm:group-hover/carousel:translate-y-0 transition-all duration-300">
+            {/* Right: Architectural Swiss Square Navigation Controls */}
+            <div className="pointer-events-auto flex items-center gap-1.5 opacity-95 sm:opacity-0 sm:group-hover/carousel:opacity-100 transition-opacity duration-200">
               <button
                 type="button"
                 onClick={() => {
@@ -436,10 +436,10 @@ export function HeroCarousel({
                 }}
                 onMouseEnter={() => setIsAutoPlay(false)}
                 onMouseLeave={() => setIsAutoPlay(true)}
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/20 hover:bg-primary text-white flex items-center justify-center transition-all duration-200 cursor-pointer border border-white/35 backdrop-blur-md shadow-lg hover:border-white/60 hover:scale-105 active:scale-95 group/nav"
+                className="w-10 h-10 rounded-[4px] bg-[#041527]/75 hover:bg-[#115eff] text-white flex items-center justify-center transition-colors duration-150 cursor-pointer border border-white/25 backdrop-blur-sm group/nav"
                 aria-label="Previous slide"
               >
-                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover/nav:-translate-x-0.5" />
+                <ChevronLeft className="w-5 h-5 transition-transform group-hover/nav:-translate-x-0.5" />
               </button>
               <button
                 type="button"
@@ -449,10 +449,10 @@ export function HeroCarousel({
                 }}
                 onMouseEnter={() => setIsAutoPlay(false)}
                 onMouseLeave={() => setIsAutoPlay(true)}
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/20 hover:bg-primary text-white flex items-center justify-center transition-all duration-200 cursor-pointer border border-white/35 backdrop-blur-md shadow-lg hover:border-white/60 hover:scale-105 active:scale-95 group/nav"
+                className="w-10 h-10 rounded-[4px] bg-[#041527]/75 hover:bg-[#115eff] text-white flex items-center justify-center transition-colors duration-150 cursor-pointer border border-white/25 backdrop-blur-sm group/nav"
                 aria-label="Next slide"
               >
-                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover/nav:translate-x-0.5" />
+                <ChevronRight className="w-5 h-5 transition-transform group-hover/nav:translate-x-0.5" />
               </button>
             </div>
           </div>

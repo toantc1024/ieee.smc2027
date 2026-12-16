@@ -64,7 +64,7 @@ export interface WelcomeLetterProps {
 
 export function WelcomeLetter({
   heading,
-  title = "Welcome Message from the General Chairs & Honorary Chairs",
+  title = "Welcome Message from the General & Honorary Chairs",
   subtitle,
   salutation = "Dear Colleagues & Honored Participants,",
   theme = "Human-AI Symbiosis: Engineering Intelligent, Autonomous, and Sustainable Futures",
@@ -79,140 +79,174 @@ export function WelcomeLetter({
 
   return (
     <SectionContainer id="welcome" fullWidthBg="bg-white">
-      <div className="relative overflow-hidden px-4 sm:px-6 pt-10 sm:pt-14 pb-4 sm:pb-6 w-full">
-        <div className="corner-dot-tr opacity-75 pointer-events-none" />
-
-        <div className="space-y-3 w-full relative z-10">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2] w-full">
-            {heading ? (
-              <span className="block text-[#004776]">{heading}</span>
-            ) : (
-              <>
-                <span className="block text-[#004776]">
-                  Join us at the {conferenceName}
-                </span>
-                <span className="block text-[#115eff]">
-                  in Ho Chi Minh City, Vietnam
-                </span>
-              </>
+      <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        {/* Swiss 12-Column Editorial Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left 4 Columns: Editorial Dossier & Metadata */}
+          <div className="lg:col-span-4 space-y-5">
+            <div className="w-8 h-[2px] bg-[#115eff]" />
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+              {conferenceName}
+            </p>
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.16] text-[#003359]">
+              {heading ? (
+                heading
+              ) : (
+                <>Join us at {conferenceName} in Ho Chi Minh City, Vietnam</>
+              )}
+            </h2>
+            <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed font-medium">
+              {title}
+            </p>
+            {subtitle && (
+              <p className="text-sm text-slate-500 leading-relaxed">{subtitle}</p>
             )}
-          </h2>
 
-          <p className="text-sm sm:text-base lg:text-[17px] text-[#004776]/80 font-medium">
-            {title}
-          </p>
-          {subtitle && <p className="text-sm text-slate-600">{subtitle}</p>}
-          <p className="text-sm font-medium text-[#115eff]">{datesLocation}</p>
-        </div>
-      </div>
+            <div className="border-t border-slate-200/90 pt-5 space-y-4">
+              <div>
+                <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate-400">
+                  Dates &amp; Host City
+                </span>
+                <span className="mt-1 block font-mono text-xs sm:text-[13px] font-semibold text-[#003359] tabular-nums">
+                  {datesLocation}
+                </span>
+              </div>
 
-      <div className="px-4 sm:px-6 pb-10 sm:pb-14 pt-2 sm:pt-4">
-        <div className="w-full space-y-6">
-          <div className="flex items-center gap-3 text-lg sm:text-xl font-bold text-[#004776] border-l-4 border-[#115eff] pl-3.5 py-0.5">
-            <span>{salutation}</span>
+              {theme && (
+                <div className="border-l-2 border-[#115eff] pl-3.5 py-0.5">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate-400 mb-1">
+                    Conference Theme
+                  </span>
+                  <p className="font-editorial italic text-base sm:text-[17px] leading-snug text-[#003359]">
+                    &ldquo;{theme}&rdquo;
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
 
-          {body && body !== "<p></p>" ? (
-            <div
-              className="space-y-4 text-base leading-relaxed text-[#004776]/90 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-[#115eff] [&_a]:underline"
-              dangerouslySetInnerHTML={{ __html: body }}
-            />
-          ) : (
-            <>
-              <p className="text-base sm:text-lg text-[#004776]/90 leading-relaxed font-normal text-justify">
-                It is our great pleasure and honor to welcome you to the{" "}
-                <strong className="text-[#004776] font-bold">
-                  2027 IEEE International Conference on Systems, Man, and Cybernetics
-                </strong>
-                , to be held on <strong className="text-[#004776]">October 6–10, 2027</strong> in the dynamic, historic, and culturally vibrant metropolis of <strong className="text-[#004776]">Ho Chi Minh City, Vietnam</strong>, hosted by the <strong className="text-[#004776]">Ho Chi Minh City University of Technology and Engineering</strong> in joint technical sponsorship with the <strong className="text-[#004776]">IEEE Systems, Man, and Cybernetics Society</strong>.
+          {/* Right 8 Columns: Editorial Letter Copy (Left-aligned <68ch measure) */}
+          <div className="lg:col-span-8 lg:pl-10 lg:border-l lg:border-slate-200/90">
+            <div className="max-w-[68ch] space-y-5">
+              <p className="font-editorial text-xl sm:text-2xl text-[#003359] leading-snug">
+                {salutation}
               </p>
 
-              <p className="text-base sm:text-lg text-[#004776]/90 leading-relaxed font-normal text-justify">
-                This year’s comprehensive scientific program features world-class plenary keynote addresses, thought-provoking industry-academia panel discussions, special invited sessions, workshops, interactive poster presentations, and memorable cultural networking galas. Under the overarching theme of <strong className="text-[#004776]">&ldquo;{theme}&rdquo;</strong>, SMC 2027 provides an open international forum to discuss challenges and design intelligent systems that prioritize human well-being and societal sustainability across Systems Science &amp; Engineering, Cybernetics, and Human-Machine Systems.
-              </p>
+              {body && body !== "<p></p>" ? (
+                <div
+                  className="space-y-4 text-[15.5px] sm:text-[16.5px] leading-[1.78] text-slate-700 [&_strong]:text-[#003359] [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-[#115eff] [&_a]:underline"
+                  dangerouslySetInnerHTML={{ __html: body }}
+                />
+              ) : (
+                <div className="space-y-4 text-[15.5px] sm:text-[16.5px] leading-[1.78] text-slate-700">
+                  <p>
+                    It is our great pleasure and honor to welcome you to the{" "}
+                    <strong className="text-[#003359] font-semibold">
+                      2027 IEEE International Conference on Systems, Man, and Cybernetics
+                    </strong>
+                    , to be held on{" "}
+                    <strong className="text-[#003359] font-semibold">October 6–10, 2027</strong>{" "}
+                    in the dynamic, historic, and culturally vibrant metropolis of{" "}
+                    <strong className="text-[#003359] font-semibold">
+                      Ho Chi Minh City, Vietnam
+                    </strong>
+                    , hosted by the{" "}
+                    <strong className="text-[#003359] font-semibold">
+                      Ho Chi Minh City University of Technology and Engineering
+                    </strong>{" "}
+                    in joint technical sponsorship with the{" "}
+                    <strong className="text-[#003359] font-semibold">
+                      IEEE Systems, Man, and Cybernetics Society
+                    </strong>
+                    .
+                  </p>
 
-              <p className="text-base sm:text-lg text-[#004776]/90 leading-relaxed font-normal text-justify">
-                Ho Chi Minh City, a thriving center of scientific innovation, youthful entrepreneurship, and rich historical heritage in Southeast Asia, offers the ideal backdrop for discovery and global partnerships. To maximize engagement, collaboration, and spontaneous intellectual exchange, we <strong className="text-[#004776]">strongly encourage in-person participation</strong> at the iconic <strong className="text-[#004776]">Sheraton Saigon Grand Opera Hotel</strong>, while providing flexible online presentation avenues for colleagues facing travel constraints.
-              </p>
-            </>
-          )}
+                  <p>
+                    This year’s comprehensive scientific program features world-class plenary
+                    keynote addresses, thought-provoking industry-academia panel discussions,
+                    special invited sessions, workshops, interactive poster presentations, and
+                    memorable cultural networking galas. Under the overarching theme of{" "}
+                    <strong className="text-[#003359] font-semibold">&ldquo;{theme}&rdquo;</strong>
+                    , SMC 2027 provides an open international forum to discuss challenges and
+                    design intelligent systems that prioritize human well-being and societal
+                    sustainability across Systems Science &amp; Engineering, Cybernetics, and
+                    Human-Machine Systems.
+                  </p>
 
-          {showSignatures && safeChairs.length > 0 && (
-            <div>
-              {closingText && (
-                <p className="text-base sm:text-lg font-semibold text-[#004776] mb-2 sm:mb-4">
+                  <p>
+                    Ho Chi Minh City, a thriving center of scientific innovation, youthful
+                    entrepreneurship, and rich historical heritage in Southeast Asia, offers the
+                    ideal backdrop for discovery and global partnerships. To maximize engagement,
+                    collaboration, and spontaneous intellectual exchange, we{" "}
+                    <strong className="text-[#003359] font-semibold">
+                      strongly encourage in-person participation
+                    </strong>{" "}
+                    at the iconic{" "}
+                    <strong className="text-[#003359] font-semibold">
+                      Sheraton Saigon Grand Opera Hotel
+                    </strong>
+                    , while providing flexible online presentation avenues for colleagues facing
+                    travel constraints.
+                  </p>
+                </div>
+              )}
+
+              {showSignatures && safeChairs.length > 0 && closingText && (
+                <p className="pt-2 font-editorial italic text-lg sm:text-xl text-[#003359]">
                   {closingText}
                 </p>
               )}
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-6 sm:pt-8">
-                {safeChairs.map((chair, idx) => (
-                  <div
-                    key={`${chair.name}-${idx}`}
-                    {...subItemAttr(["chairs", idx])}
-                    className="group relative flex flex-col"
-                  >
-                    <div className="relative rounded-xl bg-white border border-border/80 ring-1 ring-border/50 group-hover:border-primary group-hover:ring-primary/40 transition-all duration-300 flex flex-col flex-1 overflow-hidden shadow-2xs hover:shadow-xl">
-                      <div className="relative w-full h-64 sm:h-72 bg-blue-50/35 group-hover:bg-primary transition-colors duration-300 overflow-hidden flex items-end justify-center pt-4 px-2">
-                        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                          <div
-                            className="absolute inset-0 bg-dot-pattern opacity-50 group-hover:opacity-0 transition-opacity duration-300 pointer-events-none"
-                            style={{
-                              maskImage: "linear-gradient(to bottom, transparent 18%, rgba(0,0,0,0.45) 52%, black 92%)",
-                              WebkitMaskImage: "linear-gradient(to bottom, transparent 18%, rgba(0,0,0,0.45) 52%, black 92%)",
-                            }}
-                          />
-                          <div
-                            className="absolute inset-0 bg-dot-pattern-white opacity-0 group-hover:opacity-45 transition-opacity duration-300 pointer-events-none"
-                            style={{
-                              maskImage: "linear-gradient(to bottom, transparent 18%, rgba(0,0,0,0.45) 52%, black 92%)",
-                              WebkitMaskImage: "linear-gradient(to bottom, transparent 18%, rgba(0,0,0,0.45) 52%, black 92%)",
-                            }}
-                          />
-                        </div>
-
-                        <div className="relative w-full h-full flex items-end justify-center z-10">
-                          <Image
-                            src={
-                              chair.image ||
-                              getClayAvatarForMember(
-                                chair.name,
-                                chair.gender === "male" || chair.gender === "female"
-                                  ? chair.gender
-                                  : undefined
-                              )
-                            }
-                            alt={chair.name}
-                            width={360}
-                            height={440}
-                            unoptimized
-                            className="h-full w-auto max-h-full max-w-full object-contain object-bottom transition-transform duration-300 ease-out group-hover:scale-105"
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="relative z-20 w-full p-4 sm:p-5 bg-white group-hover:bg-[#115eff] border-t border-blue-100/85 group-hover:border-white/20 transition-colors duration-300 flex flex-col justify-between flex-1 items-center text-center">
-                        <div className="relative z-10 flex flex-col items-center text-center">
-                          <span className="inline-block text-xs font-bold mb-2 px-2.5 py-0.5 rounded transition-colors bg-blue-50 text-[#115eff] border border-blue-200 group-hover:bg-white group-hover:text-[#115eff] group-hover:border-white">
-                            {chair.role}
-                          </span>
-                          <h4 className="text-base sm:text-[17px] font-bold text-[#004776] group-hover:!text-white tracking-tight leading-snug transition-colors duration-300">
-                            {chair.name}
-                          </h4>
-                          <p className="text-xs sm:text-sm text-[#004776]/80 group-hover:!text-white/90 mt-1 font-medium leading-relaxed transition-colors duration-300">
-                            {chair.affiliation}
-                            {chair.country ? `, ${chair.country}` : ""}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
-          )}
+          </div>
         </div>
+
+        {/* General & Honorary Chairs Portrait Grid */}
+        {showSignatures && safeChairs.length > 0 && (
+          <div className="mt-12 sm:mt-14 pt-10 border-t border-slate-200/90">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {safeChairs.map((chair, idx) => (
+                <div
+                  key={`${chair.name}-${idx}`}
+                  {...subItemAttr(["chairs", idx])}
+                  className="group flex flex-col rounded-[4px] bg-white border border-slate-200/90 hover:border-[#115eff] transition-colors duration-200 overflow-hidden"
+                >
+                  <div className="relative w-full h-64 sm:h-72 bg-[#F4F7FB] group-hover:bg-[#115eff] transition-colors duration-200 overflow-hidden flex items-end justify-center pt-4 px-3">
+                    <Image
+                      src={
+                        chair.image ||
+                        getClayAvatarForMember(
+                          chair.name,
+                          chair.gender === "male" || chair.gender === "female"
+                            ? chair.gender
+                            : undefined
+                        )
+                      }
+                      alt={chair.name}
+                      width={360}
+                      height={440}
+                      unoptimized
+                      className="h-full w-auto max-h-full max-w-full object-contain object-bottom transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                  </div>
+
+                  <div className="p-4 sm:p-5 bg-white group-hover:bg-[#115eff] border-t border-slate-200/90 group-hover:border-white/20 transition-colors duration-200 flex flex-col flex-1">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#115eff] group-hover:text-sky-100 transition-colors">
+                      {chair.role}
+                    </span>
+                    <h3 className="mt-1.5 text-base sm:text-[17px] font-bold text-[#003359] group-hover:text-white tracking-tight leading-snug transition-colors">
+                      {chair.name}
+                    </h3>
+                    <p className="mt-1 text-xs sm:text-[13px] text-slate-600 group-hover:text-white/90 leading-relaxed transition-colors">
+                      {chair.affiliation}
+                      {chair.country ? `, ${chair.country}` : ""}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </SectionContainer>
   );

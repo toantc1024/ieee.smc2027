@@ -17,25 +17,24 @@
   --header-h: 72px;
   /* White sticky header height */
 
-  --background: oklch(100% 0.00011 271.152);
-  --foreground: rgb(0, 71, 118);
-  /* --foreground: oklch(27.46% 0.10967 261.879); */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2602 0.0703 254.8723);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2602 0.0703 254.8723);
+  --background: #ffffff;
+  --foreground: #003359;
+  --card: #ffffff;
+  --card-foreground: #003359;
+  --popover: #ffffff;
+  --popover-foreground: #003359;
   --primary: oklch(0.5505 0.2485 262.5896);
   --primary-foreground: oklch(0.9801 0.0096 252.8096);
-  --secondary: oklch(0.9404 0.0197 245.6429);
-  --secondary-foreground: oklch(0.2993 0.0609 251.2891);
-  --muted: oklch(0.9205 0.0146 244.7261);
-  --muted-foreground: oklch(38.082% 0.08041 252.8);
-  --accent: oklch(0.97 0.014 254.604);
-  --accent-foreground: oklch(0.421 0.1203 261.7139);
+  --secondary: #f4f7fb;
+  --secondary-foreground: #003359;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #f1f6ff;
+  --accent-foreground: #0b46c4;
   --destructive: oklch(0.6207 0.2306 24.9164);
   --destructive-foreground: oklch(0.9801 0.0096 252.8096);
-  --border: oklch(0.93 0.03 264);
-  --input: oklch(0.925 0.018 255);
+  --border: #e2e8f0;
+  --input: #cbd5e1;
   --ring: oklch(0.632 0.1979 260.8448);
   --chart-1: oklch(0.6723 0.1606 244.9955);
   --chart-2: oklch(0.6907 0.1554 160.3454);
@@ -50,11 +49,11 @@
   --sidebar-accent-foreground: oklch(0.4 0.0999 254.9438);
   --sidebar-border: oklch(0.891 0.0151 251.1685);
   --sidebar-ring: oklch(0.6 0.1994 262.7563);
-  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: Georgia, serif;
-  --font-mono: JetBrains Mono, ui-monospace, monospace;
-  --radius: 0.35rem;
-  --radius-btn: 0.26rem;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --radius: 0.375rem;
+  --radius-btn: 0.25rem;
   --shadow-x: 0px;
   --shadow-y: 2px;
   --shadow-blur: 0px;
@@ -134,10 +133,10 @@
   --sidebar-accent-foreground: oklch(0.9411 0.019 248.0297);
   --sidebar-border: oklch(0.3192 0.0409 251.8513);
   --sidebar-ring: oklch(0.6357 0.1954 261.471);
-  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: Georgia, serif;
-  --font-mono: JetBrains Mono, ui-monospace, monospace;
-  --radius: 0.35rem;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --radius: 0.375rem;
   --shadow-x: 0px;
   --shadow-y: 2px;
   --shadow-blur: 0px;
@@ -250,12 +249,21 @@
   --color-hcmute-light: color-mix(in oklch, var(--primary) 12%, white);
 }
 
-/* Ensure consistent typography for all digits, codes, numbers, and text */
+/* Swiss Academic Editorial numeric & monospace precision */
 .font-mono,
 code,
 kbd,
 samp {
-  font-family: var(--font-sans) !important;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 html {
@@ -282,10 +290,28 @@ body {
   h1,
   h2,
   h3,
-  h4,
+  h4 {
+    color: inherit;
+    text-wrap: balance;
+  }
+
   h5,
   h6 {
     color: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-wave-slow,
+  .animate-wave-reverse,
+  .animate-wave-fast,
+  .animate-wave-deep,
+  .animate-marquee-vertical,
+  [data-slot="button"]:hover::after {
+    animation: none !important;
   }
 }
 
@@ -381,20 +407,20 @@ body {
   background-size: 20px 20px;
 }
 
-/* Corner High-Tech Accent Classes (Strictly Top-Right or Bottom-Left/Top-Bottom Corners) */
+/* Corner Architectural Micro-Grid Accents (Subtle Swiss Restraint) */
 .corner-grid-tr {
   position: absolute;
   top: 0;
   right: 0;
-  width: 14rem;
+  width: 12rem;
   height: 100%;
-  max-height: 16rem;
+  max-height: 12rem;
   background-image: 
-    linear-gradient(to right, rgba(17, 94, 255, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 94, 255, 0.12) 1px, transparent 1px);
-  background-size: 20px 20px;
-  mask-image: radial-gradient(ellipse at top right, black 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at top right, black 20%, transparent 75%);
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at top right, black 15%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at top right, black 15%, transparent 70%);
   pointer-events: none;
 }
 
@@ -402,13 +428,13 @@ body {
   position: absolute;
   top: 0;
   right: 0;
-  width: 14rem;
+  width: 12rem;
   height: 100%;
-  max-height: 16rem;
-  background-image: radial-gradient(rgba(17, 94, 255, 0.18) 1.2px, transparent 1.2px);
-  background-size: 18px 18px;
-  mask-image: radial-gradient(ellipse at top right, black 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at top right, black 20%, transparent 75%);
+  max-height: 12rem;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(ellipse at top right, black 15%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at top right, black 15%, transparent 70%);
   pointer-events: none;
 }
 
@@ -416,14 +442,14 @@ body {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 14rem;
-  height: 10rem;
+  width: 12rem;
+  height: 9rem;
   background-image: 
-    linear-gradient(to right, rgba(17, 94, 255, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 94, 255, 0.12) 1px, transparent 1px);
-  background-size: 20px 20px;
-  mask-image: radial-gradient(ellipse at bottom left, black 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at bottom left, black 20%, transparent 75%);
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at bottom left, black 15%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at bottom left, black 15%, transparent 70%);
   pointer-events: none;
 }
 
@@ -431,12 +457,12 @@ body {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 14rem;
-  height: 10rem;
-  background-image: radial-gradient(rgba(17, 94, 255, 0.18) 1.2px, transparent 1.2px);
-  background-size: 18px 18px;
-  mask-image: radial-gradient(ellipse at bottom left, black 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at bottom left, black 20%, transparent 75%);
+  width: 12rem;
+  height: 9rem;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(ellipse at bottom left, black 15%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at bottom left, black 15%, transparent 70%);
   pointer-events: none;
 }
 

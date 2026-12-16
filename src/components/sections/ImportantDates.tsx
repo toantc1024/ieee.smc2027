@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Calendar, Clock, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Clock } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
 
@@ -95,52 +95,46 @@ export function ImportantDates({
   title = "Important Dates",
   subtitle = "Key conference deadlines and milestone schedule for IEEE SMC 2027",
   viewDetailsUrl = "#cfp",
-  colMilestoneLabel = "Milestone / Event",
-  colDeadlineLabel = "Deadline",
-  timezoneNotice = "All submission deadlines are set to 23:59 Anywhere on Earth.",
-  ctaLabel = "View Details",
+  colMilestoneLabel = "Milestone",
+  colDeadlineLabel = "Schedule / Deadline",
+  timezoneNotice = "All submission deadlines close at 23:59 Anywhere on Earth.",
+  ctaLabel = "Submission Guidelines",
   dates = OFFICIAL_2027_DATES,
 }: ImportantDatesProps) {
   const safeDates = Array.isArray(dates) ? dates : [];
 
   return (
-    <SectionContainer id="dates" fullWidthBg="bg-white">
-      <div className="relative overflow-hidden px-4 sm:px-6 pt-10 sm:pt-14 pb-4 sm:pb-6 w-full">
-        <div className="corner-dot-tr opacity-75 pointer-events-none" />
-
-        <div className="space-y-3 relative z-10 w-full">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2] w-full">
-            {title.includes("&") ? (
-              <>
-                <span className="block text-[#004776]">
-                  {title.split("&")[0].trim()}
-                </span>
-                <span className="block text-[#115eff]">
-                  &amp; {title.split("&").slice(1).join("&").trim()}
-                </span>
-              </>
-            ) : (
-              <span className="block text-[#004776]">{title}</span>
-            )}
-          </h2>
-          {subtitle && (
-            <p className="text-sm sm:text-base lg:text-[17px] text-[#004776]/80 font-medium">
-              {subtitle}
+    <SectionContainer id="dates" fullWidthBg="bg-[#F8FAFC]">
+      <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        {/* Swiss Editorial Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 sm:pb-10">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="w-8 h-[2px] bg-[#115eff]" />
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+              Master Schedule
             </p>
-          )}
-        </div>
-      </div>
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                {subtitle}
+              </p>
+            )}
+          </div>
 
-      <div className="px-4 sm:px-6 pb-12 sm:pb-16 w-full">
-        <div className="w-full bg-white border border-border/80 ring-1 ring-border/50 rounded-xl overflow-hidden shadow-2xs">
-          <div className="hidden sm:grid sm:grid-cols-12 gap-4 px-5 sm:px-6 lg:px-8 py-4 bg-blue-50/50 font-bold text-sm sm:text-base lg:text-[17px] text-[#004776] border-b border-blue-100/90">
-            <div className="sm:col-span-7 lg:col-span-8 flex items-center gap-2.5">
-              <span>{colMilestoneLabel}</span>
-            </div>
-            <div className="sm:col-span-5 lg:col-span-4 flex items-center gap-2.5">
-              <Calendar className="w-5 h-5 text-[#115eff]" />
-              <span>{colDeadlineLabel}</span>
-            </div>
+          <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-mono text-slate-500">
+            <Clock className="w-4 h-4 text-[#115eff] shrink-0" />
+            <span>{timezoneNotice}</span>
+          </div>
+        </div>
+
+        {/* Swiss Architectural Timetable Ledger */}
+        <div className="w-full bg-white border border-slate-200/90 rounded-[4px] overflow-hidden">
+          <div className="hidden sm:grid sm:grid-cols-12 gap-4 px-5 sm:px-6 py-3.5 bg-slate-50/90 border-b border-slate-200/90 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">
+            <div className="sm:col-span-1">No.</div>
+            <div className="sm:col-span-7">{colMilestoneLabel}</div>
+            <div className="sm:col-span-4">{colDeadlineLabel}</div>
           </div>
 
           {safeDates.length === 0 ? (
@@ -148,68 +142,61 @@ export function ImportantDates({
               No milestones added yet.
             </div>
           ) : (
-            <div className="divide-y divide-blue-100/70">
+            <div className="divide-y divide-slate-200/85">
               {safeDates.map((item, idx) => {
-                const isPrimaryRow = idx % 2 === 0;
+                const isKey = Boolean(item.highlight);
+                const hasExtension = Boolean(
+                  item.extendedDeadline ||
+                    (item.originalDeadline && item.date && item.originalDeadline !== item.date)
+                );
 
                 return (
                   <div
                     key={item.id || idx}
                     {...subItemAttr(["dates", idx])}
-                    className={`p-4 sm:p-5 lg:px-8 transition-colors ${
-                      isPrimaryRow
-                        ? "bg-[#115eff] text-white hover:bg-[#0a4de6]"
-                        : "bg-white text-[#004776] hover:bg-blue-50/50"
+                    className={`relative px-4 sm:px-6 py-4 sm:py-4.5 transition-colors ${
+                      isKey
+                        ? "bg-[#F4F8FF]/85 hover:bg-[#ECF3FF] border-l-[3px] border-l-[#115eff]"
+                        : "bg-white hover:bg-slate-50/75"
                     }`}
                   >
-                    <div className="grid grid-cols-1 sm:grid-cols-12 items-start sm:items-center gap-2.5 sm:gap-4">
-                      <div className="sm:col-span-7 lg:col-span-8 flex flex-wrap items-center gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-12 items-start sm:items-center gap-2 sm:gap-4">
+                      {/* Index */}
+                      <div className="hidden sm:block sm:col-span-1 font-mono text-xs tabular-nums text-slate-400">
+                        {String(idx + 1).padStart(2, "0")}
+                      </div>
+
+                      {/* Milestone Title + Category */}
+                      <div className="sm:col-span-7 flex flex-wrap items-center gap-2.5">
                         <a
                           href={viewDetailsUrl || "#cfp"}
-                          className={`text-[15px] sm:text-base lg:text-[17px] font-bold leading-snug inline-block transition-colors ${
-                            isPrimaryRow
-                              ? "text-white hover:text-blue-100 underline-offset-4 hover:underline"
-                              : "text-[#004776] hover:text-[#115eff]"
+                          className={`text-[15px] sm:text-base leading-snug transition-colors hover:text-[#115eff] ${
+                            isKey
+                              ? "font-bold text-[#003359]"
+                              : "font-medium text-slate-800"
                           }`}
                         >
                           {item.title}
                         </a>
                         {item.category && (
-                          <span
-                            className={`text-[11px] font-bold px-2 py-0.5 rounded-[var(--radius-sm)] ${
-                              isPrimaryRow
-                                ? "bg-white/15 text-blue-50 border border-white/25"
-                                : "bg-blue-50 text-[#004776]/80 border border-blue-100"
-                            }`}
-                          >
+                          <span className="font-mono text-[11px] font-medium px-2 py-0.5 rounded-[3px] bg-slate-100 text-slate-600 border border-slate-200/80">
                             {item.category}
                           </span>
                         )}
                       </div>
 
-                      <div className="sm:col-span-5 lg:col-span-4 flex flex-wrap items-center gap-2 sm:gap-2.5">
-                        <span
-                          className={`text-xs sm:text-sm font-bold ${
-                            isPrimaryRow ? "text-blue-100" : "text-slate-500"
-                          }`}
-                        >
-                          {item.status === "Conference" ? "Dates:" : "Deadline:"}
-                        </span>
-
-                        {item.extendedDeadline || (item.originalDeadline && item.date && item.originalDeadline !== item.date) ? (
-                          <div className="flex flex-wrap items-center gap-2">
+                      {/* Date + Status */}
+                      <div className="sm:col-span-4 flex flex-wrap items-center justify-between sm:justify-start gap-2.5">
+                        {hasExtension ? (
+                          <div className="flex flex-wrap items-baseline gap-2 font-mono tabular-nums">
                             {item.originalDeadline && (
-                              <span
-                                className={`line-through font-medium text-xs sm:text-sm ${
-                                  isPrimaryRow ? "text-blue-200" : "text-slate-400"
-                                }`}
-                              >
+                              <span className="line-through text-xs text-slate-400">
                                 {item.originalDeadline}
                               </span>
                             )}
                             <span
-                              className={`text-sm sm:text-base font-bold ${
-                                isPrimaryRow ? "text-white" : "text-[#004776]"
+                              className={`text-sm sm:text-[15px] font-bold ${
+                                isKey ? "text-[#115eff]" : "text-[#003359]"
                               }`}
                             >
                               {item.extendedDeadline || item.date}
@@ -217,8 +204,10 @@ export function ImportantDates({
                           </div>
                         ) : (
                           <span
-                            className={`text-sm sm:text-base font-bold ${
-                              isPrimaryRow ? "text-white" : "text-[#004776]"
+                            className={`font-mono tabular-nums text-sm sm:text-[15px] ${
+                              isKey
+                                ? "font-bold text-[#115eff]"
+                                : "font-semibold text-[#003359]"
                             }`}
                           >
                             {item.date || item.originalDeadline}
@@ -227,14 +216,10 @@ export function ImportantDates({
 
                         {item.status && (
                           <span
-                            className={`text-xs font-bold px-2.5 py-0.5 rounded-[var(--radius-sm)] shadow-2xs ${
-                              isPrimaryRow
-                                ? item.highlight
-                                  ? "bg-amber-300 text-slate-950 font-extrabold"
-                                  : "bg-white text-[#115eff]"
-                                : item.highlight
-                                  ? "bg-blue-100 text-[#115eff] border border-blue-200"
-                                  : "bg-emerald-100 text-emerald-800 border border-emerald-200"
+                            className={`font-mono text-[11px] font-semibold px-2 py-0.5 rounded-[3px] ${
+                              isKey
+                                ? "bg-[#115eff] text-white"
+                                : "bg-emerald-50 text-emerald-700 border border-emerald-200/80"
                             }`}
                           >
                             {item.status}
@@ -248,19 +233,19 @@ export function ImportantDates({
             </div>
           )}
 
-          <div className="p-4 sm:p-6 lg:px-8 bg-blue-50/40 border-t border-blue-100/85 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="text-xs sm:text-sm text-slate-600 flex items-center gap-2.5">
-              <Clock className="w-4.5 h-4.5 text-[#115eff] shrink-0" />
-              <span>{timezoneNotice}</span>
-            </div>
+          {/* Ledger Footer */}
+          <div className="px-4 sm:px-6 py-4 bg-slate-50/75 border-t border-slate-200/90 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <span className="text-xs text-slate-500">
+              Key milestones are highlighted with a cobalt index indicator.
+            </span>
 
             {ctaLabel && (
               <a
                 href={viewDetailsUrl || "#cfp"}
-                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-3 bg-[#115eff] hover:bg-[#0a4de6] text-white text-sm sm:text-base font-bold rounded-[var(--radius-btn)] transition-all shadow-xs w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-5 py-2 bg-[#115eff] hover:bg-[#0b4be0] text-white text-sm font-semibold rounded-[4px] transition-colors w-full sm:w-auto"
               >
                 <span>{ctaLabel}</span>
-                <ExternalLink className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4" />
               </a>
             )}
           </div>
@@ -269,3 +254,5 @@ export function ImportantDates({
     </SectionContainer>
   );
 }
+
+export default ImportantDates;
