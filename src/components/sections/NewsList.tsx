@@ -340,44 +340,41 @@ export function NewsList({
 
   return (
     <SectionContainer id="news" fullWidthBg="bg-white">
-      {/* Section Header matching standard HCMUTE 2-line headline style (No divider or badge) */}
-      <div className="relative overflow-hidden px-4 sm:px-6 pt-10 sm:pt-14 pb-4 sm:pb-6 w-full">
-        <div className="corner-dot-tr opacity-75 pointer-events-none" />
-
-        <div className="space-y-3 relative z-10 w-full">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2] w-full">
-            {title.includes("&") ? (
-              <>
-                <span className="block text-[#004776]">{title.split("&")[0].trim()}</span>
-                <span className="block text-[#115eff]">& {title.split("&").slice(1).join("&").trim()}</span>
-              </>
-            ) : (
-              <span className="block text-[#004776]">{title}</span>
-            )}
-          </h2>
-          <p className="text-sm sm:text-base lg:text-[17px] text-[#004776]/80 font-medium">
-            {subtitle}
+      {/* Swiss Editorial Section Header */}
+      <div className="px-4 sm:px-6 pt-12 sm:pt-16 pb-6 w-full">
+        <div className="space-y-2.5 max-w-2xl">
+          <div className="w-8 h-[2px] bg-[#115eff]" />
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+            Dispatches &amp; Updates
           </p>
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+            {title}
+          </h2>
+          {subtitle && (
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              {subtitle}
+            </p>
+          )}
         </div>
       </div>
 
-      {/* Controls Container: Full Width Search + Draggable Fade Categories */}
-      <div className="px-4 sm:px-6 space-y-4 w-full">
-        {/* Full Width Search Bar — Rounded-full matching HCM-UTE */}
+      {/* Controls Container: Architectural Search + Category Filter Tabs */}
+      <div className="px-4 sm:px-6 space-y-3.5 w-full">
         <div className="relative w-full">
-          <Search className="w-4.5 h-4.5 text-slate-400 absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
+            aria-label="Search conference news and announcements"
             placeholder="Search news, announcements, tracks, speakers..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-11 sm:pl-13 pr-11 py-3 bg-slate-50/80 hover:bg-slate-100/70 focus:bg-white border border-border hover:border-primary/40 focus:border-primary rounded-full text-sm sm:text-base text-foreground placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/15 transition-all shadow-2xs"
+            className="w-full pl-10 pr-10 py-2.5 bg-[#F8FAFC] hover:bg-slate-100/70 focus:bg-white border border-slate-200/90 focus:border-[#115eff] rounded-[4px] text-sm sm:text-[15px] text-[#003359] placeholder:text-slate-400 focus:outline-none transition-colors"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 rounded-[3px] hover:bg-slate-100 transition-colors cursor-pointer"
               aria-label="Clear search"
             >
               <X className="w-4 h-4" />
@@ -385,17 +382,17 @@ export function NewsList({
           )}
         </div>
 
-        {/* Category Badges: Solid Blue Hover matching HCM-UTE */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Fixed "All" badge */}
+        {/* Category Filter Tabs: Solid Blue Hover matching HCM-UTE */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Fixed "All" tab */}
           <button
             type="button"
             onClick={() => handleCategorySelect("All")}
             className={cn(
-              "shrink-0 rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer select-none border",
+              "shrink-0 rounded-[4px] px-3 py-1.5 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer select-none border",
               activeCategory === "All"
-                ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                : "bg-white text-foreground border-border/80 hover:bg-primary hover:text-primary-foreground hover:border-primary"
+                ? "bg-[#115eff] text-white border-[#115eff]"
+                : "bg-white text-[#003359] border-slate-200/90 hover:bg-[#115eff] hover:text-white hover:border-[#115eff]"
             )}
           >
             All
@@ -454,10 +451,10 @@ export function NewsList({
                   type="button"
                   onClick={() => handleCategorySelect(activeCategory === cat ? "All" : cat)}
                   className={cn(
-                    "shrink-0 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer border",
+                    "shrink-0 whitespace-nowrap rounded-[4px] px-3 py-1.5 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer border",
                     activeCategory === cat
-                      ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                      : "bg-white text-foreground border-border/80 hover:bg-primary hover:text-primary-foreground hover:border-primary"
+                      ? "bg-[#115eff] text-white border-[#115eff]"
+                      : "bg-white text-[#003359] border-slate-200/90 hover:bg-[#115eff] hover:text-white hover:border-[#115eff]"
                   )}
                 >
                   {cat}
@@ -556,7 +553,7 @@ export function NewsList({
                       if (hasDraggedCards.current) return;
                       router.push(detailUrl);
                     }}
-                    className="w-[82vw] max-w-[340px] sm:w-[340px] lg:w-[370px] shrink-0 group/card relative flex flex-col overflow-hidden rounded-xl bg-background border border-border/80 ring-1 ring-border/50 transition-all duration-300 ease-out hover:border-primary hover:bg-primary hover:shadow-xl cursor-pointer select-none"
+                    className="w-[82vw] max-w-[340px] sm:w-[340px] lg:w-[370px] shrink-0 group/card relative flex flex-col overflow-hidden rounded-[4px] bg-white border border-slate-200/90 transition-colors duration-200 hover:border-[#115eff] hover:bg-[#115eff] cursor-pointer select-none"
                   >
                     {/* Grid pattern — visible on hover at bottom right (Exact HCM-UTE PostCard) */}
                     <GridPattern
@@ -642,8 +639,8 @@ export function NewsList({
                         </h3>
                       </Link>
 
-                      <div className="mt-2 flex items-center gap-2 text-xs sm:text-sm font-medium text-muted-foreground group-hover/card:text-primary-foreground/85 transition-colors duration-200 [&_svg]:transition-colors [&_svg]:duration-200 group-hover/card:[&_svg]:text-white">
-                        <CalendarDays className="size-3.5 sm:size-4" />
+                      <div className="mt-2 flex items-center gap-2 font-mono tabular-nums text-xs font-medium text-slate-500 group-hover/card:text-white/85 transition-colors duration-200 [&_svg]:transition-colors [&_svg]:duration-200 group-hover/card:[&_svg]:text-white">
+                        <CalendarDays className="size-3.5" />
                         <span>{news.date}</span>
                       </div>
 

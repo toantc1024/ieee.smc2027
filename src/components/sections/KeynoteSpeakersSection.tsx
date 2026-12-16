@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Mic, Bell, ArrowRight, User } from "lucide-react";
+import { Bell, ArrowRight, User } from "lucide-react";
 import { CONFERENCE_INFO } from "@/data/conference";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
@@ -31,104 +31,120 @@ export function KeynoteSpeakersSection({
   title = "Keynote Speakers & Plenary Sessions",
   subtitle = "Distinguished global thought leaders across systems science, human–AI symbiosis, and cybernetics",
   speakers = [],
-  emptyTitle = "Plenary Keynote Speakers Announcement Forthcoming",
-  emptyDescription = "Distinguished global thought leaders across systems science, human–AI symbiosis, and cybernetics will be announced as plenary speakers.",
-  themeLabel = "Conference Theme",
+  emptyTitle = "Plenary Keynote Lineup Announcement Forthcoming",
+  emptyDescription = "World-renowned plenary speakers from academia and industry leadership across Systems Science & Engineering, Cybernetics, and Human–Machine Systems are currently being finalized by the Program Committee.",
+  themeLabel = "2027 Plenary Theme",
   themeText = CONFERENCE_INFO.theme,
-  ctaLabel = "Notify Me When Keynotes Are Announced",
+  ctaLabel = "Receive Plenary Announcements",
   ctaUrl = "#subscribe",
 }: KeynoteSpeakersProps) {
   const speakerList = Array.isArray(speakers) ? speakers : [];
 
   return (
     <SectionContainer id="keynotes" fullWidthBg="bg-white">
-      <div className="relative overflow-hidden px-4 sm:px-6 pt-10 sm:pt-14 pb-4 sm:pb-6 w-full">
-        <div className="space-y-3 w-full relative z-10">
-          <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.2] w-full">
-            {title.includes("&") ? (
-              <>
-                <span className="block text-[#004776]">{title.split("&")[0].trim()}</span>
-                <span className="block text-[#115eff]">&amp; {title.split("&").slice(1).join("&").trim()}</span>
-              </>
-            ) : (
-              <span className="block text-[#004776]">{title}</span>
-            )}
-          </h2>
-          <p className="text-base sm:text-lg text-[#004776]/80 font-medium">
-            {subtitle}
+      <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        {/* Swiss Editorial Header */}
+        <div className="space-y-2.5 max-w-2xl pb-8 sm:pb-10">
+          <div className="w-8 h-[2px] bg-[#115eff]" />
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+            Plenary Program
           </p>
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+            {title}
+          </h2>
+          {subtitle && (
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              {subtitle}
+            </p>
+          )}
         </div>
-      </div>
 
-      <div className="px-4 sm:px-6 py-8 sm:py-10">
         {speakerList.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {speakerList.map((spk, idx) => (
               <div
                 key={idx}
                 {...subItemAttr(["speakers", idx])}
-                className="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all shadow-xs flex flex-col items-center text-center"
+                className="rounded-[4px] bg-white border border-slate-200/90 hover:border-[#115eff] transition-colors overflow-hidden flex flex-col"
               >
-                <div className="w-24 h-24 rounded-full bg-blue-100 border-2 border-blue-500 overflow-hidden mb-4 flex items-center justify-center">
+                <div className="w-full aspect-[4/3] bg-[#F4F7FB] border-b border-slate-200/90 overflow-hidden flex items-center justify-center">
                   {spk.photo ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={spk.photo} alt={spk.name} className="w-full h-full object-cover" />
+                    <img
+                      src={spk.photo}
+                      alt={spk.name}
+                      className="w-full h-full object-cover"
+                    />
                   ) : (
-                    <User className="w-10 h-10 text-blue-600" />
+                    <User className="w-12 h-12 text-slate-400" />
                   )}
                 </div>
-                {spk.role && (
-                  <span className="text-[11px] font-bold text-[#115eff] bg-blue-50 px-2.5 py-0.5 rounded mb-1.5">
-                    {spk.role}
-                  </span>
-                )}
-                <h3 className="text-lg font-bold text-slate-900">{spk.name}</h3>
-                <p className="text-xs font-semibold text-blue-600 mt-1">{spk.affiliation}</p>
-                {spk.topic && (
-                  <p className="text-xs text-slate-600 mt-3 italic line-clamp-2">
-                    &ldquo;{spk.topic}&rdquo;
+                <div className="p-5 sm:p-6 flex flex-col flex-1">
+                  {spk.role && (
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#115eff] mb-1.5">
+                      {spk.role}
+                    </span>
+                  )}
+                  <h3 className="text-lg font-bold text-[#003359] tracking-tight">
+                    {spk.name}
+                  </h3>
+                  <p className="text-xs sm:text-[13px] font-medium text-slate-600 mt-1">
+                    {spk.affiliation}
                   </p>
-                )}
-                {spk.bio && (
-                  <p className="text-xs text-slate-500 mt-2 line-clamp-3 leading-relaxed">
-                    {spk.bio}
-                  </p>
-                )}
+                  {spk.topic && (
+                    <p className="font-editorial italic text-[15px] text-[#003359] mt-3 pt-3 border-t border-slate-200/80 line-clamp-2">
+                      &ldquo;{spk.topic}&rdquo;
+                    </p>
+                  )}
+                  {spk.bio && (
+                    <p className="text-xs sm:text-[13px] text-slate-500 mt-2 line-clamp-3 leading-relaxed">
+                      {spk.bio}
+                    </p>
+                  )}
+                </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="p-8 sm:p-10 bg-slate-50 border border-slate-200 rounded-sm text-center max-w-3xl mx-auto flex flex-col items-center">
-            <div className="w-14 h-14 bg-blue-100 text-[#115eff] rounded-sm flex items-center justify-center mb-4">
-              <Mic className="w-7 h-7" />
+          <div className="border border-slate-200/90 rounded-[4px] bg-[#F8FAFC] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between space-y-5">
+              <div className="space-y-3">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-[3px] bg-blue-50 border border-blue-200/80 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#115eff]">
+                  Program Update
+                </span>
+                <h3 className="text-xl sm:text-2xl font-bold text-[#003359] tracking-tight">
+                  {emptyTitle}
+                </h3>
+                <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-[60ch]">
+                  {emptyDescription}
+                </p>
+              </div>
+
+              {ctaLabel && (
+                <div>
+                  <a
+                    href={ctaUrl || "#subscribe"}
+                    className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-[4px] transition-colors"
+                  >
+                    <Bell className="w-4 h-4" />
+                    <span>{ctaLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+              )}
             </div>
 
-            <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
-              {emptyTitle}
-            </h3>
-
-            <p className="mt-2.5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              {emptyDescription}
-            </p>
-
             {themeText && (
-              <div className="mt-6 p-4 bg-white border border-slate-200 rounded-sm text-sm sm:text-base text-slate-700 max-w-lg w-full">
+              <div className="lg:col-span-5 p-6 sm:p-9 bg-white border-t lg:border-t-0 lg:border-l border-slate-200/90 flex flex-col justify-center">
                 {themeLabel && (
-                  <span className="font-bold text-[#115eff] block mb-1">{themeLabel}</span>
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400 mb-2">
+                    {themeLabel}
+                  </span>
                 )}
-                &ldquo;{themeText}&rdquo;
+                <p className="font-editorial italic text-xl sm:text-2xl leading-snug text-[#003359]">
+                  &ldquo;{themeText}&rdquo;
+                </p>
               </div>
-            )}
-
-            {ctaLabel && (
-              <a
-                href={ctaUrl || "#subscribe"}
-                className="mt-6 inline-flex items-center gap-2 min-h-[48px] px-6 py-3 bg-[#115eff] hover:bg-[#0a4de6] text-white font-bold text-sm sm:text-base rounded-sm transition-all shadow-xs"
-              >
-                <Bell className="w-4 h-4" />
-                <span>{ctaLabel}</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
             )}
           </div>
         )}

@@ -1,11 +1,8 @@
 "use client";
 
 import React from "react";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
 
 export interface SubmissionPortalItem {
@@ -65,58 +62,58 @@ export function SubmissionPortalsBlock({
   const list = Array.isArray(portals) ? portals : [];
 
   return (
-    <SectionContainer id="submission-portals" fullWidthBg="bg-white">
-      <div className="relative overflow-hidden px-4 sm:px-6 pt-10 sm:pt-14 pb-4 sm:pb-6 w-full">
-        <div className="corner-dot-tr opacity-75 pointer-events-none" />
-        <div className="space-y-3 relative z-10 max-w-4xl">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2]">
-            {title.includes("&") ? (
-              <>
-                <span className="block text-[#004776]">{title.split("&")[0].trim()}</span>
-                <span className="block text-[#115eff]">&amp; {title.split("&").slice(1).join("&").trim()}</span>
-              </>
-            ) : (
-              <span className="block text-[#004776]">{title}</span>
-            )}
+    <SectionContainer id="submission-portals" fullWidthBg="bg-[#F8FAFC]">
+      <div className="px-4 sm:px-6 py-12 sm:py-16">
+        <div className="space-y-2.5 max-w-3xl pb-8">
+          <div className="w-8 h-[2px] bg-[#115eff]" />
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+            Submission Portals
+          </p>
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+            {title}
           </h2>
           {subtitle && (
-            <p className="text-sm sm:text-base lg:text-[17px] text-[#004776]/80 font-medium">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               {subtitle}
             </p>
           )}
         </div>
-      </div>
 
-      <div className="px-4 sm:px-6 pb-10 sm:pb-14 pt-4">
         {list.length === 0 ? (
-          <div className="rounded-md border border-dashed border-blue-200 bg-blue-50/30 p-8 text-center text-sm text-slate-500">
+          <div className="rounded-[4px] border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
             No submission portals configured.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {list.map((portal, idx) => (
-              <Card
+              <div
                 key={idx}
                 {...subItemAttr(["portals", idx])}
-                className={`justify-between p-6 rounded-md bg-white ${
+                className={`flex flex-col justify-between p-6 sm:p-7 rounded-[4px] bg-white transition-colors ${
                   portal.primary
-                    ? "border-2 border-[#115eff] shadow-md"
-                    : "border border-blue-100/90 hover:border-[#115eff]"
+                    ? "border border-[#115eff] ring-1 ring-[#115eff]/20"
+                    : "border border-slate-200/90 hover:border-[#115eff]"
                 }`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <Badge variant={portal.primary ? "ute" : "secondary"}>
+                    <span
+                      className={`font-mono text-[11px] font-semibold px-2 py-0.5 rounded-[3px] ${
+                        portal.primary
+                          ? "bg-[#115eff] text-white"
+                          : "bg-slate-100 text-[#003359] border border-slate-200/80"
+                      }`}
+                    >
                       {portal.badge}
-                    </Badge>
-                    <span className="text-xs font-bold text-slate-400">
+                    </span>
+                    <span className="font-mono text-xs font-semibold text-slate-400">
                       {portal.system}
                     </span>
                   </div>
-                  <h3 className="text-lg font-extrabold text-[#004776]">
+                  <h3 className="text-lg font-bold text-[#003359] tracking-tight">
                     {portal.name}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {portal.description}
                   </p>
                 </div>
@@ -125,17 +122,18 @@ export function SubmissionPortalsBlock({
                   href={portal.url || "#"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block pt-4"
+                  className={`mt-6 inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2.5 rounded-[4px] text-sm font-semibold transition-colors w-full ${
+                    portal.primary
+                      ? "bg-[#115eff] hover:bg-[#0b4be0] text-white"
+                      : "bg-white hover:bg-[#115eff] text-[#003359] hover:text-white border border-slate-300 hover:border-[#115eff]"
+                  }`}
                 >
-                  <Button
-                    variant={portal.primary ? "ute" : "outline"}
-                    className="w-full"
-                  >
-                    <span>{portal.buttonLabel || `Open ${portal.system || "Portal"}`}</span>
-                    <ExternalLink className="size-4" />
-                  </Button>
+                  <span>
+                    {portal.buttonLabel || `Open ${portal.system || "Portal"}`}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4" />
                 </a>
-              </Card>
+              </div>
             ))}
           </div>
         )}
@@ -143,4 +141,3 @@ export function SubmissionPortalsBlock({
     </SectionContainer>
   );
 }
-

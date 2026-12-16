@@ -4,11 +4,14 @@ import React from "react";
 import Image from "next/image";
 import {
   FileDown,
-  CheckCircle,
+  Check,
   ExternalLink,
   Clock,
   Database,
   ShieldCheck,
+  FileText,
+  Layers,
+  BookOpen,
 } from "lucide-react";
 import { CONFERENCE_INFO } from "@/data/conference";
 import { SectionContainer } from "@/components/layout/SectionContainer";
@@ -44,10 +47,14 @@ export interface CallForPapersProps {
   };
 }
 
+function isDefault3dAsset(src?: string): boolean {
+  return Boolean(src && src.startsWith("/assets/3d/"));
+}
+
 export function CallForPapers({
-  title = "Call For Papers & Submission Guidelines",
-  subtitle = "Submission Categories & Technical Topics • IEEE SMC 2027",
-  introText = "The 2027 IEEE International Conference on Systems, Man, and Cybernetics invites original research papers, special session papers, workshop proposals, and tutorial presentations in systems science and engineering, human-machine systems, and cybernetics.",
+  title = "Call for Papers & Submission Guidelines",
+  subtitle = "Submission Categories & Technical Scope • IEEE SMC 2027",
+  introText = "The 2027 IEEE International Conference on Systems, Man, and Cybernetics invites original research papers, special session papers, workshop proposals, and tutorial presentations across systems science and engineering, human-machine systems, and cybernetics.",
   downloadButtonLabel = "Download CFP PDF",
   cfpPdfUrl = CONFERENCE_INFO.cfpPdfUrl,
   submissionDeadline = "April 08, 2027",
@@ -97,56 +104,56 @@ export function CallForPapers({
     brochureBanner?.hidePreviewButtonLabel || "Hide PDF Preview";
   const openPdfLabel = brochureBanner?.openButtonLabel || "Open CFP PDF";
 
+  const categoryFallbackIcons = [FileText, Layers, BookOpen];
+
   return (
     <SectionContainer id="cfp" fullWidthBg="bg-white">
-      <div className="relative overflow-hidden px-4 sm:px-6 pt-10 sm:pt-14 pb-4 sm:pb-6 w-full">
-        <div className="corner-dot-tr opacity-75 pointer-events-none" />
-
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 relative z-10 w-full">
-          <div className="space-y-3 flex-1">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2] w-full">
-              {title.includes("&") ? (
-                <>
-                  <span className="block text-[#004776]">{title.split("&")[0].trim()}</span>
-                  <span className="block text-[#115eff]">&amp; {title.split("&").slice(1).join("&").trim()}</span>
-                </>
-              ) : (
-                <span className="block text-[#004776]">{title}</span>
-              )}
-            </h2>
-            <p className="text-sm sm:text-base lg:text-[17px] text-[#004776]/80 font-medium">
-              {subtitle}
+      <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        {/* Swiss Editorial Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-slate-200/90">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="w-8 h-[2px] bg-[#115eff]" />
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+              Call for Papers
             </p>
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                {subtitle}
+              </p>
+            )}
           </div>
 
           {downloadButtonLabel && resolvedPdfUrl && (
-            <div className="relative z-10 flex items-center gap-3">
+            <div className="shrink-0">
               <a
                 href={resolvedPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 bg-white hover:bg-[#115eff] text-[#115eff] hover:text-white border border-[#115eff] font-bold text-sm sm:text-[15px] rounded-[0.26rem] shadow-2xs transition-all"
+                className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-white hover:bg-[#115eff] text-[#003359] hover:text-white border border-slate-300 hover:border-[#115eff] font-semibold text-sm rounded-[4px] transition-colors"
               >
-                <FileDown className="w-4.5 h-4.5" />
+                <FileDown className="w-4 h-4" />
                 <span>{downloadButtonLabel}</span>
-                <ExternalLink className="w-4 h-4 text-slate-400" />
+                <ExternalLink className="w-3.5 h-3.5 opacity-65" />
               </a>
             </div>
           )}
         </div>
-      </div>
 
-      <div className="px-4 sm:px-6 py-8 sm:py-10">
+        {/* Lead Paragraph */}
         {introText && (
-          <div className="max-w-4xl">
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
+          <div className="pt-7 max-w-[72ch]">
+            <p className="text-[15.5px] sm:text-base text-slate-700 leading-[1.75]">
               {introText}
             </p>
           </div>
         )}
 
+        {/* 2-Column Editorial Policy Ledger */}
         {showPolicyCards && resolvedPolicies.length > 0 && (
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-5">
             {resolvedPolicies.map((policy, idx) => {
               const legacy = policy as CfpPolicyCardItem & {
                 badge?: string;
@@ -160,39 +167,46 @@ export function CallForPapers({
                   : policy.footerIcon === "shield"
                     ? ShieldCheck
                     : Clock;
+              const showCustomImage =
+                policy.iconImage && !isDefault3dAsset(policy.iconImage);
+
               return (
                 <div
                   key={idx}
                   {...subItemAttr(["policyCards", idx])}
-                  className="p-6 sm:p-7 border border-blue-100/90 bg-white rounded-md shadow-2xs flex flex-col justify-between"
+                  className="p-6 sm:p-7 border border-slate-200/90 bg-[#F8FAFC] rounded-[4px] flex flex-col justify-between"
                 >
                   <div>
-                    {(policy.iconImage || eyebrow) && (
-                      <div className="flex items-center gap-3 text-xs sm:text-sm font-bold text-[#115eff] mb-2.5">
-                        {policy.iconImage && (
-                          <Image
-                            src={policy.iconImage}
-                            alt={eyebrow || policy.title}
-                            width={40}
-                            height={40}
-                            unoptimized
-                            className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0 drop-shadow-xs"
-                          />
-                        )}
-                        {eyebrow && <span>{eyebrow}</span>}
-                      </div>
-                    )}
-                    <h3 className="text-lg sm:text-xl font-bold text-[#004776] tracking-tight mb-3">
+                    <div className="flex items-center gap-2.5 mb-3">
+                      {showCustomImage ? (
+                        <Image
+                          src={policy.iconImage!}
+                          alt={eyebrow || policy.title}
+                          width={28}
+                          height={28}
+                          unoptimized
+                          className="w-7 h-7 object-contain shrink-0"
+                        />
+                      ) : (
+                        <span className="w-2 h-2 rounded-full bg-[#115eff] shrink-0" />
+                      )}
+                      {eyebrow && (
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+                          {eyebrow}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-lg sm:text-[19px] font-bold text-[#003359] tracking-tight mb-2.5">
                       {policy.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
                       {policy.description}
                     </p>
                   </div>
 
                   {footerText && (
-                    <div className="mt-6 pt-4 border-t border-blue-50 flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#115eff]">
-                      <FooterIcon className="w-4.5 h-4.5 shrink-0" />
+                    <div className="mt-6 pt-4 border-t border-slate-200/90 flex items-center gap-2 font-mono text-xs font-semibold text-[#003359] tabular-nums">
+                      <FooterIcon className="w-4 h-4 text-[#115eff] shrink-0" />
                       <span>{footerText}</span>
                     </div>
                   )}
@@ -202,84 +216,106 @@ export function CallForPapers({
           </div>
         )}
 
+        {/* 3-Column Submission Categories Matrix */}
         {showTrackCards && resolvedTracks.length > 0 && (
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {resolvedTracks.map((cat, idx) => (
-              <div
-                key={idx}
-                {...subItemAttr(["trackCards", idx])}
-                className="p-6 sm:p-7 border border-blue-100/90 bg-white rounded-md relative hover:border-[#115eff] hover:shadow-lg transition-all flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
-                      {cat.image && (
-                        <Image
-                          src={cat.image}
-                          alt={cat.title}
-                          width={96}
-                          height={96}
-                          unoptimized
-                          className="w-full h-full object-contain drop-shadow-sm group-hover:scale-110 transition-transform duration-300"
-                        />
-                      )}
-                    </div>
-                    <div className="flex flex-col items-end gap-1">
-                      {cat.badge && (
-                        <span className="text-xs sm:text-sm font-bold text-[#115eff] bg-blue-50 px-3 py-1 rounded-md">
-                          {cat.badge}
-                        </span>
-                      )}
-                      {cat.deadline && (
-                        <span className="text-xs sm:text-sm font-semibold px-3 py-0.5 bg-blue-50/70 text-[#004776] rounded-md">
-                          {cat.deadline}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-[#004776] tracking-tight">
-                    {cat.title}
-                  </h3>
-                  <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                    {cat.description}
-                  </p>
-                </div>
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+            {resolvedTracks.map((cat, idx) => {
+              const FallbackIcon =
+                categoryFallbackIcons[idx % categoryFallbackIcons.length];
+              const showCustomImage =
+                cat.image && !isDefault3dAsset(cat.image);
 
-                {Array.isArray(cat.checklist) && cat.checklist.length > 0 && (
-                  <div className="mt-6 pt-4 border-t border-blue-50 text-sm text-slate-700 space-y-2.5">
-                    {cat.checklist.map((item, cIdx) => (
-                      <div
-                        key={cIdx}
-                        {...subItemAttr(["trackCards", idx, "checklist", cIdx])}
-                        className="flex items-center gap-2.5"
-                      >
-                        <CheckCircle className="w-4.5 h-4.5 text-[#115eff] shrink-0" />
-                        {item.url ? (
-                          <a href={item.url} className="hover:underline">
-                            {item.text}
-                          </a>
+              return (
+                <div
+                  key={idx}
+                  {...subItemAttr(["trackCards", idx])}
+                  className="p-6 sm:p-7 border border-slate-200/90 hover:border-[#115eff] bg-white rounded-[4px] transition-colors flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3 mb-5">
+                      <div className="w-10 h-10 rounded-[4px] bg-[#F4F7FB] border border-slate-200/90 text-[#115eff] group-hover:bg-[#115eff] group-hover:text-white group-hover:border-[#115eff] transition-colors flex items-center justify-center shrink-0">
+                        {showCustomImage ? (
+                          <Image
+                            src={cat.image!}
+                            alt={cat.title}
+                            width={28}
+                            height={28}
+                            unoptimized
+                            className="w-7 h-7 object-contain"
+                          />
                         ) : (
-                          <span>{item.text}</span>
+                          <FallbackIcon className="w-5 h-5" />
                         )}
                       </div>
-                    ))}
+                      <div className="flex flex-col items-end gap-1 text-right">
+                        {cat.badge && (
+                          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#115eff]">
+                            {cat.badge}
+                          </span>
+                        )}
+                        {cat.deadline && (
+                          <span className="font-mono tabular-nums text-xs font-semibold px-2 py-0.5 bg-slate-100 text-[#003359] rounded-[3px] border border-slate-200/80">
+                            {cat.deadline}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <h3 className="text-lg sm:text-[19px] font-bold text-[#003359] tracking-tight">
+                      {cat.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                      {cat.description}
+                    </p>
                   </div>
-                )}
-              </div>
-            ))}
+
+                  {Array.isArray(cat.checklist) && cat.checklist.length > 0 && (
+                    <div className="mt-6 pt-4 border-t border-slate-200/85 text-xs sm:text-[13px] text-slate-700 space-y-2">
+                      {cat.checklist.map((item, cIdx) => (
+                        <div
+                          key={cIdx}
+                          {...subItemAttr([
+                            "trackCards",
+                            idx,
+                            "checklist",
+                            cIdx,
+                          ])}
+                          className="flex items-start gap-2"
+                        >
+                          <Check className="w-4 h-4 text-[#115eff] shrink-0 mt-0.5" />
+                          {item.url ? (
+                            <a
+                              href={item.url}
+                              className="text-[#003359] font-medium hover:text-[#115eff] underline underline-offset-3"
+                            >
+                              {item.text}
+                            </a>
+                          ) : (
+                            <span>{item.text}</span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
 
+        {/* Official CFP PDF Brochure Bar */}
         {showBrochureBanner && resolvedPdfUrl && (
           <>
-            <div className="mt-8 p-6 sm:p-7 bg-blue-50/35 border border-blue-100/90 rounded-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <FileDown className="w-9 h-9 text-[#115eff] shrink-0" />
+            <div className="mt-6 p-5 sm:p-6 bg-[#F8FAFC] border border-slate-200/90 rounded-[4px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-start sm:items-center gap-3.5">
+                <div className="w-10 h-10 rounded-[4px] bg-white border border-slate-200/90 flex items-center justify-center text-[#115eff] shrink-0">
+                  <FileDown className="w-5 h-5" />
+                </div>
                 <div>
-                  <h4 className="text-base sm:text-lg font-bold text-[#004776]">
+                  <h4 className="text-[15px] sm:text-base font-bold text-[#003359]">
                     {bannerTitle}
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  <p className="text-xs sm:text-[13px] text-slate-600 mt-0.5">
                     {bannerDesc}
                   </p>
                 </div>
@@ -289,10 +325,10 @@ export function CallForPapers({
                 <button
                   type="button"
                   onClick={() => setShowPdfViewer(!showPdfViewer)}
-                  className={`inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 font-bold text-sm sm:text-[15px] rounded-[0.26rem] transition-all shadow-2xs cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 font-semibold text-sm rounded-[4px] transition-colors cursor-pointer ${
                     showPdfViewer
-                      ? "bg-[#115eff] hover:bg-[#0a4de6] text-white border border-[#115eff]"
-                      : "bg-white hover:bg-[#115eff] text-[#115eff] hover:text-white border border-[#115eff]"
+                      ? "bg-[#003359] text-white border border-[#003359]"
+                      : "bg-white hover:bg-[#115eff] text-[#003359] hover:text-white border border-slate-300 hover:border-[#115eff]"
                   }`}
                 >
                   <span>{showPdfViewer ? hidePreviewLabel : previewLabel}</span>
@@ -302,7 +338,7 @@ export function CallForPapers({
                   href={resolvedPdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 sm:px-6 py-2.5 bg-[#115eff] hover:bg-[#0a4de6] text-white font-bold text-sm sm:text-[15px] rounded-[0.26rem] transition-all shadow-sm hover:shadow-md"
+                  className="inline-flex items-center justify-center gap-2 min-h-[40px] px-4.5 py-2 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-[4px] transition-colors"
                 >
                   <span>{openPdfLabel}</span>
                   <ExternalLink className="w-4 h-4" />
@@ -311,14 +347,14 @@ export function CallForPapers({
             </div>
 
             {showPdfViewer && (
-              <div className="mt-4 border border-blue-100/90 rounded-md overflow-hidden bg-blue-50/40 shadow-sm">
-                <div className="px-4 py-2.5 bg-blue-50/80 border-b border-blue-100/90 flex items-center justify-between text-xs font-semibold text-[#004776]">
+              <div className="mt-3 border border-slate-200/90 rounded-[4px] overflow-hidden bg-slate-50">
+                <div className="px-4 py-2.5 bg-white border-b border-slate-200/90 flex items-center justify-between text-xs font-semibold text-[#003359]">
                   <span>{bannerTitle}</span>
                   <a
                     href={resolvedPdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#115eff] font-bold hover:underline flex items-center gap-1"
+                    className="text-[#115eff] hover:underline flex items-center gap-1"
                   >
                     <span>Open in full tab</span>
                     <ExternalLink className="w-3 h-3" />

@@ -45,7 +45,7 @@ export interface CfpPoliciesBlockProps {
 }
 
 export function CfpPoliciesBlock({
-  title = "Call For Papers & Submission Policies",
+  title = "Call for Papers & Submission Policies",
   subtitle = "Author Guidelines & IEEE Xplore Publication Standards • IEEE SMC 2027",
   introText = "The 2027 IEEE International Conference on Systems, Man, and Cybernetics invites original research papers, special session papers, workshop proposals, and tutorial presentations across systems science, human-machine systems, and cybernetics.",
   cfpPdfUrl = CONFERENCE_INFO.cfpPdfUrl,
@@ -56,59 +56,53 @@ export function CfpPoliciesBlock({
 
   return (
     <SectionContainer id="cfp-policies" fullWidthBg="bg-white">
-      <div className="relative overflow-hidden px-4 sm:px-6 pt-10 sm:pt-14 pb-4 sm:pb-6 w-full">
-        <div className="corner-dot-tr opacity-75 pointer-events-none" />
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 relative z-10 w-full">
-          <div className="space-y-3 flex-1">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2] w-full">
-              {title.includes("&") ? (
-                <>
-                  <span className="block text-[#004776]">{title.split("&")[0].trim()}</span>
-                  <span className="block text-[#115eff]">&amp; {title.split("&").slice(1).join("&").trim()}</span>
-                </>
-              ) : (
-                <span className="block text-[#004776]">{title}</span>
-              )}
+      <div className="px-4 sm:px-6 py-12 sm:py-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-slate-200/90">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="w-8 h-[2px] bg-[#115eff]" />
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+              Editorial Policies
+            </p>
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+              {title}
             </h2>
             {subtitle && (
-              <p className="text-sm sm:text-base lg:text-[17px] text-[#004776]/80 font-medium">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {subtitle}
               </p>
             )}
           </div>
 
           {downloadButtonLabel && cfpPdfUrl && (
-            <div className="relative z-10 flex items-center gap-3">
+            <div className="shrink-0">
               <a
                 href={cfpPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 bg-white hover:bg-[#115eff] text-[#115eff] hover:text-white border border-[#115eff] font-bold text-sm sm:text-[15px] rounded-[0.26rem] shadow-2xs transition-all"
+                className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-white hover:bg-[#115eff] text-[#003359] hover:text-white border border-slate-300 hover:border-[#115eff] font-semibold text-sm rounded-[4px] transition-colors"
               >
-                <FileDown className="w-4.5 h-4.5" />
+                <FileDown className="w-4 h-4" />
                 <span>{downloadButtonLabel}</span>
-                <ExternalLink className="w-4 h-4 text-slate-400" />
+                <ExternalLink className="w-3.5 h-3.5 opacity-65" />
               </a>
             </div>
           )}
         </div>
-      </div>
 
-      <div className="px-4 sm:px-6 pb-10 sm:pb-12 pt-4">
         {introText && (
-          <div className="max-w-4xl mb-8">
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
+          <div className="pt-7 max-w-[72ch]">
+            <p className="text-[15.5px] sm:text-base text-slate-700 leading-[1.75]">
               {introText}
             </p>
           </div>
         )}
 
         {list.length === 0 ? (
-          <div className="rounded-md border border-dashed border-blue-200 bg-blue-50/30 p-8 text-center text-sm text-slate-500">
+          <div className="mt-8 rounded-[4px] border border-dashed border-slate-300 bg-slate-50/50 p-8 text-center text-sm text-slate-500">
             No submission policies added yet.
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-5">
             {list.map((policy, idx) => {
               const legacy = policy as CfpPolicyCardItem & {
                 badge?: string;
@@ -122,39 +116,46 @@ export function CfpPoliciesBlock({
                   : policy.footerIcon === "shield"
                     ? ShieldCheck
                     : Clock;
+              const showCustomImage =
+                policy.iconImage && !policy.iconImage.startsWith("/assets/3d/");
+
               return (
                 <div
                   key={idx}
                   {...subItemAttr(["policies", idx])}
-                  className="p-6 sm:p-7 border border-blue-100/90 bg-white rounded-md shadow-2xs flex flex-col justify-between"
+                  className="p-6 sm:p-7 border border-slate-200/90 bg-[#F8FAFC] rounded-[4px] flex flex-col justify-between"
                 >
                   <div>
-                    {(policy.iconImage || eyebrow) && (
-                      <div className="flex items-center gap-3 text-xs sm:text-sm font-bold text-[#115eff] mb-2.5">
-                        {policy.iconImage && (
-                          <Image
-                            src={policy.iconImage}
-                            alt={eyebrow || policy.title}
-                            width={40}
-                            height={40}
-                            unoptimized
-                            className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0 drop-shadow-xs"
-                          />
-                        )}
-                        {eyebrow && <span>{eyebrow}</span>}
-                      </div>
-                    )}
-                    <h3 className="text-lg sm:text-xl font-bold text-[#004776] tracking-tight mb-3">
+                    <div className="flex items-center gap-2.5 mb-3">
+                      {showCustomImage ? (
+                        <Image
+                          src={policy.iconImage!}
+                          alt={eyebrow || policy.title}
+                          width={28}
+                          height={28}
+                          unoptimized
+                          className="w-7 h-7 object-contain shrink-0"
+                        />
+                      ) : (
+                        <span className="w-2 h-2 rounded-full bg-[#115eff] shrink-0" />
+                      )}
+                      {eyebrow && (
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+                          {eyebrow}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-lg sm:text-[19px] font-bold text-[#003359] tracking-tight mb-2.5">
                       {policy.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
                       {policy.description}
                     </p>
                   </div>
 
                   {footerText && (
-                    <div className="mt-6 pt-4 border-t border-blue-50 flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#115eff]">
-                      <FooterIcon className="w-4.5 h-4.5 shrink-0" />
+                    <div className="mt-6 pt-4 border-t border-slate-200/90 flex items-center gap-2 font-mono text-xs font-semibold text-[#003359] tabular-nums">
+                      <FooterIcon className="w-4 h-4 text-[#115eff] shrink-0" />
                       <span>{footerText}</span>
                     </div>
                   )}
@@ -167,4 +168,3 @@ export function CfpPoliciesBlock({
     </SectionContainer>
   );
 }
-

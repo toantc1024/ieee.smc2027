@@ -5,12 +5,11 @@ import {
   FileText,
   FileArchive,
   Download,
-  CheckCircle,
+  Check,
   FileCode,
   AlertCircle,
   ExternalLink,
   Copy,
-  Check,
 } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
@@ -73,16 +72,25 @@ export const PAPER_GUIDELINES = [
   {
     label: "Call for Two-Page Abstracts",
     limit: "Strictly 2 pages",
-    detail: "Poster and rapid presentation format for cutting-edge emerging ideas.",
+    detail:
+      "Poster and rapid presentation format for cutting-edge emerging ideas.",
   },
 ];
 
 export const DEFAULT_PRE_SUBMISSION_CHECKLIST = [
   { text: 'Document is strictly formatted in US Letter size 8.5" x 11".' },
-  { text: "All author affiliations, names, and emails are correctly positioned." },
-  { text: "Abstract does not exceed 250 words and provides a self-contained summary." },
-  { text: "All figures, graphs, and schematics have a minimum resolution of 300 DPI." },
-  { text: "No page numbers, headers, or footers appear in the draft manuscript." },
+  {
+    text: "All author affiliations, names, and emails are correctly positioned.",
+  },
+  {
+    text: "Abstract does not exceed 250 words and provides a self-contained summary.",
+  },
+  {
+    text: "All figures, graphs, and schematics have a minimum resolution of 300 DPI.",
+  },
+  {
+    text: "No page numbers, headers, or footers appear in the draft manuscript.",
+  },
 ];
 
 export interface PaperTemplatesProps {
@@ -114,11 +122,11 @@ export interface PaperTemplatesProps {
 export function PaperTemplates({
   templates = PAPER_TEMPLATE_ITEMS,
   guidelines = PAPER_GUIDELINES,
-  title = "Author Submission Templates & Guidelines",
-  subtitle = "Download official IEEE manuscript templates in LaTeX and Microsoft Word formats",
-  templatesHeading = "Download Official Conference Templates",
+  title = "Author Submission Templates & Formatting",
+  subtitle = "Official IEEE manuscript specifications in LaTeX and Microsoft Word formats",
+  templatesHeading = "Official Conference Templates",
   officialBadgeLabel = "Official IEEE",
-  usageNoteLabel = "Usage Note",
+  usageNoteLabel = "Specification Note",
   downloadButtonLabel = "Download Template",
   unavailableButtonLabel = "File Pending Upload",
   showCopyLink = true,
@@ -155,40 +163,35 @@ export function PaperTemplates({
   };
 
   return (
-    <SectionContainer id="templates" fullWidthBg="bg-white">
-      <div className="relative overflow-hidden px-4 sm:px-6 pt-10 sm:pt-14 pb-4 sm:pb-6 w-full">
-        <div className="corner-dot-tr opacity-75 pointer-events-none" />
-
-        <div className="space-y-3 w-full relative z-10">
-          <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.2] w-full">
-            {title.includes("&") ? (
-              <>
-                <span className="block text-[#004776]">{title.split("&")[0].trim()}</span>
-                <span className="block text-[#115eff]">&amp; {title.split("&").slice(1).join("&").trim()}</span>
-              </>
-            ) : (
-              <span className="block text-[#004776]">{title}</span>
-            )}
+    <SectionContainer id="templates" fullWidthBg="bg-[#F8FAFC]">
+      <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        {/* Swiss Editorial Header */}
+        <div className="space-y-2.5 max-w-2xl pb-8 sm:pb-10">
+          <div className="w-8 h-[2px] bg-[#115eff]" />
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+            Manuscript Specifications
+          </p>
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+            {title}
           </h2>
           {subtitle && (
-            <p className="text-base sm:text-lg text-[#004776]/80 font-medium max-w-2xl">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               {subtitle}
             </p>
           )}
         </div>
-      </div>
 
-      <div className="px-4 sm:px-6 py-8 sm:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Left 7 Cols: Official LaTeX & Word Packages */}
+          <div className="lg:col-span-7 space-y-5">
             {templatesHeading && (
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
                 {templatesHeading}
               </h3>
             )}
 
             {safeTemplates.length === 0 ? (
-              <div className="rounded-md border border-dashed border-blue-200 bg-blue-50/30 p-6 text-center text-sm text-slate-500">
+              <div className="rounded-[4px] border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">
                 {emptyTemplatesText}
               </div>
             ) : (
@@ -197,76 +200,92 @@ export function PaperTemplates({
                   const isZip =
                     isArchiveFile(tpl.downloadUrl || tpl.fileName || "") ||
                     (tpl.format || "").toLowerCase().includes("zip");
-                  const isLatex = (tpl.format || "").toLowerCase().includes("latex");
-                  const Icon = isZip ? FileArchive : isLatex ? FileCode : FileText;
-                  const downloadHref = buildDownloadUrl(tpl.downloadUrl, tpl.fileName);
+                  const isLatex = (tpl.format || "")
+                    .toLowerCase()
+                    .includes("latex");
+                  const Icon = isZip
+                    ? FileArchive
+                    : isLatex
+                      ? FileCode
+                      : FileText;
+                  const downloadHref = buildDownloadUrl(
+                    tpl.downloadUrl,
+                    tpl.fileName
+                  );
                   const hasFile = Boolean(downloadHref);
                   const isInternalDownload = downloadHref.startsWith("/");
                   const itemBadge = tpl.badgeLabel?.trim() || officialBadgeLabel;
-                  const itemButtonLabel = tpl.buttonLabel?.trim() || downloadButtonLabel;
+                  const itemButtonLabel =
+                    tpl.buttonLabel?.trim() || downloadButtonLabel;
 
                   return (
                     <div
                       key={`${tpl.name}-${idx}`}
                       {...subItemAttr(["templates", idx])}
-                      className="p-6 sm:p-7 bg-slate-50/70 border border-slate-200 hover:border-[#115eff] rounded-sm shadow-2xs hover:shadow-md transition-all group"
+                      className="p-6 sm:p-7 bg-white border border-slate-200/90 hover:border-[#115eff] rounded-[4px] transition-colors group"
                     >
                       <div className="flex items-start justify-between gap-4 mb-3">
                         <div className="flex items-center gap-3.5">
-                          <div className="w-12 h-12 bg-white border border-slate-200 text-[#115eff] rounded-sm flex items-center justify-center shrink-0 shadow-2xs group-hover:bg-[#115eff] group-hover:text-white transition-colors">
-                            <Icon className="w-6 h-6" />
+                          <div className="w-10 h-10 bg-[#F4F7FB] border border-slate-200/90 text-[#115eff] rounded-[4px] flex items-center justify-center shrink-0 group-hover:bg-[#115eff] group-hover:text-white group-hover:border-[#115eff] transition-colors">
+                            <Icon className="w-5 h-5" />
                           </div>
                           <div>
-                            <h4 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-[#115eff] transition-colors">
+                            <h4 className="text-base sm:text-lg font-bold text-[#003359] tracking-tight">
                               {tpl.name}
                             </h4>
-                            <span className="text-sm font-semibold text-slate-500">
+                            <span className="font-mono tabular-nums text-xs text-slate-500">
                               {tpl.format}
-                              {tpl.fileSize ? ` • ${tpl.fileSize}` : ""}
+                              {tpl.fileSize ? ` · ${tpl.fileSize}` : ""}
                             </span>
                           </div>
                         </div>
 
                         {itemBadge && (
-                          <span className="px-2.5 py-1 bg-white border border-slate-200/75 rounded-sm text-xs font-bold text-slate-700">
+                          <span className="px-2 py-0.5 bg-slate-100 border border-slate-200/80 rounded-[3px] font-mono text-[11px] font-semibold text-[#003359] shrink-0">
                             {itemBadge}
                           </span>
                         )}
                       </div>
 
                       {tpl.description && (
-                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+                        <p className="text-sm text-slate-600 leading-relaxed mb-4">
                           {tpl.description}
                         </p>
                       )}
 
                       {tpl.instructions && (
-                        <div className="p-3.5 bg-white border border-slate-200/80 rounded-sm text-sm text-slate-600 mb-5 leading-relaxed">
+                        <div className="p-3.5 bg-[#F8FAFC] border-l-2 border-[#115eff] text-xs sm:text-[13px] text-slate-600 mb-5 leading-relaxed">
                           {usageNoteLabel && (
-                            <strong className="text-slate-800">{usageNoteLabel}: </strong>
+                            <strong className="text-[#003359] font-semibold">
+                              {usageNoteLabel}:{" "}
+                            </strong>
                           )}
                           {tpl.instructions}
                         </div>
                       )}
 
-                      <div className="flex flex-wrap items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-2.5">
                         {hasFile ? (
                           <a
                             href={downloadHref}
                             download={tpl.fileName || true}
                             target={isInternalDownload ? undefined : "_blank"}
-                            rel={isInternalDownload ? undefined : "noopener noreferrer"}
-                            className="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 bg-[#115eff] hover:bg-[#0a4de6] text-white font-bold text-sm sm:text-base rounded-sm transition-all shadow-xs"
+                            rel={
+                              isInternalDownload
+                                ? undefined
+                                : "noopener noreferrer"
+                            }
+                            className="inline-flex items-center gap-2 min-h-[40px] px-5 py-2 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-[4px] transition-colors"
                           >
-                            <Download className="w-4.5 h-4.5" />
+                            <Download className="w-4 h-4" />
                             <span>{itemButtonLabel}</span>
                           </a>
                         ) : (
                           <span
                             aria-disabled="true"
-                            className="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 bg-slate-200 text-slate-500 font-bold text-sm sm:text-base rounded-sm cursor-not-allowed"
+                            className="inline-flex items-center gap-2 min-h-[40px] px-5 py-2 bg-slate-100 border border-slate-200/90 text-slate-500 font-medium text-sm rounded-[4px] cursor-not-allowed"
                           >
-                            <Download className="w-4.5 h-4.5" />
+                            <Download className="w-4 h-4" />
                             <span>{unavailableButtonLabel}</span>
                           </span>
                         )}
@@ -274,13 +293,17 @@ export function PaperTemplates({
                         {showCopyLink && hasFile && (
                           <button
                             type="button"
-                            onClick={() => handleCopyLink(tpl.name, downloadHref)}
-                            className="inline-flex items-center gap-1.5 min-h-[46px] px-4 py-2.5 bg-white hover:bg-[#115eff] text-[#115eff] hover:text-white border border-[#115eff] font-bold text-sm rounded-sm transition-colors cursor-pointer"
+                            onClick={() =>
+                              handleCopyLink(tpl.name, downloadHref)
+                            }
+                            className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 bg-white hover:bg-[#115eff] text-[#003359] hover:text-white border border-slate-300 hover:border-[#115eff] font-semibold text-sm rounded-[4px] transition-colors cursor-pointer"
                           >
                             {copiedLink === tpl.name ? (
                               <>
                                 <Check className="w-4 h-4 text-emerald-600" />
-                                <span className="text-emerald-600">{copiedLinkLabel}</span>
+                                <span className="text-emerald-700">
+                                  {copiedLinkLabel}
+                                </span>
                               </>
                             ) : (
                               <>
@@ -298,11 +321,13 @@ export function PaperTemplates({
             )}
 
             {showComplianceNotice && complianceMessage && (
-              <div className="p-4.5 bg-amber-50/70 border border-amber-200 rounded-sm flex items-start gap-3.5 text-sm text-amber-900 leading-relaxed">
-                <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+              <div className="p-4.5 bg-white border border-slate-200/90 border-l-[3px] border-l-amber-500 rounded-[4px] flex items-start gap-3 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                <AlertCircle className="w-4.5 h-4.5 text-amber-600 shrink-0 mt-0.5" />
                 <div>
                   {complianceTitle && (
-                    <strong className="font-bold">{complianceTitle}: </strong>
+                    <strong className="font-bold text-[#003359]">
+                      {complianceTitle}:{" "}
+                    </strong>
                   )}
                   {complianceMessage}
                 </div>
@@ -310,31 +335,36 @@ export function PaperTemplates({
             )}
           </div>
 
-          <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 sm:p-7 bg-slate-50 border border-slate-200 rounded-sm shadow-2xs">
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 border-b border-slate-200 pb-3 mb-4">
-                {guidelinesHeading}
-              </h3>
+          {/* Right 5 Cols: Page Length Ledger & Pre-Submission Checklist */}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="bg-white border border-slate-200/90 rounded-[4px] overflow-hidden">
+              <div className="px-5 py-3.5 bg-slate-50/90 border-b border-slate-200/90">
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#003359]">
+                  {guidelinesHeading}
+                </h3>
+              </div>
 
               {safeGuidelines.length === 0 ? (
-                <p className="text-sm text-slate-500">{emptyGuidelinesText}</p>
+                <p className="p-5 text-sm text-slate-500">
+                  {emptyGuidelinesText}
+                </p>
               ) : (
-                <div className="space-y-3.5">
+                <div className="divide-y divide-slate-200/85">
                   {safeGuidelines.map((g, idx) => (
                     <div
                       key={`${g.label}-${idx}`}
                       {...subItemAttr(["guidelines", idx])}
-                      className="p-3.5 bg-white border border-slate-200 rounded-sm"
+                      className="px-5 py-4"
                     >
-                      <div className="flex items-center justify-between mb-1.5">
-                        <span className="font-bold text-slate-900 text-sm sm:text-base">
+                      <div className="flex items-baseline justify-between gap-3 mb-1">
+                        <span className="font-semibold text-[#003359] text-sm">
                           {g.label}
                         </span>
-                        <span className="px-2.5 py-1 bg-blue-50 text-[#115eff] font-bold text-xs sm:text-sm rounded-sm border border-blue-100">
+                        <span className="font-mono tabular-nums px-2 py-0.5 bg-blue-50 text-[#115eff] font-semibold text-xs rounded-[3px] border border-blue-100 shrink-0">
                           {g.limit}
                         </span>
                       </div>
-                      <p className="text-sm text-slate-500 leading-relaxed">
+                      <p className="text-xs sm:text-[13px] text-slate-500 leading-relaxed">
                         {g.detail}
                       </p>
                     </div>
@@ -343,34 +373,34 @@ export function PaperTemplates({
               )}
             </div>
 
-            <div className="p-6 sm:p-7 bg-white border border-slate-200 rounded-sm shadow-2xs space-y-4">
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 border-b border-slate-200 pb-3">
+            <div className="p-5 sm:p-6 bg-white border border-slate-200/90 rounded-[4px] space-y-4">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#003359] border-b border-slate-200/85 pb-3">
                 {checklistHeading}
               </h3>
 
-              <ul className="space-y-3 text-sm sm:text-base text-slate-700">
+              <ul className="space-y-2.5 text-xs sm:text-[13.5px] text-slate-700">
                 {safeChecklist.map((item, idx) => (
                   <li
                     key={idx}
                     {...subItemAttr(["checklistItems", idx])}
-                    className="flex items-start gap-2.5"
+                    className="flex items-start gap-2.5 leading-relaxed"
                   >
-                    <CheckCircle className="w-5 h-5 text-[#115eff] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-[#115eff] shrink-0 mt-0.5" />
                     <span>{item.text}</span>
                   </li>
                 ))}
               </ul>
 
               {showAuthorCenter && authorCenterLabel && authorCenterUrl && (
-                <div className="pt-3 border-t border-slate-100">
+                <div className="pt-3 border-t border-slate-200/85">
                   <a
                     href={authorCenterUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#115eff] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#115eff] hover:underline"
                   >
                     <span>{authorCenterLabel}</span>
-                    <ExternalLink className="w-4 h-4" />
+                    <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
               )}

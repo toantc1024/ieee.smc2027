@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { CheckCircle } from "lucide-react";
+import { BookOpen, Check, FileText, Layers } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
 
@@ -74,108 +74,120 @@ export function SubmissionCategoriesBlock({
   categories = DEFAULT_SUBMISSION_CATEGORIES,
 }: SubmissionCategoriesBlockProps) {
   const list = Array.isArray(categories) ? categories : [];
+  const fallbackIcons = [FileText, Layers, BookOpen];
 
   return (
     <SectionContainer id="submission-categories" fullWidthBg="bg-white">
-      {(title || subtitle) && (
-        <div className="relative overflow-hidden px-4 sm:px-6 pt-10 sm:pt-12 pb-4 w-full">
-          <div className="corner-dot-tr opacity-75 pointer-events-none" />
-          <div className="space-y-2.5 relative z-10">
+      <div className="px-4 sm:px-6 py-12 sm:py-16">
+        {(title || subtitle) && (
+          <div className="space-y-2.5 max-w-2xl pb-8">
+            <div className="w-8 h-[2px] bg-[#115eff]" />
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+              Submission Formats
+            </p>
             {title && (
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2]">
-                {title.includes("&") ? (
-                  <>
-                    <span className="block text-[#004776]">{title.split("&")[0].trim()}</span>
-                    <span className="block text-[#115eff]">&amp; {title.split("&").slice(1).join("&").trim()}</span>
-                  </>
-                ) : (
-                  <span className="block text-[#004776]">{title}</span>
-                )}
+              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+                {title}
               </h2>
             )}
             {subtitle && (
-              <p className="text-sm sm:text-base lg:text-[17px] text-[#004776]/80 font-medium">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {subtitle}
               </p>
             )}
           </div>
-        </div>
-      )}
+        )}
 
-      <div className="px-4 sm:px-6 py-6 sm:py-10">
         {list.length === 0 ? (
-          <div className="rounded-md border border-dashed border-blue-200 bg-blue-50/30 p-8 text-center text-sm text-slate-500">
+          <div className="rounded-[4px] border border-dashed border-slate-300 bg-slate-50/50 p-8 text-center text-sm text-slate-500">
             No submission categories added yet.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {list.map((cat, idx) => (
-              <div
-                key={idx}
-                {...subItemAttr(["categories", idx])}
-                className="p-6 sm:p-7 border border-blue-100/90 bg-white rounded-md relative hover:border-[#115eff] hover:shadow-lg transition-all flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
-                      {cat.image && (
-                        <Image
-                          src={cat.image}
-                          alt={cat.title}
-                          width={96}
-                          height={96}
-                          unoptimized
-                          className="w-full h-full object-contain drop-shadow-sm group-hover:scale-110 transition-transform duration-300"
-                        />
-                      )}
-                    </div>
-                    <div className="flex flex-col items-end gap-1">
-                      {cat.badge && (
-                        <span className="text-xs sm:text-sm font-bold text-[#115eff] bg-blue-50 px-3 py-1 rounded-md">
-                          {cat.badge}
-                        </span>
-                      )}
-                      {cat.deadline && (
-                        <span className="text-xs sm:text-sm font-semibold px-3 py-0.5 bg-blue-50/70 text-[#004776] rounded-md">
-                          {cat.deadline}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-[#004776] tracking-tight">
-                    {cat.title}
-                  </h3>
-                  <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                    {cat.description}
-                  </p>
-                </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {list.map((cat, idx) => {
+              const FallbackIcon = fallbackIcons[idx % fallbackIcons.length];
+              const showCustomImage =
+                cat.image && !cat.image.startsWith("/assets/3d/");
 
-                {Array.isArray(cat.checklist) && cat.checklist.length > 0 && (
-                  <div className="mt-6 pt-4 border-t border-blue-50 text-sm text-slate-700 space-y-2.5">
-                    {cat.checklist.map((item, cIdx) => (
-                      <div
-                        key={cIdx}
-                        {...subItemAttr(["categories", idx, "checklist", cIdx])}
-                        className="flex items-center gap-2.5"
-                      >
-                        <CheckCircle className="w-4.5 h-4.5 text-[#115eff] shrink-0" />
-                        {item.url ? (
-                          <a href={item.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                            {item.text}
-                          </a>
+              return (
+                <div
+                  key={idx}
+                  {...subItemAttr(["categories", idx])}
+                  className="p-6 sm:p-7 border border-slate-200/90 hover:border-[#115eff] bg-white rounded-[4px] transition-colors flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3 mb-5">
+                      <div className="w-10 h-10 rounded-[4px] bg-[#F4F7FB] border border-slate-200/90 text-[#115eff] group-hover:bg-[#115eff] group-hover:text-white group-hover:border-[#115eff] transition-colors flex items-center justify-center shrink-0">
+                        {showCustomImage ? (
+                          <Image
+                            src={cat.image!}
+                            alt={cat.title}
+                            width={28}
+                            height={28}
+                            unoptimized
+                            className="w-7 h-7 object-contain"
+                          />
                         ) : (
-                          <span>{item.text}</span>
+                          <FallbackIcon className="w-5 h-5" />
                         )}
                       </div>
-                    ))}
+                      <div className="flex flex-col items-end gap-1 text-right">
+                        {cat.badge && (
+                          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#115eff]">
+                            {cat.badge}
+                          </span>
+                        )}
+                        {cat.deadline && (
+                          <span className="font-mono tabular-nums text-xs font-semibold px-2 py-0.5 bg-slate-100 text-[#003359] rounded-[3px] border border-slate-200/80">
+                            {cat.deadline}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <h3 className="text-lg sm:text-[19px] font-bold text-[#003359] tracking-tight">
+                      {cat.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                      {cat.description}
+                    </p>
                   </div>
-                )}
-              </div>
-            ))}
+
+                  {Array.isArray(cat.checklist) && cat.checklist.length > 0 && (
+                    <div className="mt-6 pt-4 border-t border-slate-200/85 text-xs sm:text-[13px] text-slate-700 space-y-2">
+                      {cat.checklist.map((item, cIdx) => (
+                        <div
+                          key={cIdx}
+                          {...subItemAttr([
+                            "categories",
+                            idx,
+                            "checklist",
+                            cIdx,
+                          ])}
+                          className="flex items-start gap-2"
+                        >
+                          <Check className="w-4 h-4 text-[#115eff] shrink-0 mt-0.5" />
+                          {item.url ? (
+                            <a
+                              href={item.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[#003359] font-medium hover:text-[#115eff] underline underline-offset-3"
+                            >
+                              {item.text}
+                            </a>
+                          ) : (
+                            <span>{item.text}</span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
     </SectionContainer>
   );
 }
-

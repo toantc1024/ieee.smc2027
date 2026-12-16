@@ -323,7 +323,7 @@ function CommitteeCard({
       className="group/card relative flex flex-col w-full h-full select-none cursor-grab active:cursor-grabbing"
     >
       {/* The Card Box */}
-      <div className="relative rounded-xl bg-white border border-border/80 ring-1 ring-border/50 group-hover/card:border-primary group-hover/card:ring-primary/40 transition-all duration-300 flex flex-col flex-1 overflow-hidden shadow-2xs hover:shadow-xl h-full">
+      <div className="relative rounded-[4px] bg-white border border-slate-200/90 group-hover/card:border-[#115eff] transition-colors duration-200 flex flex-col flex-1 overflow-hidden h-full">
         {/* Top: Portrait Canvas or Top-Transparent Abstract Frosted Glass Fallback */}
         <div
           className={cn(
@@ -382,25 +382,25 @@ function CommitteeCard({
         </div>
 
         {/* Bottom Details Section: Consistent vertical height across all cards */}
-        <div className="relative z-20 w-full p-3 sm:p-3.5 md:p-4 bg-white border-t border-blue-100/85 group-hover/card:border-white/20 group-hover/card:bg-[#115eff] transition-colors duration-300 flex flex-col justify-between flex-1 min-h-[112px] sm:min-h-[120px]">
+        <div className="relative z-20 w-full p-3 sm:p-3.5 md:p-4 bg-white border-t border-slate-200/90 group-hover/card:border-white/20 group-hover/card:bg-[#115eff] transition-colors duration-200 flex flex-col justify-between flex-1 min-h-[112px] sm:min-h-[120px]">
           <div className="relative z-10">
-            <span className="inline-block text-xs font-bold text-[#115eff] group-hover/card:!text-white transition-colors duration-300 mb-1 line-clamp-1">
+            <span className="inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#115eff] group-hover/card:!text-sky-100 transition-colors duration-200 mb-1 line-clamp-1">
               {member.role || "Committee Member"}
             </span>
-            <h4 className="text-sm sm:text-[15px] font-bold text-[#004776] group-hover/card:!text-white tracking-tight leading-snug transition-colors duration-300 line-clamp-1">
+            <h4 className="text-sm sm:text-[15px] font-bold text-[#003359] group-hover/card:!text-white tracking-tight leading-snug transition-colors duration-200 line-clamp-1">
               {name}
             </h4>
-            <p className="text-xs text-slate-600 group-hover/card:!text-white/85 mt-0.5 font-normal leading-snug transition-colors duration-300 line-clamp-1">
+            <p className="text-xs text-slate-600 group-hover/card:!text-white/85 mt-0.5 font-normal leading-snug transition-colors duration-200 line-clamp-1">
               {member.affiliation || "\u00A0"}
             </p>
           </div>
 
-          <div className="mt-2 sm:mt-2.5 pt-2 border-t border-blue-50 group-hover/card:border-white/20 flex items-center justify-between text-xs text-slate-600 group-hover/card:text-white/85 transition-colors duration-300 gap-1">
-            <span className="font-semibold text-[#004776] group-hover/card:text-white truncate">
+          <div className="mt-2 sm:mt-2.5 pt-2 border-t border-slate-100 group-hover/card:border-white/20 flex items-center justify-between text-xs text-slate-600 group-hover/card:text-white/85 transition-colors duration-200 gap-1">
+            <span className="font-semibold text-[#003359] group-hover/card:text-white truncate">
               {member.country || "Vietnam"}
             </span>
             {resolvedBadge && (
-              <span className="text-[#004776]/75 group-hover/card:text-white/85 text-xs font-semibold shrink-0">
+              <span className="font-mono text-[11px] text-slate-400 group-hover/card:text-white/85 font-medium shrink-0">
                 {resolvedBadge}
               </span>
             )}
@@ -613,14 +613,14 @@ function CommitteeGroupCarousel({
       className="space-y-4 sm:space-y-6"
     >
       {/* Group Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b-2 border-[#115eff]/20 gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-3 border-b border-slate-200/90 gap-2">
         <div className="flex items-center gap-3">
-          <div className="w-1.5 h-6 bg-[#115eff] rounded-xs shrink-0" />
-          <h2 className="text-xl sm:text-2xl font-bold text-[#004776] tracking-tight">
+          <span className="w-5 h-[2px] bg-[#115eff] shrink-0" />
+          <h2 className="text-lg sm:text-xl font-bold text-[#003359] tracking-tight">
             {groupName}
           </h2>
         </div>
-        <span className="text-xs sm:text-sm font-semibold text-slate-500 pl-4 sm:pl-0">
+        <span className="font-mono tabular-nums text-xs font-medium text-slate-500 pl-8 sm:pl-0">
           {memberCount} {memberCount === 1 ? "Member" : "Members"}
         </span>
       </div>
@@ -730,38 +730,42 @@ export function CommitteesSection({
   return (
     <SectionContainer id="committees" fullWidthBg="bg-white">
       {/* 1. Page / Section Header */}
-      <div className="relative overflow-hidden px-4 sm:px-6 pt-10 sm:pt-14 pb-8 w-full border-b border-blue-100/85">
-        <div className="corner-dot-tr opacity-70 pointer-events-none" />
-
-        <div className="space-y-3 w-full relative z-10">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.2]">
+      <div className="px-4 sm:px-6 pt-12 sm:pt-16 pb-8 w-full border-b border-slate-200/90">
+        <div className="space-y-2.5 max-w-3xl">
+          <div className="w-8 h-[2px] bg-[#115eff]" />
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
+            Academic Governance
+          </p>
+          <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15]">
             {hasCustomAccent ? (
               <>
-                <span className="block text-[#004776]">{title}</span>
-                <span className="block text-[#115eff]">{trimmedAccent}</span>
+                <span className="text-[#003359]">{title} </span>
+                <span className="text-[#115eff]">{trimmedAccent}</span>
               </>
             ) : title.includes("&") ? (
               <>
-                <span className="block text-[#004776]">
-                  {title.split("&")[0].trim()}
+                <span className="text-[#003359]">
+                  {title.split("&")[0].trim()}{" "}
                 </span>
-                <span className="block text-[#115eff]">
+                <span className="text-[#115eff]">
                   &amp; {title.split("&").slice(1).join("&").trim()}
                 </span>
               </>
             ) : (
               <>
-                <span className="block text-[#004776]">{title}</span>
+                <span className="text-[#003359]">{title}</span>
                 {resolvedAccent && (
-                  <span className="block text-[#115eff]">{resolvedAccent}</span>
+                  <span className="text-[#115eff]"> {resolvedAccent}</span>
                 )}
               </>
             )}
           </h1>
 
-          <p className="text-sm sm:text-base lg:text-[17px] text-[#004776]/80 font-medium max-w-3xl leading-relaxed">
-            {subtitle}
-          </p>
+          {subtitle && (
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              {subtitle}
+            </p>
+          )}
         </div>
       </div>
 
