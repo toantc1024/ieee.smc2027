@@ -55,36 +55,34 @@ export function ConferenceHighlights({
   const badgeList = Array.isArray(indexingBadges) ? indexingBadges : [];
 
   return (
-    <SectionContainer id="highlights" fullWidthBg="bg-white">
+    <SectionContainer
+      id="highlights"
+      fullWidthBg="bg-[#003359] text-white"
+      borderColor="border-white/15"
+    >
       {statList.length === 0 ? (
         <div className="px-4 sm:px-6 py-8">
-          <div className="rounded-[4px] border border-dashed border-slate-300 bg-slate-50/50 p-6 text-center text-sm text-slate-500">
+          <div className="rounded-[4px] border border-dashed border-white/25 p-6 text-center text-sm text-white/75">
             No highlight statistics added yet.
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/90">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
           {statList.map((stat, i) => (
             <div
               key={i}
               {...subItemAttr(["items", i])}
-              className="px-4 sm:px-6 lg:px-7 py-7 sm:py-9 flex flex-col justify-between group hover:bg-[#F8FAFC] transition-colors"
+              className="px-5 sm:px-6 lg:px-7 py-7 sm:py-8 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="w-6 h-[2px] bg-[#115eff]" />
-                  <span className="font-mono text-[11px] text-slate-400 tabular-nums">
-                    0{i + 1}
-                  </span>
-                </div>
-                <span className="font-mono tabular-nums text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#003359] group-hover:text-[#115eff] tracking-[-0.03em] leading-none block transition-colors">
+                <span className="tabular-nums text-3xl sm:text-4xl font-bold text-white tracking-[-0.03em] leading-none block">
                   {stat.value}
                 </span>
-                <span className="text-[15px] sm:text-base font-semibold text-[#003359] mt-3 block leading-snug">
+                <span className="text-[15px] sm:text-base font-semibold text-white mt-2.5 block leading-snug">
                   {stat.label}
                 </span>
               </div>
-              <span className="text-xs sm:text-[13px] text-slate-500 mt-2 block leading-relaxed">
+              <span className="text-xs sm:text-[13px] text-slate-300 mt-1.5 block leading-relaxed">
                 {stat.sub}
               </span>
             </div>
@@ -93,13 +91,13 @@ export function ConferenceHighlights({
       )}
 
       {showIndexingBanner && (
-        <div className="border-t border-slate-200/90 bg-[#F8FAFC] px-4 sm:px-6 py-5 sm:py-6">
+        <div className="border-t border-white/15 bg-[#042440] px-4 sm:px-6 py-5">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
             <div className="space-y-1 max-w-[66ch]">
-              <h3 className="text-[13px] font-semibold tracking-tight text-[#003359]">
+              <h3 className="text-[13.5px] font-bold text-white">
                 {indexingTitle}
               </h3>
-              <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
                 {indexingDescription}
               </p>
             </div>
@@ -109,7 +107,7 @@ export function ConferenceHighlights({
                 <div
                   key={bIdx}
                   {...subItemAttr(["indexingBadges", bIdx])}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200/90 rounded-[4px] text-xs font-semibold text-[#003359]"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 bg-white text-[#003359] rounded-[4px] text-xs font-bold"
                 >
                   {renderBadgeIcon(badge.iconType)}
                   <span>{badge.label}</span>

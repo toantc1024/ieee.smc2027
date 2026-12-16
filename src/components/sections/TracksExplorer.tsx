@@ -80,13 +80,8 @@ export function TracksExplorer({
       fullWidthBg="bg-[#061A33] text-white"
       borderColor="border-white/12"
     >
-      {/* Swiss Dark Technical Directory Header */}
       <div className="px-4 sm:px-6 pt-12 sm:pt-16 pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="space-y-2.5 max-w-2xl">
-          <div className="w-8 h-[2px] bg-sky-400" />
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-sky-300">
-            Scientific Scope
-          </p>
+        <div className="space-y-1.5 max-w-2xl">
           <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-white">
             {title}
           </h2>

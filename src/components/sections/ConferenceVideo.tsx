@@ -67,13 +67,8 @@ export function ConferenceVideo({
   return (
     <SectionContainer id="video" fullWidthBg="bg-[#F8FAFC]">
       <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-        {/* Swiss Editorial Header + Stream Switcher */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-8 sm:pb-10">
-          <div className="space-y-2.5 max-w-2xl">
-            <div className="w-8 h-[2px] bg-[#115eff]" />
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
-              Destination Overview
-            </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-7">
+          <div className="space-y-1.5 max-w-2xl">
             <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
               {title}
             </h2>
@@ -130,8 +125,8 @@ export function ConferenceVideo({
 
           <div className="lg:col-span-5 flex flex-col">
             <div className="p-6 sm:p-8 bg-white border border-slate-200/90 rounded-[4px] flex flex-col justify-between h-full">
-              <div className="space-y-4">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400">
+              <div className="space-y-3">
+                <span className="inline-block px-2.5 py-0.5 rounded-[3px] bg-[#003359] text-white text-[11px] font-bold uppercase tracking-[0.04em]">
                   October 6–10, 2027 · Vietnam
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold text-[#003359] tracking-tight leading-snug">

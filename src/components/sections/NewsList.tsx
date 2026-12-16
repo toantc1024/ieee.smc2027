@@ -340,13 +340,9 @@ export function NewsList({
 
   return (
     <SectionContainer id="news" fullWidthBg="bg-white">
-      {/* Swiss Editorial Section Header */}
+      {/* Direct Section Header */}
       <div className="px-4 sm:px-6 pt-12 sm:pt-16 pb-6 w-full">
-        <div className="space-y-2.5 max-w-2xl">
-          <div className="w-8 h-[2px] bg-[#115eff]" />
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
-            Dispatches &amp; Updates
-          </p>
+        <div className="space-y-1.5 max-w-2xl">
           <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
             {title}
           </h2>

@@ -43,12 +43,7 @@ export function KeynoteSpeakersSection({
   return (
     <SectionContainer id="keynotes" fullWidthBg="bg-white">
       <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-        {/* Swiss Editorial Header */}
-        <div className="space-y-2.5 max-w-2xl pb-8 sm:pb-10">
-          <div className="w-8 h-[2px] bg-[#115eff]" />
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
-            Plenary Program
-          </p>
+        <div className="space-y-1.5 max-w-2xl pb-7">
           <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
             {title}
           </h2>
@@ -109,8 +104,8 @@ export function KeynoteSpeakersSection({
           <div className="border border-slate-200/90 rounded-[4px] bg-[#F8FAFC] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between space-y-5">
               <div className="space-y-3">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-[3px] bg-blue-50 border border-blue-200/80 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#115eff]">
-                  Program Update
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-[3px] bg-[#003359] text-[11px] font-bold uppercase tracking-[0.04em] text-white">
+                  Plenary Program
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold text-[#003359] tracking-tight">
                   {emptyTitle}

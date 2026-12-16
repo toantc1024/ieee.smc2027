@@ -148,32 +148,20 @@ export function ContactCards({
   return (
     <SectionContainer id="contact" fullWidthBg="bg-[#F8FAFC]">
       <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-        {/* Swiss Editorial Header */}
-        <div className="space-y-2.5 max-w-2xl pb-8 sm:pb-10">
-          <div className="w-8 h-[2px] bg-[#115eff]" />
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
-            Conference Secretariat
-          </p>
+        <div className="space-y-1.5 max-w-2xl pb-7">
           <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15]">
             {hasCustomAccent ? (
               <>
                 <span className="text-[#003359]">{title} </span>
-                <span className="text-[#115eff]">{trimmedAccent}</span>
+                <span className="text-[#003359]">{trimmedAccent}</span>
               </>
             ) : title.includes("&") ? (
-              <>
-                <span className="text-[#003359]">
-                  {title.split("&")[0].trim()}{" "}
-                </span>
-                <span className="text-[#115eff]">
-                  &amp; {title.split("&").slice(1).join("&").trim()}
-                </span>
-              </>
+              <span className="text-[#003359]">{title}</span>
             ) : (
               <>
                 <span className="text-[#003359]">{title}</span>
                 {resolvedAccent && (
-                  <span className="text-[#115eff]"> {resolvedAccent}</span>
+                  <span className="text-[#003359]"> {resolvedAccent}</span>
                 )}
               </>
             )}
@@ -216,7 +204,7 @@ export function ContactCards({
                   <div className="p-6 sm:p-7 relative z-10 flex-1 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <div className="w-10 h-10 rounded-[4px] bg-[#F4F7FB] border border-slate-200/90 group-hover:bg-white/15 group-hover:border-white/25 text-[#115eff] group-hover:text-white flex items-center justify-center transition-colors">
+                        <div className="w-10 h-10 rounded-[4px] bg-[#003359] text-white group-hover:bg-white group-hover:text-[#115eff] flex items-center justify-center transition-colors">
                           {showCustomImage ? (
                             <Image
                               src={card.iconImage!}

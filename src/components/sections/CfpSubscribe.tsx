@@ -56,11 +56,7 @@ export function CfpSubscribe({
     >
       <div className="px-4 sm:px-6 py-10 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-2.5">
-            <div className="w-8 h-[2px] bg-sky-400" />
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-sky-300">
-              Official Dispatch
-            </p>
+          <div className="lg:col-span-7 space-y-1.5">
             <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white">
               {title}
             </h3>

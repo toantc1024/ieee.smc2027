@@ -730,12 +730,8 @@ export function CommitteesSection({
   return (
     <SectionContainer id="committees" fullWidthBg="bg-white">
       {/* 1. Page / Section Header */}
-      <div className="px-4 sm:px-6 pt-12 sm:pt-16 pb-8 w-full border-b border-slate-200/90">
-        <div className="space-y-2.5 max-w-3xl">
-          <div className="w-8 h-[2px] bg-[#115eff]" />
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
-            Academic Governance
-          </p>
+      <div className="px-4 sm:px-6 pt-12 sm:pt-16 pb-7 w-full border-b border-slate-200">
+        <div className="space-y-1.5 max-w-3xl">
           <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15]">
             {hasCustomAccent ? (
               <>

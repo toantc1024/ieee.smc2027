@@ -36,12 +36,10 @@ export function About({
   return (
     <SectionContainer id="about" fullWidthBg="bg-[#F8FAFC]">
       <div className="px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* Left 5 Cols: Society Overview */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="w-8 h-[2px] bg-[#115eff]" />
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
-            About the Society
-          </p>
+        <div className="lg:col-span-5 space-y-3">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#003359] tracking-tight">
+            IEEE SMC Society &amp; Flagship Proceedings
+          </h2>
           <p className="text-base sm:text-[17px] text-[#003359] leading-[1.7]">
             <strong className="font-bold">IEEE SMC 2027</strong> is the annual
             flagship conference of the IEEE Systems, Man, and Cybernetics

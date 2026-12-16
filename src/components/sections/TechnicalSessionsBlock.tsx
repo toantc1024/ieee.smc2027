@@ -212,11 +212,7 @@ export function TechnicalSessionsBlock({
           borderBottom={false}
           className="py-12 sm:py-16"
         >
-          <div className="max-w-3xl space-y-2.5 px-4 sm:px-6">
-            <div className="w-8 h-[2px] bg-[#115eff]" />
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
-              Technical Program
-            </p>
+          <div className="max-w-3xl space-y-1.5 px-4 sm:px-6">
             <h1 className="text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
               {title}
             </h1>

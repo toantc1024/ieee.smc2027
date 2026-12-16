@@ -91,12 +91,8 @@ export function CityAttractionsBlock({
   return (
     <SectionContainer id="travel-attractions" fullWidthBg="bg-white">
       <div className="px-4 sm:px-6 py-12 sm:py-16">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div className="space-y-2">
-            <div className="w-8 h-[2px] bg-[#115eff]" />
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
-              City Guide
-            </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+          <div className="space-y-1.5">
             <h3 className="text-2xl sm:text-3xl font-bold text-[#003359] tracking-tight">
               {title}
             </h3>

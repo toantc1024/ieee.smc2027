@@ -165,12 +165,7 @@ export function PaperTemplates({
   return (
     <SectionContainer id="templates" fullWidthBg="bg-[#F8FAFC]">
       <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-        {/* Swiss Editorial Header */}
-        <div className="space-y-2.5 max-w-2xl pb-8 sm:pb-10">
-          <div className="w-8 h-[2px] bg-[#115eff]" />
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
-            Manuscript Specifications
-          </p>
+        <div className="space-y-1.5 max-w-2xl pb-7">
           <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
             {title}
           </h2>
@@ -226,7 +221,7 @@ export function PaperTemplates({
                     >
                       <div className="flex items-start justify-between gap-4 mb-3">
                         <div className="flex items-center gap-3.5">
-                          <div className="w-10 h-10 bg-[#F4F7FB] border border-slate-200/90 text-[#115eff] rounded-[4px] flex items-center justify-center shrink-0 group-hover:bg-[#115eff] group-hover:text-white group-hover:border-[#115eff] transition-colors">
+                          <div className="w-10 h-10 bg-[#003359] text-white rounded-[4px] flex items-center justify-center shrink-0 group-hover:bg-[#115eff] transition-colors">
                             <Icon className="w-5 h-5" />
                           </div>
                           <div>
@@ -360,7 +355,7 @@ export function PaperTemplates({
                         <span className="font-semibold text-[#003359] text-sm">
                           {g.label}
                         </span>
-                        <span className="font-mono tabular-nums px-2 py-0.5 bg-blue-50 text-[#115eff] font-semibold text-xs rounded-[3px] border border-blue-100 shrink-0">
+                        <span className="tabular-nums px-2.5 py-0.5 bg-[#003359] text-white font-semibold text-xs rounded-[3px] shrink-0">
                           {g.limit}
                         </span>
                       </div>

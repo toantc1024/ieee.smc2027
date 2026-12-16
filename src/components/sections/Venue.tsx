@@ -110,13 +110,8 @@ export function Venue({
       <span id="travel" className="sr-only -top-24 relative" />
 
       <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-        {/* Swiss Editorial Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-10">
-          <div className="space-y-2.5 max-w-2xl">
-            <div className="w-8 h-[2px] bg-[#115eff]" />
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
-              Venue &amp; Logistics
-            </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-7">
+          <div className="space-y-1.5 max-w-2xl">
             <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
               {displayTitle}
             </h2>
@@ -289,7 +284,7 @@ export function Venue({
                   className="p-6 sm:p-7 bg-white border border-slate-200/90 rounded-[4px] flex flex-col justify-between hover:border-[#115eff] hover:bg-[#115eff] transition-colors duration-200 group"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-[4px] bg-[#F4F7FB] border border-slate-200/90 group-hover:bg-white/15 group-hover:border-white/25 text-[#115eff] group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+                    <div className="w-10 h-10 rounded-[4px] bg-[#003359] text-white group-hover:bg-white group-hover:text-[#115eff] flex items-center justify-center mb-4 transition-colors">
                       {showCustomImage ? (
                         <Image
                           src={card.image!}

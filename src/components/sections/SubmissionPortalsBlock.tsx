@@ -64,11 +64,7 @@ export function SubmissionPortalsBlock({
   return (
     <SectionContainer id="submission-portals" fullWidthBg="bg-[#F8FAFC]">
       <div className="px-4 sm:px-6 py-12 sm:py-16">
-        <div className="space-y-2.5 max-w-3xl pb-8">
-          <div className="w-8 h-[2px] bg-[#115eff]" />
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#115eff]">
-            Submission Portals
-          </p>
+        <div className="space-y-1.5 max-w-3xl pb-6">
           <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
             {title}
           </h2>
@@ -98,10 +94,10 @@ export function SubmissionPortalsBlock({
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`font-mono text-[11px] font-semibold px-2 py-0.5 rounded-[3px] ${
+                      className={`text-[11px] font-bold uppercase tracking-[0.04em] px-2.5 py-0.5 rounded-[3px] ${
                         portal.primary
                           ? "bg-[#115eff] text-white"
-                          : "bg-slate-100 text-[#003359] border border-slate-200/80"
+                          : "bg-[#003359] text-white"
                       }`}
                     >
                       {portal.badge}
