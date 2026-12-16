@@ -27,6 +27,7 @@ import {
   type SelectedInspectorTarget,
 } from "./components/visual-header-canvas";
 import { HeaderInspector } from "./components/header-inspector";
+import { QuickMenuTree } from "./components/quick-menu-tree";
 import {
   FooterPalette,
   VisualFooterCanvas,
@@ -55,12 +56,15 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
 type StudioMode = "header" | "footer";
+type HeaderEditorView = "quick" | "canvas";
 
 export default function HeaderStudioPage() {
   useAutoMinimizeSidebar();
   const router = useRouter();
 
   const [studioMode, setStudioMode] = useState<StudioMode>("header");
+  const [headerEditorView, setHeaderEditorView] =
+    useState<HeaderEditorView>("quick");
 
   const [config, setConfig] = useState<HeaderConfig>(() =>
     normalizeHeaderConfig(DEFAULT_HEADER_DATA)
@@ -142,11 +146,11 @@ export default function HeaderStudioPage() {
       );
       setConfig(normalized);
       setSavedSnapshot(JSON.stringify(normalized));
-      const firstMega =
-        normalized.navLinks.find((l) => l.type === "mega") ||
+      const firstDropdownOrMega =
+        normalized.navLinks.find((l) => l.type !== "link") ||
         normalized.navLinks[0];
-      if (firstMega) {
-        setActiveTriggerId(firstMega.id);
+      if (firstDropdownOrMega) {
+        setActiveTriggerId(firstDropdownOrMega.id);
       }
 
       const normalizedFooter = normalizeFooterConfig(
@@ -358,25 +362,11 @@ export default function HeaderStudioPage() {
     const id = `nav-${Date.now()}`;
     const newTrigger: NavLinkItem = {
       id,
-      name: "New Section",
+      name: "New Link",
       href: "/",
-      type: "mega",
+      type: "link",
       position: config.variant === "centered" ? "right" : "left",
-      columns: [
-        {
-          id: `col-${Date.now()}`,
-          title: "Quick Links",
-          type: "category-links",
-          links: [
-            {
-              id: `sub-${Date.now()}`,
-              title: "Section Overview",
-              href: "/",
-              icon: "Globe",
-            },
-          ],
-        },
-      ],
+      columns: [],
     };
 
     updateConfig((prev) => ({
@@ -385,7 +375,7 @@ export default function HeaderStudioPage() {
     }));
     setActiveTriggerId(id);
     setSelectedTarget({ type: "trigger", triggerId: id });
-    toast.success("Added new menu trigger.");
+    toast.success("Added new menu item.");
   };
 
   const handleRenameTrigger = (triggerId: string, name: string) => {
@@ -635,6 +625,40 @@ export default function HeaderStudioPage() {
     }
   };
 
+  const persistHeaderPayload = async (nextConfig: HeaderConfig): Promise<boolean> => {
+    const payload = normalizeHeaderConfig(nextConfig);
+    const res = await fetch("/api/admin/header", {
+      method: "POST",
+      cache: "no-store",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      toast.error(data.error || "Failed to save header settings.");
+      return false;
+    }
+    const savedHeader = normalizeHeaderConfig(data.header || payload);
+    setConfig(savedHeader);
+    setSavedSnapshot(JSON.stringify(savedHeader));
+    window.dispatchEvent(
+      new CustomEvent("smc:header-updated", { detail: savedHeader })
+    );
+    try {
+      window.localStorage.setItem(
+        "smc_header_sync_payload",
+        JSON.stringify({ ts: Date.now(), header: savedHeader })
+      );
+    } catch {}
+    if (typeof BroadcastChannel !== "undefined") {
+      const channel = new BroadcastChannel("smc_header_sync");
+      channel.postMessage(savedHeader);
+      channel.close();
+    }
+    broadcastCmsUpdate("header");
+    return true;
+  };
+
   // Save, Export, Import, Reset
   const handleSave = async () => {
     setSaving(true);
@@ -643,36 +667,8 @@ export default function HeaderStudioPage() {
       const saveFooter = isFooterDirty || (!isHeaderDirty && studioMode === "footer");
 
       if (saveHeader) {
-        const payload = normalizeHeaderConfig(config);
-        const res = await fetch("/api/admin/header", {
-          method: "POST",
-          cache: "no-store",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          toast.error(data.error || "Failed to save header settings.");
-          return;
-        }
-        const savedHeader = normalizeHeaderConfig(data.header || payload);
-        setConfig(savedHeader);
-        setSavedSnapshot(JSON.stringify(savedHeader));
-        window.dispatchEvent(
-          new CustomEvent("smc:header-updated", { detail: savedHeader })
-        );
-        try {
-          window.localStorage.setItem(
-            "smc_header_sync_payload",
-            JSON.stringify({ ts: Date.now(), header: savedHeader })
-          );
-        } catch {}
-        if (typeof BroadcastChannel !== "undefined") {
-          const channel = new BroadcastChannel("smc_header_sync");
-          channel.postMessage(savedHeader);
-          channel.close();
-        }
-        broadcastCmsUpdate("header");
+        const ok = await persistHeaderPayload(config);
+        if (!ok) return;
       }
 
       if (saveFooter) {
@@ -827,23 +823,25 @@ export default function HeaderStudioPage() {
             <span className="hidden sm:inline">Back</span>
           </Link>
 
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => setPaletteOpen((prev) => !prev)}
-            className="h-8 w-8 p-0 text-slate-600 hover:text-[#004776]"
-            title={paletteOpen ? "Collapse Left Palette" : "Expand Left Palette"}
-          >
-            {paletteOpen ? (
-              <PanelLeftClose className="w-4 h-4" />
-            ) : (
-              <PanelLeftOpen className="w-4 h-4" />
-            )}
-          </Button>
+          {(studioMode === "footer" || headerEditorView === "canvas") && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => setPaletteOpen((prev) => !prev)}
+              className="h-8 w-8 p-0 text-slate-600 hover:text-[#004776]"
+              title={paletteOpen ? "Collapse Left Palette" : "Expand Left Palette"}
+            >
+              {paletteOpen ? (
+                <PanelLeftClose className="w-4 h-4" />
+              ) : (
+                <PanelLeftOpen className="w-4 h-4" />
+              )}
+            </Button>
+          )}
 
           <div className="hidden md:flex items-center pr-2.5 border-r border-slate-200">
-            <span className="text-sm font-extrabold text-[#004776] tracking-tight">
+            <span className="text-sm font-extrabold text-[#003359] tracking-tight">
               Layout Studio
             </span>
           </div>
@@ -875,6 +873,35 @@ export default function HeaderStudioPage() {
               Footer
             </button>
           </div>
+
+          {studioMode === "header" && (
+            <div className="inline-flex rounded-md bg-slate-100 p-0.5 border border-slate-200/80">
+              <button
+                type="button"
+                onClick={() => setHeaderEditorView("quick")}
+                className={cn(
+                  "px-2.5 py-1 rounded text-xs font-semibold transition-all cursor-pointer",
+                  headerEditorView === "quick"
+                    ? "bg-[#003359] text-white shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900"
+                )}
+              >
+                Quick Menu
+              </button>
+              <button
+                type="button"
+                onClick={() => setHeaderEditorView("canvas")}
+                className={cn(
+                  "px-2.5 py-1 rounded text-xs font-semibold transition-all cursor-pointer",
+                  headerEditorView === "canvas"
+                    ? "bg-[#003359] text-white shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900"
+                )}
+              >
+                Visual Canvas
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Center Viewport Controls (accessible from md+ laptops & tablets) */}
@@ -1037,120 +1064,151 @@ export default function HeaderStudioPage() {
         </div>
       )}
 
-      {/* Main Studio Body: Full-height Left Palette + Right Column (Canvas + Fluid Bottom Inspector like VS Code) */}
-      <div className="flex-1 flex min-h-0 overflow-hidden">
-        {paletteOpen &&
-          (studioMode === "header" ? (
-            <BuilderPalette
-              navLinks={config.navLinks}
-              activeTriggerId={activeTriggerId}
-              onSelectTrigger={handleSelectTrigger}
-              onAddTrigger={handleAddTrigger}
-              onRenameTrigger={handleRenameTrigger}
-              onDeleteTrigger={handleDeleteTrigger}
-              onReorderTriggers={handleReorderTriggers}
-              onAddColumnBlock={(blockType) =>
-                handleAddColumn(activeTriggerId, blockType)
-              }
-              onSelectGeneral={() => setSelectedTarget({ type: "general" })}
-            />
+      {/* Main Studio Body */}
+      {studioMode === "header" && headerEditorView === "quick" ? (
+        <div className="flex-1 min-h-0 overflow-auto bg-slate-50">
+          {loading ? (
+            <div className="h-full flex items-center justify-center gap-2.5 text-sm font-medium text-slate-500">
+              <Loader2 className="w-5 h-5 animate-spin text-[#115eff]" />
+              Loading Layout Studio...
+            </div>
           ) : (
-            <FooterPalette
-              config={footerConfig}
-              selectedTarget={footerTarget}
-              onSelectTarget={setFooterTarget}
-              onAddLinkGroup={handleAddFooterGroup}
-              onSetColumnCount={handleSetFooterColumnCount}
-              onMoveLinkGroup={handleMoveFooterGroup}
-              onDeleteLinkGroup={handleDeleteFooterGroup}
-            />
-          ))}
-
-        {/* Right Workspace Column: Canvas + Docked Fluid Bottom Inspector */}
-        <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
-          {/* Center Dot-Grid Workspace */}
-          <div
-            ref={canvasScrollRef}
-            className="flex-1 min-h-0 overflow-auto relative"
-            style={{
-              backgroundColor: "#f8fafc",
-              backgroundImage: "radial-gradient(#cbd5e1 1px, transparent 1px)",
-              backgroundSize: "20px 20px",
-            }}
-          >
-            {loading ? (
-              <div className="h-full flex items-center justify-center gap-2.5 text-sm font-medium text-slate-500">
-                <Loader2 className="w-5 h-5 animate-spin text-[#115eff]" />
-                Loading Layout Studio...
-              </div>
-            ) : (
-              <div
-                className="origin-top mx-auto transition-transform duration-150"
-                style={
-                  viewport === "desktop" && effectiveScale !== 1
-                    ? {
-                        transform: `scale(${effectiveScale})`,
-                        transformOrigin: "top center",
-                        width: "1260px",
-                      }
-                    : undefined
-                }
-              >
-                {studioMode === "header" ? (
-                  <VisualHeaderCanvas
-                    config={config}
-                    viewport={viewport}
-                    activeTriggerId={activeTriggerId}
-                    selectedTarget={selectedTarget}
-                    onSelectTrigger={setActiveTriggerId}
-                    onSelectTarget={setSelectedTarget}
-                    onAddColumn={handleAddColumn}
-                    onSetColumnCount={handleSetColumnCount}
-                    onDeleteColumn={handleDeleteColumn}
-                    onMoveColumn={handleMoveColumn}
-                    onReorderTriggers={handleReorderTriggers}
-                    onReorderColumnLinks={handleReorderColumnLinks}
-                    onSetPromoPosition={handleSetPromoPosition}
-                    onConvertTriggerToMega={handleConvertTriggerToMega}
-                    onDropPaletteBlock={handleDropPaletteBlock}
-                  />
-                ) : (
-                  <VisualFooterCanvas
-                    config={footerConfig}
-                    viewport={viewport}
-                    selectedTarget={footerTarget}
-                    onSelectTarget={setFooterTarget}
-                    onMoveLinkGroup={handleMoveFooterGroup}
-                    onReorderGroupLinks={handleReorderFooterGroupLinks}
-                    onReorderSocialLinks={handleReorderFooterSocialLinks}
-                    onDeleteLinkGroup={handleDeleteFooterGroup}
-                  />
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* Fluid Bottom Inspector Drawer (aligned to canvas column, VS Code style) */}
-          {studioMode === "header" ? (
-            <HeaderInspector
+            <QuickMenuTree
               config={config}
-              target={selectedTarget}
-              onClose={() => setSelectedTarget(null)}
+              viewport={viewport}
+              activeTriggerId={activeTriggerId}
+              onSelectTrigger={setActiveTriggerId}
               onUpdateConfig={updateConfig}
-              onDeleteColumn={handleDeleteColumn}
-              onDeleteTrigger={handleDeleteTrigger}
-            />
-          ) : (
-            <FooterInspector
-              config={footerConfig}
-              target={footerTarget}
-              onClose={() => setFooterTarget(null)}
-              onUpdateConfig={updateFooterConfig}
-              onDeleteLinkGroup={handleDeleteFooterGroup}
+              onPersistConfig={async (nextConfig) => {
+                setSaving(true);
+                try {
+                  const ok = await persistHeaderPayload(nextConfig);
+                  if (ok) {
+                    router.refresh();
+                  }
+                } finally {
+                  setSaving(false);
+                }
+              }}
+              onSwitchToVisualCanvas={() => setHeaderEditorView("canvas")}
             />
           )}
         </div>
-      </div>
+      ) : (
+        <div className="flex-1 flex min-h-0 overflow-hidden">
+          {paletteOpen &&
+            (studioMode === "header" ? (
+              <BuilderPalette
+                navLinks={config.navLinks}
+                activeTriggerId={activeTriggerId}
+                onSelectTrigger={handleSelectTrigger}
+                onAddTrigger={handleAddTrigger}
+                onRenameTrigger={handleRenameTrigger}
+                onDeleteTrigger={handleDeleteTrigger}
+                onReorderTriggers={handleReorderTriggers}
+                onAddColumnBlock={(blockType) =>
+                  handleAddColumn(activeTriggerId, blockType)
+                }
+                onSelectGeneral={() => setSelectedTarget({ type: "general" })}
+              />
+            ) : (
+              <FooterPalette
+                config={footerConfig}
+                selectedTarget={footerTarget}
+                onSelectTarget={setFooterTarget}
+                onAddLinkGroup={handleAddFooterGroup}
+                onSetColumnCount={handleSetFooterColumnCount}
+                onMoveLinkGroup={handleMoveFooterGroup}
+                onDeleteLinkGroup={handleDeleteFooterGroup}
+              />
+            ))}
+
+          {/* Right Workspace Column: Canvas + Docked Fluid Bottom Inspector */}
+          <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
+            {/* Center Dot-Grid Workspace */}
+            <div
+              ref={canvasScrollRef}
+              className="flex-1 min-h-0 overflow-auto relative"
+              style={{
+                backgroundColor: "#f8fafc",
+                backgroundImage: "radial-gradient(#cbd5e1 1px, transparent 1px)",
+                backgroundSize: "20px 20px",
+              }}
+            >
+              {loading ? (
+                <div className="h-full flex items-center justify-center gap-2.5 text-sm font-medium text-slate-500">
+                  <Loader2 className="w-5 h-5 animate-spin text-[#115eff]" />
+                  Loading Layout Studio...
+                </div>
+              ) : (
+                <div
+                  className="origin-top mx-auto transition-transform duration-150"
+                  style={
+                    viewport === "desktop" && effectiveScale !== 1
+                      ? {
+                          transform: `scale(${effectiveScale})`,
+                          transformOrigin: "top center",
+                          width: "1260px",
+                        }
+                      : undefined
+                  }
+                >
+                  {studioMode === "header" ? (
+                    <VisualHeaderCanvas
+                      config={config}
+                      viewport={viewport}
+                      activeTriggerId={activeTriggerId}
+                      selectedTarget={selectedTarget}
+                      onSelectTrigger={setActiveTriggerId}
+                      onSelectTarget={setSelectedTarget}
+                      onAddColumn={handleAddColumn}
+                      onSetColumnCount={handleSetColumnCount}
+                      onDeleteColumn={handleDeleteColumn}
+                      onMoveColumn={handleMoveColumn}
+                      onReorderTriggers={handleReorderTriggers}
+                      onReorderColumnLinks={handleReorderColumnLinks}
+                      onSetPromoPosition={handleSetPromoPosition}
+                      onConvertTriggerToMega={handleConvertTriggerToMega}
+                      onDropPaletteBlock={handleDropPaletteBlock}
+                    />
+                  ) : (
+                    <VisualFooterCanvas
+                      config={footerConfig}
+                      viewport={viewport}
+                      selectedTarget={footerTarget}
+                      onSelectTarget={setFooterTarget}
+                      onMoveLinkGroup={handleMoveFooterGroup}
+                      onReorderGroupLinks={handleReorderFooterGroupLinks}
+                      onReorderSocialLinks={handleReorderFooterSocialLinks}
+                      onDeleteLinkGroup={handleDeleteFooterGroup}
+                    />
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Fluid Bottom Inspector Drawer */}
+            {studioMode === "header" ? (
+              <HeaderInspector
+                config={config}
+                target={selectedTarget}
+                onClose={() => setSelectedTarget(null)}
+                onUpdateConfig={updateConfig}
+                onDeleteColumn={handleDeleteColumn}
+                onDeleteTrigger={handleDeleteTrigger}
+              />
+            ) : (
+              <FooterInspector
+                config={footerConfig}
+                target={footerTarget}
+                onClose={() => setFooterTarget(null)}
+                onUpdateConfig={updateFooterConfig}
+                onDeleteLinkGroup={handleDeleteFooterGroup}
+              />
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

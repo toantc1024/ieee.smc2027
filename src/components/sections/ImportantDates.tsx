@@ -155,10 +155,15 @@ export function ImportantDates({
                     }`}
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-12 items-start sm:items-center gap-1.5 sm:gap-4">
-                      <div className="sm:col-span-8">
+                      <div className="sm:col-span-8 space-y-0.5">
+                        {item.category && (
+                          <div className="text-[11px] font-semibold uppercase tracking-[0.04em] text-slate-500">
+                            {item.category}
+                          </div>
+                        )}
                         <a
                           href={viewDetailsUrl || "/submissions"}
-                          className={`text-[15px] sm:text-base leading-snug transition-colors hover:text-[#115eff] ${
+                          className={`block text-[15px] sm:text-base leading-snug transition-colors hover:text-[#115eff] ${
                             isKey
                               ? "font-bold text-[#003359]"
                               : "font-medium text-slate-800"
@@ -196,8 +201,12 @@ export function ImportantDates({
                           </span>
                         )}
 
-                        {isKey && item.status && item.status !== "Upcoming" && (
-                          <span className="text-[11px] font-bold uppercase tracking-[0.03em] px-2 py-0.5 rounded-[3px] bg-[#115eff] text-white">
+                        {item.status && item.status !== "Upcoming" && (
+                          <span
+                            className={`text-[11px] font-bold uppercase tracking-[0.03em] px-2 py-0.5 rounded-[3px] text-white ${
+                              isKey ? "bg-[#115eff]" : "bg-[#003359]"
+                            }`}
+                          >
                             {item.status}
                           </span>
                         )}

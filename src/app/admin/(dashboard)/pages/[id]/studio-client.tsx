@@ -8,8 +8,10 @@ import { AlertCircle, RotateCw } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useAutoMinimizeSidebar } from "@/components/ui/sidebar";
 
 export function StudioClient({ pageId }: { pageId: string }) {
+  useAutoMinimizeSidebar();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const initPage = useBuilderStore((s) => s.initPage);

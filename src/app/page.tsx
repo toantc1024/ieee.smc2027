@@ -6,12 +6,13 @@ import { canViewPage } from "@/lib/page-access";
 import { notFound } from "next/navigation";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { WelcomeLetter } from "@/components/sections/WelcomeLetter";
+import { ConferenceHighlights } from "@/components/sections/ConferenceHighlights";
 import { NewsList } from "@/components/sections/NewsList";
 import { ConferenceVideo } from "@/components/sections/ConferenceVideo";
 import { ContactCards } from "@/components/sections/ContactCards";
 import { ImportantDates } from "@/components/sections/ImportantDates";
-import { Venue } from "@/components/sections/Venue";
-import { CommitteesSection } from "@/components/sections/CommitteesSection";
+import { Sponsors } from "@/components/sections/Sponsors";
+import { CfpSubscribe } from "@/components/sections/CfpSubscribe";
 import { PublicPageRenderer } from "@/app/(public)/[slug]/public-page-renderer";
 import type { PageBlock } from "@/modules/website-builder/types";
 
@@ -54,17 +55,18 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
     return <PublicPageRenderer blocks={blocks} />;
   }
 
-  // A missing page or unavailable database falls back to the conference homepage.
+  // A missing page or unavailable database falls back to the focused 2026-baseline conference homepage.
   return (
     <div className="w-full flex flex-col">
       <HeroCarousel />
       <WelcomeLetter />
+      <ConferenceHighlights />
       <NewsList />
       <ImportantDates />
       <ConferenceVideo />
-      <CommitteesSection />
-      <Venue />
+      <Sponsors />
       <ContactCards />
+      <CfpSubscribe />
     </div>
   );
 }
