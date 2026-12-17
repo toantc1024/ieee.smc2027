@@ -12,7 +12,6 @@ import {
   CalendarDays,
 } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
-import { GridPattern } from "@/components/ui/grid-pattern";
 import { CarouselNavButton } from "@/components/ui/CarouselNavButton";
 import { cn } from "@/lib/utils";
 import { POSTS_SYNC_CHANNEL } from "@/lib/post-sync";
@@ -343,7 +342,7 @@ export function NewsList({
       {/* Direct Section Header */}
       <div className="px-4 sm:px-6 pt-12 sm:pt-16 pb-6 w-full">
         <div className="space-y-1.5 max-w-2xl">
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
             {title}
           </h2>
           {subtitle && (
@@ -354,7 +353,7 @@ export function NewsList({
         </div>
       </div>
 
-      {/* Controls Container: Architectural Search + Category Filter Tabs */}
+      {/* Controls Container: Search + Category Filter Tabs */}
       <div className="px-4 sm:px-6 space-y-3.5 w-full">
         <div className="relative w-full">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -364,7 +363,7 @@ export function NewsList({
             placeholder="Search news, announcements, tracks, speakers..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-10 py-2.5 bg-[#F8FAFC] hover:bg-slate-100/70 focus:bg-white border border-slate-200/90 focus:border-[#115eff] rounded-[4px] text-sm sm:text-[15px] text-[#003359] placeholder:text-slate-400 focus:outline-none transition-colors"
+            className="w-full pl-10 pr-10 py-2.5 bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 focus:border-[#115eff] rounded-lg text-sm sm:text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none transition-colors"
           />
           {searchQuery && (
             <button
@@ -385,10 +384,10 @@ export function NewsList({
             type="button"
             onClick={() => handleCategorySelect("All")}
             className={cn(
-              "shrink-0 rounded-[4px] px-3 py-1.5 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer select-none border",
+              "shrink-0 rounded-lg px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer select-none border",
               activeCategory === "All"
                 ? "bg-[#115eff] text-white border-[#115eff]"
-                : "bg-white text-[#003359] border-slate-200/90 hover:bg-[#115eff] hover:text-white hover:border-[#115eff]"
+                : "bg-white text-slate-700 border-slate-200 hover:border-[#115eff] hover:text-[#115eff]"
             )}
           >
             All
@@ -447,10 +446,10 @@ export function NewsList({
                   type="button"
                   onClick={() => handleCategorySelect(activeCategory === cat ? "All" : cat)}
                   className={cn(
-                    "shrink-0 whitespace-nowrap rounded-[4px] px-3 py-1.5 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer border",
+                    "shrink-0 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer border",
                     activeCategory === cat
                       ? "bg-[#115eff] text-white border-[#115eff]"
-                      : "bg-white text-[#003359] border-slate-200/90 hover:bg-[#115eff] hover:text-white hover:border-[#115eff]"
+                      : "bg-white text-slate-700 border-slate-200 hover:border-[#115eff] hover:text-[#115eff]"
                   )}
                 >
                   {cat}
@@ -549,34 +548,16 @@ export function NewsList({
                       if (hasDraggedCards.current) return;
                       router.push(detailUrl);
                     }}
-                    className="w-[82vw] max-w-[340px] sm:w-[340px] lg:w-[370px] shrink-0 group/card relative flex flex-col overflow-hidden rounded-[4px] bg-white border border-slate-200/90 transition-colors duration-200 hover:border-[#115eff] hover:bg-[#115eff] cursor-pointer select-none"
+                    className="w-[82vw] max-w-[340px] sm:w-[340px] lg:w-[370px] shrink-0 group/card relative flex flex-col overflow-hidden rounded-xl bg-white border border-slate-200 transition-all duration-200 hover:border-[#115eff] hover:shadow-md cursor-pointer select-none"
                   >
-                    {/* Grid pattern — visible on hover at bottom right (Exact HCM-UTE PostCard) */}
-                    <GridPattern
-                      width={32}
-                      height={32}
-                      className="pointer-events-none absolute inset-0 z-[1] stroke-primary-foreground/0 fill-transparent transition-colors duration-200 group-hover/card:stroke-primary-foreground/[0.08] [mask-image:radial-gradient(ellipse_75%_65%_at_bottom_right,white_40%,transparent_100%)]"
-                    />
-
-                    {/* UTE Flower watermark — appears subtle at bottom right on hover */}
-                    <Image
-                      src="/assets/flower-ute-white.png"
-                      alt=""
-                      width={260}
-                      height={260}
-                      unoptimized
-                      className="pointer-events-none absolute -bottom-16 -right-16 z-[1] select-none opacity-0 transition-opacity duration-200 ease-out group-hover/card:opacity-[0.14]"
-                      aria-hidden="true"
-                    />
-
-                    {/* Padded Image Container with aspect-[16/10] & bottom-right Category Badge (Exact HCM-UTE PostCard) */}
-                    <div className="relative z-[2] overflow-hidden p-2">
+                    {/* Image Container with aspect-[16/10] & Category Badge */}
+                    <div className="relative overflow-hidden border-b border-slate-100">
                       <Link
                         href={detailUrl}
                         onClick={(e) => {
                           if (hasDraggedCards.current) e.preventDefault();
                         }}
-                        className="block relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-slate-100"
+                        className="block relative aspect-[16/10] w-full overflow-hidden bg-slate-100"
                       >
                         {news.image && !failedImages[news.id] ? (
                           <Image
@@ -600,11 +581,11 @@ export function NewsList({
                             onError={() =>
                               setFailedImages((prev) => ({ ...prev, [news.id]: true }))
                             }
-                            className="object-cover transition-transform duration-200 will-change-transform group-hover/card:scale-[1.03]"
+                            className="object-cover transition-transform duration-300 will-change-transform group-hover/card:scale-[1.03]"
                             sizes="(max-width: 640px) 85vw, (max-width: 1024px) 350px, 380px"
                           />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center p-6 bg-gradient-to-br from-blue-50 via-white to-blue-100/70">
+                          <div className="flex h-full w-full items-center justify-center p-6 bg-gradient-to-br from-blue-50 via-white to-blue-100/60">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src="/logo/ieee-smc-2027-conference-lockup-transparent.png"
@@ -614,15 +595,20 @@ export function NewsList({
                           </div>
                         )}
                         {news.category && (
-                          <span className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center rounded-[var(--radius-sm)] bg-primary text-white px-3 py-1 text-xs font-semibold leading-normal shadow-xs border border-primary/20 group-hover/card:bg-white group-hover/card:text-primary group-hover/card:border-white transition-colors duration-200">
+                          <span className="absolute top-3 left-3 z-10 inline-flex items-center rounded-md bg-white/95 backdrop-blur-xs text-[#115eff] px-2.5 py-1 text-xs font-semibold shadow-xs border border-slate-200/80">
                             {news.category}
                           </span>
                         )}
                       </Link>
                     </div>
 
-                    {/* Card Content Area: Title, Calendar Date, and Summary (Exact HCM-UTE PostCard) */}
-                    <div className="relative z-[2] flex flex-1 flex-col px-5 pb-5 pt-1">
+                    {/* Card Content Area */}
+                    <div className="flex flex-1 flex-col p-5">
+                      <div className="mb-2 flex items-center gap-1.5 tabular-nums text-xs font-medium text-slate-500">
+                        <CalendarDays className="size-3.5 text-[#115eff]" />
+                        <span>{news.date}</span>
+                      </div>
+
                       <Link
                         href={detailUrl}
                         onClick={(e) => {
@@ -630,18 +616,13 @@ export function NewsList({
                         }}
                         className="block"
                       >
-                        <h3 className="line-clamp-2 text-base font-semibold tracking-tight text-foreground transition-colors duration-200 group-hover/card:text-primary-foreground">
+                        <h3 className="line-clamp-2 text-base font-bold tracking-tight text-slate-900 transition-colors duration-200 group-hover/card:text-[#115eff]">
                           {news.title}
                         </h3>
                       </Link>
 
-                      <div className="mt-2 flex items-center gap-2 font-mono tabular-nums text-xs font-medium text-slate-500 group-hover/card:text-white/85 transition-colors duration-200 [&_svg]:transition-colors [&_svg]:duration-200 group-hover/card:[&_svg]:text-white">
-                        <CalendarDays className="size-3.5" />
-                        <span>{news.date}</span>
-                      </div>
-
                       {news.summary && (
-                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground transition-colors duration-200 group-hover/card:text-primary-foreground/80">
+                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
                           {news.summary}
                         </p>
                       )}

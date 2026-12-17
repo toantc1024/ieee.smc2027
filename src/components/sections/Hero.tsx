@@ -139,7 +139,7 @@ export function Hero() {
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-slate-950 text-white h-[calc(100svh-64px)] max-h-[calc(100svh-64px)] min-h-[520px] lg:h-[calc(100svh-106px)] lg:max-h-[calc(100svh-106px)] lg:min-h-[560px] flex flex-col justify-between border-b border-white/20"
+      className="relative w-full overflow-hidden bg-blue-700 text-white h-[calc(100svh-64px)] max-h-[calc(100svh-64px)] min-h-[520px] lg:h-[calc(100svh-106px)] lg:max-h-[calc(100svh-106px)] lg:min-h-[560px] flex flex-col justify-between border-b border-slate-200"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -156,17 +156,14 @@ export function Hero() {
             alt={slide.title}
             className="w-full h-full object-cover object-center"
           />
-          {/* Translucent overlay: preserves original photo background with clean text contrast */}
-          <div className="absolute inset-0 bg-slate-950/45" />
-          <div className="absolute inset-0 bg-[#115eff]/15" />
-          {/* High-tech engineering dot (bottom-left) accent */}
-          <div className="corner-dot-dark-bl opacity-40" />
+          {/* Soft directional scrim for text legibility while keeping photo bright */}
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-900/60 via-slate-900/25 to-transparent" />
         </div>
       ))}
 
-      {/* Content Container aligned with site width and two continuous side borders */}
-      <div className="relative z-10 w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 h-full flex flex-col grow">
-        <div className="border-x border-white/20 h-full flex flex-col grow justify-center relative">
+      {/* Content Container aligned with site width */}
+      <div className="relative z-10 w-full max-w-[var(--site-width)] mx-auto px-4 sm:px-6 h-full flex flex-col grow">
+        <div className="h-full flex flex-col grow justify-center relative">
           {/* Main Hero Banner: Balanced, Left-Aligned Content */}
           <div className="px-4 sm:px-6 py-8 sm:py-12 lg:py-16 flex flex-col justify-center">
             

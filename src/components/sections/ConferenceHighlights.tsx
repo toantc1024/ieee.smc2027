@@ -55,19 +55,15 @@ export function ConferenceHighlights({
   const badgeList = Array.isArray(indexingBadges) ? indexingBadges : [];
 
   return (
-    <SectionContainer
-      id="highlights"
-      fullWidthBg="bg-[#003359] text-white"
-      borderColor="border-white/15"
-    >
+    <SectionContainer id="highlights" fullWidthBg="bg-white">
       {statList.length === 0 ? (
         <div className="px-4 sm:px-6 py-8">
-          <div className="rounded-[4px] border border-dashed border-white/25 p-6 text-center text-sm text-white/75">
+          <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
             No highlight statistics added yet.
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80">
           {statList.map((stat, i) => (
             <div
               key={i}
@@ -75,14 +71,14 @@ export function ConferenceHighlights({
               className="px-5 sm:px-6 lg:px-7 py-7 sm:py-8 flex flex-col justify-between"
             >
               <div>
-                <span className="tabular-nums text-3xl sm:text-4xl font-bold text-white tracking-[-0.03em] leading-none block">
+                <span className="tabular-nums text-3xl sm:text-4xl font-bold text-[#115eff] tracking-[-0.03em] leading-none block">
                   {stat.value}
                 </span>
-                <span className="text-[15px] sm:text-base font-semibold text-white mt-2.5 block leading-snug">
+                <span className="text-[15px] sm:text-base font-bold text-slate-900 mt-2.5 block leading-snug">
                   {stat.label}
                 </span>
               </div>
-              <span className="text-xs sm:text-[13px] text-slate-300 mt-1.5 block leading-relaxed">
+              <span className="text-xs sm:text-[13px] text-slate-600 mt-1.5 block leading-relaxed">
                 {stat.sub}
               </span>
             </div>
@@ -91,13 +87,13 @@ export function ConferenceHighlights({
       )}
 
       {showIndexingBanner && (
-        <div className="border-t border-white/15 bg-[#042440] px-4 sm:px-6 py-5">
+        <div className="border-t border-slate-200/80 bg-slate-50 px-4 sm:px-6 py-5">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
             <div className="space-y-1 max-w-[66ch]">
-              <h3 className="text-[13.5px] font-bold text-white">
+              <h3 className="text-sm font-bold text-slate-900">
                 {indexingTitle}
               </h3>
-              <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
                 {indexingDescription}
               </p>
             </div>
@@ -107,7 +103,7 @@ export function ConferenceHighlights({
                 <div
                   key={bIdx}
                   {...subItemAttr(["indexingBadges", bIdx])}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 bg-white text-[#003359] rounded-[4px] text-xs font-bold"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 bg-white text-slate-800 border border-slate-200/90 rounded-md text-xs font-semibold shadow-2xs"
                 >
                   {renderBadgeIcon(badge.iconType)}
                   <span>{badge.label}</span>

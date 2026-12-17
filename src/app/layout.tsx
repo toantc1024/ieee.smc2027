@@ -187,7 +187,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdEvent) }}
         />
       </head>
-      <body className="page-border-x min-h-full flex flex-col bg-white text-foreground font-sans selection:bg-blue-600 selection:text-white relative">
+      <body className="min-h-full flex flex-col bg-white text-slate-900 font-sans selection:bg-blue-600 selection:text-white relative">
         {/* Full-width HCM-UTE styled header with topbar, sticky nav, and full-width mega menu */}
         <Header initialConfig={layoutSettings.header} />
 

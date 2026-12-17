@@ -18,19 +18,19 @@
   /* White sticky header height */
 
   --background: #ffffff;
-  --foreground: #003359;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --card-foreground: #003359;
+  --card-foreground: #0f172a;
   --popover: #ffffff;
-  --popover-foreground: #003359;
+  --popover-foreground: #0f172a;
   --primary: oklch(0.5505 0.2485 262.5896);
   --primary-foreground: oklch(0.9801 0.0096 252.8096);
-  --secondary: #f4f7fb;
-  --secondary-foreground: #003359;
+  --secondary: #f8fafc;
+  --secondary-foreground: #0f172a;
   --muted: #f1f5f9;
   --muted-foreground: #475569;
-  --accent: #f1f6ff;
-  --accent-foreground: #0b46c4;
+  --accent: #eff6ff;
+  --accent-foreground: #115eff;
   --destructive: oklch(0.6207 0.2306 24.9164);
   --destructive-foreground: oklch(0.9801 0.0096 252.8096);
   --border: #e2e8f0;
@@ -52,8 +52,8 @@
   --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: var(--font-newsreader), Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-  --radius: 0.375rem;
-  --radius-btn: 0.25rem;
+  --radius: 0.5rem;
+  --radius-btn: 0.375rem;
   --shadow-x: 0px;
   --shadow-y: 2px;
   --shadow-blur: 0px;
@@ -236,14 +236,6 @@
   --animate-line-shadow: line-shadow 15s linear infinite;
   --animate-aurora: aurora 8s ease-in-out infinite alternate;
 
-  /* Global HCMUTE Blue-Black aliases: absolutely NO pure black */
-  --color-black: rgb(0, 71, 118);
-  --color-slate-900: rgb(0, 71, 118);
-  --color-slate-950: #05225c;
-  --color-slate-800: #082445;
-  --color-gray-900: rgb(0, 71, 118);
-  --color-neutral-900: rgb(0, 71, 118);
-  --color-zinc-900: rgb(0, 71, 118);
   --color-hcmute-blue: var(--primary);
   --color-hcmute-dark: color-mix(in oklch, var(--primary) 85%, black);
   --color-hcmute-light: color-mix(in oklch, var(--primary) 12%, white);
@@ -542,12 +534,11 @@ body {
 
 /* ── Navbar scroll state (attribute-driven, no React re-renders) ── */
 .navbar-header {
-  transition: background-color 0.2s ease-out;
-  box-shadow: -8px 0 25px -10px rgba(0, 0, 0, 0.05), 8px 0 25px -10px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out;
 }
 
 .navbar-header[data-scrolled] {
-  box-shadow: -8px 0 25px -10px rgba(0, 0, 0, 0.05), 8px 0 25px -10px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.07);
 }
 
 @supports (backdrop-filter: blur(1px)) {
@@ -691,15 +682,15 @@ body {
   width: 6px;
 }
 .tracks-scroll-container::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.12);
+  background: #f1f5f9;
   border-radius: 4px;
 }
 .tracks-scroll-container::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.45);
+  background: #cbd5e1;
   border-radius: 4px;
 }
 .tracks-scroll-container::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.75);
+  background: #94a3b8;
 }
 
 /* Marquee Vertical Animation */
@@ -717,88 +708,7 @@ body {
   will-change: transform;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   HCM-UTE Signature Page Borders: Fixed lines at --site-width boundaries
-   ═══════════════════════════════════════════════════════════════ */
-.page-border-x::before,
-.page-border-x::after {
-  content: "";
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--border);
-  z-index: 10;
-  pointer-events: none;
-}
 
-/* Explicitly disable fixed side borders on login and admin routes */
-body:has(.no-page-borders)::before,
-body:has(.no-page-borders)::after,
-body:has(.admin-page-root)::before,
-body:has(.admin-page-root)::after,
-body.no-page-borders::before,
-body.no-page-borders::after {
-  display: none !important;
-}
-
-.page-border-x::before {
-  left: max(0px, calc((100% - var(--site-width)) / 2));
-}
-
-.page-border-x::after {
-  right: max(0px, calc((100% - var(--site-width)) / 2));
-}
-
-/* ── Colored section: white border-x overlay ── */
-.page-border-x-light:not(.sticky):not([class*="sticky"]) {
-  position: relative;
-}
-
-.page-border-x-light::before,
-.page-border-x-light::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.15);
-  z-index: 10;
-  pointer-events: none;
-}
-
-.page-border-x-light::before {
-  left: max(0px, calc((100% - var(--site-width)) / 2));
-}
-
-.page-border-x-light::after {
-  right: max(0px, calc((100% - var(--site-width)) / 2));
-}
-
-/* ── Standard section: border-color overlay for white/light backgrounds ── */
-.page-border-x-dark:not(.sticky):not([class*="sticky"]) {
-  position: relative;
-}
-
-.page-border-x-dark::before,
-.page-border-x-dark::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--border);
-  z-index: 10;
-  pointer-events: none;
-}
-
-.page-border-x-dark::before {
-  left: max(0px, calc((100% - var(--site-width)) / 2));
-}
-
-.page-border-x-dark::after {
-  right: max(0px, calc((100% - var(--site-width)) / 2));
-}
 
 .scrollbar-none::-webkit-scrollbar {
   display: none;

@@ -11,19 +11,15 @@ interface SectionContainerProps {
 }
 
 /**
- * SectionContainer provides full-width section bands with content
- * strictly aligned to the site width.
- * Note: Continuous side borders are already provided globally by
- * body.page-border-x at --site-width (1280px). hasSideBorders is false
- * by default to prevent duplicate borders.
+ * SectionContainer provides clean full-width section bands with content
+ * aligned to the site width (no vertical side grid lines).
  */
 export function SectionContainer({
   children,
   className = "",
   fullWidthBg = "bg-white",
-  hasSideBorders = false,
   borderBottom = true,
-  borderColor = "border-slate-200/90",
+  borderColor = "border-slate-200/80",
   id,
 }: SectionContainerProps) {
   return (
@@ -34,11 +30,7 @@ export function SectionContainer({
       }`}
     >
       <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)]">
-        <div
-          className={`w-full relative ${
-            hasSideBorders ? `border-x ${borderColor}` : ""
-          } ${className}`}
-        >
+        <div className={`w-full relative ${className}`}>
           {children}
         </div>
       </div>

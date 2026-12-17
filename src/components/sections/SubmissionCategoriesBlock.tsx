@@ -82,7 +82,7 @@ export function SubmissionCategoriesBlock({
         {(title || subtitle) && (
           <div className="space-y-1.5 max-w-2xl pb-6">
             {title && (
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
                 {title}
               </h2>
             )}
@@ -95,7 +95,7 @@ export function SubmissionCategoriesBlock({
         )}
 
         {list.length === 0 ? (
-          <div className="rounded-[4px] border border-dashed border-slate-300 bg-slate-50/50 p-8 text-center text-sm text-slate-500">
+          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-8 text-center text-sm text-slate-500">
             No submission categories added yet.
           </div>
         ) : (
@@ -109,11 +109,11 @@ export function SubmissionCategoriesBlock({
                 <div
                   key={idx}
                   {...subItemAttr(["categories", idx])}
-                  className="p-6 sm:p-7 border border-slate-200/90 hover:border-[#115eff] bg-white rounded-[4px] transition-colors flex flex-col justify-between group"
+                  className="p-6 sm:p-7 border border-slate-200 hover:border-[#115eff] hover:shadow-md bg-white rounded-xl transition-all flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-5">
-                      <div className="w-10 h-10 rounded-[4px] bg-[#003359] text-white group-hover:bg-[#115eff] transition-colors flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#115eff] border border-blue-100 group-hover:bg-[#115eff] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
                         {showCustomImage ? (
                           <Image
                             src={cat.image!}
@@ -129,18 +129,18 @@ export function SubmissionCategoriesBlock({
                       </div>
                       <div className="flex flex-col items-end gap-1 text-right">
                         {cat.badge && (
-                          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#115eff]">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#115eff]">
                             {cat.badge}
                           </span>
                         )}
                         {cat.deadline && (
-                          <span className="font-mono tabular-nums text-xs font-semibold px-2 py-0.5 bg-slate-100 text-[#003359] rounded-[3px] border border-slate-200/80">
+                          <span className="tabular-nums text-xs font-semibold px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded-md border border-slate-200/80">
                             {cat.deadline}
                           </span>
                         )}
                       </div>
                     </div>
-                    <h3 className="text-lg sm:text-[19px] font-bold text-[#003359] tracking-tight">
+                    <h3 className="text-lg sm:text-[19px] font-bold text-slate-900 tracking-tight">
                       {cat.title}
                     </h3>
                     <p className="mt-2 text-sm text-slate-600 leading-relaxed">

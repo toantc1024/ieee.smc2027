@@ -15,9 +15,9 @@ export function ContainerFrame({
   className = "",
 }: ContainerFrameProps) {
   return (
-    <div className="w-full relative min-h-screen bg-slate-50/40">
-      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div className={`bg-white border-x border-slate-200 shadow-xs relative ${className}`}>
+    <div className="w-full relative min-h-screen bg-white">
+      <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className={`bg-white relative ${className}`}>
           {children}
         </div>
       </div>

@@ -105,10 +105,9 @@ export function ImportantDates({
   return (
     <SectionContainer id="dates" fullWidthBg="bg-white">
       <div className="px-4 sm:px-6 py-12 sm:py-16">
-        {/* Direct Authoritative Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6">
           <div className="space-y-1.5 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
               {title}
             </h2>
             {subtitle && (
@@ -119,14 +118,13 @@ export function ImportantDates({
           </div>
 
           <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-slate-600">
-            <Clock className="w-4 h-4 text-[#003359] shrink-0" />
+            <Clock className="w-4 h-4 text-[#115eff] shrink-0" />
             <span>{timezoneNotice}</span>
           </div>
         </div>
 
-        {/* Solid High-Contrast Academic Schedule Table (Zero Pastel) */}
-        <div className="w-full bg-white border border-slate-200 rounded-[4px] overflow-hidden">
-          <div className="hidden sm:grid sm:grid-cols-12 gap-4 px-5 sm:px-6 py-3.5 bg-[#003359] text-white text-xs font-bold uppercase tracking-[0.05em]">
+        <div className="w-full bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
+          <div className="hidden sm:grid sm:grid-cols-12 gap-4 px-5 sm:px-6 py-3.5 bg-slate-50 border-b border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-[0.05em]">
             <div className="sm:col-span-8">{colMilestoneLabel}</div>
             <div className="sm:col-span-4">{colDeadlineLabel}</div>
           </div>
@@ -136,7 +134,7 @@ export function ImportantDates({
               No milestones added yet.
             </div>
           ) : (
-            <div className="divide-y divide-slate-200">
+            <div className="divide-y divide-slate-200/80">
               {safeDates.map((item, idx) => {
                 const isKey = Boolean(item.highlight);
                 const hasExtension = Boolean(
@@ -150,7 +148,7 @@ export function ImportantDates({
                   <div
                     key={item.id || idx}
                     {...subItemAttr(["dates", idx])}
-                    className={`px-4 sm:px-6 py-4 transition-colors bg-white hover:bg-slate-50 ${
+                    className={`px-4 sm:px-6 py-4 transition-colors bg-white hover:bg-slate-50/80 ${
                       isKey ? "border-l-[3px] border-l-[#115eff]" : ""
                     }`}
                   >
@@ -165,7 +163,7 @@ export function ImportantDates({
                           href={viewDetailsUrl || "/submissions"}
                           className={`block text-[15px] sm:text-base leading-snug transition-colors hover:text-[#115eff] ${
                             isKey
-                              ? "font-bold text-[#003359]"
+                              ? "font-bold text-slate-900"
                               : "font-medium text-slate-800"
                           }`}
                         >
@@ -183,7 +181,7 @@ export function ImportantDates({
                             )}
                             <span
                               className={`text-sm sm:text-[15px] font-bold ${
-                                isKey ? "text-[#115eff]" : "text-[#003359]"
+                                isKey ? "text-[#115eff]" : "text-slate-900"
                               }`}
                             >
                               {item.extendedDeadline || item.date}
@@ -194,7 +192,7 @@ export function ImportantDates({
                             className={`tabular-nums text-sm sm:text-[15px] ${
                               isKey
                                 ? "font-bold text-[#115eff]"
-                                : "font-semibold text-[#003359]"
+                                : "font-semibold text-slate-900"
                             }`}
                           >
                             {item.date || item.originalDeadline}
@@ -203,8 +201,10 @@ export function ImportantDates({
 
                         {item.status && item.status !== "Upcoming" && (
                           <span
-                            className={`text-[11px] font-bold uppercase tracking-[0.03em] px-2 py-0.5 rounded-[3px] text-white ${
-                              isKey ? "bg-[#115eff]" : "bg-[#003359]"
+                            className={`text-[11px] font-bold uppercase tracking-[0.03em] px-2 py-0.5 rounded-md ${
+                              isKey
+                                ? "bg-blue-50 text-[#115eff] border border-blue-200"
+                                : "bg-slate-100 text-slate-700 border border-slate-200"
                             }`}
                           >
                             {item.status}
@@ -225,7 +225,7 @@ export function ImportantDates({
               </span>
               <a
                 href={viewDetailsUrl || "/submissions"}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-5 py-2 bg-[#115eff] hover:bg-[#0b4be0] text-white text-sm font-semibold rounded-[4px] transition-colors w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-5 py-2 bg-[#115eff] hover:bg-[#0b4be0] text-white text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto"
               >
                 <span>{ctaLabel}</span>
                 <ArrowUpRight className="w-4 h-4" />

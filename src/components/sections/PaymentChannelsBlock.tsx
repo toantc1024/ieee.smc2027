@@ -133,7 +133,7 @@ export function PaymentChannelsBlock({
         {title && (
           <div className="mb-8 space-y-2">
             <div className="w-8 h-[2px] bg-[#115eff]" />
-            <h3 className="text-xl sm:text-2xl font-bold text-[#003359] tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
               {title}
             </h3>
             {subtitle && (
@@ -143,7 +143,7 @@ export function PaymentChannelsBlock({
         )}
 
         {list.length === 0 ? (
-          <div className="rounded-[4px] border border-dashed border-slate-300 bg-slate-50/50 p-8 text-center text-sm text-slate-500">
+          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-8 text-center text-sm text-slate-500">
             No payment channels configured.
           </div>
         ) : (
@@ -160,21 +160,21 @@ export function PaymentChannelsBlock({
                 <div
                   key={idx}
                   {...subItemAttr(["channels", idx])}
-                  className="p-6 sm:p-7 bg-white border border-slate-200/90 hover:border-[#115eff] rounded-[4px] transition-colors flex flex-col justify-between group"
+                  className="p-6 sm:p-7 bg-white border border-slate-200 hover:border-[#115eff] hover:shadow-md rounded-xl transition-all flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-10 h-10 rounded-[4px] bg-[#F4F7FB] text-[#115eff] border border-slate-200/90 flex items-center justify-center group-hover:bg-[#115eff] group-hover:text-white group-hover:border-[#115eff] transition-colors">
+                      <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#115eff] border border-blue-100 flex items-center justify-center group-hover:bg-[#115eff] group-hover:text-white transition-colors">
                         <Icon className="w-5 h-5" />
                       </div>
                       {channel.badge && (
-                        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
                           {channel.badge}
                         </span>
                       )}
                     </div>
 
-                    <h4 className="text-lg font-bold text-[#003359] mb-2 leading-snug">
+                    <h4 className="text-lg font-bold text-slate-900 mb-2 leading-snug">
                       {channel.title}
                     </h4>
                     <p className="text-sm text-slate-600 leading-relaxed mb-4">
@@ -183,7 +183,7 @@ export function PaymentChannelsBlock({
 
                     {Array.isArray(channel.details) &&
                       channel.details.length > 0 && (
-                        <div className="space-y-2.5 text-sm bg-[#F8FAFC] border border-slate-200/90 rounded-[4px] p-3.5">
+                        <div className="space-y-2.5 text-sm bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
                           {channel.details.map((detail, dIdx) => {
                             const copyId = `${idx}-${dIdx}`;
                             return (
@@ -201,11 +201,11 @@ export function PaymentChannelsBlock({
                                     : ""
                                 }
                               >
-                                <span className="font-mono text-[11px] text-slate-500 block">
+                                <span className="text-[11px] text-slate-500 block">
                                   {detail.label}
                                 </span>
                                 <div className="flex items-center justify-between gap-2 mt-0.5">
-                                  <span className="font-mono tabular-nums text-xs sm:text-[13px] font-semibold text-[#003359] break-words">
+                                  <span className="font-mono tabular-nums text-xs sm:text-[13px] font-semibold text-slate-900 break-words">
                                     {channel.iconType === "card" &&
                                       dIdx === 0 && (
                                         <FileCheck2 className="w-4 h-4 text-[#115eff] inline mr-1.5" />
@@ -243,7 +243,7 @@ export function PaymentChannelsBlock({
                                 {channel.tags.map((tag, tIdx) => (
                                   <span
                                     key={tIdx}
-                                    className="px-2 py-0.5 bg-white border border-slate-200/90 rounded-[3px] font-mono text-[11px] font-semibold text-[#003359]"
+                                    className="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-[11px] font-semibold text-slate-700"
                                   >
                                     {tag.label}
                                   </span>
@@ -259,10 +259,10 @@ export function PaymentChannelsBlock({
                     channel.footerRight) && (
                     <div className="space-y-3">
                       {channel.ctaLabel && (
-                        <div className="mt-5 pt-4 border-t border-slate-200/85">
+                        <div className="mt-5 pt-4 border-t border-slate-100">
                           <a
                             href={channel.ctaUrl || "/registration"}
-                            className="w-full min-h-[40px] py-2 px-4 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-[4px] transition-colors flex items-center justify-center gap-2"
+                            className="w-full min-h-[40px] py-2 px-4 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-lg transition-colors flex items-center justify-center gap-2"
                           >
                             <span>{channel.ctaLabel}</span>
                             <ExternalLink className="w-4 h-4" />
@@ -270,7 +270,7 @@ export function PaymentChannelsBlock({
                         </div>
                       )}
                       {(channel.footerLeft || channel.footerRight) && (
-                        <div className="mt-4 pt-3 border-t border-slate-200/85 flex items-center justify-between font-mono text-xs text-slate-500">
+                        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                           <span>{channel.footerLeft}</span>
                           <span className="text-[#115eff] font-semibold">
                             {channel.footerRight}

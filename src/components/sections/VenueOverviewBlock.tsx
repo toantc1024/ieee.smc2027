@@ -60,7 +60,7 @@ export function VenueOverviewBlock({
       <div className="px-4 sm:px-6 py-12 sm:py-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-7">
           <div className="space-y-1.5 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
               {title}
             </h2>
             {subtitle && (
@@ -75,7 +75,7 @@ export function VenueOverviewBlock({
               {travelGuideUrl && (
                 <Link
                   href={travelGuideUrl}
-                  className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-[4px] transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-lg transition-colors"
                 >
                   <Compass className="w-4 h-4" />
                   <span>Full Travel Guide</span>
@@ -87,9 +87,9 @@ export function VenueOverviewBlock({
                   href={googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[42px] px-4.5 py-2.5 bg-white hover:bg-[#115eff] text-[#003359] hover:text-white border border-slate-300 hover:border-[#115eff] font-semibold text-sm rounded-[4px] transition-colors group/map"
+                  className="inline-flex items-center gap-2 min-h-[42px] px-4.5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 hover:text-[#115eff] border border-slate-200 hover:border-[#115eff] font-semibold text-sm rounded-lg transition-colors"
                 >
-                  <MapPin className="w-4 h-4 text-[#115eff] group-hover/map:text-white transition-colors" />
+                  <MapPin className="w-4 h-4 text-[#115eff]" />
                   <span>Google Maps</span>
                   <ExternalLink className="w-3.5 h-3.5 opacity-65" />
                 </a>
@@ -98,13 +98,13 @@ export function VenueOverviewBlock({
           )}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 border border-slate-200/90 rounded-[4px] overflow-hidden bg-white">
-          <div className="lg:col-span-7 p-6 sm:p-8 lg:p-9 bg-[#F8FAFC] flex flex-col justify-between space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
+          <div className="lg:col-span-7 p-6 sm:p-8 lg:p-9 bg-slate-50/70 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[#115eff]">
                 Headquarters Hotel
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#003359] tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 {venueName}
               </h3>
 
@@ -124,7 +124,7 @@ export function VenueOverviewBlock({
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-[#115eff] mt-0.5 shrink-0" />
                   <span>
-                    <strong className="text-[#003359] font-semibold">
+                    <strong className="text-slate-900 font-semibold">
                       Address:
                     </strong>{" "}
                     {address}
@@ -133,7 +133,7 @@ export function VenueOverviewBlock({
                 <div className="flex items-start gap-3">
                   <Building2 className="w-4 h-4 text-[#115eff] mt-0.5 shrink-0" />
                   <span>
-                    <strong className="text-[#003359] font-semibold">
+                    <strong className="text-slate-900 font-semibold">
                       Host Institution:
                     </strong>{" "}
                     {hostInstitution}
@@ -142,7 +142,7 @@ export function VenueOverviewBlock({
                 <div className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-[#115eff] mt-0.5 shrink-0" />
                   <span>
-                    <strong className="text-[#003359] font-semibold">
+                    <strong className="text-slate-900 font-semibold">
                       Inquiries:
                     </strong>{" "}
                     <a
@@ -163,7 +163,7 @@ export function VenueOverviewBlock({
                   href={hotelBookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-[4px] transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-lg transition-colors"
                 >
                   <span>Explore Venue Details</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -175,7 +175,7 @@ export function VenueOverviewBlock({
                   href={visaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-white hover:bg-[#115eff] text-[#003359] hover:text-white border border-slate-300 hover:border-[#115eff] font-semibold text-sm rounded-[4px] transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 hover:text-[#115eff] border border-slate-200 hover:border-[#115eff] font-semibold text-sm rounded-lg transition-colors"
                 >
                   <span>Vietnam e-Visa Portal</span>
                   <ExternalLink className="w-3.5 h-3.5 opacity-70" />
@@ -184,7 +184,7 @@ export function VenueOverviewBlock({
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[340px] lg:min-h-full border-t lg:border-t-0 lg:border-l border-slate-200/90 overflow-hidden group bg-[#041527]">
+          <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[340px] lg:min-h-full border-t lg:border-t-0 lg:border-l border-slate-200 overflow-hidden group bg-slate-100">
             {image && (
               <Image
                 src={image}
@@ -195,24 +195,23 @@ export function VenueOverviewBlock({
                 sizes="(max-width: 1024px) 100vw, 42vw"
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#041527]/85 via-transparent to-black/15 pointer-events-none" />
 
             {imageBadge && (
               <div className="absolute top-3.5 right-3.5 z-10">
-                <span className="font-mono text-[11px] font-semibold text-white bg-[#041527]/80 backdrop-blur-sm px-2.5 py-1 rounded-[3px] border border-white/20">
+                <span className="text-xs font-semibold text-slate-800 bg-white/95 backdrop-blur-xs px-3 py-1 rounded-md border border-slate-200/80 shadow-sm">
                   {imageBadge}
                 </span>
               </div>
             )}
 
             <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10">
-              <div className="p-3.5 rounded-[4px] bg-[#041527]/75 backdrop-blur-sm border border-white/15 text-white">
+              <div className="p-3.5 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/80 shadow-md text-slate-900">
                 {imageCaptionLabel && (
-                  <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-sky-300 font-semibold mb-0.5">
+                  <p className="text-[11px] uppercase tracking-[0.06em] text-[#115eff] font-bold mb-0.5">
                     {imageCaptionLabel}
                   </p>
                 )}
-                <p className="text-sm sm:text-[15px] font-bold text-white">
+                <p className="text-sm sm:text-[15px] font-bold text-slate-900">
                   {venueName}
                 </p>
               </div>

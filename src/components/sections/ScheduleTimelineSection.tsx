@@ -190,10 +190,10 @@ export function ScheduleTimelineSection({
   const activeDay = safeDays[activeDayIndex];
 
   return (
-    <SectionContainer id="schedule" fullWidthBg="bg-[#F8FAFC]">
+    <SectionContainer id="schedule" fullWidthBg="bg-slate-50">
       <div className="px-4 sm:px-6 py-12 sm:py-16 w-full">
         <div className="space-y-1.5 max-w-2xl pb-7">
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] text-[#003359] leading-[1.15]">
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] text-slate-900 leading-[1.15]">
             {title}
           </h2>
           {subtitle && (
@@ -203,7 +203,7 @@ export function ScheduleTimelineSection({
           )}
         </div>
 
-        {/* Swiss Day Selector Tabs */}
+        {/* Day Selector Tabs */}
         <div className="flex flex-wrap gap-2 pb-6">
           {safeDays.map((day, index) => {
             const isSelected = activeDayIndex === index;
@@ -220,17 +220,17 @@ export function ScheduleTimelineSection({
                 type="button"
                 onClick={() => setSelectedDayIdx(index)}
                 {...subItemAttr(["days", index])}
-                className={`px-4 py-2 rounded-[4px] text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer border ${
+                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer border ${
                   isSelected
                     ? "bg-[#115eff] text-white border-[#115eff]"
-                    : "bg-white text-[#003359] border-slate-200/90 hover:bg-[#115eff] hover:text-white hover:border-[#115eff]"
+                    : "bg-white text-slate-700 border-slate-200 hover:border-[#115eff] hover:text-[#115eff]"
                 }`}
               >
                 <span>Day {day.dayNumber ?? index + 1}</span>
                 {parsedDate && (
                   <span
-                    className={`font-mono tabular-nums text-xs ${
-                      isSelected ? "text-sky-100" : "text-slate-400"
+                    className={`tabular-nums text-xs ${
+                      isSelected ? "text-blue-100" : "text-slate-400"
                     }`}
                   >
                     · {parsedDate}
@@ -242,26 +242,26 @@ export function ScheduleTimelineSection({
         </div>
 
         {activeDay ? (
-          <div className="border border-slate-200/90 rounded-[4px] overflow-hidden bg-white">
-            {/* Active Day Header Ledger */}
-            <div className="px-5 sm:px-6 py-4 bg-slate-50/90 border-b border-slate-200/90 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <div className="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
+            {/* Active Day Header */}
+            <div className="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
               <div>
-                <span className="font-mono text-xs font-semibold text-[#115eff] tabular-nums">
+                <span className="text-xs font-semibold text-[#115eff] tabular-nums">
                   {activeDay.dateStr}
                 </span>
-                <h3 className="text-base sm:text-lg font-bold text-[#003359]">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900">
                   {activeDay.theme}
                 </h3>
               </div>
               {venueBadge && (
-                <span className="font-mono text-xs text-slate-600 bg-white border border-slate-200/90 px-3 py-1 rounded-[3px]">
+                <span className="text-xs font-medium text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-md">
                   {venueBadge}
                 </span>
               )}
             </div>
 
             {/* Events Timetable */}
-            <div className="divide-y divide-slate-200/85">
+            <div className="divide-y divide-slate-200/80">
               {(activeDay.events || []).length === 0 ? (
                 <p className="p-6 text-sm text-slate-500">
                   No events scheduled for this day.
@@ -271,18 +271,18 @@ export function ScheduleTimelineSection({
                   <div
                     key={idx}
                     {...subItemAttr(["days", activeDayIndex, "events", idx])}
-                    className="px-5 sm:px-6 py-4.5 hover:bg-[#F8FAFC] transition-colors grid grid-cols-1 md:grid-cols-12 items-start md:items-center gap-3"
+                    className="px-5 sm:px-6 py-4.5 hover:bg-slate-50/70 transition-colors grid grid-cols-1 md:grid-cols-12 items-start md:items-center gap-3"
                   >
-                    <div className="md:col-span-3 font-mono tabular-nums text-xs sm:text-[13px] font-semibold text-[#115eff]">
+                    <div className="md:col-span-3 tabular-nums text-xs sm:text-[13px] font-semibold text-[#115eff]">
                       {evt.time}
                     </div>
                     <div className="md:col-span-6 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="text-sm sm:text-base font-bold text-[#003359]">
+                        <h4 className="text-sm sm:text-base font-bold text-slate-900">
                           {evt.title}
                         </h4>
                         {evt.track && (
-                          <span className="font-mono text-[11px] font-medium text-slate-600 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded-[3px]">
+                          <span className="text-[11px] font-medium text-slate-600 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded-md">
                             {evt.track}
                           </span>
                         )}
@@ -294,7 +294,7 @@ export function ScheduleTimelineSection({
                         </div>
                       )}
                     </div>
-                    <div className="md:col-span-3 flex items-center md:justify-end gap-1.5 font-mono text-xs text-slate-500">
+                    <div className="md:col-span-3 flex items-center md:justify-end gap-1.5 text-xs text-slate-500">
                       <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       <span>{evt.room}</span>
                     </div>

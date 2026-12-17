@@ -333,8 +333,8 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
       )}
       {/* ── 0. High-Resolution Hero Cover Image (Edge-to-Edge 16:9 Ratio, only when post has a cover image) ── */}
       {coverImage && (
-        <section className="relative z-20 w-full overflow-hidden bg-slate-950 border-0 p-0 m-0">
-          <div className="relative w-full aspect-[16/9] max-h-[75vh]">
+        <section className="relative z-20 w-full overflow-hidden bg-slate-100 border-b border-slate-200 p-0 m-0">
+          <div className="relative w-full aspect-[16/9] max-h-[70vh]">
             <Image
               src={coverImage}
               alt={post.title}

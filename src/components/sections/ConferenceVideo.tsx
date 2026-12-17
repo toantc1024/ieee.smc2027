@@ -69,7 +69,7 @@ export function ConferenceVideo({
       <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-7">
           <div className="space-y-1.5 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
               {title}
             </h2>
             {safeSubtitle && (
@@ -79,14 +79,14 @@ export function ConferenceVideo({
             )}
           </div>
 
-          <div className="inline-flex flex-wrap items-center rounded-[4px] border border-slate-200/90 bg-white p-1 shrink-0 self-start md:self-auto">
+          <div className="inline-flex flex-wrap items-center rounded-lg border border-slate-200 bg-white p-1 shrink-0 self-start md:self-auto shadow-2xs">
             <button
               type="button"
               onClick={() => setPlayerSource("YOUTUBE")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                 playerSource === "YOUTUBE"
                   ? "bg-[#115eff] text-white"
-                  : "text-slate-600 hover:bg-[#115eff] hover:text-white"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               <PlayCircle className="size-3.5" />
@@ -95,10 +95,10 @@ export function ConferenceVideo({
             <button
               type="button"
               onClick={() => setPlayerSource("QQ_VIDEO")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                 playerSource === "QQ_VIDEO"
                   ? "bg-[#115eff] text-white"
-                  : "text-slate-600 hover:bg-[#115eff] hover:text-white"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               <Globe className="size-3.5" />
@@ -107,10 +107,10 @@ export function ConferenceVideo({
           </div>
         </div>
 
-        {/* 12-Col Architectural Video + Dossier Frame */}
+        {/* 12-Col Video + Info Frame */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <div className="lg:col-span-7 flex flex-col">
-            <div className="relative w-full h-full min-h-[240px] sm:min-h-[340px] aspect-video lg:aspect-auto rounded-[4px] overflow-hidden border border-slate-200/90 bg-[#041527]">
+            <div className="relative w-full h-full min-h-[240px] sm:min-h-[340px] aspect-video lg:aspect-auto rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shadow-2xs">
               <iframe
                 key={playerSource}
                 src={playerSource === "QQ_VIDEO" ? qqEmbedUrl : safeYoutubeUrl}
@@ -124,12 +124,12 @@ export function ConferenceVideo({
           </div>
 
           <div className="lg:col-span-5 flex flex-col">
-            <div className="p-6 sm:p-8 bg-white border border-slate-200/90 rounded-[4px] flex flex-col justify-between h-full">
+            <div className="p-6 sm:p-8 bg-white border border-slate-200 rounded-xl flex flex-col justify-between h-full shadow-2xs">
               <div className="space-y-3">
-                <span className="inline-block px-2.5 py-0.5 rounded-[3px] bg-[#003359] text-white text-[11px] font-bold uppercase tracking-[0.04em]">
+                <span className="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-[#115eff] border border-blue-100 text-[11px] font-bold uppercase tracking-[0.04em]">
                   October 6–10, 2027 · Vietnam
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#003359] tracking-tight leading-snug">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-snug">
                   {cardTitle}
                 </h3>
                 <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
@@ -137,10 +137,10 @@ export function ConferenceVideo({
                 </p>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-slate-200/85">
+              <div className="pt-6 mt-6 border-t border-slate-100">
                 <a
                   href={safeViewDetailsUrl}
-                  className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-[4px] transition-colors w-full"
+                  className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-lg transition-colors w-full"
                 >
                   <span>{buttonLabel}</span>
                   <ArrowRight className="size-4" />

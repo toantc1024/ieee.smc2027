@@ -166,7 +166,7 @@ export function PaperTemplates({
     <SectionContainer id="templates" fullWidthBg="bg-[#F8FAFC]">
       <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
         <div className="space-y-1.5 max-w-2xl pb-7">
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
             {title}
           </h2>
           {subtitle && (
@@ -217,18 +217,18 @@ export function PaperTemplates({
                     <div
                       key={`${tpl.name}-${idx}`}
                       {...subItemAttr(["templates", idx])}
-                      className="p-6 sm:p-7 bg-white border border-slate-200/90 hover:border-[#115eff] rounded-[4px] transition-colors group"
+                      className="p-6 sm:p-7 bg-white border border-slate-200 hover:border-[#115eff] hover:shadow-md rounded-xl transition-all group"
                     >
                       <div className="flex items-start justify-between gap-4 mb-3">
                         <div className="flex items-center gap-3.5">
-                          <div className="w-10 h-10 bg-[#003359] text-white rounded-[4px] flex items-center justify-center shrink-0 group-hover:bg-[#115eff] transition-colors">
+                          <div className="w-10 h-10 bg-blue-50 text-[#115eff] border border-blue-100 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-[#115eff] group-hover:text-white transition-colors">
                             <Icon className="w-5 h-5" />
                           </div>
                           <div>
-                            <h4 className="text-base sm:text-lg font-bold text-[#003359] tracking-tight">
+                            <h4 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
                               {tpl.name}
                             </h4>
-                            <span className="font-mono tabular-nums text-xs text-slate-500">
+                            <span className="tabular-nums text-xs text-slate-500">
                               {tpl.format}
                               {tpl.fileSize ? ` · ${tpl.fileSize}` : ""}
                             </span>
@@ -236,7 +236,7 @@ export function PaperTemplates({
                         </div>
 
                         {itemBadge && (
-                          <span className="px-2 py-0.5 bg-slate-100 border border-slate-200/80 rounded-[3px] font-mono text-[11px] font-semibold text-[#003359] shrink-0">
+                          <span className="px-2.5 py-0.5 bg-slate-100 border border-slate-200 rounded-md text-[11px] font-semibold text-slate-700 shrink-0">
                             {itemBadge}
                           </span>
                         )}
@@ -332,9 +332,9 @@ export function PaperTemplates({
 
           {/* Right 5 Cols: Page Length Ledger & Pre-Submission Checklist */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="bg-white border border-slate-200/90 rounded-[4px] overflow-hidden">
-              <div className="px-5 py-3.5 bg-slate-50/90 border-b border-slate-200/90">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#003359]">
+            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+              <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200">
+                <h3 className="text-xs font-bold uppercase tracking-[0.06em] text-slate-700">
                   {guidelinesHeading}
                 </h3>
               </div>
@@ -344,7 +344,7 @@ export function PaperTemplates({
                   {emptyGuidelinesText}
                 </p>
               ) : (
-                <div className="divide-y divide-slate-200/85">
+                <div className="divide-y divide-slate-200/80">
                   {safeGuidelines.map((g, idx) => (
                     <div
                       key={`${g.label}-${idx}`}
@@ -352,10 +352,10 @@ export function PaperTemplates({
                       className="px-5 py-4"
                     >
                       <div className="flex items-baseline justify-between gap-3 mb-1">
-                        <span className="font-semibold text-[#003359] text-sm">
+                        <span className="font-semibold text-slate-900 text-sm">
                           {g.label}
                         </span>
-                        <span className="tabular-nums px-2.5 py-0.5 bg-[#003359] text-white font-semibold text-xs rounded-[3px] shrink-0">
+                        <span className="tabular-nums px-2.5 py-0.5 bg-blue-50 text-[#115eff] border border-blue-100 font-semibold text-xs rounded-md shrink-0">
                           {g.limit}
                         </span>
                       </div>
@@ -368,8 +368,8 @@ export function PaperTemplates({
               )}
             </div>
 
-            <div className="p-5 sm:p-6 bg-white border border-slate-200/90 rounded-[4px] space-y-4">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#003359] border-b border-slate-200/85 pb-3">
+            <div className="p-5 sm:p-6 bg-white border border-slate-200 rounded-xl space-y-4">
+              <h3 className="text-xs font-bold uppercase tracking-[0.06em] text-slate-700 border-b border-slate-200 pb-3">
                 {checklistHeading}
               </h3>
 

@@ -93,7 +93,7 @@ export function CityAttractionsBlock({
       <div className="px-4 sm:px-6 py-12 sm:py-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
           <div className="space-y-1.5">
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#003359] tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
               {title}
             </h3>
             {subtitle && (
@@ -103,14 +103,14 @@ export function CityAttractionsBlock({
             )}
           </div>
 
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F8FAFC] rounded-[4px] shrink-0 border border-slate-200/90 self-start md:self-auto">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100/80 rounded-lg shrink-0 border border-slate-200/90 self-start md:self-auto">
             <button
               type="button"
               onClick={() => setSelectedFilter("all")}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-[3px] transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                 selectedFilter === "all"
                   ? "bg-[#115eff] text-white"
-                  : "text-slate-600 hover:text-[#003359]"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               All · {list.length}
@@ -118,10 +118,10 @@ export function CityAttractionsBlock({
             <button
               type="button"
               onClick={() => setSelectedFilter("walk")}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-[3px] transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                 selectedFilter === "walk"
                   ? "bg-[#115eff] text-white"
-                  : "text-slate-600 hover:text-[#003359]"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               Walking Distance
@@ -129,10 +129,10 @@ export function CityAttractionsBlock({
             <button
               type="button"
               onClick={() => setSelectedFilter("culture")}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-[3px] transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                 selectedFilter === "culture"
                   ? "bg-[#115eff] text-white"
-                  : "text-slate-600 hover:text-[#003359]"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               History &amp; Heritage
@@ -141,7 +141,7 @@ export function CityAttractionsBlock({
         </div>
 
         {filteredAttractions.length === 0 ? (
-          <div className="rounded-[4px] border border-dashed border-slate-300 bg-slate-50/50 p-8 text-center text-sm text-slate-500">
+          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-8 text-center text-sm text-slate-500">
             No attractions match this category yet.
           </div>
         ) : (
@@ -155,10 +155,10 @@ export function CityAttractionsBlock({
                     "attractions",
                     originalIndex >= 0 ? originalIndex : 0,
                   ])}
-                  className="group bg-white border border-slate-200/90 hover:border-[#115eff] hover:bg-[#115eff] rounded-[4px] overflow-hidden transition-colors duration-200 flex flex-col justify-between"
+                  className="group bg-white border border-slate-200 hover:border-[#115eff] hover:shadow-md rounded-xl overflow-hidden transition-all duration-200 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 border-b border-slate-200/80 group-hover:border-white/15">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 border-b border-slate-100">
                       {attraction.image && (
                         <Image
                           src={attraction.image}
@@ -169,21 +169,11 @@ export function CityAttractionsBlock({
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         />
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#041527]/75 via-transparent to-black/15" />
 
                       {attraction.badge && (
                         <div className="absolute top-2.5 left-2.5 z-10">
-                          <span className="font-mono text-[11px] font-semibold text-[#003359] bg-white/95 px-2 py-0.5 rounded-[3px]">
+                          <span className="text-[11px] font-semibold text-slate-800 bg-white/95 backdrop-blur-xs px-2.5 py-0.5 rounded-md shadow-xs border border-slate-200/70">
                             {attraction.badge}
-                          </span>
-                        </div>
-                      )}
-
-                      {attraction.distanceFromVenue && (
-                        <div className="absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center gap-1.5 text-white font-mono text-[11px] font-medium">
-                          <Navigation className="w-3 h-3 text-sky-300 shrink-0" />
-                          <span className="truncate">
-                            {attraction.distanceFromVenue}
                           </span>
                         </div>
                       )}
@@ -191,24 +181,32 @@ export function CityAttractionsBlock({
 
                     <div className="p-4 sm:p-5 space-y-2.5">
                       <div>
-                        <h4 className="text-base font-bold text-[#003359] group-hover:text-white transition-colors leading-snug">
+                        <h4 className="text-base font-bold text-slate-900 group-hover:text-[#115eff] transition-colors leading-snug">
                           {attraction.name}
                         </h4>
                         {attraction.vietnameseName && (
-                          <p className="font-editorial italic text-xs text-[#115eff] group-hover:text-sky-100 mt-0.5 transition-colors">
+                          <p className="italic text-xs text-[#115eff] mt-0.5">
                             {attraction.vietnameseName}
                           </p>
                         )}
                       </div>
 
-                      <p className="text-xs text-slate-600 group-hover:text-white/85 line-clamp-3 leading-relaxed transition-colors">
+                      <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
                         {attraction.description}
                       </p>
 
-                      <div className="pt-2 border-t border-slate-100 group-hover:border-white/20 space-y-1.5 text-xs text-slate-500 group-hover:text-white/85 transition-colors">
+                      <div className="pt-2 border-t border-slate-100 space-y-1.5 text-xs text-slate-500">
+                        {attraction.distanceFromVenue && (
+                          <div className="flex items-start gap-1.5 text-slate-600 font-medium">
+                            <Navigation className="w-3.5 h-3.5 text-[#115eff] mt-0.5 shrink-0" />
+                            <span className="line-clamp-1">
+                              {attraction.distanceFromVenue}
+                            </span>
+                          </div>
+                        )}
                         {attraction.openingHours && (
                           <div className="flex items-start gap-1.5">
-                            <Clock className="w-3.5 h-3.5 text-[#115eff] group-hover:text-white mt-0.5 shrink-0 transition-colors" />
+                            <Clock className="w-3.5 h-3.5 text-[#115eff] mt-0.5 shrink-0" />
                             <span className="line-clamp-1">
                               {attraction.openingHours}
                             </span>
@@ -216,7 +214,7 @@ export function CityAttractionsBlock({
                         )}
                         {attraction.location && (
                           <div className="flex items-start gap-1.5">
-                            <MapPin className="w-3.5 h-3.5 text-slate-400 group-hover:text-white/80 mt-0.5 shrink-0 transition-colors" />
+                            <MapPin className="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" />
                             <span className="line-clamp-1">
                               {attraction.location}
                             </span>
@@ -226,14 +224,14 @@ export function CityAttractionsBlock({
                     </div>
                   </div>
 
-                  <div className="p-3 bg-[#F8FAFC] group-hover:bg-white/10 border-t border-slate-200/85 group-hover:border-white/20 transition-colors">
+                  <div className="p-3 bg-slate-50 border-t border-slate-100">
                     <a
                       href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                         attraction.mapsQuery || attraction.name
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-[3px] text-xs font-semibold text-[#003359] bg-white border border-slate-200/90 hover:text-[#115eff] transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-800 bg-white border border-slate-200 hover:border-[#115eff] hover:text-[#115eff] transition-colors"
                     >
                       <MapPin className="w-3.5 h-3.5 text-[#115eff]" />
                       <span>Google Maps</span>
@@ -253,7 +251,7 @@ export function CityAttractionsBlock({
             </p>
             <Link
               href={calloutButtonUrl || "/travel"}
-              className="inline-flex items-center gap-2 min-h-[40px] px-4.5 py-2 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-xs sm:text-sm rounded-[4px] transition-colors shrink-0"
+              className="inline-flex items-center gap-2 min-h-[40px] px-4.5 py-2 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-xs sm:text-sm rounded-lg transition-colors shrink-0"
             >
               <span>{calloutButtonLabel}</span>
               <ArrowUpRight className="w-4 h-4" />

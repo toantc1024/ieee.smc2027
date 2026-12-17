@@ -122,11 +122,11 @@ function CompactSolidDropdown({
         alignRight ? "right-0" : "left-0"
       )}
     >
-      <div className="bg-white border border-slate-200 border-t-2 border-t-[#115eff] rounded-b-[4px] shadow-[0_14px_30px_-8px_rgba(4,21,39,0.16)] py-1 divide-y divide-slate-100 overflow-hidden">
+      <div className="bg-white border border-slate-200 border-t-2 border-t-[#115eff] rounded-b-lg shadow-lg py-1.5 divide-y divide-slate-100 overflow-hidden">
         {flatLinks.map((link) => {
           const isExt = isExternalOrFileHref(link.href || "", link.isExternal);
           const row = (
-            <div className="group/ddrow w-full px-4 py-2.5 flex items-center justify-between gap-3 text-[13.5px] font-semibold text-[#003359] hover:bg-[#115eff] hover:text-white transition-colors duration-100 select-none">
+            <div className="group/ddrow w-full px-4 py-2.5 flex items-center justify-between gap-3 text-[13.5px] font-semibold text-slate-800 hover:bg-blue-50 hover:text-[#115eff] transition-colors duration-100 select-none">
               <span className="leading-snug">{link.title}</span>
               {isExt ? (
                 <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover/ddrow:opacity-100" />
@@ -438,7 +438,7 @@ const StripeMenuItem = React.memo(function StripeMenuItem({
       </div>
 
       {(link.badge || link.featured) && (
-        <span className="shrink-0 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-[3px] bg-[#003359] text-white group-hover/item:bg-white group-hover/item:text-[#115eff] transition-colors mt-0.5">
+        <span className="shrink-0 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-blue-50 text-[#115eff] border border-blue-200/80 group-hover/item:bg-white group-hover/item:text-[#115eff] transition-colors mt-0.5">
           {link.badge || "Featured"}
         </span>
       )}
@@ -725,10 +725,10 @@ function NavItems({
               : "";
 
         const triggerClasses = cn(
-          "group/btn inline-flex items-center justify-center gap-0.5 lg:gap-1 font-bold uppercase text-[11px] lg:text-[11.5px] xl:text-[12px] px-2 lg:px-2.5 xl:px-3 h-8 xl:h-9 rounded-[4px] transition-colors duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
+          "group/btn inline-flex items-center justify-center gap-0.5 lg:gap-1 font-bold uppercase text-[11px] lg:text-[11.5px] xl:text-[12px] px-2 lg:px-2.5 xl:px-3 h-8 xl:h-9 rounded-md transition-colors duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
           isActive
             ? "bg-[#115eff] text-white hover:bg-[#0b4be0] hover:text-white"
-            : "text-[#003359] hover:bg-[#115eff] hover:text-white"
+            : "text-slate-800 hover:bg-blue-50 hover:text-[#115eff]"
         );
 
         const isCompactDropdown = isCompactDropdownItem(item);
@@ -802,7 +802,7 @@ function NavItems({
                       ? "rotate-180 text-white"
                       : isActive
                         ? "text-white"
-                        : "text-[#003359]/75 group-hover/btn:text-white"
+                        : "text-slate-500 group-hover/btn:text-[#115eff]"
                   )}
                 />
               </button>
@@ -843,7 +843,6 @@ function MobilePromoCard({
             alt={promo.title}
             className="w-full h-full object-cover group-hover/promo:scale-105 transition-transform duration-500"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
           {promo.badge && (
             <span className="absolute top-2 left-2 z-10 px-2 py-0.5 text-[10px] font-bold rounded-md bg-primary text-primary-foreground shadow-xs">
               {promo.badge}
@@ -1474,7 +1473,7 @@ export function Header({
     <>
       {/* ── TopBar — flows in document, scrolls away naturally (Matches hcmute-website-frontend TopBar 1:1) ── */}
       {showTopbar && (
-        <div className="navbar-topbar page-border-x-light hidden lg:block bg-primary py-1.5 text-primary-foreground relative z-50">
+        <div className="navbar-topbar hidden lg:block bg-primary py-1.5 text-primary-foreground relative z-50">
           <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] flex h-7.5 sm:h-9 items-center justify-between text-sm gap-2">
             {/* Left Side: Hotline & Email & Quick Links */}
             <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1 overflow-hidden">
@@ -1558,7 +1557,7 @@ export function Header({
                       {searchPlaceholder}
                     </span>
                   </span>
-                  <kbd className="hidden lg:inline-flex items-center text-[10px] font-semibold text-white/90 bg-black/20 border border-white/15 rounded-[3px] px-1.5 py-0.5 ml-1 shrink-0">
+                  <kbd className="hidden lg:inline-flex items-center text-[10px] font-semibold text-white/95 bg-white/15 border border-white/25 rounded px-1.5 py-0.5 ml-1 shrink-0">
                     ⌘K
                   </kbd>
                 </button>
@@ -1599,7 +1598,7 @@ export function Header({
       >
         <header
           ref={headerRef}
-          className="navbar-header page-border-x-dark w-full bg-white shadow-[-8px_0_25px_-10px_rgba(0,0,0,0.05),8px_0_25px_-10px_rgba(0,0,0,0.05)] transition-shadow duration-200 ease-out relative"
+          className="navbar-header w-full bg-white border-b border-slate-200/80 shadow-2xs transition-shadow duration-200 ease-out relative"
         >
           <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] relative">
             {/* Mobile Header — matches hcmute-website-frontend mobile bar 1:1 */}
@@ -1959,7 +1958,7 @@ export function Header({
                     y: -4,
                     transition: { duration: 0.08, ease: "easeOut" },
                   }}
-                  className="w-full bg-white border-x border-b border-slate-200 border-t-2 border-t-[#115eff] rounded-b-[4px] shadow-[0_18px_36px_-10px_rgba(4,21,39,0.14)] overflow-hidden will-change-[transform,opacity] max-h-[calc(100vh-5.5rem)] flex flex-col"
+                  className="w-full bg-white border border-slate-200 border-t-2 border-t-[#115eff] rounded-b-xl shadow-xl overflow-hidden will-change-[transform,opacity] max-h-[calc(100vh-5.5rem)] flex flex-col"
                 >
                   <DynamicHeightMenu
                     activeItem={activeItem}
@@ -1988,7 +1987,7 @@ export function Header({
               transition: { duration: 0.08, ease: "easeOut" },
             }}
             onClick={closeMenu}
-            className="fixed inset-0 z-40 bg-black/5 pointer-events-auto"
+            className="fixed inset-0 z-40 bg-slate-900/15 pointer-events-auto"
             aria-hidden="true"
           />
         )}
@@ -2003,7 +2002,7 @@ export function Header({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="lg:hidden fixed top-[59px] sm:top-[67px] left-0 right-0 bottom-0 bg-white/98 backdrop-blur-2xl z-50 flex flex-col overflow-hidden shadow-2xl border-t border-slate-200/80"
+            className="lg:hidden fixed top-[59px] sm:top-[67px] left-0 right-0 bottom-0 bg-white z-[60] flex flex-col overflow-hidden shadow-xl border-t border-slate-200"
           >
             {/* Quick Search inside Mobile Navigation */}
             <div className="px-4 pt-3.5 pb-2 border-b border-slate-100">
@@ -2183,7 +2182,7 @@ export function Header({
       {/* ── Universal Search Modal ── */}
       {searchOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-start justify-center pt-20 sm:pt-24 px-4"
+          className="fixed inset-0 z-[100] bg-slate-900/40 backdrop-blur-[2px] flex items-start justify-center pt-20 sm:pt-24 px-4"
           onClick={() => setSearchOpen(false)}
         >
           <div

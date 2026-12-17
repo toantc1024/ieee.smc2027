@@ -44,7 +44,7 @@ export function KeynoteSpeakersSection({
     <SectionContainer id="keynotes" fullWidthBg="bg-white">
       <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
         <div className="space-y-1.5 max-w-2xl pb-7">
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
             {title}
           </h2>
           {subtitle && (
@@ -60,9 +60,9 @@ export function KeynoteSpeakersSection({
               <div
                 key={idx}
                 {...subItemAttr(["speakers", idx])}
-                className="rounded-[4px] bg-white border border-slate-200/90 hover:border-[#115eff] transition-colors overflow-hidden flex flex-col"
+                className="rounded-xl bg-white border border-slate-200 hover:border-[#115eff] hover:shadow-md transition-all overflow-hidden flex flex-col"
               >
-                <div className="w-full aspect-[4/3] bg-[#F4F7FB] border-b border-slate-200/90 overflow-hidden flex items-center justify-center">
+                <div className="w-full aspect-[4/3] bg-slate-50 border-b border-slate-100 overflow-hidden flex items-center justify-center">
                   {spk.photo ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -76,18 +76,18 @@ export function KeynoteSpeakersSection({
                 </div>
                 <div className="p-5 sm:p-6 flex flex-col flex-1">
                   {spk.role && (
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#115eff] mb-1.5">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#115eff] mb-1.5">
                       {spk.role}
                     </span>
                   )}
-                  <h3 className="text-lg font-bold text-[#003359] tracking-tight">
+                  <h3 className="text-lg font-bold text-slate-900 tracking-tight">
                     {spk.name}
                   </h3>
                   <p className="text-xs sm:text-[13px] font-medium text-slate-600 mt-1">
                     {spk.affiliation}
                   </p>
                   {spk.topic && (
-                    <p className="font-editorial italic text-[15px] text-[#003359] mt-3 pt-3 border-t border-slate-200/80 line-clamp-2">
+                    <p className="italic text-[15px] text-slate-800 mt-3 pt-3 border-t border-slate-100 line-clamp-2">
                       &ldquo;{spk.topic}&rdquo;
                     </p>
                   )}
@@ -101,13 +101,13 @@ export function KeynoteSpeakersSection({
             ))}
           </div>
         ) : (
-          <div className="border border-slate-200/90 rounded-[4px] bg-[#F8FAFC] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div className="border border-slate-200 rounded-xl bg-slate-50/70 overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xs">
             <div className="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between space-y-5">
               <div className="space-y-3">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-[3px] bg-[#003359] text-[11px] font-bold uppercase tracking-[0.04em] text-white">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-blue-50 text-[#115eff] border border-blue-200 text-[11px] font-bold uppercase tracking-[0.04em]">
                   Plenary Program
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#003359] tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                   {emptyTitle}
                 </h3>
                 <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-[60ch]">
@@ -119,7 +119,7 @@ export function KeynoteSpeakersSection({
                 <div>
                   <a
                     href={ctaUrl || "#subscribe"}
-                    className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-[4px] transition-colors"
+                    className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-lg transition-colors"
                   >
                     <Bell className="w-4 h-4" />
                     <span>{ctaLabel}</span>
@@ -130,13 +130,13 @@ export function KeynoteSpeakersSection({
             </div>
 
             {themeText && (
-              <div className="lg:col-span-5 p-6 sm:p-9 bg-white border-t lg:border-t-0 lg:border-l border-slate-200/90 flex flex-col justify-center">
+              <div className="lg:col-span-5 p-6 sm:p-9 bg-white border-t lg:border-t-0 lg:border-l border-slate-200 flex flex-col justify-center">
                 {themeLabel && (
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400 mb-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#115eff] mb-2">
                     {themeLabel}
                   </span>
                 )}
-                <p className="font-editorial italic text-xl sm:text-2xl leading-snug text-[#003359]">
+                <p className="italic text-xl sm:text-2xl leading-snug text-slate-900">
                   &ldquo;{themeText}&rdquo;
                 </p>
               </div>

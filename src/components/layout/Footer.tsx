@@ -250,7 +250,7 @@ export function Footer(props: FooterProps = {}) {
   const footerRightText = props.footerRightText ?? base.footerRightText;
 
   return (
-    <footer className="page-border-x-light relative z-40 bg-blue-600 text-white">
+    <footer className="relative z-10 bg-blue-600 text-white">
       <div className="relative overflow-hidden bg-blue-600">
         {/* Giant HCM-UTE white flower watermark matching hcmute-website-frontend 1:1 */}
         <div className="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 w-[45rem] h-[45rem] sm:w-[60rem] sm:h-[60rem] opacity-[0.075] pointer-events-none rotate-[30deg]">

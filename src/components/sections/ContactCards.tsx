@@ -146,23 +146,21 @@ export function ContactCards({
   const fallbackIcons = [Mail, MapPin, Globe];
 
   return (
-    <SectionContainer id="contact" fullWidthBg="bg-[#F8FAFC]">
+    <SectionContainer id="contact" fullWidthBg="bg-slate-50">
       <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
         <div className="space-y-1.5 max-w-2xl pb-7">
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15]">
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
             {hasCustomAccent ? (
               <>
-                <span className="text-[#003359]">{title} </span>
-                <span className="text-[#003359]">{trimmedAccent}</span>
+                <span>{title} </span>
+                <span>{trimmedAccent}</span>
               </>
             ) : title.includes("&") ? (
-              <span className="text-[#003359]">{title}</span>
+              <span>{title}</span>
             ) : (
               <>
-                <span className="text-[#003359]">{title}</span>
-                {resolvedAccent && (
-                  <span className="text-[#003359]"> {resolvedAccent}</span>
-                )}
+                <span>{title}</span>
+                {resolvedAccent && <span> {resolvedAccent}</span>}
               </>
             )}
           </h2>
@@ -174,7 +172,7 @@ export function ContactCards({
         </div>
 
         {resolvedCards.length === 0 ? (
-          <div className="rounded-[4px] border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
             No contact cards added yet.
           </div>
         ) : (
@@ -189,22 +187,12 @@ export function ContactCards({
                 <div
                   key={idx}
                   {...subItemAttr(["cards", idx])}
-                  className="relative overflow-hidden bg-white border border-slate-200/90 hover:border-[#115eff] hover:bg-[#115eff] rounded-[4px] transition-colors duration-200 flex flex-col justify-between group"
+                  className="relative overflow-hidden bg-white border border-slate-200 hover:border-[#115eff] hover:shadow-md rounded-xl transition-all duration-200 flex flex-col justify-between group"
                 >
-                  <Image
-                    src="/assets/flower-ute-white.png"
-                    alt=""
-                    width={220}
-                    height={220}
-                    unoptimized
-                    className="pointer-events-none absolute -bottom-16 -right-16 z-[1] rotate-[20deg] select-none opacity-0 transition-opacity duration-200 group-hover:opacity-[0.14]"
-                    aria-hidden="true"
-                  />
-
-                  <div className="p-6 sm:p-7 relative z-10 flex-1 flex flex-col justify-between">
+                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <div className="w-10 h-10 rounded-[4px] bg-[#003359] text-white group-hover:bg-white group-hover:text-[#115eff] flex items-center justify-center transition-colors">
+                        <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#115eff] border border-blue-100 group-hover:bg-[#115eff] group-hover:text-white flex items-center justify-center transition-colors">
                           {showCustomImage ? (
                             <Image
                               src={card.iconImage!}
@@ -219,24 +207,24 @@ export function ContactCards({
                           )}
                         </div>
                         {card.eyebrow && (
-                          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400 group-hover:text-sky-100 transition-colors">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
                             {card.eyebrow}
                           </span>
                         )}
                       </div>
 
-                      <h3 className="text-lg font-bold text-[#003359] group-hover:text-white mb-2 leading-snug transition-colors">
+                      <h3 className="text-lg font-bold text-slate-900 mb-2 leading-snug">
                         {card.title}
                       </h3>
-                      <p className="text-sm text-slate-600 group-hover:text-white/90 leading-relaxed mb-4 transition-colors">
+                      <p className="text-sm text-slate-600 leading-relaxed mb-4">
                         {card.description}
                       </p>
 
                       {card.primaryValue && (
-                        <div className="p-3.5 bg-[#F8FAFC] border border-slate-200/90 rounded-[4px] font-mono text-xs sm:text-[13px] font-semibold text-[#003359] break-all group-hover:bg-white/12 group-hover:border-white/25 group-hover:text-white transition-colors">
+                        <div className="p-3.5 bg-slate-50 border border-slate-200/80 rounded-lg font-mono text-xs sm:text-[13px] font-semibold text-slate-900 break-all">
                           <span className="block">{card.primaryValue}</span>
                           {card.secondaryValue && (
-                            <span className="block font-sans text-slate-500 group-hover:text-sky-100 mt-1 transition-colors text-xs font-normal break-normal">
+                            <span className="block font-sans text-slate-500 mt-1 text-xs font-normal break-normal">
                               {card.secondaryValue}
                             </span>
                           )}
@@ -245,7 +233,7 @@ export function ContactCards({
                     </div>
                   </div>
 
-                  <div className="p-4 sm:px-6 bg-[#F8FAFC] group-hover:bg-white/8 border-t border-slate-200/85 group-hover:border-white/20 transition-colors relative z-10">
+                  <div className="p-4 sm:px-6 bg-slate-50/70 border-t border-slate-100">
                     <div className="grid grid-cols-2 gap-2.5 w-full">
                       <a
                         href={card.actionUrl || "#"}
@@ -259,7 +247,7 @@ export function ContactCards({
                             ? "noopener noreferrer"
                             : undefined
                         }
-                        className="w-full inline-flex items-center justify-center gap-1.5 min-h-[40px] py-2 px-3 rounded-[4px] text-xs sm:text-sm font-semibold bg-white text-[#115eff] border border-slate-200/90 hover:border-[#115eff] group-hover:border-white transition-colors"
+                        className="w-full inline-flex items-center justify-center gap-1.5 min-h-[40px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-[#115eff] hover:bg-[#0b4be0] text-white transition-colors"
                       >
                         <span>{card.actionLabel || "Open"}</span>
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -273,14 +261,12 @@ export function ContactCards({
                             card.copyValue || card.primaryValue
                           )
                         }
-                        className="w-full inline-flex items-center justify-center gap-1.5 min-h-[40px] py-2 px-3 rounded-[4px] text-xs sm:text-sm font-semibold bg-white text-[#003359] border border-slate-200/90 hover:bg-slate-50 group-hover:bg-white/15 group-hover:text-white group-hover:border-white/30 group-hover:hover:bg-white/25 transition-colors cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-1.5 min-h-[40px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-[#115eff] hover:text-[#115eff] transition-colors cursor-pointer"
                       >
                         {copiedKey === copyKey ? (
                           <>
-                            <Check className="w-3.5 h-3.5 text-emerald-600 group-hover:text-emerald-300" />
-                            <span className="text-emerald-700 group-hover:text-emerald-300">
-                              Copied
-                            </span>
+                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                            <span className="text-emerald-700">Copied</span>
                           </>
                         ) : (
                           <>

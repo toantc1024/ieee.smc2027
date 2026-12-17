@@ -49,19 +49,15 @@ export function CfpSubscribe({
   };
 
   return (
-    <SectionContainer
-      id="subscribe"
-      fullWidthBg="bg-[#061A33] text-white"
-      borderColor="border-white/12"
-    >
+    <SectionContainer id="subscribe" fullWidthBg="bg-white">
       <div className="px-4 sm:px-6 py-10 sm:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="rounded-xl bg-slate-50 border border-slate-200/90 p-6 sm:p-8 lg:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           <div className="lg:col-span-7 space-y-1.5">
-            <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white">
+            <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-slate-900">
               {title}
             </h3>
             {subtitle && (
-              <p className="text-sm sm:text-[15px] text-slate-300 max-w-xl leading-relaxed">
+              <p className="text-sm sm:text-[15px] text-slate-600 max-w-xl leading-relaxed">
                 {subtitle}
               </p>
             )}
@@ -69,10 +65,10 @@ export function CfpSubscribe({
 
           <div className="lg:col-span-5">
             {submitted ? (
-              <div className="p-5 bg-white/[0.07] border border-white/18 rounded-[4px] flex items-center gap-3.5">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                <div className="text-xs sm:text-sm text-slate-200">
-                  <span className="font-bold text-white block text-sm sm:text-base">
+              <div className="p-5 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center gap-3.5">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                <div className="text-xs sm:text-sm text-slate-700">
+                  <span className="font-bold text-slate-900 block text-sm sm:text-base">
                     Subscription Confirmed
                   </span>
                   {successMessage} <em>{email}</em>.
@@ -92,12 +88,12 @@ export function CfpSubscribe({
                       setEmail(e.target.value);
                       if (errorMsg) setErrorMsg(null);
                     }}
-                    className="grow px-4 py-2.5 bg-white/[0.07] border border-white/20 text-white text-sm rounded-[4px] focus:outline-none focus:border-sky-400 focus:bg-white/[0.11] placeholder:text-slate-400 min-h-[46px] disabled:opacity-60"
+                    className="grow px-4 py-2.5 bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:outline-none focus:border-[#115eff] placeholder:text-slate-400 min-h-[46px] disabled:opacity-60"
                   />
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="min-h-[46px] px-6 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-[4px] transition-colors shrink-0 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                    className="min-h-[46px] px-6 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-lg transition-colors shrink-0 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer shadow-2xs"
                   >
                     {submitting ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -107,7 +103,7 @@ export function CfpSubscribe({
                   </button>
                 </div>
                 {errorMsg && (
-                  <p className="flex items-center gap-1.5 text-xs text-rose-200 font-medium">
+                  <p className="flex items-center gap-1.5 text-xs text-rose-600 font-medium">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     <span>{errorMsg}</span>
                   </p>

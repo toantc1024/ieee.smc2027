@@ -56,12 +56,12 @@ export function TransitLogisticsBlock({
   const transitIcons = [Globe, Plane, Building2];
 
   return (
-    <SectionContainer id="transit-logistics" fullWidthBg="bg-[#F8FAFC]">
+    <SectionContainer id="transit-logistics" fullWidthBg="bg-slate-50">
       <div className="px-4 sm:px-6 py-10 sm:py-12">
         {(title || subtitle) && (
           <div className="pb-6 space-y-2 max-w-2xl">
             {title && (
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#003359] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                 {title}
               </h2>
             )}
@@ -72,7 +72,7 @@ export function TransitLogisticsBlock({
         )}
 
         {list.length === 0 ? (
-          <div className="rounded-[4px] border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
             No transit cards configured.
           </div>
         ) : (
@@ -86,10 +86,10 @@ export function TransitLogisticsBlock({
                 <div
                   key={idx}
                   {...subItemAttr(["cards", idx])}
-                  className="p-6 sm:p-7 bg-white hover:bg-[#115eff] border border-slate-200/90 hover:border-[#115eff] rounded-[4px] flex flex-col justify-between transition-colors duration-200 group"
+                  className="p-6 sm:p-7 bg-white border border-slate-200 hover:border-[#115eff] hover:shadow-md rounded-xl flex flex-col justify-between transition-all duration-200 group"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-[4px] bg-[#F4F7FB] border border-slate-200/90 group-hover:bg-white/15 group-hover:border-white/25 text-[#115eff] group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+                    <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 group-hover:bg-[#115eff] text-[#115eff] group-hover:text-white flex items-center justify-center mb-4 transition-colors">
                       {showCustomImage ? (
                         <Image
                           src={card.image!}
@@ -103,21 +103,21 @@ export function TransitLogisticsBlock({
                         <FallbackIcon className="w-5 h-5" />
                       )}
                     </div>
-                    <h4 className="text-lg font-bold text-[#003359] group-hover:text-white tracking-tight transition-colors">
+                    <h4 className="text-lg font-bold text-slate-900 tracking-tight">
                       {card.title}
                     </h4>
-                    <p className="mt-2 text-sm text-slate-600 group-hover:text-white/90 leading-relaxed transition-colors">
+                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
                       {card.description}
                     </p>
                   </div>
 
                   {(card.linkLabel || card.footerText) && (
-                    <div className="mt-6 pt-3.5 border-t border-slate-200/85 group-hover:border-white/20 font-mono text-xs font-semibold text-[#115eff] group-hover:text-white space-y-1 transition-colors">
+                    <div className="mt-6 pt-3.5 border-t border-slate-100 text-xs font-semibold text-[#115eff] space-y-1">
                       {card.footerText &&
                         card.linkUrl &&
                         card.linkLabel &&
                         card.footerText !== card.linkLabel && (
-                          <div className="text-slate-500 group-hover:text-white/80">
+                          <div className="text-slate-500">
                             {card.footerText}
                           </div>
                         )}
@@ -126,13 +126,13 @@ export function TransitLogisticsBlock({
                           href={card.linkUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-bold text-[#115eff] group-hover:text-white hover:underline inline-flex items-center gap-1"
+                          className="text-xs font-bold text-[#115eff] hover:underline inline-flex items-center gap-1"
                         >
                           <span>{card.linkLabel || card.footerText}</span>
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       ) : (
-                        <span>{card.footerText || card.linkLabel}</span>
+                        <span className="text-slate-600">{card.footerText || card.linkLabel}</span>
                       )}
                     </div>
                   )}

@@ -227,7 +227,7 @@ export function HeroCarousel({
   return (
     <div
       className={cn(
-        "relative z-20 w-full overflow-hidden bg-[#041527] border-b border-slate-200/90 group/carousel flex flex-col hero-carousel-height select-none",
+        "relative z-20 w-full overflow-hidden bg-slate-100 border-b border-slate-200/80 group/carousel flex flex-col hero-carousel-height select-none",
         className
       )}
     >
@@ -273,7 +273,7 @@ export function HeroCarousel({
               ) : (
                 <div
                   className={cn(
-                    "absolute inset-0 bg-gradient-to-br from-[#002b49] via-[#004776] to-[#0b1f3a]",
+                    "absolute inset-0 bg-gradient-to-br from-blue-600 via-[#115eff] to-blue-700",
                     slide.mobileImage ? "hidden md:block" : ""
                   )}
                 />
@@ -290,9 +290,9 @@ export function HeroCarousel({
                   sizes="(max-width: 767px) 100vw, 1px"
                 />
               )}
-              {/* Subtle dark gradient overlay only when text overlay is enabled */}
+              {/* Soft bottom scrim only when text overlay is enabled */}
               {showOverlayText && (
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/20 to-transparent pointer-events-none" />
               )}
             </div>
           );
@@ -356,7 +356,7 @@ export function HeroCarousel({
             {/* Optional Circular Countdown Progress Indicators with Rotating Flower */}
             {showIndicators && (
               <div className="pointer-events-auto absolute left-4 sm:left-1/2 sm:-translate-x-1/2">
-                <div className="flex items-center gap-1.5 rounded-sm border border-white/20 bg-black/40 backdrop-blur-md px-2.5 py-1.5 shadow-xl">
+                <div className="flex items-center gap-1.5 rounded-full border border-white/30 bg-slate-900/35 backdrop-blur-md px-2.5 py-1.5 shadow-md">
                   {slides.map((_, index) => (
                     <button
                       key={index}
@@ -426,8 +426,8 @@ export function HeroCarousel({
               </div>
             )}
 
-            {/* Right: Architectural Swiss Square Navigation Controls */}
-            <div className="pointer-events-auto flex items-center gap-1.5 opacity-95 sm:opacity-0 sm:group-hover/carousel:opacity-100 transition-opacity duration-200">
+            {/* Right: Clean Slide Navigation Controls */}
+            <div className="pointer-events-auto flex items-center gap-2 opacity-95 sm:opacity-0 sm:group-hover/carousel:opacity-100 transition-opacity duration-200">
               <button
                 type="button"
                 onClick={() => {
@@ -436,7 +436,7 @@ export function HeroCarousel({
                 }}
                 onMouseEnter={() => setIsAutoPlay(false)}
                 onMouseLeave={() => setIsAutoPlay(true)}
-                className="w-10 h-10 rounded-[4px] bg-[#041527]/75 hover:bg-[#115eff] text-white flex items-center justify-center transition-colors duration-150 cursor-pointer border border-white/25 backdrop-blur-sm group/nav"
+                className="w-10 h-10 rounded-lg bg-white/90 hover:bg-[#115eff] text-slate-800 hover:text-white flex items-center justify-center transition-colors duration-150 cursor-pointer border border-slate-200/80 shadow-md backdrop-blur-xs group/nav"
                 aria-label="Previous slide"
               >
                 <ChevronLeft className="w-5 h-5 transition-transform group-hover/nav:-translate-x-0.5" />
@@ -449,7 +449,7 @@ export function HeroCarousel({
                 }}
                 onMouseEnter={() => setIsAutoPlay(false)}
                 onMouseLeave={() => setIsAutoPlay(true)}
-                className="w-10 h-10 rounded-[4px] bg-[#041527]/75 hover:bg-[#115eff] text-white flex items-center justify-center transition-colors duration-150 cursor-pointer border border-white/25 backdrop-blur-sm group/nav"
+                className="w-10 h-10 rounded-lg bg-white/90 hover:bg-[#115eff] text-slate-800 hover:text-white flex items-center justify-center transition-colors duration-150 cursor-pointer border border-slate-200/80 shadow-md backdrop-blur-xs group/nav"
                 aria-label="Next slide"
               >
                 <ChevronRight className="w-5 h-5 transition-transform group-hover/nav:translate-x-0.5" />

@@ -139,7 +139,7 @@ export function VideoPlayer({
   return (
     <div
       className={cn(
-        "relative w-full overflow-hidden bg-slate-950 border border-slate-200/80 dark:border-slate-800/80 shadow-lg group transition-all duration-300",
+        "relative w-full overflow-hidden bg-slate-100 border border-slate-200 shadow-sm group transition-all duration-300",
         aspectClass,
         rounded,
         className,
@@ -169,7 +169,7 @@ export function VideoPlayer({
           onClick={() => setIsPlaying(true)}
           className="relative w-full h-full cursor-pointer overflow-hidden group/play"
         >
-          {/* Poster image or dark placeholder */}
+          {/* Poster image or clean light placeholder */}
           {poster ? (
             <img
               src={poster}
@@ -177,11 +177,13 @@ export function VideoPlayer({
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/play:scale-105"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 flex items-center justify-center" />
+            <div className="w-full h-full bg-gradient-to-br from-blue-50 via-slate-100 to-blue-100 flex items-center justify-center" />
           )}
 
-          {/* Vignette & Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20 group-hover/play:from-black/70 transition-all duration-300" />
+          {/* Soft bottom gradient only when caption text exists */}
+          {(videoTitle || videoSubtitle) && (
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/15 to-transparent pointer-events-none" />
+          )}
 
           {/* Video Badge (Top-left) */}
           {videoBadge && (
@@ -264,9 +266,9 @@ export function ClickableImageCard({
   const cardInner = (
     <div
       className={cn(
-        "relative w-full h-full overflow-hidden bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-md transition-all duration-500",
+        "relative w-full h-full overflow-hidden bg-slate-100 border border-slate-200 shadow-sm transition-all duration-300",
         rounded,
-        imageHref && "group cursor-pointer hover:shadow-2xl hover:border-primary/50",
+        imageHref && "group cursor-pointer hover:shadow-lg hover:border-primary/50",
         aspectClass,
         className,
       )}
@@ -281,19 +283,21 @@ export function ClickableImageCard({
           )}
         />
       ) : (
-        <div className="w-full h-full min-h-[220px] bg-slate-800/40 flex flex-col items-center justify-center p-8 text-center text-slate-400 gap-2">
+        <div className="w-full h-full min-h-[220px] bg-slate-50 flex flex-col items-center justify-center p-8 text-center text-slate-400 gap-2">
           <Film className="size-8 opacity-40 text-primary" />
           <span className="text-xs font-medium">No image selected</span>
         </div>
       )}
 
-      {/* Dark overlay gradients */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10 group-hover:from-black/75 transition-all duration-300 pointer-events-none" />
+      {/* Soft bottom scrim only when text overlay is shown */}
+      {(imageTitle || imageSubtitle) && (
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/15 to-transparent pointer-events-none" />
+      )}
 
       {/* Top Badge */}
       {imageBadge && (
         <div className="absolute top-4 left-4 z-10 pointer-events-none">
-          <span className="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide bg-white/90 text-slate-900 shadow-md backdrop-blur-md border border-white/50 flex items-center gap-1.5">
+          <span className="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide bg-white/95 text-slate-800 shadow-sm backdrop-blur-xs border border-slate-200/80 flex items-center gap-1.5">
             <Bookmark className="size-3 text-primary" />
             {imageBadge}
           </span>
@@ -303,7 +307,7 @@ export function ClickableImageCard({
       {/* Interactive Link Indicator (Top Right) */}
       {imageHref && (
         <div className="absolute top-4 right-4 z-10 pointer-events-none">
-          <div className="size-9 rounded-full bg-black/60 text-white backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-primary group-hover:text-white group-hover:scale-110 transition-all duration-300">
+          <div className="size-9 rounded-full bg-white/90 text-slate-800 backdrop-blur-xs border border-slate-200/80 flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white group-hover:scale-110 transition-all duration-300">
             <ArrowUpRight className="size-4.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
         </div>

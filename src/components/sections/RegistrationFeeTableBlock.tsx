@@ -48,7 +48,7 @@ export function RegistrationFeeTableBlock({
     <SectionContainer id="registration-fees" fullWidthBg="bg-white">
       <div className="px-4 sm:px-6 py-12 sm:py-16">
         <div className="space-y-1.5 max-w-2xl pb-6">
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
             {title}
           </h2>
           {subtitle && (
@@ -58,10 +58,10 @@ export function RegistrationFeeTableBlock({
           )}
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-[4px] overflow-hidden">
+        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
           <div className="p-5 sm:p-6 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-[#003359]">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900">
                 {scheduleHeading}
               </h3>
               {earlyBirdNote && (
@@ -71,8 +71,8 @@ export function RegistrationFeeTableBlock({
               )}
             </div>
             {includedBadge && (
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-white bg-[#003359] px-3 py-1.5 rounded-[4px]">
-                <ShieldCheck className="w-4 h-4 shrink-0" />
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">
+                <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-600" />
                 <span>{includedBadge}</span>
               </div>
             )}
@@ -85,7 +85,7 @@ export function RegistrationFeeTableBlock({
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm text-slate-700">
-                <thead className="bg-[#003359] text-white text-xs font-bold uppercase tracking-[0.05em]">
+                <thead className="bg-slate-50 border-b border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-[0.05em]">
                   <tr>
                     <th className="py-3.5 px-4 sm:px-6">{colCategory}</th>
                     <th className="py-3.5 px-4">{colEarlyBird}</th>
@@ -94,19 +94,19 @@ export function RegistrationFeeTableBlock({
                     <th className="py-3.5 px-4 sm:px-6">{colEntitlements}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="divide-y divide-slate-200/80">
                   {rows.map((rate, idx) => (
                     <tr
                       key={idx}
                       {...subItemAttr(["rates", idx])}
-                      className={`bg-white hover:bg-slate-50 transition-colors ${
+                      className={`bg-white hover:bg-slate-50/80 transition-colors ${
                         rate.popular ? "border-l-[3px] border-l-[#115eff]" : ""
                       }`}
                     >
-                      <td className="py-4 px-4 sm:px-6 font-bold text-[#003359] flex items-center gap-2">
+                      <td className="py-4 px-4 sm:px-6 font-bold text-slate-900 flex items-center gap-2">
                         <span>{rate.category}</span>
                         {rate.popular && (
-                          <span className="px-2 py-0.5 rounded-[3px] text-[10px] font-bold uppercase bg-[#115eff] text-white">
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-blue-50 text-[#115eff] border border-blue-200">
                             Author
                           </span>
                         )}
@@ -114,7 +114,7 @@ export function RegistrationFeeTableBlock({
                       <td className="py-4 px-4 tabular-nums font-bold text-[#115eff]">
                         {rate.earlyBird}
                       </td>
-                      <td className="py-4 px-4 tabular-nums font-semibold text-[#003359]">
+                      <td className="py-4 px-4 tabular-nums font-semibold text-slate-900">
                         {rate.standard}
                       </td>
                       <td className="py-4 px-4 tabular-nums text-slate-600">

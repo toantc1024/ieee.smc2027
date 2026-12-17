@@ -83,7 +83,7 @@ export function WelcomeLetter({
         {/* Clean Stately Header */}
         <div className="pb-6 border-b border-slate-200 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-[-0.025em] leading-[1.16] text-[#003359]">
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-[-0.025em] leading-[1.16] text-slate-900">
               {heading ? (
                 heading
               ) : (
@@ -99,7 +99,7 @@ export function WelcomeLetter({
           </div>
 
           {datesLocation && (
-            <div className="inline-flex items-center px-3.5 py-2 rounded-[4px] bg-[#003359] text-white text-xs sm:text-[13px] font-semibold shrink-0 self-start md:self-auto">
+            <div className="inline-flex items-center px-3.5 py-2 rounded-lg bg-blue-50 text-[#115eff] border border-blue-200/80 text-xs sm:text-[13px] font-semibold shrink-0 self-start md:self-auto">
               {datesLocation}
             </div>
           )}
@@ -107,36 +107,36 @@ export function WelcomeLetter({
 
         {/* Welcome Letter Prose */}
         <div className="pt-8 space-y-5 max-w-5xl">
-          <p className="text-lg sm:text-xl font-bold text-[#003359] border-l-[3px] border-[#115eff] pl-3.5">
+          <p className="text-lg sm:text-xl font-bold text-slate-900 border-l-[3px] border-[#115eff] pl-3.5">
             {salutation}
           </p>
 
           {body && body !== "<p></p>" ? (
             <div
-              className="space-y-4 text-[15.5px] sm:text-[16.5px] leading-[1.78] text-slate-700 [&_strong]:text-[#003359] [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-[#115eff] [&_a]:underline"
+              className="space-y-4 text-[15.5px] sm:text-[16.5px] leading-[1.78] text-slate-700 [&_strong]:text-slate-900 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-[#115eff] [&_a]:underline"
               dangerouslySetInnerHTML={{ __html: body }}
             />
           ) : (
             <div className="space-y-4 text-[15.5px] sm:text-[16.5px] leading-[1.78] text-slate-700">
               <p>
                 It is our great pleasure and honor to welcome you to the{" "}
-                <strong className="text-[#003359] font-semibold">
+                <strong className="text-slate-900 font-semibold">
                   2027 IEEE International Conference on Systems, Man, and Cybernetics
                 </strong>
                 , to be held on{" "}
-                <strong className="text-[#003359] font-semibold">
+                <strong className="text-slate-900 font-semibold">
                   October 6–10, 2027
                 </strong>{" "}
                 in the dynamic, historic, and culturally vibrant metropolis of{" "}
-                <strong className="text-[#003359] font-semibold">
+                <strong className="text-slate-900 font-semibold">
                   Ho Chi Minh City, Vietnam
                 </strong>
                 , hosted by the{" "}
-                <strong className="text-[#003359] font-semibold">
+                <strong className="text-slate-900 font-semibold">
                   Ho Chi Minh City University of Technology and Engineering
                 </strong>{" "}
                 in joint technical sponsorship with the{" "}
-                <strong className="text-[#003359] font-semibold">
+                <strong className="text-slate-900 font-semibold">
                   IEEE Systems, Man, and Cybernetics Society
                 </strong>
                 .
@@ -148,7 +148,7 @@ export function WelcomeLetter({
                 discussions, special invited sessions, workshops, interactive poster
                 presentations, and memorable cultural networking galas. Under the
                 overarching theme of{" "}
-                <strong className="text-[#003359] font-semibold">
+                <strong className="text-slate-900 font-semibold">
                   &ldquo;{theme}&rdquo;
                 </strong>
                 , SMC 2027 provides an open international forum to discuss challenges
@@ -163,11 +163,11 @@ export function WelcomeLetter({
                 offers the ideal backdrop for discovery and global partnerships. To
                 maximize engagement, collaboration, and spontaneous intellectual
                 exchange, we{" "}
-                <strong className="text-[#003359] font-semibold">
+                <strong className="text-slate-900 font-semibold">
                   strongly encourage in-person participation
                 </strong>{" "}
                 at the iconic{" "}
-                <strong className="text-[#003359] font-semibold">
+                <strong className="text-slate-900 font-semibold">
                   Sheraton Saigon Grand Opera Hotel
                 </strong>
                 , while providing flexible online presentation avenues for colleagues
@@ -177,13 +177,13 @@ export function WelcomeLetter({
           )}
 
           {showSignatures && safeChairs.length > 0 && closingText && (
-            <p className="pt-2 text-base sm:text-lg font-bold text-[#003359]">
+            <p className="pt-2 text-base sm:text-lg font-bold text-slate-900">
               {closingText}
             </p>
           )}
         </div>
 
-        {/* General & Honorary Chairs Portrait Grid (Solid Blue Hover) */}
+        {/* General & Honorary Chairs Portrait Grid */}
         {showSignatures && safeChairs.length > 0 && (
           <div className="mt-8 pt-8 border-t border-slate-200">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -191,9 +191,9 @@ export function WelcomeLetter({
                 <div
                   key={`${chair.name}-${idx}`}
                   {...subItemAttr(["chairs", idx])}
-                  className="group flex flex-col rounded-[4px] bg-white border border-slate-200 hover:border-[#115eff] transition-colors duration-200 overflow-hidden"
+                  className="group flex flex-col rounded-xl bg-white border border-slate-200 hover:border-[#115eff] hover:shadow-md transition-all duration-200 overflow-hidden"
                 >
-                  <div className="relative w-full h-64 sm:h-72 bg-slate-100/80 group-hover:bg-[#115eff] transition-colors duration-200 overflow-hidden flex items-end justify-center pt-4 px-3">
+                  <div className="relative w-full h-64 sm:h-72 bg-slate-50 overflow-hidden flex items-end justify-center pt-4 px-3">
                     <Image
                       src={
                         chair.image &&
@@ -218,14 +218,14 @@ export function WelcomeLetter({
                     />
                   </div>
 
-                  <div className="p-4 sm:p-5 bg-white group-hover:bg-[#115eff] border-t border-slate-200 group-hover:border-white/20 transition-colors duration-200 flex flex-col flex-1 text-center items-center">
-                    <span className="inline-block text-[11px] font-bold uppercase tracking-[0.04em] px-2.5 py-0.5 rounded-[3px] bg-[#003359] text-white group-hover:bg-white group-hover:text-[#115eff] transition-colors">
+                  <div className="p-4 sm:p-5 bg-white border-t border-slate-100 flex flex-col flex-1 text-center items-center">
+                    <span className="inline-block text-[11px] font-bold uppercase tracking-[0.04em] px-2.5 py-0.5 rounded-md bg-blue-50 text-[#115eff] border border-blue-100">
                       {chair.role}
                     </span>
-                    <h3 className="mt-2.5 text-base sm:text-[17px] font-bold text-[#003359] group-hover:text-white tracking-tight leading-snug transition-colors">
+                    <h3 className="mt-2.5 text-base sm:text-[17px] font-bold text-slate-900 group-hover:text-[#115eff] tracking-tight leading-snug transition-colors">
                       {chair.name}
                     </h3>
-                    <p className="mt-1 text-xs sm:text-[13px] text-slate-600 group-hover:text-white/90 leading-relaxed transition-colors">
+                    <p className="mt-1 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
                       {chair.affiliation}
                       {chair.country ? `, ${chair.country}` : ""}
                     </p>

@@ -76,7 +76,7 @@ export function FAQ({
     <SectionContainer id="faq" fullWidthBg="bg-white">
       <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
         <div className="space-y-1.5 max-w-2xl pb-7">
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
             {title}
           </h2>
           {subtitle && (
@@ -86,11 +86,10 @@ export function FAQ({
           )}
         </div>
 
-        {/* Architectural Ledger Frame */}
-        <div className="border border-slate-200/90 rounded-[4px] overflow-hidden bg-white">
+        <div className="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
           {/* Category Filter Bar */}
-          <div className="px-4 sm:px-6 py-3.5 border-b border-slate-200/90 bg-[#F8FAFC] flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs font-semibold text-[#003359] mr-1">
+          <div className="px-4 sm:px-6 py-3.5 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-slate-600 mr-1">
               Category:
             </span>
             {categories.map((cat) => (
@@ -98,10 +97,10 @@ export function FAQ({
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`min-h-[34px] px-3 py-1.5 text-xs font-semibold rounded-[4px] transition-colors cursor-pointer ${
+                className={`min-h-[34px] px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                   activeCategory === cat
                     ? "bg-[#115eff] text-white"
-                    : "bg-white hover:bg-[#115eff] text-[#003359] hover:text-white border border-slate-200/90 hover:border-[#115eff]"
+                    : "bg-white hover:border-[#115eff] text-slate-700 hover:text-[#115eff] border border-slate-200"
                 }`}
               >
                 {cat}
@@ -110,7 +109,7 @@ export function FAQ({
           </div>
 
           {/* FAQ Accordion Rows */}
-          <div className="divide-y divide-slate-200/85 bg-white">
+          <div className="divide-y divide-slate-200/80 bg-white">
             {filteredFaqs.length === 0 ? (
               <div className="px-4 sm:px-6 py-8 text-center text-sm text-slate-500">
                 No FAQ entries available.
@@ -123,7 +122,7 @@ export function FAQ({
                     key={faq.origIdx}
                     {...subItemAttr(["items", faq.origIdx])}
                     className={`px-4 sm:px-6 py-5 transition-colors ${
-                      isOpen ? "bg-[#F8FAFC]/80" : "hover:bg-slate-50/60"
+                      isOpen ? "bg-slate-50/70" : "hover:bg-slate-50/50"
                     }`}
                   >
                     <button
@@ -134,13 +133,13 @@ export function FAQ({
                     >
                       <div className="flex flex-col sm:flex-row sm:items-start gap-2.5 sm:gap-6 flex-1 min-w-0">
                         <div className="w-28 sm:w-32 shrink-0 pt-0.5">
-                          <span className="inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#115eff]">
+                          <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.05em] text-[#115eff]">
                             {faq.category}
                           </span>
                         </div>
 
                         <div className="flex-1 min-w-0 max-w-[70ch]">
-                          <span className="text-[15.5px] sm:text-base font-bold text-[#003359] leading-snug block">
+                          <span className="text-[15.5px] sm:text-base font-bold text-slate-900 leading-snug block">
                             {faq.question}
                           </span>
                           {isOpen && (
@@ -167,14 +166,14 @@ export function FAQ({
 
           {/* Secretariat Assistance Footer */}
           {showFooterPrompt && (
-            <div className="px-4 sm:px-6 py-5 bg-[#F8FAFC] border-t border-slate-200/90 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#003359] font-medium">
+            <div className="px-4 sm:px-6 py-5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-800 font-medium">
                 <HelpCircle className="w-4.5 h-4.5 text-[#115eff] shrink-0" />
                 <span>{footerPrompt}</span>
               </div>
               <a
                 href={`mailto:${contactEmail || CONFERENCE_INFO.contactEmail}`}
-                className="inline-flex items-center gap-2 min-h-[40px] px-5 py-2 bg-[#115eff] hover:bg-[#0b4be0] text-white text-sm font-semibold rounded-[4px] transition-colors"
+                className="inline-flex items-center gap-2 min-h-[40px] px-5 py-2 bg-[#115eff] hover:bg-[#0b4be0] text-white text-sm font-semibold rounded-lg transition-colors"
               >
                 <Mail className="w-4 h-4" />
                 <span>{contactButtonLabel}</span>

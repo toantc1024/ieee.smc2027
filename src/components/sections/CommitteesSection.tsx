@@ -336,40 +336,14 @@ function CommitteeCard({
       className="group/card relative flex flex-col w-full h-full select-none cursor-grab active:cursor-grabbing"
     >
       {/* The Card Box */}
-      <div className="relative rounded-[4px] bg-white border border-slate-200/90 group-hover/card:border-[#115eff] transition-colors duration-200 flex flex-col flex-1 overflow-hidden h-full">
-        {/* Top: Portrait Canvas or Top-Transparent Abstract Frosted Glass Fallback */}
+      <div className="relative rounded-xl bg-white border border-slate-200 group-hover/card:border-[#115eff] group-hover/card:shadow-md transition-all duration-200 flex flex-col flex-1 overflow-hidden h-full">
+        {/* Top: Portrait Canvas */}
         <div
           className={cn(
             "relative w-full aspect-[3/4] transition-colors duration-300 overflow-hidden flex items-end justify-center shrink-0 p-0 pointer-events-none select-none",
-            hasPhoto
-              ? "bg-blue-50/35 group-hover/card:bg-[#115eff]"
-              : "bg-transparent group-hover/card:bg-[#115eff]"
+            hasPhoto ? "bg-slate-50" : "bg-transparent"
           )}
         >
-          {/* Dot pattern overlay behind photo cutouts (top-only vertical fade) */}
-          {hasPhoto && (
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <div
-                className="absolute inset-0 bg-dot-pattern opacity-50 group-hover/card:opacity-0 transition-opacity duration-300 pointer-events-none"
-                style={{
-                  maskImage:
-                    "linear-gradient(to bottom, transparent 18%, rgba(0,0,0,0.45) 52%, black 92%)",
-                  WebkitMaskImage:
-                    "linear-gradient(to bottom, transparent 18%, rgba(0,0,0,0.45) 52%, black 92%)",
-                }}
-              />
-              <div
-                className="absolute inset-0 bg-dot-pattern-white opacity-0 group-hover/card:opacity-45 transition-opacity duration-300 pointer-events-none"
-                style={{
-                  maskImage:
-                    "linear-gradient(to bottom, transparent 18%, rgba(0,0,0,0.45) 52%, black 92%)",
-                  WebkitMaskImage:
-                    "linear-gradient(to bottom, transparent 18%, rgba(0,0,0,0.45) 52%, black 92%)",
-                }}
-              />
-            </div>
-          )}
-
           {/* Photo cutout or layered frosted-glass square abstract fallback */}
           <div className="relative w-full h-full flex items-end justify-center z-10 p-0 pointer-events-none select-none">
             {hasPhoto && photo ? (
@@ -379,7 +353,7 @@ function CommitteeCard({
                 fill
                 unoptimized={/^(?:\/api\/|https?:\/\/|blob:|data:)/i.test(photo)}
                 draggable={false}
-                className="object-cover object-bottom scale-105 origin-bottom pointer-events-none select-none"
+                className="object-cover object-bottom scale-105 origin-bottom pointer-events-none select-none transition-transform duration-300 group-hover/card:scale-[1.07]"
                 sizes="(max-width: 640px) 150px, (max-width: 768px) 175px, (max-width: 1024px) 195px, (max-width: 1280px) 210px, 220px"
                 onError={() => setFailedPhoto(photo || null)}
               />
@@ -389,26 +363,26 @@ function CommitteeCard({
           </div>
         </div>
 
-        {/* Bottom Details Section: Consistent vertical height across all cards */}
-        <div className="relative z-20 w-full p-3 sm:p-3.5 md:p-4 bg-white border-t border-slate-200/90 group-hover/card:border-white/20 group-hover/card:bg-[#115eff] transition-colors duration-200 flex flex-col justify-between flex-1 min-h-[112px] sm:min-h-[120px]">
+        {/* Bottom Details Section */}
+        <div className="relative z-20 w-full p-3 sm:p-3.5 md:p-4 bg-white border-t border-slate-100 flex flex-col justify-between flex-1 min-h-[112px] sm:min-h-[120px]">
           <div className="relative z-10">
-            <span className="inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#115eff] group-hover/card:!text-sky-100 transition-colors duration-200 mb-1 line-clamp-1">
+            <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.04em] text-[#115eff] mb-1 line-clamp-1">
               {member.role || "Committee Member"}
             </span>
-            <h4 className="text-sm sm:text-[15px] font-bold text-[#003359] group-hover/card:!text-white tracking-tight leading-snug transition-colors duration-200 line-clamp-1">
+            <h4 className="text-sm sm:text-[15px] font-bold text-slate-900 group-hover/card:text-[#115eff] tracking-tight leading-snug transition-colors duration-200 line-clamp-1">
               {name}
             </h4>
-            <p className="text-xs text-slate-600 group-hover/card:!text-white/85 mt-0.5 font-normal leading-snug transition-colors duration-200 line-clamp-1">
+            <p className="text-xs text-slate-600 mt-0.5 font-normal leading-snug line-clamp-1">
               {member.affiliation || "\u00A0"}
             </p>
           </div>
 
-          <div className="mt-2 sm:mt-2.5 pt-2 border-t border-slate-100 group-hover/card:border-white/20 flex items-center justify-between text-xs text-slate-600 group-hover/card:text-white/85 transition-colors duration-200 gap-1">
-            <span className="font-semibold text-[#003359] group-hover/card:text-white truncate">
+          <div className="mt-2 sm:mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 gap-1">
+            <span className="font-semibold text-slate-800 truncate">
               {member.country || "Vietnam"}
             </span>
             {resolvedBadge && (
-              <span className="font-mono text-[11px] text-slate-400 group-hover/card:text-white/85 font-medium shrink-0">
+              <span className="text-[11px] text-slate-400 font-medium shrink-0">
                 {resolvedBadge}
               </span>
             )}
@@ -444,25 +418,13 @@ function CommitteeCarouselControls({
 
   return (
     <>
-      {/* Left Progressive Gradient Fade & Backdrop Blur Overlay — ONLY ON HOVER OF LEFT SIDE */}
+      {/* Left Gradient Fade — ONLY ON HOVER OF LEFT SIDE */}
       <div
         className={cn(
-          "pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-20 lg:w-28 transition-opacity duration-300 select-none",
+          "pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-20 lg:w-24 transition-opacity duration-300 select-none bg-gradient-to-r from-white via-white/80 to-transparent",
           showLeft && hoveredSide === "left" ? "opacity-100" : "opacity-0"
         )}
-      >
-        {/* Natural gradient fade to white */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent" />
-        {/* Frosted progressive blur with linear gradient mask */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 backdrop-blur-[3px]"
-          style={{
-            maskImage: "linear-gradient(to right, black 0%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to right, black 0%, transparent 100%)",
-          }}
-        />
-      </div>
+      />
 
       {/* Left Chevron Button: Slides in on hover of left side, floats cleanly above the fade */}
       <div
@@ -483,25 +445,13 @@ function CommitteeCarouselControls({
         />
       </div>
 
-      {/* Right Progressive Gradient Fade & Backdrop Blur Overlay — ONLY ON HOVER OF RIGHT SIDE */}
+      {/* Right Gradient Fade — ONLY ON HOVER OF RIGHT SIDE */}
       <div
         className={cn(
-          "pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-20 lg:w-28 transition-opacity duration-300 select-none",
+          "pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-20 lg:w-24 transition-opacity duration-300 select-none bg-gradient-to-l from-white via-white/80 to-transparent",
           showRight && hoveredSide === "right" ? "opacity-100" : "opacity-0"
         )}
-      >
-        {/* Natural gradient fade to white */}
-        <div className="absolute inset-0 bg-gradient-to-l from-white via-white/80 to-transparent" />
-        {/* Frosted progressive blur with linear gradient mask */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 backdrop-blur-[3px]"
-          style={{
-            maskImage: "linear-gradient(to left, black 0%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to left, black 0%, transparent 100%)",
-          }}
-        />
-      </div>
+      />
 
       {/* Right Chevron Button: Slides in on hover of right side, floats cleanly above the fade */}
       <div
@@ -624,7 +574,7 @@ function CommitteeGroupCarousel({
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-3 border-b border-slate-200/90 gap-2">
         <div className="flex items-center gap-3">
           <span className="w-5 h-[2px] bg-[#115eff] shrink-0" />
-          <h2 className="text-lg sm:text-xl font-bold text-[#003359] tracking-tight">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
             {groupName}
           </h2>
         </div>
@@ -740,15 +690,15 @@ export function CommitteesSection({
       {/* 1. Page / Section Header */}
       <div className="px-4 sm:px-6 pt-12 sm:pt-16 pb-7 w-full border-b border-slate-200">
         <div className="space-y-1.5 max-w-3xl">
-          <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15]">
+          <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
             {hasCustomAccent ? (
               <>
-                <span className="text-[#003359]">{title} </span>
+                <span>{title} </span>
                 <span className="text-[#115eff]">{trimmedAccent}</span>
               </>
             ) : title.includes("&") ? (
               <>
-                <span className="text-[#003359]">
+                <span>
                   {title.split("&")[0].trim()}{" "}
                 </span>
                 <span className="text-[#115eff]">
@@ -757,7 +707,7 @@ export function CommitteesSection({
               </>
             ) : (
               <>
-                <span className="text-[#003359]">{title}</span>
+                <span>{title}</span>
                 {resolvedAccent && (
                   <span className="text-[#115eff]"> {resolvedAccent}</span>
                 )}
