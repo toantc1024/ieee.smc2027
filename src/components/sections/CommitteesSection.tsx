@@ -294,6 +294,18 @@ function AbstractGlassSquareFallback({
   );
 }
 
+function optimizePortraitSrc(src?: string): string | undefined {
+  if (!src) return src;
+  if (
+    src.startsWith("/api/images/") &&
+    !src.includes("?") &&
+    /\.(?:png|jpe?g|webp)$/i.test(src)
+  ) {
+    return `${src}?w=520&q=85`;
+  }
+  return src;
+}
+
 /**
  * Single Committee Member Card
  */
@@ -310,10 +322,11 @@ function CommitteeCard({
   if (!member) return null;
   const name = member.name?.trim() || "Committee Member";
   const resolvedBadge = member.badgeLabel?.trim() || cardBadgeLabel.trim();
-  const photo =
+  const rawPhoto =
     typeof member.photo === "string" && member.photo.trim().length > 0
       ? member.photo.trim()
       : CHAIR_PHOTO_MAP[name];
+  const photo = optimizePortraitSrc(rawPhoto);
 
   const hasPhoto = Boolean(photo && failedPhoto !== photo);
 
@@ -359,13 +372,8 @@ function CommitteeCard({
 
           {/* Photo cutout or layered frosted-glass square abstract fallback */}
           <div className="relative w-full h-full flex items-end justify-center z-10 p-0 pointer-events-none select-none">
-            {hasPhoto ? (
+            {hasPhoto && photo ? (
               <Image
-                ref={(imgEl) => {
-                  if (imgEl && imgEl.complete && imgEl.naturalWidth === 0) {
-                    setFailedPhoto(photo || null);
-                  }
-                }}
                 src={photo}
                 alt={name}
                 fill

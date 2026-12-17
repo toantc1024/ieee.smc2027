@@ -8,6 +8,12 @@ import {
   sanitizeDownloadFilename,
 } from "@/lib/media-types";
 
+const TRANSFORM_CACHE_MAX = 160;
+const transformCache = new Map<
+  string,
+  { buffer: Uint8Array; contentType: string }
+>();
+
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ path: string[] }> }
@@ -103,11 +109,22 @@ export async function GET(
   }
 
   try {
+    const cached = transformCache.get(etag);
+    if (cached) {
+      return new NextResponse(cached.buffer as BodyInit, {
+        headers: {
+          "Content-Type": cached.contentType,
+          "Cache-Control": "public, max-age=31536000, immutable",
+          ETag: etag,
+        },
+      });
+    }
+
     let pipeline = sharp(inputBuffer);
 
     if (width || height) {
       pipeline = pipeline.resize(width, height, {
-        fit: "cover",
+        fit: width && height ? "cover" : "inside",
         withoutEnlargement: true,
       });
     }
@@ -131,10 +148,23 @@ export async function GET(
     }
 
     const outputBuffer = await pipeline.toBuffer();
+    const outBytes = new Uint8Array(outputBuffer);
+    const outContentType = `image/${format === "jpg" ? "jpeg" : format}`;
 
-    return new NextResponse(new Uint8Array(outputBuffer), {
+    if (outBytes.byteLength <= 512 * 1024) {
+      if (transformCache.size >= TRANSFORM_CACHE_MAX) {
+        const oldestKey = transformCache.keys().next().value;
+        if (oldestKey) transformCache.delete(oldestKey);
+      }
+      transformCache.set(etag, {
+        buffer: outBytes,
+        contentType: outContentType,
+      });
+    }
+
+    return new NextResponse(outBytes, {
       headers: {
-        "Content-Type": `image/${format === "jpg" ? "jpeg" : format}`,
+        "Content-Type": outContentType,
         "Cache-Control": "public, max-age=31536000, immutable",
         ETag: etag,
       },

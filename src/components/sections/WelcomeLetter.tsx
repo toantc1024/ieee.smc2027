@@ -196,13 +196,18 @@ export function WelcomeLetter({
                   <div className="relative w-full h-64 sm:h-72 bg-slate-100/80 group-hover:bg-[#115eff] transition-colors duration-200 overflow-hidden flex items-end justify-center pt-4 px-3">
                     <Image
                       src={
-                        chair.image ||
-                        getClayAvatarForMember(
-                          chair.name,
-                          chair.gender === "male" || chair.gender === "female"
-                            ? chair.gender
-                            : undefined
-                        )
+                        chair.image &&
+                        chair.image.startsWith("/api/images/") &&
+                        !chair.image.includes("?") &&
+                        /\.(?:png|jpe?g|webp)$/i.test(chair.image)
+                          ? `${chair.image}?w=560&q=86`
+                          : chair.image ||
+                            getClayAvatarForMember(
+                              chair.name,
+                              chair.gender === "male" || chair.gender === "female"
+                                ? chair.gender
+                                : undefined
+                            )
                       }
                       alt={chair.name}
                       width={360}

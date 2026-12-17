@@ -457,22 +457,22 @@ export function TemplateSelectionModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col p-6 gap-0">
-        <DialogHeader className="pb-4 border-b border-slate-200">
-          <DialogTitle className="text-xl font-bold text-[#003359]">
+      <DialogContent className="sm:max-w-4xl max-h-[92vh] flex flex-col p-5 sm:p-6 gap-0">
+        <DialogHeader className="pb-3.5 border-b border-slate-200">
+          <DialogTitle className="text-lg sm:text-xl font-bold text-[#003359]">
             Create New Conference Page
           </DialogTitle>
-          <DialogDescription className="text-sm text-slate-500">
+          <DialogDescription className="text-xs sm:text-sm text-slate-500">
             Select a layout template, set its URL, and optionally link it directly into the website Header menu in one step.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex-1 overflow-y-auto py-5 space-y-5">
+        <div className="flex-1 overflow-y-auto py-4 space-y-4">
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-3">
+            <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2.5">
               1. Choose Page Template
             </h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
               {CONFERENCE_TEMPLATES.map((tpl) => {
                 const IconComponent = tpl.icon;
                 const isSelected = selectedTemplate.id === tpl.id;
@@ -482,36 +482,33 @@ export function TemplateSelectionModal({
                     key={tpl.id}
                     type="button"
                     onClick={() => handleSelectTemplate(tpl)}
-                    className={`text-left p-3.5 rounded-[4px] border transition-colors flex items-start gap-3 relative cursor-pointer ${
+                    className={`text-left p-2.5 rounded-[4px] border transition-colors flex items-start gap-2.5 relative cursor-pointer ${
                       isSelected
                         ? "border-[#115eff] bg-blue-50/40 ring-1 ring-[#115eff]"
                         : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
                     }`}
                   >
                     <div
-                      className={`w-9 h-9 rounded-[4px] flex items-center justify-center shrink-0 ${
+                      className={`w-8 h-8 rounded-[4px] flex items-center justify-center shrink-0 ${
                         isSelected
                           ? "bg-[#115eff] text-white"
                           : "bg-[#003359] text-white"
                       }`}
                     >
-                      <IconComponent className="w-4.5 h-4.5" />
+                      <IconComponent className="w-4 h-4" />
                     </div>
-                    <div className="flex-1 min-w-0 pr-4">
-                      <div className="flex items-center gap-2 mb-0.5">
-                        <span className="font-bold text-sm text-[#003359] truncate">
+                    <div className="flex-1 min-w-0 pr-3">
+                      <div className="flex items-center gap-1.5 mb-0.5">
+                        <span className="font-bold text-xs sm:text-[13px] text-[#003359] truncate">
                           {tpl.name}
                         </span>
-                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-[3px] bg-slate-100 text-slate-600 shrink-0">
-                          {tpl.badge}
-                        </span>
                       </div>
-                      <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                      <p className="text-[11px] text-slate-500 line-clamp-2 leading-snug">
                         {tpl.description}
                       </p>
                     </div>
                     {isSelected && (
-                      <CheckCircle2 className="w-4 h-4 text-[#115eff] absolute top-3.5 right-3.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#115eff] absolute top-2.5 right-2.5" />
                     )}
                   </button>
                 );
