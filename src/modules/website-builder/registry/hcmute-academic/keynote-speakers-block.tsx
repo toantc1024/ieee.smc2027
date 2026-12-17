@@ -383,14 +383,6 @@ export function KeynoteSpeakersBlock({
                       height={24}
                       className="absolute inset-0 h-full w-full stroke-white/[0.14] fill-transparent [mask-image:radial-gradient(ellipse_90%_80%_at_bottom_right,white_30%,transparent_85%)]"
                     />
-                    <Image
-                      src="/assets/flower-ute-white.png"
-                      alt=""
-                      width={200}
-                      height={200}
-                      className="pointer-events-none absolute -bottom-8 -right-8 select-none opacity-[0.1] rotate-[15deg]"
-                      aria-hidden="true"
-                    />
                   </div>
 
                   <AnimatePresence mode="wait">
@@ -491,7 +483,7 @@ export function KeynoteSpeakersBlock({
                           className="object-contain object-bottom group-hover:scale-105 transition-transform duration-200"
                         />}
                         {speaker.group && (
-                          <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-white/90 text-slate-800 backdrop-blur-xs shadow-2xs">
+                          <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-white/90 text-[#004B87] backdrop-blur-xs shadow-2xs">
                             {speaker.group}
                           </span>
                         )}
@@ -530,14 +522,6 @@ export function KeynoteSpeakersBlock({
                         width={24}
                         height={24}
                         className="absolute inset-0 h-full w-full stroke-white/[0.14] fill-transparent [mask-image:radial-gradient(ellipse_90%_80%_at_bottom_right,white_30%,transparent_85%)]"
-                      />
-                      <Image
-                        src="/assets/flower-ute-white.png"
-                        alt=""
-                        width={200}
-                        height={200}
-                        className="pointer-events-none absolute -bottom-8 -right-8 select-none opacity-[0.1] rotate-[15deg]"
-                        aria-hidden="true"
                       />
                     </div>
                   ) : (

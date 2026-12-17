@@ -31,7 +31,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = {
-  themeColor: "#115eff",
+  themeColor: "#00629B",
   width: "device-width",
   initialScale: 1,
 };
@@ -187,8 +187,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdEvent) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-slate-900 font-sans selection:bg-blue-600 selection:text-white relative">
-        {/* Full-width HCM-UTE styled header with topbar, sticky nav, and full-width mega menu */}
+      <body className="min-h-full flex flex-col bg-white text-[#004B87] font-sans selection:bg-[#00629B] selection:text-white relative">
         <Header initialConfig={layoutSettings.header} />
 
         {/* Main Content */}
@@ -197,7 +196,6 @@ export default async function RootLayout({
         {/* Floating Move to Top button on scroll down */}
         <ScrollToTop />
 
-        {/* Full-width HCM-UTE styled footer */}
         <Footer initialConfig={layoutSettings.footer} />
 
         <Toaster position="bottom-right" richColors closeButton />

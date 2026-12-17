@@ -25,9 +25,9 @@ export function DigitalBadgePassCard({
       ?.label || regData.participantType;
 
   return (
-    <Card className="items-center text-center">
-      <div className="w-full bg-[#115eff] text-white rounded-xl p-4">
-        <p className="text-xs font-bold text-blue-100 tracking-wider uppercase">
+    <Card className="items-center text-center border-[#D4E4F2]">
+      <div className="w-full bg-[#00629B] text-white rounded-lg p-4">
+        <p className="text-xs font-bold text-sky-100 tracking-wider uppercase">
           IEEE SMC 2027 · Ho Chi Minh City
         </p>
         <h3 className="text-lg font-extrabold mt-0.5">OFFICIAL DELEGATE PASS</h3>
@@ -37,13 +37,13 @@ export function DigitalBadgePassCard({
         <img
           src={regData.avatarUrl}
           alt={regData.fullName}
-          className="size-24 rounded-full object-cover border-4 border-blue-100"
+          className="size-24 rounded-full object-cover border-4 border-[#EBF4FB]"
         />
       )}
 
       <div>
-        <h4 className="text-xl font-black text-slate-900">{regData.fullName}</h4>
-        <p className="text-xs text-slate-500 mt-1">{regData.affiliation}</p>
+        <h4 className="text-xl font-extrabold text-[#004B87]">{regData.fullName}</h4>
+        <p className="text-xs text-[#3B5F8A] mt-1">{regData.affiliation}</p>
         <Badge variant="ute" className="mt-2">
           {tierLabel}
         </Badge>
@@ -53,11 +53,11 @@ export function DigitalBadgePassCard({
         <img
           src={qrBadgeDataUrl}
           alt="Delegate QR Badge"
-          className="w-44 h-44 rounded-2xl border border-slate-200 p-2 bg-white"
+          className="w-44 h-44 rounded-xl border border-[#D4E4F2] p-2 bg-white"
         />
       )}
 
-      <div className="text-sm font-black text-[#115eff] bg-blue-50 px-4 py-1.5 rounded-xl border border-blue-200">
+      <div className="text-sm font-bold text-[#00629B] bg-[#EBF4FB] px-4 py-1.5 rounded-lg border border-[#BFD5EA]">
         {regData.registrationCode}
       </div>
     </Card>

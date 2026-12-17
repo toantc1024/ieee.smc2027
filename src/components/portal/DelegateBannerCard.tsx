@@ -40,13 +40,13 @@ export function DelegateBannerCard({
             className="size-16 rounded-2xl object-cover border border-slate-200 shrink-0"
           />
         ) : (
-          <div className="size-16 rounded-2xl bg-blue-100 text-[#115eff] flex items-center justify-center font-black text-2xl shrink-0">
+          <div className="size-16 rounded-xl bg-[#EBF4FB] text-[#00629B] flex items-center justify-center font-extrabold text-2xl shrink-0">
             {regData.fullName.charAt(0)}
           </div>
         )}
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-xl font-extrabold text-slate-900">
+            <h2 className="text-xl font-bold text-[#004B87]">
               {regData.fullName}
             </h2>
             <Badge variant={isPaid ? "success" : "warning"}>
@@ -54,9 +54,9 @@ export function DelegateBannerCard({
             </Badge>
             <Badge variant="ute">{regData.participantType}</Badge>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#3B5F8A] mt-1">
             {regData.affiliation} · {regData.country} · Code:{" "}
-            <strong className="text-[#115eff]">{regData.registrationCode}</strong>
+            <strong className="text-[#00629B]">{regData.registrationCode}</strong>
           </p>
         </div>
       </div>
@@ -69,7 +69,7 @@ export function DelegateBannerCard({
 
         <Button
           type="button"
-          variant={isPaid ? "ute" : "secondary"}
+          variant={isPaid ? "default" : "secondary"}
           size="sm"
           disabled={!isPaid}
           onClick={onDownloadReceipt}

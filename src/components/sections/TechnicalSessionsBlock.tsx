@@ -2,9 +2,8 @@
 
 import React, { useState, useEffect, useMemo, useContext } from "react";
 import Link from "next/link";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight, Loader2, Download } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SessionsFilterBar } from "@/components/program/SessionsFilterBar";
 import {
@@ -30,7 +29,7 @@ export const DEFAULT_TECHNICAL_SESSIONS: SessionItem[] = [
     timeSlot: "09:00 – 10:30",
     room: "Grand Ballroom A",
     chair: "Prof. Dimitar Filev · IEEE Fellow",
-    coChair: "Assoc. Prof. Nguyen Van B · HCMUTE",
+    coChair: "Assoc. Prof. Nguyen Van B",
     papers: [
       {
         id: "SMC27-101",
@@ -57,7 +56,7 @@ export const DEFAULT_TECHNICAL_SESSIONS: SessionItem[] = [
     timeSlot: "09:00 – 10:30",
     room: "Ballroom B",
     chair: "Prof. Witold Pedrycz · IEEE Life Fellow",
-    coChair: "Dr. Pham Thi C · HCMUTE",
+    coChair: "Dr. Pham Thi C",
     papers: [
       {
         id: "SMC27-201",
@@ -78,7 +77,7 @@ export const DEFAULT_TECHNICAL_SESSIONS: SessionItem[] = [
     timeSlot: "10:45 – 12:15",
     room: "Lotus Hall 1",
     chair: "Prof. Sam Kwong · IEEE Fellow",
-    coChair: "Assoc. Prof. Le Hoang D · HCMUTE",
+    coChair: "Assoc. Prof. Le Hoang D",
     papers: [
       {
         id: "SMC27-301",
@@ -104,7 +103,7 @@ export interface TechnicalSessionsBlockProps {
 
 export function TechnicalSessionsBlock({
   title = "Technical Sessions & Tracks",
-  subtitle = "Schedule of oral presentations, special sessions, and PaperCept manuscripts at IEEE SMC 2027 in Ho Chi Minh City.",
+  subtitle = "Schedule of oral presentations, special sessions, and PaperCept manuscripts at IEEE SMC 2027.",
   sessions: sessionsProp,
   syncFromDatabase = true,
   ctaTitle = "Presenting an Accepted PaperCept Manuscript?",
@@ -203,34 +202,69 @@ export function TechnicalSessionsBlock({
     setExpandedIds((prev) => ({ ...prev, [id]: !(prev[id] ?? true) }));
   };
 
+  const handleExportSessionsCsv = () => {
+    if (typeof window === "undefined") return;
+    const esc = (v: string) => `"${String(v || "").replace(/"/g, '""')}"`;
+    const rows = ["Session Code,Track,Day,Time,Room,Session Title,Paper ID,Paper Title,Authors"];
+    filteredSessions.forEach((s) => {
+      if (!s.papers || s.papers.length === 0) {
+        rows.push([esc(s.code), esc(s.trackName), esc(s.dayLabel), esc(s.timeSlot), esc(s.room), esc(s.title), "", "", ""].join(","));
+      } else {
+        s.papers.forEach((p) => {
+          rows.push([esc(s.code), esc(s.trackName), esc(s.dayLabel), esc(p.time || s.timeSlot), esc(s.room), esc(s.title), esc(p.id), esc(p.title), esc(p.authors)].join(","));
+        });
+      }
+    });
+    const blob = new Blob([rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ieee-smc-2027-technical-sessions.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   return (
-    <div className="w-full bg-slate-50/70 pb-16">
-      <div className="bg-white border-b border-slate-200/90">
-        <SectionContainer
-          id="sessions-header"
-          fullWidthBg="bg-white"
-          borderBottom={false}
-          className="py-12 sm:py-16"
-        >
-          <div className="max-w-3xl space-y-1.5 px-4 sm:px-6">
-            <h1 className="text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-[-0.025em] leading-[1.15] text-[#003359]">
+    <div className="w-full bg-[#F4F8FD] pb-10">
+      <SectionContainer
+        id="sessions-header"
+        fullWidthBg="bg-white"
+        borderBottom={true}
+        className="py-7 sm:py-9"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="max-w-3xl space-y-1">
+            <h1 className="text-xl sm:text-2xl lg:text-[30px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
               {title}
             </h1>
             {subtitle && (
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
                 {subtitle}
               </p>
             )}
           </div>
-        </SectionContainer>
-      </div>
+          {filteredSessions.length > 0 && (
+            <button
+              type="button"
+              onClick={handleExportSessionsCsv}
+              className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-md bg-[#F2F7FC] hover:bg-[#E2EFFA] border border-[#BFD5EA] text-[#004B87] text-xs font-semibold transition-colors cursor-pointer self-start md:self-auto shrink-0"
+            >
+              <Download className="w-3.5 h-3.5 text-[#00629B]" />
+              <span>Export CSV</span>
+            </button>
+          )}
+        </div>
+      </SectionContainer>
 
       <SectionContainer
         id="sessions-body"
         fullWidthBg="transparent"
-        className="pt-8"
+        borderBottom={false}
+        className="pt-5"
       >
-        <div className="space-y-6">
+        <div className="space-y-4">
           <SessionsFilterBar
             selectedTrack={selectedTrack}
             onSelectTrack={setSelectedTrack}
@@ -242,16 +276,16 @@ export function TechnicalSessionsBlock({
           />
 
           {loading ? (
-            <Card className="p-16 items-center justify-center text-slate-400">
-              <Loader2 className="size-7 animate-spin text-[#115eff]" />
+            <Card className="p-12 items-center justify-center text-[#52739C] border-[#D4E4F2]">
+              <Loader2 className="size-6 animate-spin text-[#00629B]" />
               <span className="text-xs">Loading technical sessions...</span>
             </Card>
           ) : filteredSessions.length === 0 ? (
-            <Card className="p-12 text-center text-slate-500 text-sm">
+            <Card className="p-8 text-center text-[#52739C] text-sm border-[#D4E4F2]">
               No technical sessions match your criteria.
             </Card>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-3">
               {filteredSessions.map((session, sIdx) => {
                 const origIdx = sessions.indexOf(session);
                 const effectiveIdx = origIdx >= 0 ? origIdx : sIdx;
@@ -264,7 +298,7 @@ export function TechnicalSessionsBlock({
                   <div
                     key={key}
                     {...subItemAttr(["sessions", effectiveIdx])}
-                    className="rounded-xl"
+                    className="rounded-lg"
                   >
                     <TechnicalSessionCard
                       session={session}
@@ -279,28 +313,28 @@ export function TechnicalSessionsBlock({
           )}
 
           {showCta && (
-            <Card className="bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="p-4 sm:p-5 rounded-lg bg-white border border-[#D4E4F2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
-                <h3 className="text-base font-extrabold text-slate-900">
+                <h3 className="text-sm sm:text-base font-bold text-[#004B87]">
                   {ctaTitle}
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-[#3B5F8A] mt-0.5">
                   {ctaDescription}
                 </p>
               </div>
               {ctaButtonLabel && (
-                <Link href={ctaButtonUrl || "/registration"}>
-                  <Button variant="ute">
-                    {ctaButtonLabel}
-                    <ArrowRight className="size-4" />
-                  </Button>
+                <Link
+                  href={ctaButtonUrl || "/registration"}
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-md bg-[#00629B] hover:bg-[#004F7C] text-white text-xs sm:text-sm font-semibold transition-colors shrink-0"
+                >
+                  <span>{ctaButtonLabel}</span>
+                  <ArrowRight className="size-3.5" />
                 </Link>
               )}
-            </Card>
+            </div>
           )}
         </div>
       </SectionContainer>
     </div>
   );
 }
-

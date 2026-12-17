@@ -48,7 +48,7 @@ export function ConferenceHighlights({
   items = CONFERENCE_STATS,
   showIndexingBanner = true,
   indexingTitle = "Publication & Global Indexing",
-  indexingDescription = "Accepted and presented papers will be published in conference proceedings, eligible for inclusion in IEEE Xplore upon IEEE quality review, and indexed in Scopus, EI Compendex, and Web of Science.",
+  indexingDescription = "Accepted and presented papers are submitted for inclusion in IEEE Xplore upon IEEE quality review, and indexed in Scopus, EI Compendex, and Web of Science.",
   indexingBadges = DEFAULT_INDEXING_BADGES,
 }: ConferenceHighlightsProps) {
   const statList = Array.isArray(items) ? items : [];
@@ -57,28 +57,34 @@ export function ConferenceHighlights({
   return (
     <SectionContainer id="highlights" fullWidthBg="bg-white">
       {statList.length === 0 ? (
-        <div className="px-4 sm:px-6 py-8">
-          <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
+        <div className="py-6">
+          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-[#F4F8FD] p-5 text-center text-sm text-[#52739C]">
             No highlight statistics added yet.
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80">
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#D4E4F2]">
           {statList.map((stat, i) => (
             <div
               key={i}
               {...subItemAttr(["items", i])}
-              className="px-5 sm:px-6 lg:px-7 py-7 sm:py-8 flex flex-col justify-between"
+              className={`py-5 flex flex-col justify-between ${
+                i === 0
+                  ? "pr-4 sm:pr-6"
+                  : i === statList.length - 1
+                    ? "pl-4 sm:pl-6"
+                    : "px-4 sm:px-6"
+              }`}
             >
               <div>
-                <span className="tabular-nums text-3xl sm:text-4xl font-bold text-[#115eff] tracking-[-0.03em] leading-none block">
+                <span className="tabular-nums text-2xl sm:text-3xl font-bold text-[#00629B] tracking-[-0.025em] leading-none block">
                   {stat.value}
                 </span>
-                <span className="text-[15px] sm:text-base font-bold text-slate-900 mt-2.5 block leading-snug">
+                <span className="text-sm sm:text-[15px] font-bold text-[#004B87] mt-1.5 block leading-snug">
                   {stat.label}
                 </span>
               </div>
-              <span className="text-xs sm:text-[13px] text-slate-600 mt-1.5 block leading-relaxed">
+              <span className="text-xs text-[#52739C] mt-1 block leading-relaxed">
                 {stat.sub}
               </span>
             </div>
@@ -87,23 +93,23 @@ export function ConferenceHighlights({
       )}
 
       {showIndexingBanner && (
-        <div className="border-t border-slate-200/80 bg-slate-50 px-4 sm:px-6 py-5">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
-            <div className="space-y-1 max-w-[66ch]">
-              <h3 className="text-sm font-bold text-slate-900">
+        <div className="border-t border-[#D4E4F2] bg-[#F4F8FD] -mx-[var(--site-px)] lg:-mx-[var(--site-px-lg)] px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-3.5">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
+            <div className="space-y-0.5 max-w-[68ch]">
+              <h3 className="text-xs sm:text-sm font-bold text-[#004B87]">
                 {indexingTitle}
               </h3>
-              <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+              <p className="text-xs text-[#3B5F8A] leading-relaxed">
                 {indexingDescription}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-1.5 shrink-0">
               {badgeList.map((badge, bIdx) => (
                 <div
                   key={bIdx}
                   {...subItemAttr(["indexingBadges", bIdx])}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 bg-white text-slate-800 border border-slate-200/90 rounded-md text-xs font-semibold shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white text-[#004B87] border border-[#BFD5EA] rounded text-xs font-semibold"
                 >
                   {renderBadgeIcon(badge.iconType)}
                   <span>{badge.label}</span>

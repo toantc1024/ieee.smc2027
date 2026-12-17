@@ -213,7 +213,7 @@ function AbstractGlassSquareFallback({
         className="absolute inset-0 opacity-100 group-hover/card:opacity-0 transition-opacity duration-300"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(17, 94, 255, 0.42) 1.5px, transparent 1.5px)",
+            "radial-gradient(rgba(0, 98, 155, 0.36) 1.5px, transparent 1.5px)",
           backgroundSize: "18px 18px",
           maskImage:
             "linear-gradient(to bottom, transparent 18%, rgba(0,0,0,0.45) 52%, black 92%)",
@@ -336,12 +336,12 @@ function CommitteeCard({
       className="group/card relative flex flex-col w-full h-full select-none cursor-grab active:cursor-grabbing"
     >
       {/* The Card Box */}
-      <div className="relative rounded-xl bg-white border border-slate-200 group-hover/card:border-[#115eff] group-hover/card:shadow-md transition-all duration-200 flex flex-col flex-1 overflow-hidden h-full">
+      <div className="relative rounded-lg bg-white border border-[#D4E4F2] group-hover/card:border-[#00629B] transition-colors duration-200 flex flex-col flex-1 overflow-hidden h-full">
         {/* Top: Portrait Canvas */}
         <div
           className={cn(
             "relative w-full aspect-[3/4] transition-colors duration-300 overflow-hidden flex items-end justify-center shrink-0 p-0 pointer-events-none select-none",
-            hasPhoto ? "bg-slate-50" : "bg-transparent"
+            hasPhoto ? "bg-[#F4F8FD]" : "bg-transparent"
           )}
         >
           {/* Photo cutout or layered frosted-glass square abstract fallback */}
@@ -364,25 +364,25 @@ function CommitteeCard({
         </div>
 
         {/* Bottom Details Section */}
-        <div className="relative z-20 w-full p-3 sm:p-3.5 md:p-4 bg-white border-t border-slate-100 flex flex-col justify-between flex-1 min-h-[112px] sm:min-h-[120px]">
+        <div className="relative z-20 w-full p-3 bg-white border-t border-[#E6F0FA] flex flex-col justify-between flex-1 min-h-[104px] sm:min-h-[112px]">
           <div className="relative z-10">
-            <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.04em] text-[#115eff] mb-1 line-clamp-1">
+            <span className="inline-block text-[10.5px] font-bold uppercase tracking-wider text-[#00629B] mb-0.5 line-clamp-1">
               {member.role || "Committee Member"}
             </span>
-            <h4 className="text-sm sm:text-[15px] font-bold text-slate-900 group-hover/card:text-[#115eff] tracking-tight leading-snug transition-colors duration-200 line-clamp-1">
+            <h4 className="text-sm font-bold text-[#004B87] group-hover/card:text-[#00629B] tracking-tight leading-snug transition-colors duration-200 line-clamp-1">
               {name}
             </h4>
-            <p className="text-xs text-slate-600 mt-0.5 font-normal leading-snug line-clamp-1">
+            <p className="text-[11.5px] text-[#3B5F8A] mt-0.5 font-normal leading-snug line-clamp-1">
               {member.affiliation || "\u00A0"}
             </p>
           </div>
 
-          <div className="mt-2 sm:mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 gap-1">
-            <span className="font-semibold text-slate-800 truncate">
+          <div className="mt-2 pt-1.5 border-t border-[#EBF4FB] flex items-center justify-between text-xs text-[#3B5F8A] gap-1">
+            <span className="font-semibold text-[#004B87] truncate">
               {member.country || "Vietnam"}
             </span>
             {resolvedBadge && (
-              <span className="text-[11px] text-slate-400 font-medium shrink-0">
+              <span className="text-[10.5px] text-[#52739C] font-medium shrink-0">
                 {resolvedBadge}
               </span>
             )}
@@ -568,17 +568,17 @@ function CommitteeGroupCarousel({
   return (
     <div
       {...(groupIndex !== undefined ? subItemAttr(["groups", groupIndex]) : {})}
-      className="space-y-4 sm:space-y-6"
+      className="space-y-3.5 sm:space-y-4"
     >
       {/* Group Header */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-3 border-b border-slate-200/90 gap-2">
-        <div className="flex items-center gap-3">
-          <span className="w-5 h-[2px] bg-[#115eff] shrink-0" />
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-2 border-b border-[#D4E4F2] gap-2">
+        <div className="flex items-center gap-2.5">
+          <span className="w-4 h-[2px] bg-[#00629B] shrink-0" />
+          <h2 className="text-base sm:text-lg font-bold text-[#004B87] tracking-tight">
             {groupName}
           </h2>
         </div>
-        <span className="font-mono tabular-nums text-xs font-medium text-slate-500 pl-8 sm:pl-0">
+        <span className="font-mono tabular-nums text-xs font-medium text-[#52739C] pl-6.5 sm:pl-0">
           {memberCount} {memberCount === 1 ? "Member" : "Members"}
         </span>
       </div>
@@ -586,11 +586,11 @@ function CommitteeGroupCarousel({
       {/* Row Container */}
       <div ref={containerRef} className="relative w-full">
         {memberCount === 0 ? (
-          <div className="rounded-xl border border-dashed border-blue-200/80 bg-blue-50/35 p-6 sm:p-8 text-center">
-            <p className="text-sm font-semibold text-slate-600">
+          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-[#F4F8FD] p-5 text-center">
+            <p className="text-sm font-semibold text-[#3B5F8A]">
               No committee members in &ldquo;{groupName}&rdquo; yet.
             </p>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-[#52739C] mt-1">
               Add members using the right-side inspector panel.
             </p>
           </div>
@@ -688,20 +688,20 @@ export function CommitteesSection({
   return (
     <SectionContainer id="committees" fullWidthBg="bg-white">
       {/* 1. Page / Section Header */}
-      <div className="px-4 sm:px-6 pt-12 sm:pt-16 pb-7 w-full border-b border-slate-200">
-        <div className="space-y-1.5 max-w-3xl">
-          <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
+      <div className="pt-7 sm:pt-9 pb-4 w-full border-b border-[#D4E4F2]">
+        <div className="space-y-1 max-w-3xl">
+          <h1 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
             {hasCustomAccent ? (
               <>
                 <span>{title} </span>
-                <span className="text-[#115eff]">{trimmedAccent}</span>
+                <span className="text-[#00629B]">{trimmedAccent}</span>
               </>
             ) : title.includes("&") ? (
               <>
                 <span>
                   {title.split("&")[0].trim()}{" "}
                 </span>
-                <span className="text-[#115eff]">
+                <span className="text-[#00629B]">
                   &amp; {title.split("&").slice(1).join("&").trim()}
                 </span>
               </>
@@ -709,25 +709,25 @@ export function CommitteesSection({
               <>
                 <span>{title}</span>
                 {resolvedAccent && (
-                  <span className="text-[#115eff]"> {resolvedAccent}</span>
+                  <span className="text-[#00629B]"> {resolvedAccent}</span>
                 )}
               </>
             )}
           </h1>
 
           {subtitle && (
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
               {subtitle}
             </p>
           )}
         </div>
       </div>
 
-      {/* 2. All Groups Displayed - Centered if no overflow, Circular Carousel on overflow with hover-only fade blur */}
-      <div className="px-4 sm:px-6 py-10 sm:py-14 space-y-12 sm:space-y-16">
+      {/* 2. All Groups Displayed */}
+      <div className="py-7 sm:py-9 space-y-8 sm:space-y-10">
         {safeGroups.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-blue-200/80 bg-blue-50/35 p-8 text-center">
-            <p className="text-sm font-semibold text-slate-600">
+          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-[#F4F8FD] p-6 text-center">
+            <p className="text-sm font-semibold text-[#3B5F8A]">
               No committee groups added yet.
             </p>
           </div>

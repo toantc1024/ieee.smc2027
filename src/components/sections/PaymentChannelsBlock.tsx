@@ -129,25 +129,25 @@ export function PaymentChannelsBlock({
 
   return (
     <SectionContainer id="payment-channels" fullWidthBg="bg-white">
-      <div className="px-4 sm:px-6 py-10 sm:py-14">
+      <div className="py-7 sm:py-9">
         {title && (
-          <div className="mb-8 space-y-2">
-            <div className="w-8 h-[2px] bg-[#115eff]" />
-            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          <div className="mb-5 space-y-1">
+            <div className="w-6 h-[2px] bg-[#00629B]" />
+            <h3 className="text-lg sm:text-xl font-bold text-[#004B87] tracking-tight">
               {title}
             </h3>
             {subtitle && (
-              <p className="text-sm text-slate-600">{subtitle}</p>
+              <p className="text-xs sm:text-sm text-[#3B5F8A]">{subtitle}</p>
             )}
           </div>
         )}
 
         {list.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-8 text-center text-sm text-slate-500">
+          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-[#F4F8FD] p-6 text-center text-sm text-[#52739C]">
             No payment channels configured.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {list.map((channel, idx) => {
               const Icon =
                 channel.iconType === "globe"
@@ -160,30 +160,30 @@ export function PaymentChannelsBlock({
                 <div
                   key={idx}
                   {...subItemAttr(["channels", idx])}
-                  className="p-6 sm:p-7 bg-white border border-slate-200 hover:border-[#115eff] hover:shadow-md rounded-xl transition-all flex flex-col justify-between group"
+                  className="p-4 sm:p-5 bg-white border border-[#D4E4F2] hover:border-[#00629B] rounded-lg transition-colors flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#115eff] border border-blue-100 flex items-center justify-center group-hover:bg-[#115eff] group-hover:text-white transition-colors">
-                        <Icon className="w-5 h-5" />
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="w-9 h-9 rounded-md bg-[#EBF4FB] text-[#00629B] border border-[#BFD5EA] flex items-center justify-center group-hover:bg-[#00629B] group-hover:text-white transition-colors">
+                        <Icon className="w-4 h-4" />
                       </div>
                       {channel.badge && (
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+                        <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#52739C]">
                           {channel.badge}
                         </span>
                       )}
                     </div>
 
-                    <h4 className="text-lg font-bold text-slate-900 mb-2 leading-snug">
+                    <h4 className="text-base font-bold text-[#004B87] mb-1.5 leading-snug">
                       {channel.title}
                     </h4>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                    <p className="text-xs sm:text-sm text-[#2A4D77] leading-relaxed mb-3">
                       {channel.description}
                     </p>
 
                     {Array.isArray(channel.details) &&
                       channel.details.length > 0 && (
-                        <div className="space-y-2.5 text-sm bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+                        <div className="space-y-2 text-xs bg-[#F4F8FD] border border-[#D4E4F2] rounded-md p-3">
                           {channel.details.map((detail, dIdx) => {
                             const copyId = `${idx}-${dIdx}`;
                             return (
@@ -197,18 +197,18 @@ export function PaymentChannelsBlock({
                                 ])}
                                 className={
                                   dIdx > 0
-                                    ? "pt-2 border-t border-slate-200/80"
+                                    ? "pt-1.5 border-t border-[#D4E4F2]"
                                     : ""
                                 }
                               >
-                                <span className="text-[11px] text-slate-500 block">
+                                <span className="text-[11px] text-[#52739C] block">
                                   {detail.label}
                                 </span>
                                 <div className="flex items-center justify-between gap-2 mt-0.5">
-                                  <span className="font-mono tabular-nums text-xs sm:text-[13px] font-semibold text-slate-900 break-words">
+                                  <span className="font-mono tabular-nums text-xs font-semibold text-[#004B87] break-words">
                                     {channel.iconType === "card" &&
                                       dIdx === 0 && (
-                                        <FileCheck2 className="w-4 h-4 text-[#115eff] inline mr-1.5" />
+                                        <FileCheck2 className="w-3.5 h-3.5 text-[#00629B] inline mr-1.5" />
                                       )}
                                     {detail.value}
                                   </span>
@@ -221,12 +221,12 @@ export function PaymentChannelsBlock({
                                           detail.copyValue || detail.value
                                         )
                                       }
-                                      className="text-slate-400 hover:text-[#115eff] cursor-pointer p-1 shrink-0"
+                                      className="text-[#52739C] hover:text-[#00629B] cursor-pointer p-1 shrink-0"
                                       aria-label={`Copy ${detail.label}`}
                                       title={`Copy ${detail.label}`}
                                     >
                                       {copiedKey === copyId ? (
-                                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                        <Check className="w-3.5 h-3.5 text-[#00629B]" />
                                       ) : (
                                         <Copy className="w-3.5 h-3.5" />
                                       )}
@@ -239,11 +239,11 @@ export function PaymentChannelsBlock({
 
                           {Array.isArray(channel.tags) &&
                             channel.tags.length > 0 && (
-                              <div className="flex flex-wrap items-center gap-1.5 pt-2">
+                              <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
                                 {channel.tags.map((tag, tIdx) => (
                                   <span
                                     key={tIdx}
-                                    className="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-[11px] font-semibold text-slate-700"
+                                    className="px-2 py-0.5 bg-white border border-[#BFD5EA] rounded text-[10.5px] font-bold text-[#004B87]"
                                   >
                                     {tag.label}
                                   </span>
@@ -257,22 +257,22 @@ export function PaymentChannelsBlock({
                   {(channel.ctaLabel ||
                     channel.footerLeft ||
                     channel.footerRight) && (
-                    <div className="space-y-3">
+                    <div className="space-y-2.5">
                       {channel.ctaLabel && (
-                        <div className="mt-5 pt-4 border-t border-slate-100">
+                        <div className="mt-4 pt-3 border-t border-[#E6F0FA]">
                           <a
                             href={channel.ctaUrl || "/registration"}
-                            className="w-full min-h-[40px] py-2 px-4 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-lg transition-colors flex items-center justify-center gap-2"
+                            className="w-full h-9 px-3.5 bg-[#00629B] hover:bg-[#004F7C] text-white font-semibold text-xs sm:text-sm rounded-md transition-colors flex items-center justify-center gap-1.5"
                           >
                             <span>{channel.ctaLabel}</span>
-                            <ExternalLink className="w-4 h-4" />
+                            <ExternalLink className="w-3.5 h-3.5" />
                           </a>
                         </div>
                       )}
                       {(channel.footerLeft || channel.footerRight) && (
-                        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <div className="mt-3 pt-2.5 border-t border-[#E6F0FA] flex items-center justify-between text-xs text-[#52739C]">
                           <span>{channel.footerLeft}</span>
-                          <span className="text-[#115eff] font-semibold">
+                          <span className="text-[#00629B] font-semibold">
                             {channel.footerRight}
                           </span>
                         </div>

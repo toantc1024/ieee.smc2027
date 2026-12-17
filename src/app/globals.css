@@ -718,7 +718,70 @@ body {
   scrollbar-width: none;
 }
 
-/* Fix Vietnamese diacritics clipping in inputs matching HCMUTE DESIGN-GUIDE on public forms */
+/* ── Public IEEE SMC 2027 Blue & White Theme (Admin stays completely untouched) ── */
+body:not(:has(.admin-page-root)) {
+  --background: #ffffff;
+  --foreground: #004b87;
+  --card: #ffffff;
+  --card-foreground: #004b87;
+  --popover: #ffffff;
+  --popover-foreground: #004b87;
+  --primary: #00629b;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f7fc;
+  --secondary-foreground: #004b87;
+  --muted: #eef5fc;
+  --muted-foreground: #3b5f8a;
+  --accent: #e6f1fb;
+  --accent-foreground: #00629b;
+  --border: #d4e4f2;
+  --input: #bfd5ea;
+  --ring: #00629b;
+  color: #004b87;
+}
+
+body:not(:has(.admin-page-root)) .post-reader {
+  color: #2a4d77;
+}
+
+body:not(:has(.admin-page-root)) .post-reader h1,
+body:not(:has(.admin-page-root)) .post-reader h2,
+body:not(:has(.admin-page-root)) .post-reader h3,
+body:not(:has(.admin-page-root)) .post-reader h4 {
+  color: #004b87;
+}
+
+body:not(:has(.admin-page-root)) .post-reader a {
+  color: #00629b;
+}
+
+body:not(:has(.admin-page-root)) .post-reader blockquote {
+  border-left-color: #00629b;
+  color: #2a4d77;
+  background: #f4f8fd;
+}
+
+body:not(:has(.admin-page-root)) .post-reader code {
+  background: #ebf4fb;
+  color: #004b87;
+}
+
+body:not(:has(.admin-page-root)) .post-reader pre {
+  background: #004b87;
+  color: #ffffff;
+}
+
+body:not(:has(.admin-page-root)) .post-reader table td,
+body:not(:has(.admin-page-root)) .post-reader table th {
+  border-color: #d4e4f2;
+}
+
+body:not(:has(.admin-page-root)) .post-reader table th {
+  background-color: #f4f8fd;
+  color: #004b87;
+}
+
+/* Fix Vietnamese diacritics clipping in inputs on public forms */
 body:not(:has(.admin-page-root)) input[type="text"],
 body:not(:has(.admin-page-root)) input[type="email"],
 body:not(:has(.admin-page-root)) input[type="password"],

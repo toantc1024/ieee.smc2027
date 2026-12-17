@@ -25,96 +25,101 @@ export const PAST_CONFERENCES: PastConferenceItem[] = [
     year: "2026",
     city: "Bellevue, Washington, USA",
     theme: "Autonomous Machine Intelligence for Global Societal Challenges",
-    dates: "October 2026",
+    dates: "October 4–7, 2026",
+    proceedingsUrl: "https://ieeexplore.ieee.org",
   },
   {
     year: "2025",
-    city: "Sarawak, Malaysia",
+    city: "Vienna, Austria",
     theme: "Sustainable Human-Centric Cybernetics & Intelligent Ecosystems",
-    dates: "October 2025",
+    dates: "October 5–8, 2025",
+    proceedingsUrl: "https://ieeexplore.ieee.org",
   },
   {
     year: "2024",
     city: "Kuching, Sarawak, Malaysia",
     theme: "Connected Cyber-Physical Systems for Resilient Futures",
     dates: "October 6–10, 2024",
+    proceedingsUrl: "https://ieeexplore.ieee.org",
   },
   {
     year: "2023",
     city: "Honolulu, Hawaii, USA",
     theme: "Human-Machine Convergence in the Era of Generative AI",
     dates: "October 1–4, 2023",
+    proceedingsUrl: "https://ieeexplore.ieee.org",
   },
   {
     year: "2022",
     city: "Prague, Czech Republic",
     theme: "Next-Generation Cybernetics and Cognitive Automation",
     dates: "October 9–12, 2022",
+    proceedingsUrl: "https://ieeexplore.ieee.org",
   },
 ];
 
 export function PastConferencesSection({
   conferences = PAST_CONFERENCES,
   title = "Past IEEE SMC Conferences",
-  subtitle = "Discover the international heritage of the IEEE Systems, Man, and Cybernetics Society flagship annual conference",
+  subtitle = "International heritage of the IEEE Systems, Man, and Cybernetics Society flagship annual conference",
 }: PastConferencesProps) {
   const safeConferences = Array.isArray(conferences) ? conferences : PAST_CONFERENCES;
 
   return (
-    <SectionContainer id="past-conferences" fullWidthBg="bg-slate-50">
-      <div className="px-4 sm:px-6 pt-10 sm:pt-14 pb-8 w-full">
-        <div className="space-y-3 max-w-4xl">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight">
+    <SectionContainer id="past-conferences" fullWidthBg="bg-white">
+      <div className="py-7 sm:py-9 w-full">
+        <div className="space-y-1 max-w-3xl pb-5">
+          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] text-[#004B87] leading-tight">
             {title}
           </h2>
-          <p className="text-base sm:text-lg text-slate-600 font-medium">
+          <p className="text-xs sm:text-sm text-[#3B5F8A]">
             {subtitle}
           </p>
         </div>
 
         {safeConferences.length === 0 ? (
-          <p className="mt-8 text-sm text-slate-500">No past conferences listed.</p>
+          <p className="text-sm text-[#52739C]">No past conferences listed.</p>
         ) : (
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {safeConferences.map((conf, idx) => {
               const linkLabel = conf.proceedingsLabel || "IEEE Xplore Proceedings";
               return (
                 <div
                   key={`${conf.year}-${idx}`}
                   {...subItemAttr(["conferences", idx])}
-                  className="p-5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 transition-all shadow-xs flex flex-col justify-between"
+                  className="p-4 rounded-lg bg-[#F4F8FD] border border-[#D4E4F2] hover:border-[#00629B] transition-colors flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-2xl font-black text-blue-600">
-                        SMC {conf.year}
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-lg font-extrabold text-[#00629B] tabular-nums">
+                        IEEE SMC {conf.year}
                       </span>
-                      <span className="text-xs text-slate-400 flex items-center gap-1">
-                        <Calendar className="w-3 h-3" />
+                      <span className="text-xs text-[#52739C] flex items-center gap-1">
+                        <Calendar className="w-3 h-3 text-[#00629B]" />
                         {conf.dates}
                       </span>
                     </div>
-                    <h4 className="text-sm font-bold text-slate-900 flex items-center gap-1.5 mb-2">
-                      <Globe className="w-3.5 h-3.5 text-slate-400" />
+                    <h4 className="text-xs sm:text-sm font-bold text-[#004B87] flex items-center gap-1.5 mb-1.5">
+                      <Globe className="w-3.5 h-3.5 text-[#00629B] shrink-0" />
                       {conf.city}
                     </h4>
-                    <p className="text-xs text-slate-600 leading-relaxed italic">
+                    <p className="text-xs text-[#2A4D77] leading-relaxed italic">
                       &ldquo;{conf.theme}&rdquo;
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-slate-100 text-right">
+                  <div className="mt-3 pt-2.5 border-t border-[#D4E4F2] text-right">
                     {conf.proceedingsUrl ? (
                       <a
                         href={conf.proceedingsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[11px] font-semibold text-blue-600 hover:underline inline-flex items-center gap-1"
+                        className="text-xs font-semibold text-[#00629B] hover:underline inline-flex items-center gap-1"
                       >
                         <span>{linkLabel}</span>
                         <ExternalLink className="w-3 h-3" />
                       </a>
                     ) : (
-                      <span className="text-[11px] font-semibold text-blue-600 inline-flex items-center gap-1">
+                      <span className="text-xs font-semibold text-[#00629B] inline-flex items-center gap-1">
                         <span>{linkLabel}</span>
                         <ExternalLink className="w-3 h-3" />
                       </span>

@@ -71,18 +71,19 @@ export function ProgramSessionsFallbackView() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/70 pb-20">
-      <div className="bg-white border-b border-slate-200">
+    <main className="min-h-screen bg-[#F4F8FD] pb-14">
+      <div className="bg-white border-b border-[#D4E4F2]">
         <SectionContainer
           id="sessions-header"
           fullWidthBg="bg-white"
-          className="py-10 sm:py-14"
+          borderBottom={false}
+          className="py-7 sm:py-9"
         >
-          <div className="max-w-4xl space-y-3">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-              Technical Sessions <span className="text-[#115eff]">&amp; Tracks</span>
+          <div className="max-w-3xl space-y-1.5">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#004B87] tracking-tight">
+              Technical Sessions <span className="text-[#00629B]">&amp; Tracks</span>
             </h1>
-            <p className="text-base sm:text-lg text-slate-600">
+            <p className="text-xs sm:text-sm text-[#3B5F8A]">
               Live database schedule of oral presentations, special sessions,
               and PaperCept manuscripts at IEEE SMC 2027 in Ho Chi Minh City.
             </p>
@@ -93,9 +94,10 @@ export function ProgramSessionsFallbackView() {
       <SectionContainer
         id="sessions-body"
         fullWidthBg="transparent"
-        className="pt-8"
+        borderBottom={false}
+        className="pt-5"
       >
-        <div className="space-y-6">
+        <div className="space-y-4">
           <SessionsFilterBar
             selectedTrack={selectedTrack}
             onSelectTrack={setSelectedTrack}
@@ -107,18 +109,18 @@ export function ProgramSessionsFallbackView() {
           />
 
           {loading ? (
-            <Card className="p-16 items-center justify-center text-slate-400">
-              <Loader2 className="size-7 animate-spin text-[#115eff]" />
+            <Card className="p-12 items-center justify-center text-[#52739C] border-[#D4E4F2]">
+              <Loader2 className="size-6 animate-spin text-[#00629B]" />
               <span className="text-xs">
-                Loading technical sessions from PostgreSQL...
+                Loading technical sessions...
               </span>
             </Card>
           ) : filteredSessions.length === 0 ? (
-            <Card className="p-12 text-center text-slate-500 text-sm">
+            <Card className="p-8 text-center text-[#52739C] text-sm border-[#D4E4F2]">
               No technical sessions match your search criteria.
             </Card>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-3">
               {filteredSessions.map((session) => (
                 <TechnicalSessionCard
                   key={session.id}
@@ -130,19 +132,19 @@ export function ProgramSessionsFallbackView() {
             </div>
           )}
 
-          <Card className="bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <Card className="bg-white border-[#D4E4F2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-base font-extrabold text-slate-900">
+              <h3 className="text-sm sm:text-base font-bold text-[#004B87]">
                 Presenting an Accepted PaperCept Manuscript?
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-[#3B5F8A] mt-0.5">
                 Complete your Author Registration with your PaperCept ID to
                 confirm inclusion in the technical program and IEEE Xplore
                 proceedings.
               </p>
             </div>
             <Link href="/registration">
-              <Button variant="ute">
+              <Button variant="default">
                 Author Registration
                 <ArrowRight className="size-4" />
               </Button>

@@ -60,15 +60,15 @@ export function PayooCheckoutStep({
               <Badge variant={isPaid ? "success" : "warning"}>
                 {isPaid ? "PAYMENT CONFIRMED" : "AWAITING PAYOO PAYMENT"}
               </Badge>
-              <h2 className="text-xl font-extrabold text-slate-900 mt-2">
+              <h2 className="text-lg font-bold text-[#004B87] mt-2">
                 Payoo Payment Gateway — {registration.registrationCode}
               </h2>
             </div>
             <div className="text-right">
-              <p className="text-xs text-slate-400 font-bold">
+              <p className="text-xs text-[#52739C] font-bold">
                 Amount Due
               </p>
-              <p className="text-xl font-black text-[#115eff]">
+              <p className="text-xl font-extrabold text-[#00629B]">
                 {registration.currency === "VND"
                   ? formatVND(registration.feeAmount)
                   : formatUSD(registration.feeAmount)}
@@ -92,7 +92,7 @@ export function PayooCheckoutStep({
                     registration.registrationCode
                   )}`}
                 >
-                  <Button variant="ute">
+                  <Button variant="default">
                     Open Delegate Portal & Download Receipt
                     <ArrowRight className="size-4" />
                   </Button>
@@ -114,21 +114,21 @@ export function PayooCheckoutStep({
                 </div>
 
                 <div className="space-y-3 text-xs">
-                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/75">
-                    <span className="text-slate-400 block font-bold text-[10px]">
+                  <div className="p-3 rounded-lg bg-[#F4F8FD] border border-[#D4E4F2]">
+                    <span className="text-[#52739C] block font-bold text-[10px]">
                       Beneficiary Bank
                     </span>
-                    <span className="font-bold text-slate-900 text-sm">
+                    <span className="font-bold text-[#004B87] text-sm">
                       {CONFERENCE_BANK_INFO.bankName}
                     </span>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/75 flex items-center justify-between">
+                  <div className="p-3 rounded-lg bg-[#F4F8FD] border border-[#D4E4F2] flex items-center justify-between">
                     <div>
-                      <span className="text-slate-400 block font-bold text-[10px]">
+                      <span className="text-[#52739C] block font-bold text-[10px]">
                         Account Number
                       </span>
-                      <span className="font-bold text-slate-900 text-sm">
+                      <span className="font-bold text-[#004B87] text-sm">
                         {CONFERENCE_BANK_INFO.accountNo}
                       </span>
                     </div>
@@ -137,32 +137,32 @@ export function PayooCheckoutStep({
                       onClick={() =>
                         handleCopy("acc", CONFERENCE_BANK_INFO.accountNo)
                       }
-                      className="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 cursor-pointer"
+                      className="p-1.5 rounded bg-white border border-[#BFD5EA] text-[#00629B] cursor-pointer"
                     >
                       {copiedKey === "acc" ? (
-                        <Check className="size-3.5 text-emerald-600" />
+                        <Check className="size-3.5 text-[#00629B]" />
                       ) : (
                         <Copy className="size-3.5" />
                       )}
                     </button>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-between">
+                  <div className="p-3 rounded-lg bg-[#EBF4FB] border border-[#BFD5EA] flex items-center justify-between">
                     <div>
-                      <span className="text-[#115eff] block font-bold text-[10px]">
+                      <span className="text-[#00629B] block font-bold text-[10px]">
                         Required Transfer Memo
                       </span>
-                      <span className="font-extrabold text-[#115eff] text-sm">
+                      <span className="font-bold text-[#004B87] text-sm">
                         {payment.transferSyntax}
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleCopy("memo", payment.transferSyntax)}
-                      className="p-1.5 rounded-lg bg-white border border-blue-200 text-[#115eff] cursor-pointer"
+                      className="p-1.5 rounded bg-white border border-[#BFD5EA] text-[#00629B] cursor-pointer"
                     >
                       {copiedKey === "memo" ? (
-                        <Check className="size-3.5 text-emerald-600" />
+                        <Check className="size-3.5 text-[#00629B]" />
                       ) : (
                         <Copy className="size-3.5" />
                       )}
@@ -182,7 +182,7 @@ export function PayooCheckoutStep({
                 </div>
                 <Button
                   type="button"
-                  variant="ute"
+                  variant="default"
                   disabled={simulatingPayoo}
                   onClick={onSimulatePayoo}
                 >
@@ -202,10 +202,10 @@ export function PayooCheckoutStep({
       <div className="lg:col-span-5 space-y-6">
         <Card className="text-center items-center">
           <Badge variant="ute">Digital Conference Badge</Badge>
-          <h3 className="text-lg font-extrabold text-slate-900">
+          <h3 className="text-lg font-bold text-[#004B87]">
             {registration.fullName}
           </h3>
-          <p className="text-xs text-slate-500 -mt-3">
+          <p className="text-xs text-[#3B5F8A] -mt-3">
             {registration.affiliation} · {registration.country}
           </p>
 
@@ -213,11 +213,11 @@ export function PayooCheckoutStep({
             <img
               src={badgeQrUrl}
               alt="Badge QR"
-              className="w-44 h-44 mx-auto rounded-2xl border border-slate-200 p-2 bg-white"
+              className="w-44 h-44 mx-auto rounded-xl border border-[#D4E4F2] p-2 bg-white"
             />
           )}
 
-          <div className="text-base font-black text-[#115eff] bg-blue-50 px-4 py-1.5 rounded-xl border border-blue-200">
+          <div className="text-base font-bold text-[#00629B] bg-[#EBF4FB] px-4 py-1.5 rounded-lg border border-[#BFD5EA]">
             {registration.registrationCode}
           </div>
 

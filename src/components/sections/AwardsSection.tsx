@@ -77,45 +77,45 @@ export function AwardsSection({
   const safeAwards = Array.isArray(awards) ? awards : [];
 
   return (
-    <SectionContainer id="awards" fullWidthBg="bg-slate-50">
-      <div className="px-4 sm:px-6 pt-10 sm:pt-14 pb-8 w-full">
-        <div className="space-y-3 max-w-4xl">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight">
+    <SectionContainer id="awards" fullWidthBg="bg-[#F4F8FD]">
+      <div className="py-7 sm:py-9 w-full">
+        <div className="space-y-1 max-w-3xl pb-5">
+          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] text-[#004B87] leading-tight">
             {title}
           </h2>
-          <p className="text-base sm:text-lg text-slate-600 font-medium">
+          <p className="text-xs sm:text-sm text-[#3B5F8A]">
             {subtitle}
           </p>
         </div>
 
         {safeAwards.length === 0 ? (
-          <div className="mt-8 rounded-xl border border-dashed border-blue-200 bg-white p-8 text-center text-sm text-slate-500">
+          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-white p-6 text-center text-sm text-[#52739C]">
             No conference awards added yet.
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {safeAwards.map((award, idx) => {
               const Icon = resolveAwardIcon(award.iconType, idx);
               return (
                 <div
                   key={idx}
                   {...subItemAttr(["awards", idx])}
-                  className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-amber-300 transition-all flex flex-col justify-between shadow-xs"
+                  className="p-4 sm:p-5 rounded-lg bg-white border border-[#D4E4F2] hover:border-[#00629B] transition-colors flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
-                      <Icon className="w-6 h-6" />
+                    <div className="w-9 h-9 rounded-md bg-[#EBF4FB] border border-[#BFD5EA] text-[#00629B] flex items-center justify-center mb-3">
+                      <Icon className="w-4 h-4" />
                     </div>
-                    <h3 className="text-lg font-bold text-slate-900 mb-2">{award.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                    <h3 className="text-base font-bold text-[#004B87] mb-1.5">{award.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#2A4D77] leading-relaxed mb-3">
                       {award.description}
                     </p>
                   </div>
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="text-slate-400 font-medium">
+                  <div className="pt-3 border-t border-[#E6F0FA] flex items-center justify-between text-xs gap-2">
+                    <span className="text-[#52739C] font-medium">
                       {award.recognitionLabel || "Recognition"}
                     </span>
-                    <span className="font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">
+                    <span className="font-semibold text-[#00629B] bg-[#EBF4FB] border border-[#BFD5EA] px-2.5 py-0.5 rounded">
                       {award.prize}
                     </span>
                   </div>

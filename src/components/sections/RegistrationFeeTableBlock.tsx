@@ -1,10 +1,12 @@
 "use client";
 
 import React from "react";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, CalendarPlus } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { REGISTRATION_RATES } from "@/components/sections/PaymentMethods";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
+import { downloadIcsFile } from "@/lib/calendar-export";
+import { CONFERENCE_INFO } from "@/data/conference";
 
 export interface RegistrationRateRow {
   category: string;
@@ -44,83 +46,111 @@ export function RegistrationFeeTableBlock({
 }: RegistrationFeeTableBlockProps) {
   const rows = Array.isArray(rates) ? rates : [];
 
+  const handleSaveEarlyBirdIcs = () => {
+    downloadIcsFile(
+      [
+        {
+          title: "IEEE SMC 2027 Early Bird Registration Deadline",
+          dateText: "July 05, 2027",
+          description: earlyBirdNote,
+          location: `${CONFERENCE_INFO.venue}, ${CONFERENCE_INFO.address}`,
+          url: CONFERENCE_INFO.website,
+        },
+      ],
+      "ieee-smc-2027-early-bird-registration.ics"
+    );
+  };
+
   return (
     <SectionContainer id="registration-fees" fullWidthBg="bg-white">
-      <div className="px-4 sm:px-6 py-12 sm:py-16">
-        <div className="space-y-1.5 max-w-2xl pb-6">
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
-            {title}
-          </h2>
-          {subtitle && (
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              {subtitle}
-            </p>
-          )}
+      <div className="py-7 sm:py-9">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-5">
+          <div className="space-y-1 max-w-2xl">
+            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
+                {subtitle}
+              </p>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleSaveEarlyBirdIcs}
+            className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-md bg-[#00629B] hover:bg-[#004F7C] text-white text-xs font-semibold transition-colors cursor-pointer self-start md:self-auto shrink-0"
+          >
+            <CalendarPlus className="w-3.5 h-3.5" />
+            <span>Early Bird .ics</span>
+          </button>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-          <div className="p-5 sm:p-6 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-white border border-[#D4E4F2] rounded-lg overflow-hidden">
+          <div className="p-4 sm:px-5 border-b border-[#D4E4F2] bg-[#EBF4FB] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-slate-900">
+              <h3 className="text-sm sm:text-base font-bold text-[#004B87]">
                 {scheduleHeading}
               </h3>
               {earlyBirdNote && (
-                <p className="text-xs sm:text-[13px] text-slate-600 mt-0.5 tabular-nums">
+                <p className="text-xs text-[#2A4D77] mt-0.5 tabular-nums">
                   {earlyBirdNote}
                 </p>
               )}
             </div>
             {includedBadge && (
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">
-                <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-600" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00629B] bg-white border border-[#BFD5EA] px-2.5 py-1 rounded">
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#00629B]" />
                 <span>{includedBadge}</span>
               </div>
             )}
           </div>
 
           {rows.length === 0 ? (
-            <div className="p-8 text-center text-sm text-slate-500">
+            <div className="p-6 text-center text-sm text-[#52739C]">
               No registration fee categories added yet.
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm text-slate-700">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-[0.05em]">
+              <table className="w-full text-left text-xs sm:text-sm text-[#2A4D77]">
+                <thead className="bg-[#F4F8FD] border-b border-[#D4E4F2] text-[#004B87] text-[11px] font-bold uppercase tracking-wider">
                   <tr>
-                    <th className="py-3.5 px-4 sm:px-6">{colCategory}</th>
-                    <th className="py-3.5 px-4">{colEarlyBird}</th>
-                    <th className="py-3.5 px-4">{colStandard}</th>
-                    <th className="py-3.5 px-4">{colLate}</th>
-                    <th className="py-3.5 px-4 sm:px-6">{colEntitlements}</th>
+                    <th className="py-2.5 px-4 sm:px-5">{colCategory}</th>
+                    <th className="py-2.5 px-3">{colEarlyBird}</th>
+                    <th className="py-2.5 px-3">{colStandard}</th>
+                    <th className="py-2.5 px-3">{colLate}</th>
+                    <th className="py-2.5 px-4 sm:px-5">{colEntitlements}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200/80">
+                <tbody className="divide-y divide-[#E6F0FA]">
                   {rows.map((rate, idx) => (
                     <tr
                       key={idx}
                       {...subItemAttr(["rates", idx])}
-                      className={`bg-white hover:bg-slate-50/80 transition-colors ${
-                        rate.popular ? "border-l-[3px] border-l-[#115eff]" : ""
+                      className={`hover:bg-[#F4F8FD] transition-colors ${
+                        rate.popular
+                          ? "bg-[#F9FCFF] border-l-[3px] border-l-[#00629B]"
+                          : "bg-white"
                       }`}
                     >
-                      <td className="py-4 px-4 sm:px-6 font-bold text-slate-900 flex items-center gap-2">
+                      <td className="py-3 px-4 sm:px-5 font-bold text-[#004B87] flex items-center gap-2">
                         <span>{rate.category}</span>
                         {rate.popular && (
-                          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-blue-50 text-[#115eff] border border-blue-200">
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-[#00629B] text-white">
                             Author
                           </span>
                         )}
                       </td>
-                      <td className="py-4 px-4 tabular-nums font-bold text-[#115eff]">
+                      <td className="py-3 px-3 tabular-nums font-bold text-[#00629B]">
                         {rate.earlyBird}
                       </td>
-                      <td className="py-4 px-4 tabular-nums font-semibold text-slate-900">
+                      <td className="py-3 px-3 tabular-nums font-semibold text-[#004B87]">
                         {rate.standard}
                       </td>
-                      <td className="py-4 px-4 tabular-nums text-slate-600">
+                      <td className="py-3 px-3 tabular-nums text-[#52739C]">
                         {rate.late}
                       </td>
-                      <td className="py-4 px-4 sm:px-6 text-xs sm:text-[13px] text-slate-600 max-w-xs leading-relaxed">
+                      <td className="py-3 px-4 sm:px-5 text-xs text-[#2A4D77] max-w-xs leading-relaxed">
                         {rate.note}
                       </td>
                     </tr>

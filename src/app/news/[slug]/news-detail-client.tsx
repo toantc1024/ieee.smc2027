@@ -220,12 +220,12 @@ export function NewsDetailToolbar({
         className="hidden lg:flex flex-col gap-3 sticky top-28 lg:top-32 shrink-0 py-2 z-20 select-none"
       >
         {/* Block 1: Text Size Zoom Controls */}
-        <div className="w-11 flex flex-col rounded-sm bg-white dark:bg-card text-[#004776] shadow-xs border border-slate-200 overflow-hidden box-border">
+        <div className="w-11 flex flex-col rounded-md bg-white text-[#004B87] border border-[#D4E4F2] overflow-hidden box-border">
           <button
             type="button"
             onClick={() => handleZoom("in")}
             className="h-11 w-full flex items-center justify-center text-[#004776] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
-            title="Zoom In (A+)"
+            title="Zoom In"
             aria-label="Zoom in"
           >
             <ZoomIn className="size-4.5" />
@@ -235,7 +235,7 @@ export function NewsDetailToolbar({
             type="button"
             onClick={() => handleZoom("out")}
             className="h-11 w-full flex items-center justify-center text-[#004776] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
-            title="Zoom Out (A-)"
+            title="Zoom Out"
             aria-label="Zoom out"
           >
             <ZoomOut className="size-4.5" />
@@ -243,7 +243,7 @@ export function NewsDetailToolbar({
         </div>
 
         {/* Block 2: Share & Action Controls */}
-        <div className="w-11 flex flex-col rounded-sm bg-white dark:bg-card text-[#004776] shadow-xs border border-slate-200 overflow-hidden box-border">
+        <div className="w-11 flex flex-col rounded-md bg-white text-[#004B87] border border-[#D4E4F2] overflow-hidden box-border">
           <button
             type="button"
             onClick={handleNativeShare}
@@ -285,7 +285,7 @@ export function NewsDetailToolbar({
         </div>
 
         {/* Block 3: Scroll Navigation Controls (Top & Bottom) */}
-        <div className="w-11 flex flex-col rounded-sm bg-white dark:bg-card text-[#004776] shadow-xs border border-slate-200 overflow-hidden box-border">
+        <div className="w-11 flex flex-col rounded-md bg-white text-[#004B87] border border-[#D4E4F2] overflow-hidden box-border">
           <button
             type="button"
             className="h-11 w-full flex items-center justify-center text-[#004776] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
@@ -419,11 +419,11 @@ export function NewsDetailShareBar({ title, slug, summary }: NewsDetailClientPro
   }, []);
 
   return (
-    <div className="mt-10 sm:mt-14 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="mt-8 pt-5 border-t border-[#D4E4F2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       {/* Back Link */}
       <Link
-        href="/#news"
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-slate-200 bg-white hover:bg-primary text-xs sm:text-sm font-semibold text-[#004776] hover:text-white hover:border-primary transition-colors whitespace-nowrap shadow-2xs w-fit group"
+        href="/news"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#D4E4F2] bg-white hover:bg-[#00629B] text-xs sm:text-sm font-semibold text-[#004B87] hover:text-white hover:border-[#00629B] transition-colors whitespace-nowrap w-fit group"
       >
         <ArrowLeft className="size-4 text-primary group-hover:text-white transition-transform group-hover:-translate-x-0.5" />
         <span>Back to All Announcements</span>

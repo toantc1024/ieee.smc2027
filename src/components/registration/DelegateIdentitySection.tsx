@@ -28,13 +28,13 @@ export function DelegateIdentitySection({
 }: DelegateIdentitySectionProps) {
   return (
     <Card>
-      <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-        <User className="size-5 text-[#115eff]" />
+      <div className="flex items-center gap-2.5 pb-3 border-b border-[#E6F0FA]">
+        <User className="size-5 text-[#00629B]" />
         <div>
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-bold text-[#004B87]">
             Core Delegate Identity & Badge Photo
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#3B5F8A]">
             Primary identity fields linked to your conference badge and user account
           </p>
         </div>

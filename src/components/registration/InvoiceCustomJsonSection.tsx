@@ -19,13 +19,13 @@ export function InvoiceCustomJsonSection({
 }: InvoiceCustomJsonSectionProps) {
   return (
     <Card>
-      <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-        <Receipt className="size-5 text-[#115eff]" />
+      <div className="flex items-center gap-2.5 pb-3 border-b border-[#E6F0FA]">
+        <Receipt className="size-5 text-[#00629B]" />
         <div>
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-bold text-[#004B87]">
             Institutional Invoice & Custom JSON Metadata
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#3B5F8A]">
             Billing information for university reimbursement and custom key-value attributes
           </p>
         </div>

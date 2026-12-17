@@ -1,9 +1,21 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight, Clock } from "lucide-react";
+import {
+  ArrowUpRight,
+  Clock,
+  CalendarPlus,
+  FileDown,
+} from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
+import { GoogleCalendarIcon } from "@/components/common/ProviderIcons";
+import { CONFERENCE_INFO } from "@/data/conference";
+import {
+  buildGoogleCalendarUrl,
+  downloadIcsFile,
+  type CalendarMilestoneEvent,
+} from "@/lib/calendar-export";
 
 export interface ImportantDateItem {
   id: string;
@@ -90,51 +102,85 @@ export const OFFICIAL_2027_DATES: ImportantDateItem[] = [
   },
 ];
 
+function toCalendarEvent(item: ImportantDateItem): CalendarMilestoneEvent {
+  const effectiveDate = item.extendedDeadline || item.date || item.originalDeadline || "";
+  return {
+    title: `IEEE SMC 2027: ${item.title}`,
+    dateText: effectiveDate,
+    description: `${item.title} (${effectiveDate}, 23:59 AoE). IEEE SMC 2027 — Ho Chi Minh City, Vietnam.`,
+    location: `${CONFERENCE_INFO.venue}, ${CONFERENCE_INFO.address}`,
+    url: CONFERENCE_INFO.website,
+  };
+}
+
 export function ImportantDates({
   title = "Important Dates",
-  subtitle = "Key conference deadlines and milestone schedule for IEEE SMC 2027",
+  subtitle = "Official IEEE SMC 2027 submission, notification, and registration deadlines",
   viewDetailsUrl = "/submissions",
   colMilestoneLabel = "Milestone",
-  colDeadlineLabel = "Date / Deadline",
-  timezoneNotice = "All submission deadlines close at 23:59 Anywhere on Earth.",
+  colDeadlineLabel = "Date & Calendar",
+  timezoneNotice = "All deadlines close at 23:59 Anywhere on Earth.",
   ctaLabel = "Submission Guidelines",
   dates = OFFICIAL_2027_DATES,
 }: ImportantDatesProps) {
   const safeDates = Array.isArray(dates) ? dates : [];
 
+  const handleDownloadAllIcs = () => {
+    const allEvents = safeDates.map(toCalendarEvent);
+    downloadIcsFile(allEvents, "ieee-smc-2027-important-dates.ics");
+  };
+
   return (
     <SectionContainer id="dates" fullWidthBg="bg-white">
-      <div className="px-4 sm:px-6 py-12 sm:py-16">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6">
-          <div className="space-y-1.5 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
+      <div className="py-7 sm:py-9">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-4">
+          <div className="space-y-1 max-w-2xl">
+            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
               {title}
             </h2>
             {subtitle && (
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
                 {subtitle}
               </p>
             )}
           </div>
 
-          <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-slate-600">
-            <Clock className="w-4 h-4 text-[#115eff] shrink-0" />
-            <span>{timezoneNotice}</span>
+          {/* Functional IEEE 2026 Toolbar: Download All .ics + Download CFP PDF */}
+          <div className="flex flex-wrap items-center gap-2">
+            {safeDates.length > 0 && (
+              <button
+                type="button"
+                onClick={handleDownloadAllIcs}
+                className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-md bg-[#00629B] hover:bg-[#004F7C] text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <CalendarPlus className="w-3.5 h-3.5" />
+                <span>Download All (.ics)</span>
+              </button>
+            )}
+            <a
+              href={CONFERENCE_INFO.cfpPdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-md bg-[#F2F7FC] hover:bg-[#E2EFFA] border border-[#BFD5EA] text-[#004B87] text-xs font-semibold transition-colors"
+            >
+              <FileDown className="w-3.5 h-3.5 text-[#00629B]" />
+              <span>CFP PDF</span>
+            </a>
           </div>
         </div>
 
-        <div className="w-full bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-          <div className="hidden sm:grid sm:grid-cols-12 gap-4 px-5 sm:px-6 py-3.5 bg-slate-50 border-b border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-[0.05em]">
-            <div className="sm:col-span-8">{colMilestoneLabel}</div>
-            <div className="sm:col-span-4">{colDeadlineLabel}</div>
+        <div className="w-full bg-white border border-[#D4E4F2] rounded-lg overflow-hidden">
+          <div className="hidden sm:grid sm:grid-cols-12 gap-4 px-4 sm:px-5 py-2.5 bg-[#EBF4FB] border-b border-[#D4E4F2] text-[#004B87] text-[11px] font-bold uppercase tracking-wider">
+            <div className="sm:col-span-7">{colMilestoneLabel}</div>
+            <div className="sm:col-span-5 sm:text-right">{colDeadlineLabel}</div>
           </div>
 
           {safeDates.length === 0 ? (
-            <div className="p-8 text-center text-sm text-slate-500">
+            <div className="p-6 text-center text-sm text-[#52739C]">
               No milestones added yet.
             </div>
           ) : (
-            <div className="divide-y divide-slate-200/80">
+            <div className="divide-y divide-[#E6F0FA]">
               {safeDates.map((item, idx) => {
                 const isKey = Boolean(item.highlight);
                 const hasExtension = Boolean(
@@ -143,73 +189,102 @@ export function ImportantDates({
                       item.date &&
                       item.originalDeadline !== item.date)
                 );
+                const calEvent = toCalendarEvent(item);
+                const gcalHref = buildGoogleCalendarUrl(calEvent);
 
                 return (
                   <div
                     key={item.id || idx}
                     {...subItemAttr(["dates", idx])}
-                    className={`px-4 sm:px-6 py-4 transition-colors bg-white hover:bg-slate-50/80 ${
-                      isKey ? "border-l-[3px] border-l-[#115eff]" : ""
+                    className={`px-4 sm:px-5 py-3 transition-colors hover:bg-[#F4F8FD] ${
+                      isKey
+                        ? "bg-[#F9FCFF] border-l-[3px] border-l-[#00629B]"
+                        : "bg-white"
                     }`}
                   >
-                    <div className="grid grid-cols-1 sm:grid-cols-12 items-start sm:items-center gap-1.5 sm:gap-4">
-                      <div className="sm:col-span-8 space-y-0.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-12 items-start sm:items-center gap-2 sm:gap-4">
+                      <div className="sm:col-span-7 flex flex-wrap items-center gap-2">
                         {item.category && (
-                          <div className="text-[11px] font-semibold uppercase tracking-[0.04em] text-slate-500">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#EBF4FB] text-[#00629B] text-[10.5px] font-bold uppercase tracking-wide shrink-0">
                             {item.category}
-                          </div>
+                          </span>
                         )}
                         <a
                           href={viewDetailsUrl || "/submissions"}
-                          className={`block text-[15px] sm:text-base leading-snug transition-colors hover:text-[#115eff] ${
+                          className={`text-sm sm:text-[14.5px] leading-snug transition-colors hover:text-[#00629B] ${
                             isKey
-                              ? "font-bold text-slate-900"
-                              : "font-medium text-slate-800"
+                              ? "font-bold text-[#004B87]"
+                              : "font-medium text-[#2A4D77]"
                           }`}
                         >
                           {item.title}
                         </a>
                       </div>
 
-                      <div className="sm:col-span-4 flex flex-wrap items-center justify-between sm:justify-start gap-2.5">
-                        {hasExtension ? (
-                          <div className="flex flex-wrap items-baseline gap-2 tabular-nums">
-                            {item.originalDeadline && (
-                              <span className="line-through text-xs text-slate-400">
-                                {item.originalDeadline}
+                      <div className="sm:col-span-5 flex flex-wrap items-center justify-between sm:justify-end gap-2">
+                        <div className="flex items-center gap-2">
+                          {hasExtension ? (
+                            <div className="flex flex-wrap items-baseline gap-1.5 tabular-nums">
+                              {item.originalDeadline && (
+                                <span className="line-through text-xs text-[#7B99BD]">
+                                  {item.originalDeadline}
+                                </span>
+                              )}
+                              <span
+                                className={`text-xs sm:text-sm font-bold ${
+                                  isKey ? "text-[#00629B]" : "text-[#004B87]"
+                                }`}
+                              >
+                                {item.extendedDeadline || item.date}
                               </span>
-                            )}
+                            </div>
+                          ) : (
                             <span
-                              className={`text-sm sm:text-[15px] font-bold ${
-                                isKey ? "text-[#115eff]" : "text-slate-900"
+                              className={`tabular-nums text-xs sm:text-sm ${
+                                isKey
+                                  ? "font-bold text-[#00629B]"
+                                  : "font-semibold text-[#004B87]"
                               }`}
                             >
-                              {item.extendedDeadline || item.date}
+                              {item.date || item.originalDeadline}
                             </span>
-                          </div>
-                        ) : (
-                          <span
-                            className={`tabular-nums text-sm sm:text-[15px] ${
-                              isKey
-                                ? "font-bold text-[#115eff]"
-                                : "font-semibold text-slate-900"
-                            }`}
-                          >
-                            {item.date || item.originalDeadline}
-                          </span>
-                        )}
+                          )}
 
-                        {item.status && item.status !== "Upcoming" && (
-                          <span
-                            className={`text-[11px] font-bold uppercase tracking-[0.03em] px-2 py-0.5 rounded-md ${
-                              isKey
-                                ? "bg-blue-50 text-[#115eff] border border-blue-200"
-                                : "bg-slate-100 text-slate-700 border border-slate-200"
-                            }`}
+                          {item.status && item.status !== "Upcoming" && (
+                            <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#00629B] text-white">
+                              {item.status}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Per-row Calendar Quick Actions */}
+                        <div className="inline-flex items-center gap-1 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              downloadIcsFile(
+                                [calEvent],
+                                `ieee-smc-2027-${item.id || idx}.ics`
+                              )
+                            }
+                            title="Download .ics calendar event"
+                            aria-label={`Download .ics for ${item.title}`}
+                            className="inline-flex items-center gap-1 h-7 px-2 rounded border border-[#D4E4F2] bg-white hover:bg-[#EBF4FB] hover:border-[#00629B] text-[#00629B] text-[11px] font-semibold transition-colors cursor-pointer"
                           >
-                            {item.status}
-                          </span>
-                        )}
+                            <CalendarPlus className="w-3 h-3" />
+                            <span>.ics</span>
+                          </button>
+                          <a
+                            href={gcalHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Add to Google Calendar"
+                            aria-label={`Add ${item.title} to Google Calendar`}
+                            className="inline-flex items-center justify-center w-7 h-7 rounded border border-[#D4E4F2] bg-white hover:bg-[#EBF4FB] hover:border-[#00629B] transition-colors"
+                          >
+                            <GoogleCalendarIcon className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -218,20 +293,21 @@ export function ImportantDates({
             </div>
           )}
 
-          {ctaLabel && (
-            <div className="px-4 sm:px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <span className="text-xs sm:text-[13px] text-slate-600 font-medium">
-                {timezoneNotice}
-              </span>
+          <div className="px-4 sm:px-5 py-3 bg-[#F4F8FD] border-t border-[#D4E4F2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
+            <div className="inline-flex items-center gap-1.5 text-xs text-[#3B5F8A] font-medium">
+              <Clock className="w-3.5 h-3.5 text-[#00629B] shrink-0" />
+              <span>{timezoneNotice}</span>
+            </div>
+            {ctaLabel && (
               <a
                 href={viewDetailsUrl || "/submissions"}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-5 py-2 bg-[#115eff] hover:bg-[#0b4be0] text-white text-sm font-semibold rounded-lg transition-colors w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-1.5 h-8.5 px-4 bg-[#00629B] hover:bg-[#004F7C] text-white text-xs sm:text-sm font-semibold rounded-md transition-colors w-full sm:w-auto"
               >
                 <span>{ctaLabel}</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </SectionContainer>

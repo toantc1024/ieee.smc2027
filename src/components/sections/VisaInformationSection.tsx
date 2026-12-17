@@ -19,7 +19,7 @@ export interface VisaGuideCard {
 
 export function buildDefaultVisaCards(
   evisaUrl = "https://evisa.xuatnhapcanh.gov.vn",
-  visaLetterEmail = "smc2027@hcmute.edu.vn"
+  visaLetterEmail = "ieeesmc2027@hcmute.edu.vn"
 ): VisaGuideCard[] {
   return [
     {
@@ -63,9 +63,9 @@ interface VisaInformationProps {
 
 export function VisaInformationSection({
   title = "Vietnam Visa & Entry Requirements",
-  subtitle = "Complete travel and entry guidance for international delegates attending IEEE SMC 2027 in Ho Chi Minh City",
+  subtitle = "Travel and entry guidance for international delegates attending IEEE SMC 2027 in Ho Chi Minh City",
   evisaUrl = "https://evisa.xuatnhapcanh.gov.vn",
-  visaLetterEmail = "smc2027@hcmute.edu.vn",
+  visaLetterEmail = "ieeesmc2027@hcmute.edu.vn",
   cards,
 }: VisaInformationProps) {
   const safeCards = Array.isArray(cards)
@@ -74,55 +74,49 @@ export function VisaInformationSection({
 
   return (
     <SectionContainer id="visa" fullWidthBg="bg-white">
-      <div className="px-4 sm:px-6 pt-10 sm:pt-14 pb-8 w-full">
-        <div className="space-y-3 max-w-4xl">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight">
+      <div className="py-7 sm:py-9 w-full">
+        <div className="space-y-1 max-w-3xl pb-5">
+          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] text-[#004B87] leading-tight">
             {title}
           </h2>
-          <p className="text-base sm:text-lg text-slate-600 font-medium">
+          <p className="text-xs sm:text-sm text-[#3B5F8A]">
             {subtitle}
           </p>
         </div>
 
         {safeCards.length === 0 ? (
-          <div className="mt-8 rounded-2xl border border-dashed border-blue-200 bg-blue-50/30 p-8 text-center text-sm text-slate-500">
+          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-[#F4F8FD] p-6 text-center text-sm text-[#52739C]">
             No visa cards configured yet.
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {safeCards.map((card, idx) => {
               const isLetter = card.iconType === "letter";
               return (
                 <div
                   key={idx}
                   {...subItemAttr(["cards", idx])}
-                  className="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between"
+                  className="p-4 sm:p-5 rounded-lg bg-[#F4F8FD] border border-[#D4E4F2] hover:border-[#00629B] transition-colors flex flex-col justify-between"
                 >
                   <div>
-                    <div
-                      className={`w-10 h-10 rounded-lg flex items-center justify-center mb-3 ${
-                        isLetter
-                          ? "bg-blue-100 text-blue-700"
-                          : "bg-emerald-100 text-emerald-700"
-                      }`}
-                    >
+                    <div className="w-9 h-9 rounded-md bg-[#EBF4FB] border border-[#BFD5EA] text-[#00629B] flex items-center justify-center mb-3">
                       {isLetter ? (
-                        <Mail className="w-5 h-5" />
+                        <Mail className="w-4 h-4" />
                       ) : (
-                        <FileText className="w-5 h-5" />
+                        <FileText className="w-4 h-4" />
                       )}
                     </div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-2">
+                    <h3 className="text-base sm:text-lg font-bold text-[#004B87] mb-1.5">
                       {card.title}
                     </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                    <p className="text-xs sm:text-sm text-[#2A4D77] leading-relaxed mb-3">
                       {card.description}
                     </p>
 
                     {Array.isArray(card.bullets) && card.bullets.length > 0 && (
                       card.bulletsHeading ? (
-                        <div className="p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 space-y-2 mb-6">
-                          <p className="font-semibold text-slate-900">
+                        <div className="p-3 rounded-md bg-white border border-[#D4E4F2] text-xs text-[#2A4D77] space-y-1.5 mb-4">
+                          <p className="font-bold text-[#004B87]">
                             {card.bulletsHeading}
                           </p>
                           {card.bullets.map((b, bIdx) => (
@@ -135,14 +129,14 @@ export function VisaInformationSection({
                           ))}
                         </div>
                       ) : (
-                        <ul className="space-y-2 text-xs text-slate-600 mb-6">
+                        <ul className="space-y-1.5 text-xs text-[#2A4D77] mb-4">
                           {card.bullets.map((b, bIdx) => (
                             <li
                               key={bIdx}
                               {...subItemAttr(["cards", idx, "bullets", bIdx])}
                               className="flex items-center gap-2"
                             >
-                              <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                              <CheckCircle className="w-3.5 h-3.5 text-[#00629B] shrink-0" />
                               <span>{b.text}</span>
                             </li>
                           ))}
@@ -152,13 +146,13 @@ export function VisaInformationSection({
                   </div>
 
                   {(card.buttonLabel || card.contactEmail) && (
-                    <div className="space-y-3">
+                    <div className="space-y-2.5 pt-2 border-t border-[#D4E4F2]">
                       {card.buttonLabel && (
                         <a
                           href={card.buttonUrl || "#"}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                          className="inline-flex w-full items-center justify-center gap-1.5 h-8.5 px-4 rounded-md bg-[#00629B] hover:bg-[#004F7C] text-white text-xs font-semibold transition-colors"
                         >
                           <span>{card.buttonLabel}</span>
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -166,12 +160,12 @@ export function VisaInformationSection({
                       )}
                       {card.contactEmail && (
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-slate-500">
+                          <span className="text-[#52739C] font-medium">
                             {card.contactLabel || "Contact Secretariat"}
                           </span>
                           <a
                             href={`mailto:${card.contactEmail}`}
-                            className="font-bold text-blue-600 hover:underline"
+                            className="font-bold text-[#00629B] hover:underline"
                           >
                             {card.contactEmail}
                           </a>

@@ -56,27 +56,27 @@ export function TransitLogisticsBlock({
   const transitIcons = [Globe, Plane, Building2];
 
   return (
-    <SectionContainer id="transit-logistics" fullWidthBg="bg-slate-50">
-      <div className="px-4 sm:px-6 py-10 sm:py-12">
+    <SectionContainer id="transit-logistics" fullWidthBg="bg-[#F4F8FD]">
+      <div className="py-6 sm:py-8">
         {(title || subtitle) && (
-          <div className="pb-6 space-y-2 max-w-2xl">
+          <div className="pb-4 space-y-1 max-w-2xl">
             {title && (
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#004B87] tracking-tight">
                 {title}
               </h2>
             )}
             {subtitle && (
-              <p className="text-sm sm:text-base text-slate-600">{subtitle}</p>
+              <p className="text-xs sm:text-sm text-[#3B5F8A]">{subtitle}</p>
             )}
           </div>
         )}
 
         {list.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-white p-6 text-center text-sm text-[#52739C]">
             No transit cards configured.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {list.map((card, idx) => {
               const FallbackIcon = transitIcons[idx % transitIcons.length];
               const showCustomImage =
@@ -86,38 +86,38 @@ export function TransitLogisticsBlock({
                 <div
                   key={idx}
                   {...subItemAttr(["cards", idx])}
-                  className="p-6 sm:p-7 bg-white border border-slate-200 hover:border-[#115eff] hover:shadow-md rounded-xl flex flex-col justify-between transition-all duration-200 group"
+                  className="p-4 sm:p-5 bg-white border border-[#D4E4F2] hover:border-[#00629B] rounded-lg flex flex-col justify-between transition-colors group"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 group-hover:bg-[#115eff] text-[#115eff] group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+                    <div className="w-9 h-9 rounded-md bg-[#EBF4FB] border border-[#BFD5EA] group-hover:bg-[#00629B] text-[#00629B] group-hover:text-white flex items-center justify-center mb-3 transition-colors">
                       {showCustomImage ? (
                         <Image
                           src={card.image!}
                           alt={card.title}
-                          width={28}
-                          height={28}
+                          width={24}
+                          height={24}
                           unoptimized
-                          className="w-7 h-7 object-contain"
+                          className="w-6 h-6 object-contain"
                         />
                       ) : (
-                        <FallbackIcon className="w-5 h-5" />
+                        <FallbackIcon className="w-4 h-4" />
                       )}
                     </div>
-                    <h4 className="text-lg font-bold text-slate-900 tracking-tight">
+                    <h4 className="text-base font-bold text-[#004B87] tracking-tight">
                       {card.title}
                     </h4>
-                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                    <p className="mt-1.5 text-xs sm:text-sm text-[#2A4D77] leading-relaxed">
                       {card.description}
                     </p>
                   </div>
 
                   {(card.linkLabel || card.footerText) && (
-                    <div className="mt-6 pt-3.5 border-t border-slate-100 text-xs font-semibold text-[#115eff] space-y-1">
+                    <div className="mt-4 pt-3 border-t border-[#E6F0FA] text-xs font-semibold text-[#00629B] space-y-1">
                       {card.footerText &&
                         card.linkUrl &&
                         card.linkLabel &&
                         card.footerText !== card.linkLabel && (
-                          <div className="text-slate-500">
+                          <div className="text-[#52739C]">
                             {card.footerText}
                           </div>
                         )}
@@ -126,13 +126,13 @@ export function TransitLogisticsBlock({
                           href={card.linkUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-bold text-[#115eff] hover:underline inline-flex items-center gap-1"
+                          className="text-xs font-bold text-[#00629B] hover:underline inline-flex items-center gap-1"
                         >
                           <span>{card.linkLabel || card.footerText}</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
+                          <ExternalLink className="w-3 h-3" />
                         </a>
                       ) : (
-                        <span className="text-slate-600">{card.footerText || card.linkLabel}</span>
+                        <span className="text-[#3B5F8A]">{card.footerText || card.linkLabel}</span>
                       )}
                     </div>
                   )}

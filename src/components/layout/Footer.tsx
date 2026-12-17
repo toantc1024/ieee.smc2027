@@ -35,8 +35,6 @@ export {
   type FooterSocialLink,
 };
 
-const FLOWER_WHITE = "/assets/flower-ute-white.png";
-
 export interface FooterProps {
   badgeText?: string;
   datesText?: string;
@@ -250,48 +248,43 @@ export function Footer(props: FooterProps = {}) {
   const footerRightText = props.footerRightText ?? base.footerRightText;
 
   return (
-    <footer className="relative z-10 bg-blue-600 text-white">
-      <div className="relative overflow-hidden bg-blue-600">
-        {/* Giant HCM-UTE white flower watermark matching hcmute-website-frontend 1:1 */}
-        <div className="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 w-[45rem] h-[45rem] sm:w-[60rem] sm:h-[60rem] opacity-[0.075] pointer-events-none rotate-[30deg]">
-          <Image src={FLOWER_WHITE} alt="" fill className="object-contain" />
-        </div>
-
-        {/* Optional Top CFP Action Band */}
+    <footer className="relative z-10 bg-[#00629B] text-white border-t border-[#004F7C]">
+      <div className="relative overflow-hidden bg-[#00629B]">
+        {/* Top CFP & Submission Action Band */}
         {(heading || cfpButtonLabel || portalButtonLabel) && (
-          <div className="relative z-10 border-b border-white/20">
-            <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-7 lg:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-8">
+          <div className="relative z-10 border-b border-white/15 bg-[#005587]">
+            <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-5 lg:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div className="min-w-0 max-w-3xl">
                 {(badgeText || datesText) && (
-                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white/15 border border-white/25 text-xs font-semibold text-white mb-2.5">
+                  <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-white/15 border border-white/20 text-[11px] font-semibold uppercase tracking-wider text-white mb-2">
                     {badgeText && <span>{badgeText}</span>}
                     {badgeText && datesText && <span className="text-white/50">•</span>}
                     {datesText && <span>{datesText}</span>}
                   </div>
                 )}
                 {heading && (
-                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
+                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">
                     {heading}
                   </h3>
                 )}
                 {description && (
-                  <p className="mt-1.5 text-sm text-white/90 max-w-2xl leading-relaxed">
+                  <p className="mt-1 text-xs sm:text-sm text-white/85 leading-relaxed">
                     {description}
                   </p>
                 )}
               </div>
 
-              <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                 {cfpButtonLabel && (
                   <a
                     href={cfpPdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white hover:bg-blue-50 text-blue-700 font-bold text-sm rounded-lg transition-all shadow-sm hover:shadow-md group"
+                    className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-white hover:bg-[#EBF4FB] text-[#004B87] font-bold text-xs sm:text-sm rounded-md transition-colors shadow-xs group"
                   >
-                    <FileDown className="w-4 h-4 text-blue-700" />
+                    <FileDown className="w-4 h-4 text-[#00629B]" />
                     <span>{cfpButtonLabel}</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#00629B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 )}
                 {portalButtonLabel && (
@@ -299,7 +292,7 @@ export function Footer(props: FooterProps = {}) {
                     href={websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm rounded-lg transition-colors"
+                    className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-white/12 hover:bg-white/20 border border-white/25 text-white font-semibold text-xs sm:text-sm rounded-md transition-colors"
                   >
                     <Globe className="w-4 h-4" />
                     <span>{portalButtonLabel}</span>
@@ -310,47 +303,45 @@ export function Footer(props: FooterProps = {}) {
           </div>
         )}
 
-        {/* Main 12-Column Footer Grid matching hcmute-website-frontend 1:1 */}
-        <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-10 lg:py-14 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            {/* Left: Brand Identity & Contact (lg:col-span-4) */}
+        {/* Main 12-Column Footer Grid */}
+        <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-8 lg:py-10 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+            {/* Left: IEEE SMC 2027 Identity & Contact (lg:col-span-4) */}
             <div className="lg:col-span-4">
-              <div className="flex items-center gap-3 mb-6">
-                <a
-                  href="https://hcmute.edu.vn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center transition-opacity hover:opacity-90 max-w-full"
-                  title="HCM-UTE • Ho Chi Minh City University of Technology and Engineering"
+              <div className="flex items-center mb-4">
+                <Link
+                  href="/"
+                  className="inline-flex items-center bg-white rounded-lg px-3.5 py-2 shadow-xs transition-opacity hover:opacity-95 max-w-full"
+                  title="IEEE SMC 2027 • Ho Chi Minh City, Vietnam"
                 >
                   <Image
-                    src="/logo/rectangle-logo.png"
-                    alt="HCM-UTE • Ho Chi Minh City University of Technology and Engineering"
-                    width={240}
-                    height={56}
-                    className="h-14 sm:h-16 w-auto object-contain"
+                    src="/logo/ieee-smc-2027-logo-group-transparent.png"
+                    alt="IEEE SMC 2027 • IEEE Systems, Man, and Cybernetics Society"
+                    width={280}
+                    height={64}
+                    className="h-10 sm:h-11 w-auto object-contain"
                   />
-                </a>
+                </Link>
               </div>
 
               {universityNote && (
-                <p className="text-white font-semibold text-sm leading-snug mb-2">
+                <p className="text-white font-semibold text-sm leading-snug mb-1.5">
                   {universityNote}
                 </p>
               )}
 
               {secondaryDescription && (
-                <p className="text-white/90 text-sm leading-relaxed mb-6">
+                <p className="text-white/85 text-xs sm:text-sm leading-relaxed mb-4">
                   {secondaryDescription}
                 </p>
               )}
 
-              {!secondaryDescription && universityNote && <div className="mb-4" />}
+              {!secondaryDescription && universityNote && <div className="mb-3" />}
 
-              <div className="space-y-3 text-sm">
+              <div className="space-y-2 text-xs sm:text-sm">
                 {(venueName || address) && (
-                  <div className="flex items-start gap-3 text-white/95">
-                    <MapPin className="w-4 h-4 mt-1 text-white shrink-0" />
+                  <div className="flex items-start gap-2.5 text-white/90">
+                    <MapPin className="w-4 h-4 mt-0.5 text-sky-200 shrink-0" />
                     <span>
                       {venueName}
                       {venueName && address ? `, ${address}` : address}
@@ -358,8 +349,8 @@ export function Footer(props: FooterProps = {}) {
                   </div>
                 )}
                 {hotline && (
-                  <div className="flex items-center gap-3 text-white/95">
-                    <Phone className="w-4 h-4 text-white shrink-0" />
+                  <div className="flex items-center gap-2.5 text-white/90">
+                    <Phone className="w-4 h-4 text-sky-200 shrink-0" />
                     <a
                       href={`tel:${hotlineRaw}`}
                       className="hover:text-white transition-colors"
@@ -369,8 +360,8 @@ export function Footer(props: FooterProps = {}) {
                   </div>
                 )}
                 {contactEmail && (
-                  <div className="flex items-center gap-3 text-white/95">
-                    <Mail className="w-4 h-4 text-white shrink-0" />
+                  <div className="flex items-center gap-2.5 text-white/90">
+                    <Mail className="w-4 h-4 text-sky-200 shrink-0" />
                     <a
                       href={`mailto:${contactEmail}`}
                       className="hover:text-white transition-colors"
@@ -382,7 +373,7 @@ export function Footer(props: FooterProps = {}) {
               </div>
 
               {activeSocialLinks.length > 0 && (
-                <div className="flex items-center gap-3 mt-6">
+                <div className="flex items-center gap-2 mt-5">
                   {activeSocialLinks.map((social, sIdx) => (
                     <a
                       key={`${social.name}-${sIdx}`}
@@ -390,7 +381,7 @@ export function Footer(props: FooterProps = {}) {
                       target="_blank"
                       rel="noopener noreferrer"
                       {...subItemAttr(["socialLinks", sIdx])}
-                      className="p-2 rounded-[var(--radius)] bg-white/10 border border-white/20 text-white transition-all duration-300 backdrop-blur-sm hover:bg-white/20"
+                      className="p-2 rounded-md bg-white/12 border border-white/20 text-white transition-colors hover:bg-white/22"
                       title={social.name}
                       aria-label={social.name}
                     >
@@ -406,7 +397,7 @@ export function Footer(props: FooterProps = {}) {
             <div className="lg:col-span-8">
               <div
                 className={cn(
-                  "grid gap-8",
+                  "grid gap-6 sm:gap-7",
                   activeLinkGroups.length === 1
                     ? "grid-cols-1"
                     : activeLinkGroups.length === 2
@@ -423,10 +414,10 @@ export function Footer(props: FooterProps = {}) {
                     key={`${group.heading}-${gIdx}`}
                     {...subItemAttr(["linkGroups", gIdx])}
                   >
-                    <h3 className="text-white font-semibold text-sm uppercase mb-4 tracking-wide">
+                    <h3 className="text-sky-100 font-bold text-xs uppercase mb-3 tracking-wider">
                       {group.heading}
                     </h3>
-                    <ul className="space-y-2">
+                    <ul className="space-y-1.5">
                       {(group.links || []).map((link, lIdx) => {
                         const resolvedHref = normalizeFooterHref(link.href);
                         const isExternal = isExternalOrFileHref(resolvedHref);
@@ -445,19 +436,19 @@ export function Footer(props: FooterProps = {}) {
                                 href={resolvedHref}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-white/90 text-sm hover:text-white transition-colors duration-200 inline-flex items-center gap-1 group"
+                                className="text-white/85 text-xs sm:text-sm hover:text-white transition-colors inline-flex items-center gap-1 group"
                               >
                                 <span>{link.label}</span>
-                                <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all duration-200 shrink-0" />
+                                <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all duration-150 shrink-0" />
                               </a>
                             ) : (
                               <Link
                                 href={resolvedHref}
                                 prefetch={false}
-                                className="text-white/90 text-sm hover:text-white transition-colors duration-200 inline-flex items-center gap-1 group"
+                                className="text-white/85 text-xs sm:text-sm hover:text-white transition-colors inline-flex items-center gap-1 group"
                               >
                                 <span>{link.label}</span>
-                                <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all duration-200 shrink-0" />
+                                <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all duration-150 shrink-0" />
                               </Link>
                             )}
                           </li>
@@ -472,19 +463,19 @@ export function Footer(props: FooterProps = {}) {
         </div>
       </div>
 
-      {/* Bottom Copyright Bar matching hcmute-website-frontend 1:1 */}
-      <div className="relative border-t border-white/20">
-        <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+      {/* Bottom Copyright Bar */}
+      <div className="relative border-t border-white/15 bg-[#005587]">
+        <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-4">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-white/85">
             {copyrightText ? (
-              <p className="text-white/90 text-sm text-center md:text-left">
+              <p className="text-center md:text-left">
                 {copyrightText}
               </p>
             ) : (
               <div />
             )}
             {footerRightText && (
-              <p className="text-white/80 text-sm">{footerRightText}</p>
+              <p className="text-white/80">{footerRightText}</p>
             )}
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,9 +10,13 @@ import {
   ExternalLink,
   Mail,
   MapPin,
+  Copy,
+  Check,
+  CalendarPlus,
 } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { CONFERENCE_INFO } from "@/data/conference";
+import { downloadIcsFile } from "@/lib/calendar-export";
 
 export interface VenueOverviewBlockProps {
   title?: string;
@@ -41,7 +45,7 @@ export function VenueOverviewBlock({
   description = "IEEE SMC 2027 will take place at the iconic Sheraton Saigon Grand Opera Hotel in the heart of District 1.",
   secondaryDescription = "Positioned in Saigon's commercial and cultural district, the venue is steps away from historical landmarks including the Saigon Opera House, Notre Dame Cathedral, and the Central Post Office.",
   address = CONFERENCE_INFO.address,
-  hostInstitution = "Ho Chi Minh City University of Technology and Engineering",
+  hostInstitution = "IEEE Systems, Man, and Cybernetics Society",
   contactEmail = CONFERENCE_INFO.contactEmail,
   hotline = CONFERENCE_INFO.hotline,
   image = "/images/sheraton-saigon-card.jpg",
@@ -53,33 +57,58 @@ export function VenueOverviewBlock({
   travelGuideUrl = "/travel",
   showHeaderButtons = true,
 }: VenueOverviewBlockProps) {
+  const [copiedAddr, setCopiedAddr] = useState(false);
+
+  const handleCopyAddress = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(`${venueName}, ${address}`);
+    }
+    setCopiedAddr(true);
+    setTimeout(() => setCopiedAddr(false), 2000);
+  };
+
+  const handleSaveVenueDates = () => {
+    downloadIcsFile(
+      [
+        {
+          title: "IEEE SMC 2027 Conference (Ho Chi Minh City)",
+          dateText: "October 6–10, 2027",
+          description: `${venueName} — ${address}`,
+          location: `${venueName}, ${address}`,
+          url: CONFERENCE_INFO.website,
+        },
+      ],
+      "ieee-smc-2027-conference-dates.ics"
+    );
+  };
+
   return (
     <SectionContainer id="venue" fullWidthBg="bg-white">
       <span id="travel" className="sr-only -top-24 relative" />
 
-      <div className="px-4 sm:px-6 py-12 sm:py-16">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-7">
-          <div className="space-y-1.5 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
+      <div className="py-7 sm:py-9">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5">
+          <div className="space-y-1 max-w-2xl">
+            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
               {title}
             </h2>
             {subtitle && (
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
                 {subtitle}
               </p>
             )}
           </div>
 
           {showHeaderButtons && (
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               {travelGuideUrl && (
                 <Link
                   href={travelGuideUrl}
-                  className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-lg transition-colors"
+                  className="inline-flex items-center gap-1.5 h-8.5 px-3.5 bg-[#00629B] hover:bg-[#004F7C] text-white font-semibold text-xs sm:text-sm rounded-md transition-colors"
                 >
-                  <Compass className="w-4 h-4" />
-                  <span>Full Travel Guide</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <Compass className="w-3.5 h-3.5" />
+                  <span>Travel Guide</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               )}
               {googleMapsUrl && (
@@ -87,67 +116,87 @@ export function VenueOverviewBlock({
                   href={googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[42px] px-4.5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 hover:text-[#115eff] border border-slate-200 hover:border-[#115eff] font-semibold text-sm rounded-lg transition-colors"
+                  className="inline-flex items-center gap-1.5 h-8.5 px-3.5 bg-[#F2F7FC] hover:bg-[#E2EFFA] text-[#004B87] border border-[#BFD5EA] hover:border-[#00629B] font-semibold text-xs sm:text-sm rounded-md transition-colors"
                 >
-                  <MapPin className="w-4 h-4 text-[#115eff]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#00629B]" />
                   <span>Google Maps</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-65" />
+                  <ExternalLink className="w-3 h-3 opacity-75" />
                 </a>
               )}
+              <button
+                type="button"
+                onClick={handleSaveVenueDates}
+                className="inline-flex items-center gap-1.5 h-8.5 px-3 bg-white hover:bg-[#EBF4FB] text-[#00629B] border border-[#BFD5EA] hover:border-[#00629B] font-semibold text-xs sm:text-sm rounded-md transition-colors cursor-pointer"
+              >
+                <CalendarPlus className="w-3.5 h-3.5" />
+                <span>Oct 6–10 .ics</span>
+              </button>
             </div>
           )}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
-          <div className="lg:col-span-7 p-6 sm:p-8 lg:p-9 bg-slate-50/70 flex flex-col justify-between space-y-6">
-            <div className="space-y-4">
-              <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[#115eff]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#D4E4F2] rounded-lg overflow-hidden bg-white">
+          <div className="lg:col-span-7 p-5 sm:p-6 bg-[#F4F8FD] flex flex-col justify-between space-y-5">
+            <div className="space-y-3">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#00629B]">
                 Headquarters Hotel
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+              <h3 className="text-lg sm:text-xl font-bold text-[#004B87] tracking-tight">
                 {venueName}
               </h3>
 
               {description && (
-                <p className="text-sm sm:text-[15.5px] text-slate-700 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#2A4D77] leading-relaxed">
                   {description}
                 </p>
               )}
 
               {secondaryDescription && (
-                <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
                   {secondaryDescription}
                 </p>
               )}
 
-              <div className="space-y-3 pt-4 border-t border-slate-200/90 text-sm text-slate-700">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#115eff] mt-0.5 shrink-0" />
-                  <span>
-                    <strong className="text-slate-900 font-semibold">
-                      Address:
-                    </strong>{" "}
-                    {address}
-                  </span>
+              <div className="space-y-2 pt-3 border-t border-[#D4E4F2] text-xs sm:text-sm text-[#2A4D77]">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 text-[#00629B] mt-0.5 shrink-0" />
+                    <span>
+                      <strong className="text-[#004B87] font-semibold">
+                        Address:
+                      </strong>{" "}
+                      {address}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyAddress}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white border border-[#BFD5EA] hover:border-[#00629B] text-[#00629B] text-[11px] font-semibold shrink-0 cursor-pointer"
+                  >
+                    {copiedAddr ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                    <span>{copiedAddr ? "Copied" : "Copy"}</span>
+                  </button>
                 </div>
-                <div className="flex items-start gap-3">
-                  <Building2 className="w-4 h-4 text-[#115eff] mt-0.5 shrink-0" />
+                {hostInstitution && (
+                  <div className="flex items-start gap-2.5">
+                    <Building2 className="w-4 h-4 text-[#00629B] mt-0.5 shrink-0" />
+                    <span>
+                      <strong className="text-[#004B87] font-semibold">
+                        Organizer:
+                      </strong>{" "}
+                      {hostInstitution}
+                    </span>
+                  </div>
+                )}
+                <div className="flex items-start gap-2.5">
+                  <Mail className="w-4 h-4 text-[#00629B] mt-0.5 shrink-0" />
                   <span>
-                    <strong className="text-slate-900 font-semibold">
-                      Host Institution:
-                    </strong>{" "}
-                    {hostInstitution}
-                  </span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-[#115eff] mt-0.5 shrink-0" />
-                  <span>
-                    <strong className="text-slate-900 font-semibold">
+                    <strong className="text-[#004B87] font-semibold">
                       Inquiries:
                     </strong>{" "}
                     <a
                       href={`mailto:${contactEmail}`}
-                      className="text-[#115eff] font-semibold hover:underline"
+                      className="text-[#00629B] font-semibold hover:underline"
                     >
                       {contactEmail}
                     </a>
@@ -157,16 +206,16 @@ export function VenueOverviewBlock({
               </div>
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-2.5">
+            <div className="pt-1 flex flex-wrap items-center gap-2">
               {hotelBookingUrl && (
                 <a
                   href={hotelBookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-lg transition-colors"
+                  className="inline-flex items-center gap-1.5 h-9 px-4 bg-[#00629B] hover:bg-[#004F7C] text-white font-semibold text-xs sm:text-sm rounded-md transition-colors"
                 >
-                  <span>Explore Venue Details</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <span>Hotel Reservations</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               )}
 
@@ -175,16 +224,16 @@ export function VenueOverviewBlock({
                   href={visaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 hover:text-[#115eff] border border-slate-200 hover:border-[#115eff] font-semibold text-sm rounded-lg transition-colors"
+                  className="inline-flex items-center gap-1.5 h-9 px-4 bg-white hover:bg-[#EBF4FB] text-[#004B87] border border-[#BFD5EA] hover:border-[#00629B] font-semibold text-xs sm:text-sm rounded-md transition-colors"
                 >
                   <span>Vietnam e-Visa Portal</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+                  <ExternalLink className="w-3.5 h-3.5 opacity-75" />
                 </a>
               )}
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[340px] lg:min-h-full border-t lg:border-t-0 lg:border-l border-slate-200 overflow-hidden group bg-slate-100">
+          <div className="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] lg:min-h-full border-t lg:border-t-0 lg:border-l border-[#D4E4F2] overflow-hidden group bg-[#EBF4FB]">
             {image && (
               <Image
                 src={image}
@@ -197,21 +246,21 @@ export function VenueOverviewBlock({
             )}
 
             {imageBadge && (
-              <div className="absolute top-3.5 right-3.5 z-10">
-                <span className="text-xs font-semibold text-slate-800 bg-white/95 backdrop-blur-xs px-3 py-1 rounded-md border border-slate-200/80 shadow-sm">
+              <div className="absolute top-3 right-3 z-10">
+                <span className="text-xs font-semibold text-[#004B87] bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded border border-[#D4E4F2]">
                   {imageBadge}
                 </span>
               </div>
             )}
 
-            <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10">
-              <div className="p-3.5 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200/80 shadow-md text-slate-900">
+            <div className="absolute bottom-3 left-3 right-3 z-10">
+              <div className="p-3 rounded-md bg-white/95 backdrop-blur-xs border border-[#D4E4F2] text-[#004B87]">
                 {imageCaptionLabel && (
-                  <p className="text-[11px] uppercase tracking-[0.06em] text-[#115eff] font-bold mb-0.5">
+                  <p className="text-[10.5px] uppercase tracking-wider text-[#00629B] font-bold mb-0.5">
                     {imageCaptionLabel}
                   </p>
                 )}
-                <p className="text-sm sm:text-[15px] font-bold text-slate-900">
+                <p className="text-xs sm:text-sm font-bold text-[#004B87]">
                   {venueName}
                 </p>
               </div>

@@ -122,11 +122,11 @@ function CompactSolidDropdown({
         alignRight ? "right-0" : "left-0"
       )}
     >
-      <div className="bg-white border border-slate-200 border-t-2 border-t-[#115eff] rounded-b-lg shadow-lg py-1.5 divide-y divide-slate-100 overflow-hidden">
+      <div className="bg-white border border-[#D4E4F2] border-t-2 border-t-[#00629B] rounded-b-lg shadow-lg py-1.5 divide-y divide-[#EBF4FB] overflow-hidden">
         {flatLinks.map((link) => {
           const isExt = isExternalOrFileHref(link.href || "", link.isExternal);
           const row = (
-            <div className="group/ddrow w-full px-4 py-2.5 flex items-center justify-between gap-3 text-[13.5px] font-semibold text-slate-800 hover:bg-blue-50 hover:text-[#115eff] transition-colors duration-100 select-none">
+            <div className="group/ddrow w-full px-4 py-2.5 flex items-center justify-between gap-3 text-[13.5px] font-semibold text-[#004B87] hover:bg-[#F2F7FC] hover:text-[#00629B] transition-colors duration-100 select-none">
               <span className="leading-snug">{link.title}</span>
               {isExt ? (
                 <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover/ddrow:opacity-100" />
@@ -165,7 +165,7 @@ function CompactSolidDropdown({
   );
 }
 
-/* ─── Reusable HCM-UTE Promo Card Block (Solid Blue + White UTE Flower on Hover) ─── */
+/* ─── Reusable Conference Promo Card Block (IEEE Blue & White) ─── */
 export const PromoCardBlock = React.memo(function PromoCardBlock({
   promoCard,
   closeMenu,
@@ -185,45 +185,15 @@ export const PromoCardBlock = React.memo(function PromoCardBlock({
       rel={isHttp ? "noopener noreferrer" : undefined}
       onClick={closeMenu}
       className={cn(
-        "group/promo relative flex flex-col overflow-hidden rounded-[4px] border border-slate-200/90",
-        "bg-white hover:bg-[#115eff] hover:border-[#115eff]",
+        "group/promo relative flex flex-col overflow-hidden rounded-md border border-[#D4E4F2]",
+        "bg-[#F4F8FD] hover:bg-[#00629B] hover:border-[#00629B]",
         "transition-colors duration-200 cursor-pointer",
         className
       )}
     >
-      {/* 1. Dot Pattern at bottom-right fading out to edges (Default state) */}
-      <div
-        className="absolute inset-0 bg-[radial-gradient(#94a3b8_1.3px,transparent_1.3px)] dark:bg-[radial-gradient(#71717a_1.3px,transparent_1.3px)] [background-size:12px_12px] opacity-60 group-hover/promo:opacity-0 transition-opacity duration-300 pointer-events-none z-[1] [mask-image:radial-gradient(ellipse_55%_48%_at_bottom_right,white_10%,transparent_58%)]"
-        aria-hidden="true"
-      />
-
-      {/* 2. White Grid Pattern on hover */}
-      <div
-        className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:16px_16px] opacity-0 group-hover/promo:opacity-100 transition-opacity duration-300 pointer-events-none z-[1] [mask-image:radial-gradient(ellipse_55%_48%_at_bottom_right,white_15%,transparent_65%)]"
-        aria-hidden="true"
-      />
-
-      {/* 3. UTE Flower in bottom right — Default subtle watermark */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/assets/flower-ute.png"
-        alt=""
-        className="pointer-events-none absolute -bottom-10 -right-10 w-52 h-52 object-contain select-none opacity-[0.06] group-hover/promo:opacity-0 transition-opacity duration-300 dark:brightness-0 dark:invert z-[1]"
-        aria-hidden="true"
-      />
-
-      {/* 4. UTE Flower in bottom right — Crisp White Watermark on Hover */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/assets/flower-ute-white.png"
-        alt=""
-        className="pointer-events-none absolute -bottom-10 -right-10 w-52 h-52 object-contain select-none opacity-0 group-hover/promo:opacity-35 transition-opacity duration-300 z-[1]"
-        aria-hidden="true"
-      />
-
-      {/* 5. Top Image Banner */}
+      {/* Top Image Banner */}
       {promoCard.image && (
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100 dark:bg-zinc-800 z-[2]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#E6F1FB] z-[2]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={promoCard.image}
@@ -231,24 +201,24 @@ export const PromoCardBlock = React.memo(function PromoCardBlock({
             className="w-full h-full object-cover transition-transform duration-300 group-hover/promo:scale-105"
           />
           {promoCard.badge && (
-            <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/90 dark:bg-zinc-900/90 text-primary backdrop-blur-sm shadow-sm group-hover/promo:bg-white group-hover/promo:text-primary transition-colors">
+            <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#00629B] shadow-xs group-hover/promo:bg-white group-hover/promo:text-[#00629B] transition-colors">
               {promoCard.badge}
             </div>
           )}
         </div>
       )}
 
-      {/* 6. Bottom Content Area */}
+      {/* Bottom Content Area */}
       <div className="relative z-[2] p-3.5 flex flex-col gap-1">
-        <h4 className="text-[13.5px] font-bold text-foreground dark:text-zinc-100 group-hover/promo:text-white transition-colors duration-200 leading-snug">
+        <h4 className="text-[13.5px] font-bold text-[#004B87] group-hover/promo:text-white transition-colors duration-200 leading-snug">
           {promoCard.title}
         </h4>
         {promoCard.description && (
-          <p className="text-[11.5px] text-muted-foreground dark:text-zinc-400 group-hover/promo:text-white/90 transition-colors duration-200 font-normal leading-relaxed line-clamp-3 whitespace-pre-line break-words text-left">
+          <p className="text-[11.5px] text-[#3B5F8A] group-hover/promo:text-white/90 transition-colors duration-200 font-normal leading-relaxed line-clamp-3 whitespace-pre-line break-words text-left">
             {promoCard.description}
           </p>
         )}
-        <span className="text-[12px] font-semibold text-primary dark:text-blue-400 group-hover/promo:text-white transition-colors duration-200 inline-flex items-center gap-1 mt-1 group-hover/promo:gap-1.5">
+        <span className="text-[12px] font-semibold text-[#00629B] group-hover/promo:text-white transition-colors duration-200 inline-flex items-center gap-1 mt-1 group-hover/promo:gap-1.5">
           {promoCard.ctaText || "Explore now"}
           <span aria-hidden="true">›</span>
         </span>
@@ -257,7 +227,7 @@ export const PromoCardBlock = React.memo(function PromoCardBlock({
   );
 });
 
-/* ─── Featured Promo Column (Exact Vertical Stripe Card + UTE Flower Watermark) ─── */
+/* ─── Featured Promo Column ─── */
 const FeaturedPromoColumn = React.memo(function FeaturedPromoColumn({
   promoCard,
   closeMenu,
@@ -275,11 +245,11 @@ const FeaturedPromoColumn = React.memo(function FeaturedPromoColumn({
       )}
     >
       <div className="group/col relative pb-2 mb-3">
-        <h3 className="text-[13px] font-bold text-foreground dark:text-zinc-200 tracking-normal whitespace-nowrap">
+        <h3 className="text-[13px] font-bold text-[#004B87] tracking-normal whitespace-nowrap">
           {promoCard.badge || "Spotlight"}
         </h3>
-        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-slate-200/80" />
-        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#115eff] scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-200" />
+        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#D4E4F2]" />
+        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#00629B] scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-200" />
       </div>
 
       <PromoCardBlock promoCard={promoCard} closeMenu={closeMenu} />
@@ -438,7 +408,7 @@ const StripeMenuItem = React.memo(function StripeMenuItem({
       </div>
 
       {(link.badge || link.featured) && (
-        <span className="shrink-0 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-blue-50 text-[#115eff] border border-blue-200/80 group-hover/item:bg-white group-hover/item:text-[#115eff] transition-colors mt-0.5">
+        <span className="shrink-0 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#EBF4FB] text-[#00629B] border border-[#BFD5EA] group-hover/item:bg-white group-hover/item:text-[#00629B] transition-colors mt-0.5">
           {link.badge || "Featured"}
         </span>
       )}
@@ -595,7 +565,7 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
                         />
                         <div
                           className={cn(
-                            "absolute bottom-0 h-[1.5px] bg-[#115eff] scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-200",
+                            "absolute bottom-0 h-[1.5px] bg-[#00629B] scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-200",
                             isFirst
                               ? "left-3.5 xl:left-5 right-4 xl:right-6"
                               : isLast
@@ -727,8 +697,8 @@ function NavItems({
         const triggerClasses = cn(
           "group/btn inline-flex items-center justify-center gap-0.5 lg:gap-1 font-bold uppercase text-[11px] lg:text-[11.5px] xl:text-[12px] px-2 lg:px-2.5 xl:px-3 h-8 xl:h-9 rounded-md transition-colors duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
           isActive
-            ? "bg-[#115eff] text-white hover:bg-[#0b4be0] hover:text-white"
-            : "text-slate-800 hover:bg-blue-50 hover:text-[#115eff]"
+            ? "bg-[#00629B] text-white hover:bg-[#004F7C] hover:text-white"
+            : "text-[#004B87] hover:bg-[#EBF4FB] hover:text-[#00629B]"
         );
 
         const isCompactDropdown = isCompactDropdownItem(item);
@@ -802,7 +772,7 @@ function NavItems({
                       ? "rotate-180 text-white"
                       : isActive
                         ? "text-white"
-                        : "text-slate-500 group-hover/btn:text-[#115eff]"
+                        : "text-[#52739C] group-hover/btn:text-[#00629B]"
                   )}
                 />
               </button>
@@ -1244,11 +1214,13 @@ export function Header({
   const isSticky = effectiveConfig.sticky !== false;
   const showLogo = effectiveConfig.showLogo !== false;
   const desktopLogoUrl =
-    effectiveConfig.logoUrl || DEFAULT_HEADER_DATA.logoUrl || "/logo/tagline.png";
+    effectiveConfig.logoUrl ||
+    DEFAULT_HEADER_DATA.logoUrl ||
+    "/logo/ieee-smc-2027-conference-lockup-transparent.png";
   const mobileLogoUrl =
     effectiveConfig.mobileLogoUrl ||
     DEFAULT_HEADER_DATA.mobileLogoUrl ||
-    "/logo/square-logo.png";
+    "/logo/ieee-smc-2027-conference-lockup-transparent.png";
   const logoHref = effectiveConfig.logoHref || "/";
   const brandTitle = effectiveConfig.brand?.conferenceTitle || "IEEE SMC 2027";
   const ctaLabel = effectiveConfig.ctaButton?.label || "Submit Paper";
@@ -1471,10 +1443,10 @@ export function Header({
 
   return (
     <>
-      {/* ── TopBar — flows in document, scrolls away naturally (Matches hcmute-website-frontend TopBar 1:1) ── */}
+      {/* ── TopBar — IEEE Brand Blue utility bar ── */}
       {showTopbar && (
-        <div className="navbar-topbar hidden lg:block bg-primary py-1.5 text-primary-foreground relative z-50">
-          <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] flex h-7.5 sm:h-9 items-center justify-between text-sm gap-2">
+        <div className="navbar-topbar hidden lg:block bg-[#00629B] py-1 text-white relative z-50 border-b border-[#004F7C]">
+          <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] flex h-8 items-center justify-between text-xs gap-2">
             {/* Left Side: Hotline & Email & Quick Links */}
             <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1 overflow-hidden">
               {hotline && (
@@ -1577,7 +1549,7 @@ export function Header({
                   href={ctaHref}
                   target={isExternalOrFileHref(ctaHref) ? "_blank" : undefined}
                   rel={isExternalOrFileHref(ctaHref) ? "noopener noreferrer" : undefined}
-                  className="inline-flex items-center justify-center gap-1 h-7.5 px-3 text-xs font-bold uppercase bg-white text-[#115eff] hover:bg-slate-100 rounded-[4px] transition-colors shrink-0 select-none whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1 h-7 px-3 text-xs font-bold uppercase bg-white text-[#00629B] hover:bg-[#EBF4FB] rounded-[4px] transition-colors shrink-0 select-none whitespace-nowrap"
                 >
                   <span>{ctaLabel}</span>
                   <ArrowUpRight className="size-3.5 shrink-0" />
@@ -1598,7 +1570,7 @@ export function Header({
       >
         <header
           ref={headerRef}
-          className="navbar-header w-full bg-white border-b border-slate-200/80 shadow-2xs transition-shadow duration-200 ease-out relative"
+          className="navbar-header w-full bg-white border-b border-[#D4E4F2] transition-shadow duration-200 ease-out relative"
         >
           <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] relative">
             {/* Mobile Header — matches hcmute-website-frontend mobile bar 1:1 */}
@@ -1879,7 +1851,7 @@ export function Header({
                     <img
                       src={desktopLogoUrl}
                       alt={brandTitle}
-                      className="navbar-logo h-11 xl:h-12 w-auto max-w-[185px] xl:max-w-[215px] object-contain"
+                      className="navbar-logo h-11 xl:h-12 w-auto max-w-[235px] xl:max-w-[265px] object-contain"
                     />
                   ) : (
                     <span className="font-extrabold text-base xl:text-lg text-foreground tracking-tight whitespace-nowrap">
@@ -1958,7 +1930,7 @@ export function Header({
                     y: -4,
                     transition: { duration: 0.08, ease: "easeOut" },
                   }}
-                  className="w-full bg-white border border-slate-200 border-t-2 border-t-[#115eff] rounded-b-xl shadow-xl overflow-hidden will-change-[transform,opacity] max-h-[calc(100vh-5.5rem)] flex flex-col"
+                  className="w-full bg-white border border-[#D4E4F2] border-t-2 border-t-[#00629B] rounded-b-xl shadow-xl overflow-hidden will-change-[transform,opacity] max-h-[calc(100vh-5.5rem)] flex flex-col"
                 >
                   <DynamicHeightMenu
                     activeItem={activeItem}

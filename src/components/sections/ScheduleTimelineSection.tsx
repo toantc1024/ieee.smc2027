@@ -1,12 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { MapPin, User } from "lucide-react";
+import { MapPin, User, CalendarPlus } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import {
   subItemAttr,
   useActiveBuilderSubIndex,
 } from "@/modules/website-builder/utils/sub-item-path";
+import { downloadIcsFile } from "@/lib/calendar-export";
+import { CONFERENCE_INFO } from "@/data/conference";
 
 export interface TimelineEvent {
   time: string;
@@ -189,22 +191,48 @@ export function ScheduleTimelineSection({
       : 0;
   const activeDay = safeDays[activeDayIndex];
 
+  const handleDownloadScheduleIcs = () => {
+    const calEvents = safeDays.map((d, idx) => ({
+      title: `IEEE SMC 2027 Day ${d.dayNumber ?? idx + 1}: ${d.theme}`,
+      dateText: d.dateStr,
+      description: (d.events || [])
+        .map((e) => `${e.time} — ${e.title} (${e.room})`)
+        .join("\n"),
+      location: venueBadge || CONFERENCE_INFO.venue,
+      url: CONFERENCE_INFO.website,
+    }));
+    downloadIcsFile(calEvents, "ieee-smc-2027-program-schedule.ics");
+  };
+
   return (
-    <SectionContainer id="schedule" fullWidthBg="bg-slate-50">
-      <div className="px-4 sm:px-6 py-12 sm:py-16 w-full">
-        <div className="space-y-1.5 max-w-2xl pb-7">
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] text-slate-900 leading-[1.15]">
-            {title}
-          </h2>
-          {subtitle && (
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              {subtitle}
-            </p>
+    <SectionContainer id="schedule" fullWidthBg="bg-[#F4F8FD]">
+      <div className="py-7 sm:py-9 w-full">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-5">
+          <div className="space-y-1 max-w-2xl">
+            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] text-[#004B87] leading-tight">
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
+                {subtitle}
+              </p>
+            )}
+          </div>
+
+          {safeDays.length > 0 && (
+            <button
+              type="button"
+              onClick={handleDownloadScheduleIcs}
+              className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-md bg-[#00629B] hover:bg-[#004F7C] text-white text-xs font-semibold transition-colors cursor-pointer self-start md:self-auto shrink-0"
+            >
+              <CalendarPlus className="w-3.5 h-3.5" />
+              <span>Download Schedule (.ics)</span>
+            </button>
           )}
         </div>
 
         {/* Day Selector Tabs */}
-        <div className="flex flex-wrap gap-2 pb-6">
+        <div className="flex flex-wrap gap-1.5 pb-4">
           {safeDays.map((day, index) => {
             const isSelected = activeDayIndex === index;
             const parsedDate =
@@ -220,17 +248,17 @@ export function ScheduleTimelineSection({
                 type="button"
                 onClick={() => setSelectedDayIdx(index)}
                 {...subItemAttr(["days", index])}
-                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer border ${
+                className={`h-8.5 px-3 rounded-md text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer border ${
                   isSelected
-                    ? "bg-[#115eff] text-white border-[#115eff]"
-                    : "bg-white text-slate-700 border-slate-200 hover:border-[#115eff] hover:text-[#115eff]"
+                    ? "bg-[#00629B] text-white border-[#00629B]"
+                    : "bg-white text-[#004B87] border-[#D4E4F2] hover:border-[#00629B] hover:text-[#00629B]"
                 }`}
               >
                 <span>Day {day.dayNumber ?? index + 1}</span>
                 {parsedDate && (
                   <span
-                    className={`tabular-nums text-xs ${
-                      isSelected ? "text-blue-100" : "text-slate-400"
+                    className={`tabular-nums text-[11px] ${
+                      isSelected ? "text-sky-100" : "text-[#52739C]"
                     }`}
                   >
                     · {parsedDate}
@@ -242,28 +270,28 @@ export function ScheduleTimelineSection({
         </div>
 
         {activeDay ? (
-          <div className="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
+          <div className="border border-[#D4E4F2] rounded-lg overflow-hidden bg-white">
             {/* Active Day Header */}
-            <div className="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+            <div className="px-4 sm:px-5 py-3 bg-[#EBF4FB] border-b border-[#D4E4F2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
               <div>
-                <span className="text-xs font-semibold text-[#115eff] tabular-nums">
+                <span className="text-xs font-bold text-[#00629B] tabular-nums">
                   {activeDay.dateStr}
                 </span>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                <h3 className="text-sm sm:text-base font-bold text-[#004B87]">
                   {activeDay.theme}
                 </h3>
               </div>
               {venueBadge && (
-                <span className="text-xs font-medium text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-md">
+                <span className="text-xs font-semibold text-[#004B87] bg-white border border-[#BFD5EA] px-2.5 py-1 rounded">
                   {venueBadge}
                 </span>
               )}
             </div>
 
             {/* Events Timetable */}
-            <div className="divide-y divide-slate-200/80">
+            <div className="divide-y divide-[#E6F0FA]">
               {(activeDay.events || []).length === 0 ? (
-                <p className="p-6 text-sm text-slate-500">
+                <p className="p-5 text-sm text-[#52739C]">
                   No events scheduled for this day.
                 </p>
               ) : (
@@ -271,31 +299,31 @@ export function ScheduleTimelineSection({
                   <div
                     key={idx}
                     {...subItemAttr(["days", activeDayIndex, "events", idx])}
-                    className="px-5 sm:px-6 py-4.5 hover:bg-slate-50/70 transition-colors grid grid-cols-1 md:grid-cols-12 items-start md:items-center gap-3"
+                    className="px-4 sm:px-5 py-3 hover:bg-[#F4F8FD] transition-colors grid grid-cols-1 md:grid-cols-12 items-start md:items-center gap-2"
                   >
-                    <div className="md:col-span-3 tabular-nums text-xs sm:text-[13px] font-semibold text-[#115eff]">
+                    <div className="md:col-span-3 tabular-nums text-xs font-bold text-[#00629B]">
                       {evt.time}
                     </div>
-                    <div className="md:col-span-6 space-y-1">
+                    <div className="md:col-span-6 space-y-0.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="text-sm sm:text-base font-bold text-slate-900">
+                        <h4 className="text-xs sm:text-sm font-bold text-[#004B87]">
                           {evt.title}
                         </h4>
                         {evt.track && (
-                          <span className="text-[11px] font-medium text-slate-600 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded-md">
+                          <span className="text-[10.5px] font-semibold text-[#00629B] bg-[#EBF4FB] border border-[#BFD5EA] px-1.5 py-0.5 rounded">
                             {evt.track}
                           </span>
                         )}
                       </div>
                       {evt.speakers && (
-                        <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                          <User className="w-3.5 h-3.5" />
+                        <div className="flex items-center gap-1.5 text-xs text-[#3B5F8A]">
+                          <User className="w-3 h-3" />
                           <span>{evt.speakers}</span>
                         </div>
                       )}
                     </div>
-                    <div className="md:col-span-3 flex items-center md:justify-end gap-1.5 text-xs text-slate-500">
-                      <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <div className="md:col-span-3 flex items-center md:justify-end gap-1.5 text-xs text-[#3B5F8A]">
+                      <MapPin className="w-3.5 h-3.5 text-[#00629B] shrink-0" />
                       <span>{evt.room}</span>
                     </div>
                   </div>
@@ -304,7 +332,7 @@ export function ScheduleTimelineSection({
             </div>
           </div>
         ) : (
-          <p className="py-8 text-sm text-slate-500">
+          <p className="py-6 text-sm text-[#52739C]">
             No schedule days added yet.
           </p>
         )}

@@ -340,61 +340,68 @@ export function NewsList({
   return (
     <SectionContainer id="news" fullWidthBg="bg-white">
       {/* Direct Section Header */}
-      <div className="px-4 sm:px-6 pt-12 sm:pt-16 pb-6 w-full">
-        <div className="space-y-1.5 max-w-2xl">
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
+      <div className="pt-7 sm:pt-9 pb-4 w-full flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div className="space-y-1 max-w-2xl">
+          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
               {subtitle}
             </p>
           )}
         </div>
+        <Link
+          href="/news"
+          className="inline-flex items-center gap-1 h-8.5 px-3.5 rounded-md bg-[#F2F7FC] hover:bg-[#E2EFFA] border border-[#BFD5EA] text-[#004B87] text-xs font-semibold transition-colors self-start sm:self-auto shrink-0"
+        >
+          <span>View All News</span>
+          <ChevronRight className="w-3.5 h-3.5 text-[#00629B]" />
+        </Link>
       </div>
 
       {/* Controls Container: Search + Category Filter Tabs */}
-      <div className="px-4 sm:px-6 space-y-3.5 w-full">
+      <div className="space-y-2.5 w-full">
         <div className="relative w-full">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-3.5 h-3.5 text-[#52739C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             aria-label="Search conference news and announcements"
             placeholder="Search news, announcements, tracks, speakers..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-10 py-2.5 bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 focus:border-[#115eff] rounded-lg text-sm sm:text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none transition-colors"
+            className="w-full pl-9 pr-9 h-9 bg-[#F4F8FD] hover:bg-[#EBF4FB] focus:bg-white border border-[#D4E4F2] focus:border-[#00629B] rounded-md text-xs sm:text-sm text-[#004B87] placeholder:text-[#7B99BD] focus:outline-none transition-colors"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 rounded-[3px] hover:bg-slate-100 transition-colors cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#52739C] hover:text-[#004B87] rounded transition-colors cursor-pointer"
               aria-label="Clear search"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5" />
             </button>
           )}
         </div>
 
-        {/* Category Filter Tabs: Solid Blue Hover matching HCM-UTE */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        {/* Category Filter Tabs */}
+        <div className="flex items-center gap-2">
           {/* Fixed "All" tab */}
           <button
             type="button"
             onClick={() => handleCategorySelect("All")}
             className={cn(
-              "shrink-0 rounded-lg px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer select-none border",
+              "shrink-0 rounded-md px-3 py-1 text-xs font-semibold transition-colors cursor-pointer select-none border",
               activeCategory === "All"
-                ? "bg-[#115eff] text-white border-[#115eff]"
-                : "bg-white text-slate-700 border-slate-200 hover:border-[#115eff] hover:text-[#115eff]"
+                ? "bg-[#00629B] text-white border-[#00629B]"
+                : "bg-white text-[#2A4D77] border-[#D4E4F2] hover:border-[#00629B] hover:text-[#00629B]"
             )}
           >
             All
           </button>
 
           {/* Separator */}
-          <div className="h-6 w-px shrink-0 bg-border" />
+          <div className="h-5 w-px shrink-0 bg-[#D4E4F2]" />
 
           {/* Scrollable category badges with two-side fade + chevron */}
           <div className="relative min-w-0 flex-1 overflow-hidden">
@@ -446,10 +453,10 @@ export function NewsList({
                   type="button"
                   onClick={() => handleCategorySelect(activeCategory === cat ? "All" : cat)}
                   className={cn(
-                    "shrink-0 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer border",
+                    "shrink-0 whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold transition-colors cursor-pointer border",
                     activeCategory === cat
-                      ? "bg-[#115eff] text-white border-[#115eff]"
-                      : "bg-white text-slate-700 border-slate-200 hover:border-[#115eff] hover:text-[#115eff]"
+                      ? "bg-[#00629B] text-white border-[#00629B]"
+                      : "bg-white text-[#2A4D77] border-[#D4E4F2] hover:border-[#00629B] hover:text-[#00629B]"
                   )}
                 >
                   {cat}
@@ -462,16 +469,14 @@ export function NewsList({
         </div>
       </div>
 
-      {/* ------------------------------------------------------------- */}
-      {/* NEWS CAROUSEL with Progressive Blur & Left/Right Chevrons     */}
-      {/* ------------------------------------------------------------- */}
-      <div className="relative w-full pt-1.5 sm:pt-2 pb-10 sm:pb-14 group/carousel">
+      {/* NEWS CAROUSEL with Progressive Blur & Left/Right Chevrons */}
+      <div className="relative w-full pt-2 pb-7 sm:pb-9 group/carousel">
         {isLoading ? (
-          <div className="mx-4 sm:mx-6 p-12 text-center bg-blue-50/35 border border-blue-100/90 rounded-sm text-slate-500 text-sm sm:text-base">
+          <div className="p-8 text-center bg-[#F4F8FD] border border-[#D4E4F2] rounded-lg text-[#52739C] text-sm">
             Loading published announcements...
           </div>
         ) : filteredAndSortedItems.length === 0 ? (
-          <div className="mx-4 sm:mx-6 p-12 text-center bg-blue-50/35 border border-blue-100/90 rounded-sm text-slate-600 text-sm sm:text-base">
+          <div className="p-8 text-center bg-[#F4F8FD] border border-[#D4E4F2] rounded-lg text-[#3B5F8A] text-sm">
             No announcements found matching your filter criteria.
           </div>
         ) : (
@@ -498,11 +503,11 @@ export function NewsList({
                 onClick={() => scrollCards("prev")}
                 variant="light"
                 size="md"
-                className="border-blue-100/90 bg-white/95 backdrop-blur-xs hover:border-[#115eff]"
+                className="border-[#D4E4F2] bg-white/95 backdrop-blur-xs hover:border-[#00629B]"
               />
             </div>
 
-            {/* Right side fade — natural pure gradient matching hcmute-website-frontend */}
+            {/* Right side fade */}
             <div
               className={cn(
                 "pointer-events-none absolute inset-y-0 right-0 z-20 w-12 sm:w-20 lg:w-24 bg-gradient-to-l from-white to-transparent transition-opacity duration-300",
@@ -524,7 +529,7 @@ export function NewsList({
                 onClick={() => scrollCards("next")}
                 variant="light"
                 size="md"
-                className="border-blue-100/90 bg-white/95 backdrop-blur-xs hover:border-[#115eff]"
+                className="border-[#D4E4F2] bg-white/95 backdrop-blur-xs hover:border-[#00629B]"
               />
             </div>
 
@@ -535,7 +540,7 @@ export function NewsList({
               onPointerMove={onCardsPointerMove}
               onPointerUp={onCardsPointerUp}
               onPointerLeave={onCardsPointerUp}
-              className="flex items-stretch gap-5 sm:gap-6 overflow-x-auto scrollbar-none py-3 px-4 sm:px-6 cursor-grab active:cursor-grabbing select-none touch-pan-x"
+              className="flex items-stretch gap-4 overflow-x-auto scrollbar-none py-2.5 cursor-grab active:cursor-grabbing select-none touch-pan-x"
             >
               {filteredAndSortedItems.map(({ item: news, origIdx }) => {
                 const detailUrl = getNewsDetailUrl(news);
@@ -548,16 +553,16 @@ export function NewsList({
                       if (hasDraggedCards.current) return;
                       router.push(detailUrl);
                     }}
-                    className="w-[82vw] max-w-[340px] sm:w-[340px] lg:w-[370px] shrink-0 group/card relative flex flex-col overflow-hidden rounded-xl bg-white border border-slate-200 transition-all duration-200 hover:border-[#115eff] hover:shadow-md cursor-pointer select-none"
+                    className="w-[82vw] max-w-[320px] sm:w-[320px] lg:w-[345px] shrink-0 group/card relative flex flex-col overflow-hidden rounded-lg bg-white border border-[#D4E4F2] transition-colors hover:border-[#00629B] cursor-pointer select-none"
                   >
                     {/* Image Container with aspect-[16/10] & Category Badge */}
-                    <div className="relative overflow-hidden border-b border-slate-100">
+                    <div className="relative overflow-hidden border-b border-[#E6F0FA]">
                       <Link
                         href={detailUrl}
                         onClick={(e) => {
                           if (hasDraggedCards.current) e.preventDefault();
                         }}
-                        className="block relative aspect-[16/10] w-full overflow-hidden bg-slate-100"
+                        className="block relative aspect-[16/10] w-full overflow-hidden bg-[#EBF4FB]"
                       >
                         {news.image && !failedImages[news.id] ? (
                           <Image
@@ -582,20 +587,20 @@ export function NewsList({
                               setFailedImages((prev) => ({ ...prev, [news.id]: true }))
                             }
                             className="object-cover transition-transform duration-300 will-change-transform group-hover/card:scale-[1.03]"
-                            sizes="(max-width: 640px) 85vw, (max-width: 1024px) 350px, 380px"
+                            sizes="(max-width: 640px) 85vw, (max-width: 1024px) 330px, 350px"
                           />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center p-6 bg-gradient-to-br from-blue-50 via-white to-blue-100/60">
+                          <div className="flex h-full w-full items-center justify-center p-5 bg-gradient-to-br from-[#F4F8FD] via-white to-[#E2EFFA]">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src="/logo/ieee-smc-2027-conference-lockup-transparent.png"
                               alt="IEEE SMC 2027"
-                              className="max-h-full max-w-full object-contain opacity-90 transition-transform duration-200 group-hover/card:scale-[1.03]"
+                              className="max-h-full max-w-full object-contain opacity-95 transition-transform duration-200 group-hover/card:scale-[1.03]"
                             />
                           </div>
                         )}
                         {news.category && (
-                          <span className="absolute top-3 left-3 z-10 inline-flex items-center rounded-md bg-white/95 backdrop-blur-xs text-[#115eff] px-2.5 py-1 text-xs font-semibold shadow-xs border border-slate-200/80">
+                          <span className="absolute top-2.5 left-2.5 z-10 inline-flex items-center rounded bg-white/95 backdrop-blur-xs text-[#00629B] px-2 py-0.5 text-[11px] font-bold border border-[#D4E4F2]">
                             {news.category}
                           </span>
                         )}
@@ -603,9 +608,9 @@ export function NewsList({
                     </div>
 
                     {/* Card Content Area */}
-                    <div className="flex flex-1 flex-col p-5">
-                      <div className="mb-2 flex items-center gap-1.5 tabular-nums text-xs font-medium text-slate-500">
-                        <CalendarDays className="size-3.5 text-[#115eff]" />
+                    <div className="flex flex-1 flex-col p-4">
+                      <div className="mb-1.5 flex items-center gap-1.5 tabular-nums text-xs font-medium text-[#52739C]">
+                        <CalendarDays className="size-3.5 text-[#00629B]" />
                         <span>{news.date}</span>
                       </div>
 
@@ -616,13 +621,13 @@ export function NewsList({
                         }}
                         className="block"
                       >
-                        <h3 className="line-clamp-2 text-base font-bold tracking-tight text-slate-900 transition-colors duration-200 group-hover/card:text-[#115eff]">
+                        <h3 className="line-clamp-2 text-sm sm:text-[15px] font-bold tracking-tight text-[#004B87] transition-colors duration-200 group-hover/card:text-[#00629B]">
                           {news.title}
                         </h3>
                       </Link>
 
                       {news.summary && (
-                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
+                        <p className="mt-1.5 line-clamp-2 text-xs sm:text-[13px] leading-relaxed text-[#2A4D77]">
                           {news.summary}
                         </p>
                       )}

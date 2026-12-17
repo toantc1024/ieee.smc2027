@@ -15,51 +15,51 @@ export function RegistrationStepperHeader({
   currentStep,
 }: RegistrationStepperHeaderProps) {
   return (
-    <div className="bg-white border-b border-slate-200">
-      <SectionContainer id="reg-header" fullWidthBg="bg-white" className="py-10 sm:py-12">
-        <div className="max-w-4xl space-y-3">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Conference Registration <span className="text-[#115eff]">IEEE SMC 2027</span>
+    <div className="bg-white border-b border-[#D4E4F2]">
+      <SectionContainer id="reg-header" fullWidthBg="bg-white" borderBottom={false} className="py-7 sm:py-9">
+        <div className="max-w-3xl space-y-2">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#004B87] tracking-tight">
+            Conference Registration <span className="text-[#00629B]">IEEE SMC 2027</span>
           </h1>
-          <p className="text-sm sm:text-base text-slate-600">
+          <p className="text-xs sm:text-sm text-[#3B5F8A]">
             Ho Chi Minh City, Vietnam · October 6–10, 2027. Complete your registration to receive your delegate code, Payoo checkout, and Visa Support Letter.
           </p>
 
-          <div className="pt-4 grid grid-cols-3 gap-3 max-w-2xl text-xs sm:text-sm font-bold">
+          <div className="pt-3 grid grid-cols-3 gap-2.5 max-w-xl text-xs sm:text-sm font-bold">
             <div
-              className={`flex items-center gap-2.5 p-3 rounded-xl border ${
+              className={`flex items-center gap-2 p-2.5 rounded-lg border ${
                 currentStep === "TIER"
-                  ? "bg-blue-50/80 border-[#115eff] text-[#115eff]"
-                  : "bg-white border-slate-200 text-slate-500"
+                  ? "bg-[#EBF4FB] border-[#00629B] text-[#00629B]"
+                  : "bg-white border-[#D4E4F2] text-[#52739C]"
               }`}
             >
-              <span className="size-6 rounded-full flex items-center justify-center bg-current text-white text-xs">
+              <span className="size-5 rounded-full flex items-center justify-center bg-current text-white text-[11px]">
                 1
               </span>
               <span className="truncate">Category & Fee</span>
             </div>
 
             <div
-              className={`flex items-center gap-2.5 p-3 rounded-xl border ${
+              className={`flex items-center gap-2 p-2.5 rounded-lg border ${
                 currentStep === "INFO"
-                  ? "bg-blue-50/80 border-[#115eff] text-[#115eff]"
-                  : "bg-white border-slate-200 text-slate-500"
+                  ? "bg-[#EBF4FB] border-[#00629B] text-[#00629B]"
+                  : "bg-white border-[#D4E4F2] text-[#52739C]"
               }`}
             >
-              <span className="size-6 rounded-full flex items-center justify-center bg-current text-white text-xs">
+              <span className="size-5 rounded-full flex items-center justify-center bg-current text-white text-[11px]">
                 2
               </span>
               <span className="truncate">Delegate Profile</span>
             </div>
 
             <div
-              className={`flex items-center gap-2.5 p-3 rounded-xl border ${
+              className={`flex items-center gap-2 p-2.5 rounded-lg border ${
                 currentStep === "PAYMENT"
-                  ? "bg-emerald-50 border-emerald-600 text-emerald-700"
-                  : "bg-white border-slate-200 text-slate-500"
+                  ? "bg-[#EBF4FB] border-[#00629B] text-[#00629B]"
+                  : "bg-white border-[#D4E4F2] text-[#52739C]"
               }`}
             >
-              <span className="size-6 rounded-full flex items-center justify-center bg-current text-white text-xs">
+              <span className="size-5 rounded-full flex items-center justify-center bg-current text-white text-[11px]">
                 3
               </span>
               <span className="truncate">Payoo Checkout</span>

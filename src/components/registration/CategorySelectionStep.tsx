@@ -41,23 +41,23 @@ export function CategorySelectionStep({
       : (Object.values(REGISTRATION_FEES) as FeeTier[]);
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+          <h2 className="text-lg sm:text-xl font-bold text-[#004B87]">
             {heading}
           </h2>
-          {subheading && <p className="text-sm text-slate-500">{subheading}</p>}
+          {subheading && <p className="text-xs sm:text-sm text-[#3B5F8A]">{subheading}</p>}
         </div>
 
-        <div className="inline-flex items-center bg-white border border-slate-200 rounded-xl p-1 text-xs font-bold">
+        <div className="inline-flex items-center bg-white border border-[#BFD5EA] rounded-md p-0.5 text-xs font-bold self-start sm:self-auto">
           <button
             type="button"
             onClick={() => onChangeCurrency("VND")}
-            className={`px-3.5 py-1.5 rounded-lg cursor-pointer transition-colors ${
+            className={`px-3 py-1.5 rounded cursor-pointer transition-colors ${
               currency === "VND"
-                ? "bg-[#115eff] text-white"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-[#00629B] text-white"
+                : "text-[#3B5F8A] hover:text-[#004B87]"
             }`}
           >
             VND
@@ -65,10 +65,10 @@ export function CategorySelectionStep({
           <button
             type="button"
             onClick={() => onChangeCurrency("USD")}
-            className={`px-3.5 py-1.5 rounded-lg cursor-pointer transition-colors ${
+            className={`px-3 py-1.5 rounded cursor-pointer transition-colors ${
               currency === "USD"
-                ? "bg-[#115eff] text-white"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-[#00629B] text-white"
+                : "text-[#3B5F8A] hover:text-[#004B87]"
             }`}
           >
             USD
@@ -76,7 +76,7 @@ export function CategorySelectionStep({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {tierList.map((tier, idx) => {
           const isSelected = selectedTier === tier.id;
 
@@ -85,34 +85,34 @@ export function CategorySelectionStep({
               key={tier.id || idx}
               {...subItemAttr(["tiers", idx])}
               onClick={() => onSelectTier(tier.id)}
-              className={`relative rounded-2xl border-2 p-6 cursor-pointer transition-all flex flex-col justify-between ${
+              className={`relative rounded-lg border p-5 cursor-pointer transition-all flex flex-col justify-between ${
                 isSelected
-                  ? "border-[#115eff] bg-white shadow-lg ring-4 ring-[#115eff]/10"
-                  : "border-slate-200 bg-white/90 hover:border-slate-300"
+                  ? "border-[#00629B] bg-white ring-2 ring-[#00629B]/15"
+                  : "border-[#D4E4F2] bg-white hover:border-[#00629B]"
               }`}
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <Badge variant={isSelected ? "ute" : "secondary"}>
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <Badge variant={isSelected ? "default" : "ute"}>
                     {tier.badge}
                   </Badge>
-                  {isSelected && <CheckCircle2 className="size-5 text-[#115eff]" />}
+                  {isSelected && <CheckCircle2 className="size-4.5 text-[#00629B]" />}
                 </div>
 
-                <h3 className="text-base font-extrabold text-slate-900 mb-1">
+                <h3 className="text-base font-bold text-[#004B87] mb-1">
                   {tier.label}
                 </h3>
-                <p className="text-xs text-slate-500 mb-5">{tier.description}</p>
+                <p className="text-xs text-[#3B5F8A] mb-4">{tier.description}</p>
               </div>
 
               <div>
-                <div className="pt-4 border-t border-slate-100 mb-4">
-                  <div className="text-2xl font-black text-slate-900">
+                <div className="pt-3 border-t border-[#E6F0FA] mb-3.5">
+                  <div className="text-xl sm:text-2xl font-extrabold text-[#004B87] tabular-nums">
                     {currency === "VND"
                       ? formatVND(Number(tier.vnd) || 0)
                       : formatUSD(Number(tier.usd) || 0)}
                   </div>
-                  <div className="text-xs text-slate-400 font-medium">
+                  <div className="text-xs text-[#52739C] font-medium tabular-nums">
                     Equivalent to{" "}
                     {currency === "VND"
                       ? formatUSD(Number(tier.usd) || 0)
@@ -120,10 +120,10 @@ export function CategorySelectionStep({
                   </div>
                 </div>
 
-                <ul className="space-y-2 text-xs text-slate-600">
+                <ul className="space-y-1.5 text-xs text-[#2A4D77]">
                   {(tier.features || []).map((perk: string, i: number) => (
                     <li key={i} className="flex items-start gap-2">
-                      <Check className="size-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                      <Check className="size-3.5 text-[#00629B] shrink-0 mt-0.5" />
                       <span>{perk}</span>
                     </li>
                   ))}
@@ -134,8 +134,8 @@ export function CategorySelectionStep({
         })}
       </div>
 
-      <div className="flex justify-end pt-2">
-        <Button type="button" variant="ute" size="lg" onClick={onNext}>
+      <div className="flex justify-end pt-1">
+        <Button type="button" variant="default" size="lg" onClick={onNext}>
           {continueLabel}
           <ArrowRight className="size-4" />
         </Button>

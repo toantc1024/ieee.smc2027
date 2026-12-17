@@ -2,9 +2,12 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { FileDown, Calendar, ArrowUpRight } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { getClayAvatarForMember } from "@/components/sections/CommitteesSection";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
+import { CONFERENCE_INFO } from "@/data/conference";
 
 export interface ChairMember {
   name: string;
@@ -33,20 +36,20 @@ export const CHAIR_MEMBERS: ChairMember[] = [
   {
     name: "Assoc. Prof. Dinh-Thanh Chau",
     role: "General Chair",
-    affiliation: "Vice President, HCM-UTE",
+    affiliation: "Ho Chi Minh City University of Technology and Engineering",
     country: "Vietnam",
     image: "/chairs/prof-dinh-thanh-chau.png",
   },
   {
     name: "Assoc. Prof. Hieu-Giang Le",
     role: "Honorary Chair",
-    affiliation: "Acting President, HCM-UTE",
+    affiliation: "Ho Chi Minh City University of Technology and Engineering",
     country: "Vietnam",
     image: "/chairs/prof-hieu-giang-le.png",
   },
 ];
 
-export const DEFAULT_WELCOME_LETTER_HTML = `<p>It is our great pleasure and honor to welcome you to the <strong>2027 IEEE International Conference on Systems, Man, and Cybernetics</strong>, to be held on <strong>October 6–10, 2027</strong> in the dynamic, historic, and culturally vibrant metropolis of <strong>Ho Chi Minh City, Vietnam</strong>, hosted by the <strong>Ho Chi Minh City University of Technology and Engineering</strong> in joint technical sponsorship with the <strong>IEEE Systems, Man, and Cybernetics Society</strong>.</p><p>This year’s comprehensive scientific program features world-class plenary keynote addresses, thought-provoking industry-academia panel discussions, special invited sessions, workshops, interactive poster presentations, and memorable cultural networking galas. Under the overarching theme of <strong>"Human-AI Symbiosis: Engineering Intelligent, Autonomous, and Sustainable Futures"</strong>, SMC 2027 provides an open international forum to discuss challenges and design intelligent systems that prioritize human well-being and societal sustainability across Systems Science &amp; Engineering, Cybernetics, and Human-Machine Systems.</p><p>Ho Chi Minh City, a thriving center of scientific innovation, youthful entrepreneurship, and rich historical heritage in Southeast Asia, offers the ideal backdrop for discovery and global partnerships. To maximize engagement, collaboration, and spontaneous intellectual exchange, we <strong>strongly encourage in-person participation</strong> at the iconic <strong>Sheraton Saigon Grand Opera Hotel</strong>, while providing flexible online presentation avenues for colleagues facing travel constraints.</p>`;
+export const DEFAULT_WELCOME_LETTER_HTML = `<p>It is our great pleasure and honor to welcome you to the <strong>2027 IEEE International Conference on Systems, Man, and Cybernetics</strong>, to be held on <strong>October 6–10, 2027</strong> in <strong>Ho Chi Minh City, Vietnam</strong>, sponsored by the <strong>IEEE Systems, Man, and Cybernetics Society</strong>.</p><p>Under the theme <strong>"Human-AI Symbiosis: Engineering Intelligent, Autonomous, and Sustainable Futures"</strong>, IEEE SMC 2027 features plenary keynotes, industry-academia panels, special sessions, tutorials, workshops, and technical presentations across Systems Science &amp; Engineering, Cybernetics, and Human-Machine Systems.</p><p>We look forward to welcoming researchers, practitioners, and students from around the world to the <strong>Sheraton Saigon Grand Opera Hotel</strong> in Ho Chi Minh City.</p>`;
 
 export interface WelcomeLetterProps {
   heading?: string;
@@ -66,11 +69,11 @@ export function WelcomeLetter({
   heading,
   title = "Welcome Message from the General & Honorary Chairs",
   subtitle,
-  salutation = "Dear Colleagues & Honored Participants,",
+  salutation = "Dear Colleagues & Participants,",
   theme = "Human-AI Symbiosis: Engineering Intelligent, Autonomous, and Sustainable Futures",
   conferenceName = "IEEE SMC 2027",
   datesLocation = "October 6–10, 2027 • Ho Chi Minh City, Vietnam",
-  closingText = "Sincerely and warmly yours,",
+  closingText = "Sincerely,",
   showSignatures = true,
   chairs = CHAIR_MEMBERS,
   body,
@@ -79,121 +82,129 @@ export function WelcomeLetter({
 
   return (
     <SectionContainer id="welcome" fullWidthBg="bg-white">
-      <div className="px-4 sm:px-6 py-12 sm:py-16">
-        {/* Clean Stately Header */}
-        <div className="pb-6 border-b border-slate-200 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-1.5">
-            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-[-0.025em] leading-[1.16] text-slate-900">
+      <div className="py-7 sm:py-9">
+        {/* Compact IEEE 2026 Welcome Header + Quick Actions */}
+        <div className="pb-4 border-b border-[#D4E4F2] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="space-y-1">
+            {datesLocation && (
+              <div className="inline-flex items-center px-2.5 py-0.5 rounded bg-[#EBF4FB] text-[#00629B] border border-[#BFD5EA] text-xs font-semibold">
+                {datesLocation}
+              </div>
+            )}
+            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
               {heading ? (
                 heading
               ) : (
-                <>Join us at {conferenceName} in Ho Chi Minh City, Vietnam</>
+                <>Welcome to {conferenceName} in Ho Chi Minh City</>
               )}
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 font-medium">
+            <p className="text-xs sm:text-sm text-[#3B5F8A] font-medium">
               {title}
             </p>
             {subtitle && (
-              <p className="text-sm text-slate-500">{subtitle}</p>
+              <p className="text-xs text-[#52739C]">{subtitle}</p>
             )}
           </div>
 
-          {datesLocation && (
-            <div className="inline-flex items-center px-3.5 py-2 rounded-lg bg-blue-50 text-[#115eff] border border-blue-200/80 text-xs sm:text-[13px] font-semibold shrink-0 self-start md:self-auto">
-              {datesLocation}
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href={CONFERENCE_INFO.cfpPdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-md bg-[#F2F7FC] hover:bg-[#E2EFFA] border border-[#BFD5EA] text-[#004B87] text-xs font-semibold transition-colors"
+            >
+              <FileDown className="w-3.5 h-3.5 text-[#00629B]" />
+              <span>CFP PDF</span>
+            </a>
+            <Link
+              href="/submissions#dates"
+              className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-md bg-[#F2F7FC] hover:bg-[#E2EFFA] border border-[#BFD5EA] text-[#004B87] text-xs font-semibold transition-colors"
+            >
+              <Calendar className="w-3.5 h-3.5 text-[#00629B]" />
+              <span>Important Dates</span>
+            </Link>
+            <Link
+              href="/submissions"
+              className="inline-flex items-center gap-1 h-8.5 px-3.5 rounded-md bg-[#00629B] hover:bg-[#004F7C] text-white text-xs font-semibold transition-colors"
+            >
+              <span>Call for Papers</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
 
         {/* Welcome Letter Prose */}
-        <div className="pt-8 space-y-5 max-w-5xl">
-          <p className="text-lg sm:text-xl font-bold text-slate-900 border-l-[3px] border-[#115eff] pl-3.5">
+        <div className="pt-5 space-y-3.5 max-w-5xl">
+          <p className="text-base sm:text-lg font-bold text-[#004B87] border-l-[3px] border-[#00629B] pl-3">
             {salutation}
           </p>
 
           {body && body !== "<p></p>" ? (
             <div
-              className="space-y-4 text-[15.5px] sm:text-[16.5px] leading-[1.78] text-slate-700 [&_strong]:text-slate-900 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-[#115eff] [&_a]:underline"
+              className="space-y-3 text-sm sm:text-[15px] leading-[1.72] text-[#2A4D77] [&_strong]:text-[#004B87] [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-[#00629B] [&_a]:underline"
               dangerouslySetInnerHTML={{ __html: body }}
             />
           ) : (
-            <div className="space-y-4 text-[15.5px] sm:text-[16.5px] leading-[1.78] text-slate-700">
+            <div className="space-y-3 text-sm sm:text-[15px] leading-[1.72] text-[#2A4D77]">
               <p>
                 It is our great pleasure and honor to welcome you to the{" "}
-                <strong className="text-slate-900 font-semibold">
+                <strong className="text-[#004B87] font-semibold">
                   2027 IEEE International Conference on Systems, Man, and Cybernetics
                 </strong>
                 , to be held on{" "}
-                <strong className="text-slate-900 font-semibold">
+                <strong className="text-[#004B87] font-semibold">
                   October 6–10, 2027
                 </strong>{" "}
-                in the dynamic, historic, and culturally vibrant metropolis of{" "}
-                <strong className="text-slate-900 font-semibold">
+                in{" "}
+                <strong className="text-[#004B87] font-semibold">
                   Ho Chi Minh City, Vietnam
                 </strong>
-                , hosted by the{" "}
-                <strong className="text-slate-900 font-semibold">
-                  Ho Chi Minh City University of Technology and Engineering
-                </strong>{" "}
-                in joint technical sponsorship with the{" "}
-                <strong className="text-slate-900 font-semibold">
+                , sponsored by the{" "}
+                <strong className="text-[#004B87] font-semibold">
                   IEEE Systems, Man, and Cybernetics Society
                 </strong>
                 .
               </p>
 
               <p>
-                This year’s comprehensive scientific program features world-class
-                plenary keynote addresses, thought-provoking industry-academia panel
-                discussions, special invited sessions, workshops, interactive poster
-                presentations, and memorable cultural networking galas. Under the
-                overarching theme of{" "}
-                <strong className="text-slate-900 font-semibold">
+                Under the overarching theme{" "}
+                <strong className="text-[#004B87] font-semibold">
                   &ldquo;{theme}&rdquo;
                 </strong>
-                , SMC 2027 provides an open international forum to discuss challenges
-                and design intelligent systems that prioritize human well-being and
-                societal sustainability across Systems Science &amp; Engineering,
+                , SMC 2027 brings together global researchers and industry leaders for
+                plenary keynotes, special invited sessions, workshops, tutorials, and
+                technical presentations across Systems Science &amp; Engineering,
                 Cybernetics, and Human-Machine Systems.
               </p>
 
               <p>
-                Ho Chi Minh City, a thriving center of scientific innovation, youthful
-                entrepreneurship, and rich historical heritage in Southeast Asia,
-                offers the ideal backdrop for discovery and global partnerships. To
-                maximize engagement, collaboration, and spontaneous intellectual
-                exchange, we{" "}
-                <strong className="text-slate-900 font-semibold">
-                  strongly encourage in-person participation
-                </strong>{" "}
-                at the iconic{" "}
-                <strong className="text-slate-900 font-semibold">
+                We look forward to welcoming you in person at the{" "}
+                <strong className="text-[#004B87] font-semibold">
                   Sheraton Saigon Grand Opera Hotel
-                </strong>
-                , while providing flexible online presentation avenues for colleagues
-                facing travel constraints.
+                </strong>{" "}
+                in Ho Chi Minh City for an inspiring scientific and cultural experience.
               </p>
             </div>
           )}
 
           {showSignatures && safeChairs.length > 0 && closingText && (
-            <p className="pt-2 text-base sm:text-lg font-bold text-slate-900">
+            <p className="pt-1 text-sm sm:text-base font-bold text-[#004B87]">
               {closingText}
             </p>
           )}
         </div>
 
-        {/* General & Honorary Chairs Portrait Grid */}
+        {/* Compact General & Honorary Chairs Grid */}
         {showSignatures && safeChairs.length > 0 && (
-          <div className="mt-8 pt-8 border-t border-slate-200">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-6 pt-5 border-t border-[#D4E4F2]">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
               {safeChairs.map((chair, idx) => (
                 <div
                   key={`${chair.name}-${idx}`}
                   {...subItemAttr(["chairs", idx])}
-                  className="group flex flex-col rounded-xl bg-white border border-slate-200 hover:border-[#115eff] hover:shadow-md transition-all duration-200 overflow-hidden"
+                  className="group flex flex-col rounded-lg bg-white border border-[#D4E4F2] hover:border-[#00629B] transition-colors overflow-hidden"
                 >
-                  <div className="relative w-full h-64 sm:h-72 bg-slate-50 overflow-hidden flex items-end justify-center pt-4 px-3">
+                  <div className="relative w-full h-44 sm:h-52 bg-[#F4F8FD] overflow-hidden flex items-end justify-center pt-3 px-2">
                     <Image
                       src={
                         chair.image &&
@@ -210,22 +221,22 @@ export function WelcomeLetter({
                             )
                       }
                       alt={chair.name}
-                      width={360}
-                      height={440}
+                      width={320}
+                      height={400}
                       unoptimized
                       className="h-full w-auto max-h-full max-w-full object-contain object-bottom transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      sizes="(max-width: 640px) 50vw, 25vw"
                     />
                   </div>
 
-                  <div className="p-4 sm:p-5 bg-white border-t border-slate-100 flex flex-col flex-1 text-center items-center">
-                    <span className="inline-block text-[11px] font-bold uppercase tracking-[0.04em] px-2.5 py-0.5 rounded-md bg-blue-50 text-[#115eff] border border-blue-100">
+                  <div className="p-3 sm:p-3.5 bg-white border-t border-[#EBF4FB] flex flex-col flex-1 text-center items-center">
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EBF4FB] text-[#00629B] border border-[#BFD5EA]">
                       {chair.role}
                     </span>
-                    <h3 className="mt-2.5 text-base sm:text-[17px] font-bold text-slate-900 group-hover:text-[#115eff] tracking-tight leading-snug transition-colors">
+                    <h3 className="mt-1.5 text-sm sm:text-[15px] font-bold text-[#004B87] group-hover:text-[#00629B] tracking-tight leading-snug transition-colors">
                       {chair.name}
                     </h3>
-                    <p className="mt-1 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                    <p className="mt-0.5 text-[11.5px] sm:text-xs text-[#52739C] leading-snug">
                       {chair.affiliation}
                       {chair.country ? `, ${chair.country}` : ""}
                     </p>

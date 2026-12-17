@@ -21,7 +21,7 @@ export const DEFAULT_VISITOR_INFO_ITEMS: VisitorInfoItem[] = [
   {
     title: "Currency & Payment",
     description:
-      "Vietnamese Dong. VietQR and card payments are accepted across hotels, malls, and restaurants.",
+      "Vietnamese Dong. VietQR and international card payments are accepted across hotels, malls, and restaurants.",
   },
   {
     title: "Ride-Hailing & Taxis",
@@ -31,7 +31,7 @@ export const DEFAULT_VISITOR_INFO_ITEMS: VisitorInfoItem[] = [
   {
     title: "Secretariat Assistance",
     description:
-      "Have questions regarding invitations or lodging? Contact the host secretariat.",
+      "Have questions regarding invitations or lodging? Contact the conference secretariat.",
     linkLabel: CONFERENCE_INFO.contactEmail,
     linkUrl: `mailto:${CONFERENCE_INFO.contactEmail}`,
   },
@@ -52,42 +52,42 @@ export function VisitorInfoBlock({
 
   return (
     <SectionContainer id="visitor-info" fullWidthBg="bg-white">
-      <div className="px-4 sm:px-6 py-10 sm:py-14">
-        <div className="mb-6 space-y-2">
-          <div className="w-8 h-[2px] bg-[#115eff]" />
-          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+      <div className="py-6 sm:py-8">
+        <div className="mb-4 space-y-1">
+          <div className="w-6 h-[2px] bg-[#00629B]" />
+          <h3 className="text-lg sm:text-xl font-bold text-[#004B87] tracking-tight">
             {title}
           </h3>
-          {subtitle && <p className="text-sm text-slate-600">{subtitle}</p>}
+          {subtitle && <p className="text-xs sm:text-sm text-[#3B5F8A]">{subtitle}</p>}
         </div>
 
         {list.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-6 text-center text-sm text-slate-500">
+          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-[#F4F8FD] p-5 text-center text-sm text-[#52739C]">
             No visitor tips added yet.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-slate-200 rounded-xl overflow-hidden divide-y md:divide-y-0 md:divide-x divide-slate-200 bg-white shadow-2xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-[#D4E4F2] rounded-lg overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[#D4E4F2] bg-white">
             {list.map((item, idx) => (
               <div
                 key={idx}
                 {...subItemAttr(["items", idx])}
-                className="p-5 sm:p-6 flex flex-col justify-between gap-3 hover:bg-slate-50/70 transition-colors"
+                className="p-4 flex flex-col justify-between gap-2.5 hover:bg-[#F4F8FD] transition-colors"
               >
                 <div>
-                  <span className="text-[11px] text-slate-400 tabular-nums block mb-2 font-medium">
+                  <span className="text-[11px] text-[#00629B] tabular-nums block mb-1.5 font-bold">
                     0{idx + 1}
                   </span>
-                  <strong className="block text-slate-900 text-sm sm:text-[15px] mb-1.5 font-bold">
+                  <strong className="block text-[#004B87] text-sm mb-1 font-bold">
                     {item.title}
                   </strong>
-                  <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600">
+                  <p className="text-xs leading-relaxed text-[#2A4D77]">
                     {item.description}
                   </p>
                 </div>
                 {item.linkLabel && (
                   <a
                     href={item.linkUrl || "#"}
-                    className="text-xs text-[#115eff] font-semibold hover:underline break-all"
+                    className="text-xs text-[#00629B] font-semibold hover:underline break-all"
                   >
                     {item.linkLabel}
                   </a>

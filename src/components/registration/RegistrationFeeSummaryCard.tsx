@@ -34,42 +34,42 @@ export function RegistrationFeeSummaryCard({
   onBack,
 }: RegistrationFeeSummaryCardProps) {
   return (
-    <Card className="sticky top-24">
-      <h3 className="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3">
+    <Card className="sticky top-24 border-[#D4E4F2]">
+      <h3 className="text-base font-bold text-[#004B87] border-b border-[#E6F0FA] pb-3">
         Registration Fee Summary
       </h3>
 
-      <div className="space-y-3 text-sm">
+      <div className="space-y-2.5 text-sm">
         <div className="flex justify-between">
-          <span className="text-slate-500">Category</span>
-          <span className="font-bold text-slate-900">{categoryLabel}</span>
+          <span className="text-[#52739C]">Category</span>
+          <span className="font-bold text-[#004B87]">{categoryLabel}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-slate-500">Base Registration</span>
-          <span className="font-semibold text-slate-800">{baseFeeFormatted}</span>
+          <span className="text-[#52739C]">Base Registration</span>
+          <span className="font-semibold text-[#2A4D77]">{baseFeeFormatted}</span>
         </div>
         {extraPageTotalFormatted && (
           <div className="flex justify-between">
-            <span className="text-slate-500">Extra Pages × {extraPagesCount}</span>
-            <span className="font-semibold text-slate-800">
+            <span className="text-[#52739C]">Extra Pages × {extraPagesCount}</span>
+            <span className="font-semibold text-[#2A4D77]">
               {extraPageTotalFormatted}
             </span>
           </div>
         )}
         {extraBanquetTotalFormatted && (
           <div className="flex justify-between">
-            <span className="text-slate-500">
+            <span className="text-[#52739C]">
               Extra Banquet × {extraBanquetTickets}
             </span>
-            <span className="font-semibold text-slate-800">
+            <span className="font-semibold text-[#2A4D77]">
               {extraBanquetTotalFormatted}
             </span>
           </div>
         )}
 
-        <div className="pt-3 border-t border-slate-200 flex justify-between items-baseline">
-          <span className="font-bold text-slate-900">Total Payable</span>
-          <span className="text-xl font-black text-[#115eff]">
+        <div className="pt-3 border-t border-[#D4E4F2] flex justify-between items-baseline">
+          <span className="font-bold text-[#004B87]">Total Payable</span>
+          <span className="text-xl font-extrabold text-[#00629B] tabular-nums">
             {computedTotalFormatted}
           </span>
         </div>
@@ -81,18 +81,18 @@ export function RegistrationFeeSummaryCard({
           <button
             type="button"
             onClick={() => onChangePaymentMethod("PAYOO_VIETQR")}
-            className={`flex items-center gap-3 p-3 rounded-xl border text-left transition-all cursor-pointer ${
+            className={`flex items-center gap-3 p-3 rounded-lg border text-left transition-colors cursor-pointer ${
               paymentMethod === "PAYOO_VIETQR"
-                ? "border-[#115eff] bg-blue-50/60"
-                : "border-slate-200 bg-white"
+                ? "border-[#00629B] bg-[#EBF4FB]"
+                : "border-[#D4E4F2] bg-white"
             }`}
           >
-            <QrCode className="size-5 text-[#115eff] shrink-0" />
+            <QrCode className="size-5 text-[#00629B] shrink-0" />
             <div>
-              <p className="text-xs font-bold text-slate-900">
+              <p className="text-xs font-bold text-[#004B87]">
                 Payoo Dynamic VietQR
               </p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-[#52739C]">
                 Instant NAPAS 24/7 bank transfer
               </p>
             </div>
@@ -101,18 +101,18 @@ export function RegistrationFeeSummaryCard({
           <button
             type="button"
             onClick={() => onChangePaymentMethod("PAYOO_CARD")}
-            className={`flex items-center gap-3 p-3 rounded-xl border text-left transition-all cursor-pointer ${
+            className={`flex items-center gap-3 p-3 rounded-lg border text-left transition-colors cursor-pointer ${
               paymentMethod === "PAYOO_CARD"
-                ? "border-[#115eff] bg-blue-50/60"
-                : "border-slate-200 bg-white"
+                ? "border-[#00629B] bg-[#EBF4FB]"
+                : "border-[#D4E4F2] bg-white"
             }`}
           >
-            <CreditCard className="size-5 text-[#115eff] shrink-0" />
+            <CreditCard className="size-5 text-[#00629B] shrink-0" />
             <div>
-              <p className="text-xs font-bold text-slate-900">
+              <p className="text-xs font-bold text-[#004B87]">
                 Payoo International Card
               </p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-[#52739C]">
                 Visa, Mastercard, JCB, UnionPay
               </p>
             </div>
@@ -120,10 +120,10 @@ export function RegistrationFeeSummaryCard({
         </div>
       </div>
 
-      <div className="flex flex-col gap-2.5 pt-2">
+      <div className="flex flex-col gap-2 pt-2">
         <Button
           type="submit"
-          variant="ute"
+          variant="default"
           size="lg"
           disabled={loading}
           className="w-full"

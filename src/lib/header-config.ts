@@ -87,8 +87,19 @@ export interface HeaderConfig {
 export const TOPBAR_NAV_ITEMS: TopbarQuickLink[] = [
   {
     id: "top-cfp-pdf",
-    label: "CFP Brochure (PDF)",
+    label: "Download CFP PDF",
     href: "/CFP - IEEE SMC 2027.pdf",
+    isExternal: true,
+  },
+  {
+    id: "top-dates",
+    label: "Important Dates",
+    href: "/submissions#dates",
+  },
+  {
+    id: "top-papercept",
+    label: "PaperCept Portal",
+    href: "https://ras.papercept.net/conferences/scripts/start.pl",
     isExternal: true,
   },
 ];
@@ -97,15 +108,15 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
   variant: "left-aligned",
   sticky: true,
   showLogo: true,
-  logoUrl: "/logo/tagline.png",
+  logoUrl: "/logo/ieee-smc-2027-conference-lockup-transparent.png",
   logoHref: "/",
-  mobileLogoUrl: "/logo/square-logo.png",
+  mobileLogoUrl: "/logo/ieee-smc-2027-conference-lockup-transparent.png",
   topbar: {
     enabled: true,
     hotline: "+84 981 479 507",
     hotlineRaw: "+84981479507",
     email: "ieeesmc2027@hcmute.edu.vn",
-    hostBadgeText: "Host: HCM-UTE Vietnam",
+    hostBadgeText: "October 6–10, 2027 • Ho Chi Minh City",
     societyBadgeText: "IEEE SMC Society",
     showSearch: true,
     searchPlaceholder: "Search...",
@@ -124,13 +135,6 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
       id: "nav-home",
       name: "Home",
       href: "/",
-      type: "link",
-      position: "left",
-    },
-    {
-      id: "nav-news",
-      name: "News",
-      href: "/news",
       type: "link",
       position: "left",
     },
@@ -162,14 +166,14 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
     },
     {
       id: "nav-submissions",
-      name: "Submissions",
+      name: "Calls & Submissions",
       href: "/submissions",
       type: "dropdown",
       position: "left",
       columns: [
         {
           id: "col-cfp-info",
-          title: "Submissions",
+          title: "Calls & Submissions",
           type: "category-links",
           links: [
             {
@@ -185,16 +189,16 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
             {
               id: "sub-cfp-special",
               title: "Call for Special Sessions",
-              href: "/call-for-special-sessions",
+              href: "/submissions#submission-categories",
             },
             {
               id: "sub-cfp-workshops",
               title: "Call for Workshops & Tutorials",
-              href: "/call-for-workshops",
+              href: "/program#workshops",
             },
             {
               id: "sub-cfp-templates",
-              title: "Manuscript Templates",
+              title: "LaTeX & Word Templates",
               href: "/submissions#templates",
             },
             {
@@ -226,7 +230,7 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
             {
               id: "sub-prog-glance",
               title: "Schedule at a Glance",
-              href: "/program/sessions#schedule",
+              href: "/program#schedule",
             },
             {
               id: "sub-prog-sessions",
@@ -251,14 +255,14 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
     },
     {
       id: "nav-travel",
-      name: "Travel & Venue",
+      name: "Venue & Travel",
       href: "/travel",
       type: "dropdown",
       position: "right",
       columns: [
         {
           id: "col-travel",
-          title: "Travel & Venue",
+          title: "Venue & Travel",
           type: "category-links",
           links: [
             {
@@ -269,7 +273,7 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
             {
               id: "sub-venue-visa",
               title: "Visa Information",
-              href: "/visa-information",
+              href: "/travel#visa",
             },
             {
               id: "sub-venue-transit",
@@ -286,9 +290,9 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
       ],
     },
     {
-      id: "nav-partners",
-      name: "Partnership",
-      href: "/partnership-exhibition",
+      id: "nav-news",
+      name: "News",
+      href: "/news",
       type: "link",
       position: "right",
     },

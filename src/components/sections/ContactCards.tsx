@@ -45,21 +45,21 @@ export function buildDefaultContactCards({
     {
       iconImage: "/assets/3d-icons/email__3d-icon.jpg",
       eyebrow: "E-mail",
-      title: "Official Support Desk",
+      title: "Conference Secretariat",
       description:
-        "For questions regarding paper submission, proposals, registration, or partner sponsorships.",
+        "Inquiries regarding paper submission, special session proposals, registration, or sponsorships.",
       primaryValue: email,
       copyValue: email,
-      actionLabel: "Compose",
+      actionLabel: "Send Email",
       actionUrl: `mailto:${email}`,
       copyButtonLabel: "Copy",
     },
     {
       iconImage: "/assets/3d-icons/location__3d-icon.jpg",
-      eyebrow: "Location",
+      eyebrow: "Venue",
       title: location,
       description:
-        "Official host city offering scientific innovation, cultural heritage, and international hospitality in Vietnam.",
+        "Official conference venue in District 1, central Ho Chi Minh City, Vietnam.",
       primaryValue: venue,
       secondaryValue: address,
       copyValue: `${venue}, ${address}`,
@@ -69,12 +69,12 @@ export function buildDefaultContactCards({
     },
     {
       iconImage: "/assets/3d-icons/portal__3d-icon.png",
-      eyebrow: "Website & Hotline",
-      title: "Official Web Portal",
-      description: `Access official announcements, CFP guidelines, submission portals, and secretariat hotline support: ${hotline}.`,
+      eyebrow: "Portal & Hotline",
+      title: "Official Web & Support",
+      description: `Official announcements, CFP guidelines, and secretariat phone support: ${hotline}.`,
       primaryValue: normalizedWebsite,
       copyValue: normalizedWebsite,
-      actionLabel: "Open Portal",
+      actionLabel: "Open Website",
       actionUrl: normalizedWebsite,
       copyButtonLabel: "Copy URL",
     },
@@ -98,7 +98,7 @@ export interface ContactCardsProps {
 export function ContactCards({
   title = "Contact Us",
   titleAccent,
-  subtitle = "Have questions regarding paper submissions, proposals, or conference participation? Our secretariat is ready to assist.",
+  subtitle = "Questions regarding paper submissions, proposals, or conference registration? Reach our secretariat directly.",
   email = CONFERENCE_INFO.contactEmail,
   location = "Ho Chi Minh City, Vietnam",
   venue = CONFERENCE_INFO.venue,
@@ -146,37 +146,37 @@ export function ContactCards({
   const fallbackIcons = [Mail, MapPin, Globe];
 
   return (
-    <SectionContainer id="contact" fullWidthBg="bg-slate-50">
-      <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-        <div className="space-y-1.5 max-w-2xl pb-7">
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
+    <SectionContainer id="contact" fullWidthBg="bg-[#F4F8FD]">
+      <div className="py-7 sm:py-9">
+        <div className="space-y-1 max-w-2xl pb-5">
+          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
             {hasCustomAccent ? (
               <>
                 <span>{title} </span>
-                <span>{trimmedAccent}</span>
+                <span className="text-[#00629B]">{trimmedAccent}</span>
               </>
             ) : title.includes("&") ? (
               <span>{title}</span>
             ) : (
               <>
                 <span>{title}</span>
-                {resolvedAccent && <span> {resolvedAccent}</span>}
+                {resolvedAccent && <span className="text-[#00629B]"> {resolvedAccent}</span>}
               </>
             )}
           </h2>
           {subtitle && (
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
               {subtitle}
             </p>
           )}
         </div>
 
         {resolvedCards.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-white p-6 text-center text-sm text-[#52739C]">
             No contact cards added yet.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {resolvedCards.map((card, idx) => {
               const copyKey = `contact-${idx}`;
               const FallbackIcon = fallbackIcons[idx % fallbackIcons.length];
@@ -187,44 +187,44 @@ export function ContactCards({
                 <div
                   key={idx}
                   {...subItemAttr(["cards", idx])}
-                  className="relative overflow-hidden bg-white border border-slate-200 hover:border-[#115eff] hover:shadow-md rounded-xl transition-all duration-200 flex flex-col justify-between group"
+                  className="relative overflow-hidden bg-white border border-[#D4E4F2] hover:border-[#00629B] rounded-lg transition-colors flex flex-col justify-between group"
                 >
-                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#115eff] border border-blue-100 group-hover:bg-[#115eff] group-hover:text-white flex items-center justify-center transition-colors">
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="w-9 h-9 rounded-md bg-[#EBF4FB] text-[#00629B] border border-[#BFD5EA] group-hover:bg-[#00629B] group-hover:text-white flex items-center justify-center transition-colors">
                           {showCustomImage ? (
                             <Image
                               src={card.iconImage!}
                               alt={card.title}
-                              width={28}
-                              height={28}
+                              width={24}
+                              height={24}
                               unoptimized
-                              className="w-7 h-7 object-contain"
+                              className="w-6 h-6 object-contain"
                             />
                           ) : (
-                            <FallbackIcon className="w-5 h-5" />
+                            <FallbackIcon className="w-4 h-4" />
                           )}
                         </div>
                         {card.eyebrow && (
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+                          <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#52739C]">
                             {card.eyebrow}
                           </span>
                         )}
                       </div>
 
-                      <h3 className="text-lg font-bold text-slate-900 mb-2 leading-snug">
+                      <h3 className="text-base font-bold text-[#004B87] mb-1 leading-snug">
                         {card.title}
                       </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                      <p className="text-xs sm:text-sm text-[#2A4D77] leading-relaxed mb-3">
                         {card.description}
                       </p>
 
                       {card.primaryValue && (
-                        <div className="p-3.5 bg-slate-50 border border-slate-200/80 rounded-lg font-mono text-xs sm:text-[13px] font-semibold text-slate-900 break-all">
+                        <div className="p-2.5 bg-[#F4F8FD] border border-[#D4E4F2] rounded-md font-mono text-xs font-semibold text-[#004B87] break-all">
                           <span className="block">{card.primaryValue}</span>
                           {card.secondaryValue && (
-                            <span className="block font-sans text-slate-500 mt-1 text-xs font-normal break-normal">
+                            <span className="block font-sans text-[#52739C] mt-0.5 text-[11.5px] font-normal break-normal">
                               {card.secondaryValue}
                             </span>
                           )}
@@ -233,8 +233,8 @@ export function ContactCards({
                     </div>
                   </div>
 
-                  <div className="p-4 sm:px-6 bg-slate-50/70 border-t border-slate-100">
-                    <div className="grid grid-cols-2 gap-2.5 w-full">
+                  <div className="p-3 sm:px-5 bg-[#F9FCFF] border-t border-[#E6F0FA]">
+                    <div className="grid grid-cols-2 gap-2 w-full">
                       <a
                         href={card.actionUrl || "#"}
                         target={
@@ -247,10 +247,10 @@ export function ContactCards({
                             ? "noopener noreferrer"
                             : undefined
                         }
-                        className="w-full inline-flex items-center justify-center gap-1.5 min-h-[40px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-[#115eff] hover:bg-[#0b4be0] text-white transition-colors"
+                        className="w-full inline-flex items-center justify-center gap-1.5 h-8.5 px-2.5 rounded-md text-xs font-semibold bg-[#00629B] hover:bg-[#004F7C] text-white transition-colors"
                       >
                         <span>{card.actionLabel || "Open"}</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <ExternalLink className="w-3 h-3" />
                       </a>
 
                       <button
@@ -261,12 +261,12 @@ export function ContactCards({
                             card.copyValue || card.primaryValue
                           )
                         }
-                        className="w-full inline-flex items-center justify-center gap-1.5 min-h-[40px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-[#115eff] hover:text-[#115eff] transition-colors cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-1.5 h-8.5 px-2.5 rounded-md text-xs font-semibold bg-white text-[#004B87] border border-[#BFD5EA] hover:border-[#00629B] hover:text-[#00629B] transition-colors cursor-pointer"
                       >
                         {copiedKey === copyKey ? (
                           <>
-                            <Check className="w-3.5 h-3.5 text-emerald-600" />
-                            <span className="text-emerald-700">Copied</span>
+                            <Check className="w-3.5 h-3.5 text-[#00629B]" />
+                            <span className="text-[#00629B]">Copied</span>
                           </>
                         ) : (
                           <>

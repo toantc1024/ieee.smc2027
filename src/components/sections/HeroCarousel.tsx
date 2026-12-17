@@ -11,8 +11,6 @@ import {
   useActiveBuilderSubIndex,
 } from "@/modules/website-builder/utils/sub-item-path";
 
-const FLOWER_WHITE = "/assets/flower-ute-white.png";
-
 export interface CarouselSlide {
   id: number | string;
   title: string;
@@ -220,14 +218,14 @@ export function HeroCarousel({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slides]);
 
-  if (slides.length === 0) return <div className="flex min-h-64 items-center justify-center bg-slate-100 text-sm text-slate-500">Add a slide to display the hero carousel.</div>;
+  if (slides.length === 0) return <div className="flex min-h-64 items-center justify-center bg-[#F4F8FD] text-sm text-[#52739C]">Add a slide to display the hero carousel.</div>;
 
   const activeSlideData = slides[currentSlide];
 
   return (
     <div
       className={cn(
-        "relative z-20 w-full overflow-hidden bg-slate-100 border-b border-slate-200/80 group/carousel flex flex-col hero-carousel-height select-none",
+        "relative z-20 w-full overflow-hidden bg-[#F4F8FD] border-b border-[#D4E4F2] group/carousel flex flex-col hero-carousel-height select-none",
         className
       )}
     >
@@ -273,7 +271,7 @@ export function HeroCarousel({
               ) : (
                 <div
                   className={cn(
-                    "absolute inset-0 bg-gradient-to-br from-blue-600 via-[#115eff] to-blue-700",
+                    "absolute inset-0 bg-gradient-to-br from-[#00629B] via-[#0073AE] to-[#004B87]",
                     slide.mobileImage ? "hidden md:block" : ""
                   )}
                 />
@@ -290,9 +288,9 @@ export function HeroCarousel({
                   sizes="(max-width: 767px) 100vw, 1px"
                 />
               )}
-              {/* Soft bottom scrim only when text overlay is enabled */}
+              {/* Soft blue bottom scrim only when text overlay is enabled */}
               {showOverlayText && (
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/20 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#004B87]/75 via-[#004B87]/20 to-transparent pointer-events-none" />
               )}
             </div>
           );
@@ -302,13 +300,13 @@ export function HeroCarousel({
         {showOverlayText && (
           <div className="absolute inset-0 z-10 pointer-events-none flex items-end pb-10 sm:pb-14 lg:pb-16">
             <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)]">
-              <div className="max-w-3xl space-y-4 pointer-events-auto border-l-2 border-[#115eff] pl-5 sm:pl-6">
+              <div className="max-w-3xl space-y-4 pointer-events-auto border-l-2 border-[#0077C8] pl-5 sm:pl-6">
                 {activeSlideData.badge && (
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-[3px] bg-white/12 border border-white/25 font-mono text-[11px] uppercase tracking-[0.08em] font-semibold text-white backdrop-blur-xs">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-[3px] bg-white/15 border border-white/30 font-mono text-[11px] uppercase tracking-[0.08em] font-semibold text-white backdrop-blur-xs">
                     {activeSlideData.badge}
                   </span>
                 )}
-                <h2 className="text-3xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-[-0.025em] leading-[1.08]">
+                <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white tracking-[-0.025em] leading-[1.08]">
                   {activeSlideData.title}
                   {activeSlideData.highlight && (
                     <span className="block text-sky-200 font-editorial italic font-normal mt-1">
@@ -318,7 +316,7 @@ export function HeroCarousel({
                 </h2>
 
                 {activeSlideData.subtitle && (
-                  <p className="text-sm sm:text-base lg:text-[17px] text-slate-200 max-w-2xl font-normal leading-relaxed">
+                  <p className="text-sm sm:text-base lg:text-[17px] text-sky-100 max-w-2xl font-normal leading-relaxed">
                     {activeSlideData.subtitle}
                   </p>
                 )}
@@ -328,7 +326,7 @@ export function HeroCarousel({
                   {activeSlideData.primaryAction && (
                     <Link
                       href={activeSlideData.primaryAction.href}
-                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-[4px] transition-[background-color,transform] active:scale-[0.99]"
+                      className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2 bg-[#00629B] hover:bg-[#004F7C] text-white font-semibold text-sm rounded-md transition-colors"
                     >
                       <span>{activeSlideData.primaryAction.label}</span>
                       <ArrowRight className="w-4 h-4" />
@@ -338,7 +336,7 @@ export function HeroCarousel({
                   {activeSlideData.secondaryAction && (
                     <Link
                       href={activeSlideData.secondaryAction.href}
-                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-white/12 hover:bg-white/22 text-white font-semibold text-sm rounded-[4px] border border-white/30 backdrop-blur-sm transition-[background-color,border-color,transform] active:scale-[0.99]"
+                      className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2 bg-white/15 hover:bg-white/25 text-white font-semibold text-sm rounded-md border border-white/35 backdrop-blur-xs transition-colors"
                     >
                       <span>{activeSlideData.secondaryAction.label}</span>
                     </Link>
@@ -353,10 +351,10 @@ export function HeroCarousel({
         {slides.length > 1 && (
         <div className="absolute inset-x-0 bottom-4 sm:bottom-6 md:bottom-8 z-20 pointer-events-none">
           <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] relative flex items-center justify-end">
-            {/* Optional Circular Countdown Progress Indicators with Rotating Flower */}
+            {/* Clean IEEE Blue Pill Slide Indicators */}
             {showIndicators && (
               <div className="pointer-events-auto absolute left-4 sm:left-1/2 sm:-translate-x-1/2">
-                <div className="flex items-center gap-1.5 rounded-full border border-white/30 bg-slate-900/35 backdrop-blur-md px-2.5 py-1.5 shadow-md">
+                <div className="flex items-center gap-1.5 rounded-full border border-white/40 bg-[#004B87]/55 backdrop-blur-md px-3 py-1.5 shadow-sm">
                   {slides.map((_, index) => (
                     <button
                       key={index}
@@ -368,59 +366,14 @@ export function HeroCarousel({
                       }}
                       onMouseEnter={() => setIsAutoPlay(false)}
                       onMouseLeave={() => setIsAutoPlay(true)}
-                      className="relative w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center cursor-pointer group"
-                      aria-label={`Go to slide ${index + 1}`}
-                    >
-                      {index === currentSlide ? (
-                        <>
-                          <svg
-                            className="-rotate-90 absolute inset-0 w-full h-full pointer-events-none drop-shadow-md z-10"
-                            viewBox="0 0 24 24"
-                          >
-                            <circle
-                              cx="12"
-                              cy="12"
-                              r="11"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              fill="none"
-                              className="text-white/20"
-                            />
-                            <circle
-                              key={`progress-${currentSlide}`}
-                              cx="12"
-                              cy="12"
-                              r="11"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              fill="none"
-                              className="text-white drop-shadow-lg"
-                              strokeDasharray="69"
-                              strokeDashoffset="69"
-                              style={{
-                                animation: `circle-draw ${duration}s linear forwards`,
-                                animationPlayState: isAutoPlay ? "running" : "paused",
-                              }}
-                            />
-                          </svg>
-                          <span
-                            key={`flower-${index}-${currentSlide}`}
-                            className="absolute inset-[3px] opacity-100 animate-spin pointer-events-none z-20"
-                            style={{ animationDuration: `${duration}s` }}
-                          >
-                            <Image
-                              src={FLOWER_WHITE}
-                              alt=""
-                              fill
-                              className="object-contain"
-                              unoptimized
-                            />
-                          </span>
-                        </>
-                      ) : (
-                        <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-white/40 transition-colors duration-300 group-hover:bg-white/80 pointer-events-none" />
+                      className={cn(
+                        "h-2 rounded-full transition-all duration-300 cursor-pointer",
+                        index === currentSlide
+                          ? "w-6 bg-white"
+                          : "w-2 bg-white/50 hover:bg-white/80"
                       )}
-                    </button>
+                      aria-label={`Go to slide ${index + 1}`}
+                    />
                   ))}
                 </div>
               </div>
@@ -436,10 +389,10 @@ export function HeroCarousel({
                 }}
                 onMouseEnter={() => setIsAutoPlay(false)}
                 onMouseLeave={() => setIsAutoPlay(true)}
-                className="w-10 h-10 rounded-lg bg-white/90 hover:bg-[#115eff] text-slate-800 hover:text-white flex items-center justify-center transition-colors duration-150 cursor-pointer border border-slate-200/80 shadow-md backdrop-blur-xs group/nav"
+                className="w-9 h-9 rounded-md bg-white/95 hover:bg-[#00629B] text-[#004B87] hover:text-white flex items-center justify-center transition-colors duration-150 cursor-pointer border border-[#D4E4F2] shadow-sm group/nav"
                 aria-label="Previous slide"
               >
-                <ChevronLeft className="w-5 h-5 transition-transform group-hover/nav:-translate-x-0.5" />
+                <ChevronLeft className="w-4 h-4 transition-transform group-hover/nav:-translate-x-0.5" />
               </button>
               <button
                 type="button"
@@ -449,28 +402,16 @@ export function HeroCarousel({
                 }}
                 onMouseEnter={() => setIsAutoPlay(false)}
                 onMouseLeave={() => setIsAutoPlay(true)}
-                className="w-10 h-10 rounded-lg bg-white/90 hover:bg-[#115eff] text-slate-800 hover:text-white flex items-center justify-center transition-colors duration-150 cursor-pointer border border-slate-200/80 shadow-md backdrop-blur-xs group/nav"
+                className="w-9 h-9 rounded-md bg-white/95 hover:bg-[#00629B] text-[#004B87] hover:text-white flex items-center justify-center transition-colors duration-150 cursor-pointer border border-[#D4E4F2] shadow-sm group/nav"
                 aria-label="Next slide"
               >
-                <ChevronRight className="w-5 h-5 transition-transform group-hover/nav:translate-x-0.5" />
+                <ChevronRight className="w-4 h-4 transition-transform group-hover/nav:translate-x-0.5" />
               </button>
             </div>
           </div>
         </div>
         )}
       </section>
-
-      {/* SVG Animation Keyframes */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-        @keyframes circle-draw {
-          from { stroke-dashoffset: 69; }
-          to { stroke-dashoffset: 0; }
-        }
-      `,
-        }}
-      />
     </div>
   );
 }

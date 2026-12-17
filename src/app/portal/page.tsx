@@ -294,7 +294,7 @@ function PortalContent() {
     (regData?.needsVisaSupport ? "PENDING_APPROVAL" : "NOT_REQUESTED");
 
   return (
-    <main className="min-h-screen bg-slate-50/70 pb-20">
+    <main className="min-h-screen bg-[#F4F8FD] pb-16">
       <PortalSearchHeader
         searchCode={searchCode}
         loading={loading}
@@ -305,9 +305,9 @@ function PortalContent() {
         }}
       />
 
-      <SectionContainer id="portal-body" fullWidthBg="transparent" className="pt-8">
+      <SectionContainer id="portal-body" fullWidthBg="transparent" borderBottom={false} className="pt-6">
         {errorMsg && (
-          <div className="mb-6">
+          <div className="mb-5">
             <StatusAlertBanner
               variant="error"
               message={errorMsg}
@@ -317,7 +317,7 @@ function PortalContent() {
         )}
 
         {successMsg && (
-          <div className="mb-6">
+          <div className="mb-5">
             <StatusAlertBanner
               variant="success"
               message={successMsg}
@@ -327,33 +327,33 @@ function PortalContent() {
         )}
 
         {!regData && !loading && sessionUser && (
-          <div className="space-y-6">
-            <Card className="p-6 bg-white border border-slate-200">
+          <div className="space-y-5">
+            <Card className="p-5 bg-white border border-[#D4E4F2]">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <h2 className="text-lg font-bold text-slate-900">
+                    <h2 className="text-lg font-bold text-[#004B87]">
                       Welcome, {sessionUser.name}
                     </h2>
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-[#115eff] border border-blue-200">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EBF4FB] text-[#00629B] border border-[#BFD5EA]">
                       {String(editJson.conferenceRole || "SUBMITTER")} Track
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#3B5F8A]">
                     Update your profile information, track details, and paper presentation details below.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {sessionUser?.role === "ADMIN" && (
                     <Link href="/admin">
-                      <Button variant="outline" size="sm" className="border-blue-200 text-[#115eff] hover:bg-blue-50">
+                      <Button variant="outline" size="sm" className="border-[#BFD5EA] text-[#00629B] hover:bg-[#EBF4FB]">
                         Admin Dashboard
                         <ChevronRight className="size-4 ml-1" />
                       </Button>
                     </Link>
                   )}
                   <Link href="/registration">
-                    <Button variant="ute" size="sm">
+                    <Button variant="default" size="sm">
                       Register for Conference Pass
                       <ChevronRight className="size-4 ml-1" />
                     </Button>
@@ -374,19 +374,19 @@ function PortalContent() {
         )}
 
         {!regData && !loading && !sessionUser && (
-          <Card className="p-10 text-center max-w-2xl mx-auto items-center my-6">
-            <div className="size-16 rounded-2xl bg-blue-50 text-[#115eff] flex items-center justify-center">
-              <QrCode className="size-8" />
+          <Card className="p-8 text-center max-w-2xl mx-auto items-center my-5 border-[#D4E4F2]">
+            <div className="size-14 rounded-xl bg-[#EBF4FB] text-[#00629B] flex items-center justify-center">
+              <QrCode className="size-7" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900">
+            <h3 className="text-lg font-bold text-[#004B87]">
               Enter your registration code to view your badge
             </h3>
-            <p className="text-sm text-slate-500 max-w-md">
+            <p className="text-xs sm:text-sm text-[#3B5F8A] max-w-md">
               Complete the conference registration form to generate your unique SMC27 delegate code, or sign in to manage your profile.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
               <Link href="/registration">
-                <Button variant="ute">
+                <Button variant="default">
                   Register for IEEE SMC 2027
                   <ChevronRight className="size-4" />
                 </Button>
@@ -399,7 +399,7 @@ function PortalContent() {
         )}
 
         {regData && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             <DelegateBannerCard
               regData={regData}
               onPrintBadge={() => window.print()}
@@ -407,10 +407,10 @@ function PortalContent() {
               onDownloadVisa={() => handleGenerateDocument("VISA_SUPPORT_LETTER")}
             />
 
-            <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#D4E4F2] pb-3">
               <Button
                 type="button"
-                variant={activeTab === "OVERVIEW" ? "ute" : "outline"}
+                variant={activeTab === "OVERVIEW" ? "default" : "outline"}
                 size="sm"
                 onClick={() => setActiveTab("OVERVIEW")}
               >
@@ -419,7 +419,7 @@ function PortalContent() {
               </Button>
               <Button
                 type="button"
-                variant={activeTab === "EDIT_JSON" ? "ute" : "outline"}
+                variant={activeTab === "EDIT_JSON" ? "default" : "outline"}
                 size="sm"
                 onClick={() => setActiveTab("EDIT_JSON")}
               >
@@ -428,7 +428,7 @@ function PortalContent() {
               </Button>
               <Button
                 type="button"
-                variant={activeTab === "RAW_JSON" ? "ute" : "outline"}
+                variant={activeTab === "RAW_JSON" ? "default" : "outline"}
                 size="sm"
                 onClick={() => setActiveTab("RAW_JSON")}
               >
@@ -438,7 +438,7 @@ function PortalContent() {
             </div>
 
             {activeTab === "OVERVIEW" && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div className="lg:col-span-5">
                   <DigitalBadgePassCard
                     regData={regData}
@@ -470,11 +470,11 @@ function PortalContent() {
             )}
 
             {activeTab === "RAW_JSON" && (
-              <Card>
-                <h3 className="text-base font-bold text-slate-900">
+              <Card className="border-[#D4E4F2]">
+                <h3 className="text-base font-bold text-[#004B87]">
                   PostgreSQL Unstructured JSON Payload (`Registration.formData`)
                 </h3>
-                <pre className="p-4 rounded-xl bg-slate-900 text-emerald-400 text-xs font-mono overflow-x-auto">
+                <pre className="p-4 rounded-lg bg-[#F4F8FD] border border-[#D4E4F2] text-[#004B87] text-xs font-mono overflow-x-auto">
                   {JSON.stringify(editJson, null, 2)}
                 </pre>
               </Card>
@@ -490,8 +490,8 @@ export default function PortalPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-slate-50">
-          <Loader2 className="size-8 animate-spin text-[#115eff]" />
+        <div className="min-h-screen flex items-center justify-center bg-[#F4F8FD]">
+          <Loader2 className="size-8 animate-spin text-[#00629B]" />
         </div>
       }
     >

@@ -301,10 +301,10 @@ export function RegistrationWizardBlock({
   };
 
   return (
-    <div className="w-full bg-slate-50/70 pb-14">
+    <div className="w-full bg-[#F4F8FD] pb-10">
       <RegistrationStepperHeader currentStep={currentStep} />
 
-      <SectionContainer id="reg-content" fullWidthBg="transparent" className="pt-8">
+      <SectionContainer id="reg-content" fullWidthBg="transparent" borderBottom={false} className="pt-6">
         {errorMsg && (
           <div className="mb-6">
             <StatusAlertBanner

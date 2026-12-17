@@ -29,8 +29,8 @@ export function FAQ({
   items = FAQS,
   title = "Frequently Asked Questions",
   subtitle = "Author & Attendee Assistance • Conference Policies & Guidance",
-  footerPrompt = "Have an inquiry not answered above regarding registration, visas, or special sessions?",
-  contactButtonLabel = "Contact Conference Secretariat",
+  footerPrompt = "Need assistance with registration, invitation letters, or paper submissions?",
+  contactButtonLabel = "Email Secretariat",
   contactEmail = CONFERENCE_INFO.contactEmail,
   showFooterPrompt = true,
 }: FAQProps) {
@@ -48,18 +48,22 @@ export function FAQ({
     }
   }
 
-  const categories = [
-    "All",
-    ...Array.from(
-      new Set(
-        safeItems.map((item) => item.category || "General").filter(Boolean)
-      )
-    ),
-  ];
+  const hasAnyCategory = safeItems.some((item) => Boolean(item.category?.trim()));
+  const categories = hasAnyCategory
+    ? [
+        "All",
+        ...Array.from(
+          new Set(
+            safeItems.map((item) => item.category?.trim()).filter(Boolean) as string[]
+          )
+        ),
+      ]
+    : ["All"];
 
   const indexedFaqs = safeItems.map((item, origIdx) => ({
     ...item,
-    category: item.category || "General",
+    rawCategory: item.category?.trim() || "",
+    category: item.category?.trim() || "General",
     origIdx,
   }));
 
@@ -74,44 +78,43 @@ export function FAQ({
 
   return (
     <SectionContainer id="faq" fullWidthBg="bg-white">
-      <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-        <div className="space-y-1.5 max-w-2xl pb-7">
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
-            {title}
-          </h2>
-          {subtitle && (
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              {subtitle}
-            </p>
+      <div className="py-7 sm:py-9">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-4">
+          <div className="space-y-1 max-w-2xl">
+            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
+                {subtitle}
+              </p>
+            )}
+          </div>
+
+          {categories.length > 1 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`h-8 px-3 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                    activeCategory === cat
+                      ? "bg-[#00629B] text-white"
+                      : "bg-[#F4F8FD] hover:border-[#00629B] text-[#2A4D77] hover:text-[#00629B] border border-[#D4E4F2]"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           )}
         </div>
 
-        <div className="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
-          {/* Category Filter Bar */}
-          <div className="px-4 sm:px-6 py-3.5 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-slate-600 mr-1">
-              Category:
-            </span>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`min-h-[34px] px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
-                  activeCategory === cat
-                    ? "bg-[#115eff] text-white"
-                    : "bg-white hover:border-[#115eff] text-slate-700 hover:text-[#115eff] border border-slate-200"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          {/* FAQ Accordion Rows */}
-          <div className="divide-y divide-slate-200/80 bg-white">
+        <div className="border border-[#D4E4F2] rounded-lg overflow-hidden bg-white">
+          <div className="divide-y divide-[#E6F0FA] bg-white">
             {filteredFaqs.length === 0 ? (
-              <div className="px-4 sm:px-6 py-8 text-center text-sm text-slate-500">
+              <div className="px-4 py-6 text-center text-sm text-[#52739C]">
                 No FAQ entries available.
               </div>
             ) : (
@@ -121,40 +124,43 @@ export function FAQ({
                   <div
                     key={faq.origIdx}
                     {...subItemAttr(["items", faq.origIdx])}
-                    className={`px-4 sm:px-6 py-5 transition-colors ${
-                      isOpen ? "bg-slate-50/70" : "hover:bg-slate-50/50"
+                    className={`px-4 sm:px-5 py-3.5 transition-colors ${
+                      isOpen ? "bg-[#F4F8FD]" : "hover:bg-[#F9FCFF]"
                     }`}
                   >
                     <button
                       type="button"
                       onClick={() => toggleFaq(faq.origIdx)}
                       aria-expanded={isOpen}
-                      className="w-full text-left flex items-start justify-between gap-4 focus:outline-none cursor-pointer"
+                      className="w-full text-left flex items-start justify-between gap-3 focus:outline-none cursor-pointer"
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-start gap-2.5 sm:gap-6 flex-1 min-w-0">
-                        <div className="w-28 sm:w-32 shrink-0 pt-0.5">
-                          <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.05em] text-[#115eff]">
-                            {faq.category}
-                          </span>
-                        </div>
+                      <div className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-5 flex-1 min-w-0">
+                        {faq.rawCategory && (
+                          <div className="w-24 sm:w-28 shrink-0 pt-0.5">
+                            <span className="inline-block text-[10.5px] font-bold uppercase tracking-wider text-[#00629B]">
+                              <span className="sr-only">Category: </span>
+                              {faq.rawCategory}
+                            </span>
+                          </div>
+                        )}
 
-                        <div className="flex-1 min-w-0 max-w-[70ch]">
-                          <span className="text-[15.5px] sm:text-base font-bold text-slate-900 leading-snug block">
+                        <div className="flex-1 min-w-0 max-w-[74ch]">
+                          <span className="text-sm sm:text-[15px] font-bold text-[#004B87] leading-snug block">
                             {faq.question}
                           </span>
                           {isOpen && (
-                            <div className="mt-3 text-sm sm:text-[15px] text-slate-600 leading-[1.72] border-t border-slate-200/80 pt-3">
+                            <div className="mt-2.5 text-xs sm:text-sm text-[#2A4D77] leading-relaxed border-t border-[#D4E4F2] pt-2.5">
                               {faq.answer}
                             </div>
                           )}
                         </div>
                       </div>
 
-                      <div className="text-slate-400 p-1 shrink-0 mt-0.5">
+                      <div className="text-[#52739C] p-0.5 shrink-0 mt-0.5">
                         {isOpen ? (
-                          <ChevronUp className="w-4.5 h-4.5 text-[#115eff]" />
+                          <ChevronUp className="w-4 h-4 text-[#00629B]" />
                         ) : (
-                          <ChevronDown className="w-4.5 h-4.5" />
+                          <ChevronDown className="w-4 h-4" />
                         )}
                       </div>
                     </button>
@@ -164,18 +170,17 @@ export function FAQ({
             )}
           </div>
 
-          {/* Secretariat Assistance Footer */}
           {showFooterPrompt && (
-            <div className="px-4 sm:px-6 py-5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-800 font-medium">
-                <HelpCircle className="w-4.5 h-4.5 text-[#115eff] shrink-0" />
+            <div className="px-4 sm:px-5 py-3 bg-[#EBF4FB] border-t border-[#D4E4F2] flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs sm:text-sm text-[#004B87] font-medium">
+                <HelpCircle className="w-4 h-4 text-[#00629B] shrink-0" />
                 <span>{footerPrompt}</span>
               </div>
               <a
                 href={`mailto:${contactEmail || CONFERENCE_INFO.contactEmail}`}
-                className="inline-flex items-center gap-2 min-h-[40px] px-5 py-2 bg-[#115eff] hover:bg-[#0b4be0] text-white text-sm font-semibold rounded-lg transition-colors"
+                className="inline-flex items-center gap-1.5 h-8.5 px-4 bg-[#00629B] hover:bg-[#004F7C] text-white text-xs sm:text-sm font-semibold rounded-md transition-colors"
               >
-                <Mail className="w-4 h-4" />
+                <Mail className="w-3.5 h-3.5" />
                 <span>{contactButtonLabel}</span>
               </a>
             </div>

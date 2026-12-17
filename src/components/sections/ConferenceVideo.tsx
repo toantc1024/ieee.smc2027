@@ -38,26 +38,26 @@ function formatYouTubeEmbedUrl(url?: string): string {
 
 export function ConferenceVideo({
   title = "IEEE SMC 2027 Comes to Ho Chi Minh City",
-  subtitle = "Where systems science, human-machine interaction, and cybernetics meet Southeast Asian innovation and global research collaboration.",
-  viewDetailsUrl = "#venue",
+  subtitle = "Where systems science, human-machine interaction, and cybernetics meet global research collaboration.",
+  viewDetailsUrl = "/travel",
   videoUrl = "https://www.youtube.com/embed/vTwRHpRNtls",
   qqVideoVid = "x3508h1k2m9",
-  cardTitle = "Host Metropolis: Ho Chi Minh City",
-  cardDescription = "Hosted by Ho Chi Minh City University of Technology and Engineering in Vietnam's dynamic technological hub — bringing together researchers, engineers, and practitioners from around the world at the Sheraton Saigon Grand Opera Hotel.",
-  buttonLabel = "Explore Venue & City Details",
-  youtubeTabLabel = "International Stream",
-  qqTabLabel = "QQ Video · China Access",
+  cardTitle = "Destination: Ho Chi Minh City, Vietnam",
+  cardDescription = "Bringing together researchers, engineers, and practitioners from around the world at the Sheraton Saigon Grand Opera Hotel in central Ho Chi Minh City.",
+  buttonLabel = "Venue & Travel Guide",
+  youtubeTabLabel = "YouTube Stream",
+  qqTabLabel = "QQ Video",
 }: ConferenceVideoProps) {
   const [playerSource, setPlayerSource] = useState<"YOUTUBE" | "QQ_VIDEO">(
     "YOUTUBE"
   );
 
   const safeSubtitle = subtitle?.includes("Pacific Northwest")
-    ? "Where systems science, human-machine interaction, and cybernetics meet Southeast Asian innovation and global research collaboration."
+    ? "Where systems science, human-machine interaction, and cybernetics meet global research collaboration."
     : subtitle;
   const safeViewDetailsUrl =
     viewDetailsUrl?.includes("2026") || !viewDetailsUrl
-      ? "#venue"
+      ? "/travel"
       : viewDetailsUrl;
   const safeYoutubeUrl = formatYouTubeEmbedUrl(videoUrl);
   const qqEmbedUrl = `https://v.qq.com/txp/iframe/player.html?vid=${encodeURIComponent(
@@ -65,28 +65,28 @@ export function ConferenceVideo({
   )}`;
 
   return (
-    <SectionContainer id="video" fullWidthBg="bg-[#F8FAFC]">
-      <div className="px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-7">
-          <div className="space-y-1.5 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-slate-900">
+    <SectionContainer id="video" fullWidthBg="bg-[#F4F8FD]">
+      <div className="py-7 sm:py-9">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5">
+          <div className="space-y-1 max-w-2xl">
+            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
               {title}
             </h2>
             {safeSubtitle && (
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
                 {safeSubtitle}
               </p>
             )}
           </div>
 
-          <div className="inline-flex flex-wrap items-center rounded-lg border border-slate-200 bg-white p-1 shrink-0 self-start md:self-auto shadow-2xs">
+          <div className="inline-flex flex-wrap items-center rounded-md border border-[#BFD5EA] bg-white p-0.5 shrink-0 self-start md:self-auto">
             <button
               type="button"
               onClick={() => setPlayerSource("YOUTUBE")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold transition-colors cursor-pointer ${
                 playerSource === "YOUTUBE"
-                  ? "bg-[#115eff] text-white"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#00629B] text-white"
+                  : "text-[#3B5F8A] hover:text-[#004B87]"
               }`}
             >
               <PlayCircle className="size-3.5" />
@@ -95,10 +95,10 @@ export function ConferenceVideo({
             <button
               type="button"
               onClick={() => setPlayerSource("QQ_VIDEO")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold transition-colors cursor-pointer ${
                 playerSource === "QQ_VIDEO"
-                  ? "bg-[#115eff] text-white"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#00629B] text-white"
+                  : "text-[#3B5F8A] hover:text-[#004B87]"
               }`}
             >
               <Globe className="size-3.5" />
@@ -107,10 +107,9 @@ export function ConferenceVideo({
           </div>
         </div>
 
-        {/* 12-Col Video + Info Frame */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
           <div className="lg:col-span-7 flex flex-col">
-            <div className="relative w-full h-full min-h-[240px] sm:min-h-[340px] aspect-video lg:aspect-auto rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shadow-2xs">
+            <div className="relative w-full h-full min-h-[220px] sm:min-h-[300px] aspect-video lg:aspect-auto rounded-lg overflow-hidden border border-[#D4E4F2] bg-[#EBF4FB]">
               <iframe
                 key={playerSource}
                 src={playerSource === "QQ_VIDEO" ? qqEmbedUrl : safeYoutubeUrl}
@@ -124,26 +123,26 @@ export function ConferenceVideo({
           </div>
 
           <div className="lg:col-span-5 flex flex-col">
-            <div className="p-6 sm:p-8 bg-white border border-slate-200 rounded-xl flex flex-col justify-between h-full shadow-2xs">
-              <div className="space-y-3">
-                <span className="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-[#115eff] border border-blue-100 text-[11px] font-bold uppercase tracking-[0.04em]">
+            <div className="p-5 sm:p-6 bg-white border border-[#D4E4F2] rounded-lg flex flex-col justify-between h-full">
+              <div className="space-y-2.5">
+                <span className="inline-block px-2 py-0.5 rounded bg-[#EBF4FB] text-[#00629B] border border-[#BFD5EA] text-[10.5px] font-bold uppercase tracking-wider">
                   October 6–10, 2027 · Vietnam
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-snug">
+                <h3 className="text-lg sm:text-xl font-bold text-[#004B87] tracking-tight leading-snug">
                   {cardTitle}
                 </h3>
-                <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#2A4D77] leading-relaxed">
                   {cardDescription}
                 </p>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-slate-100">
+              <div className="pt-4 mt-4 border-t border-[#E6F0FA]">
                 <a
                   href={safeViewDetailsUrl}
-                  className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-sm rounded-lg transition-colors w-full"
+                  className="inline-flex items-center justify-center gap-1.5 h-9 px-4 bg-[#00629B] hover:bg-[#004F7C] text-white font-semibold text-xs sm:text-sm rounded-md transition-colors w-full"
                 >
                   <span>{buttonLabel}</span>
-                  <ArrowRight className="size-4" />
+                  <ArrowRight className="size-3.5" />
                 </a>
               </div>
             </div>

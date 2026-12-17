@@ -19,13 +19,13 @@ export function DietaryTravelSection({
 }: DietaryTravelSectionProps) {
   return (
     <Card>
-      <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-        <Plane className="size-5 text-[#115eff]" />
+      <div className="flex items-center gap-2.5 pb-3 border-b border-[#E6F0FA]">
+        <Plane className="size-5 text-[#00629B]" />
         <div>
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-bold text-[#004B87]">
             Dietary Preferences & Travel Logistics
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#3B5F8A]">
             Catering and airport shuttle coordination in Ho Chi Minh City
           </p>
         </div>
@@ -39,7 +39,7 @@ export function DietaryTravelSection({
             onChange={(e) =>
               onChange({ ...formData, dietaryRequirement: e.target.value })
             }
-            className="flex h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900"
+            className="flex h-10 w-full rounded-md border border-[#BFD5EA] bg-white px-3.5 py-2 text-sm text-[#004B87]"
           >
             <option value="Normal">Standard Menu</option>
             <option value="Vegetarian">Vegetarian</option>
@@ -95,7 +95,7 @@ export function DietaryTravelSection({
         </div>
 
         <div className="flex items-end pb-2">
-          <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-xs font-bold text-[#2A4D77] cursor-pointer">
             <input
               type="checkbox"
               checked={Boolean(formData.airportShuttleRequired)}
@@ -105,7 +105,7 @@ export function DietaryTravelSection({
                   airportShuttleRequired: e.target.checked,
                 })
               }
-              className="size-4 accent-[#115eff] rounded"
+              className="size-4 accent-[#00629B] rounded"
             />
             Request Tan Son Nhat Airport Shuttle Info
           </label>

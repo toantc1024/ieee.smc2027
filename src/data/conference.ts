@@ -596,7 +596,7 @@ export const CONFERENCE_STATS = [
   { label: "Technical Pillars", value: "3", sub: "SSE • CYB • HMS" },
   { label: "Topics & Sub-tracks", value: "68+", sub: "Peer-reviewed domains" },
   { label: "Conference Dates", value: "Oct 6–10", sub: "2027 in Ho Chi Minh City" },
-  { label: "Host Institution", value: "HCM-UTE", sub: "HCMC Univ. of Tech. & Engineering" },
+  { label: "Flagship Society", value: "IEEE SMCS", sub: "Systems, Man, and Cybernetics" },
 ];
 
 export const MUST_VISIT_ATTRACTIONS: TouristAttraction[] = [

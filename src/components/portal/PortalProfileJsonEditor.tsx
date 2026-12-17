@@ -37,8 +37,8 @@ export function PortalProfileJsonEditor({
 }: PortalProfileJsonEditorProps) {
   return (
     <form onSubmit={onSubmit} className="space-y-6">
-      <Card>
-        <h3 className="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">
+      <Card className="border-[#D4E4F2]">
+        <h3 className="text-base font-bold text-[#004B87] border-b border-[#E6F0FA] pb-3">
           Identity & Media Library Uploads
         </h3>
 
@@ -76,17 +76,17 @@ export function PortalProfileJsonEditor({
 
         {/* Conference Track Selector */}
         <div className="space-y-2 pt-1 pb-2">
-          <Label className="text-xs font-bold text-slate-800">
+          <Label className="text-xs font-bold text-[#004B87]">
             Conference Participation Track
           </Label>
           <div className="grid grid-cols-3 gap-2.5 max-w-lg">
             <button
               type="button"
               onClick={() => onChangeJson({ ...editJson, conferenceRole: "SUBMITTER" })}
-              className={`py-2 px-3 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+              className={`py-2 px-3 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
                 (editJson.conferenceRole || "SUBMITTER") === "SUBMITTER"
-                  ? "border-[#115eff] bg-blue-50/80 text-[#115eff] ring-1 ring-[#115eff]"
-                  : "border-slate-200 text-slate-600 hover:border-slate-300 bg-white"
+                  ? "border-[#00629B] bg-[#EBF4FB] text-[#00629B] ring-1 ring-[#00629B]"
+                  : "border-[#D4E4F2] text-[#3B5F8A] hover:border-[#00629B] bg-white"
               }`}
             >
               Submitter
@@ -94,10 +94,10 @@ export function PortalProfileJsonEditor({
             <button
               type="button"
               onClick={() => onChangeJson({ ...editJson, conferenceRole: "SPEAKER" })}
-              className={`py-2 px-3 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+              className={`py-2 px-3 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
                 editJson.conferenceRole === "SPEAKER"
-                  ? "border-[#115eff] bg-blue-50/80 text-[#115eff] ring-1 ring-[#115eff]"
-                  : "border-slate-200 text-slate-600 hover:border-slate-300 bg-white"
+                  ? "border-[#00629B] bg-[#EBF4FB] text-[#00629B] ring-1 ring-[#00629B]"
+                  : "border-[#D4E4F2] text-[#3B5F8A] hover:border-[#00629B] bg-white"
               }`}
             >
               Speaker
@@ -105,10 +105,10 @@ export function PortalProfileJsonEditor({
             <button
               type="button"
               onClick={() => onChangeJson({ ...editJson, conferenceRole: "ATTENDEE" })}
-              className={`py-2 px-3 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+              className={`py-2 px-3 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
                 editJson.conferenceRole === "ATTENDEE"
-                  ? "border-[#115eff] bg-blue-50/80 text-[#115eff] ring-1 ring-[#115eff]"
-                  : "border-slate-200 text-slate-600 hover:border-slate-300 bg-white"
+                  ? "border-[#00629B] bg-[#EBF4FB] text-[#00629B] ring-1 ring-[#00629B]"
+                  : "border-[#D4E4F2] text-[#3B5F8A] hover:border-[#00629B] bg-white"
               }`}
             >
               Attendee
@@ -185,14 +185,14 @@ export function PortalProfileJsonEditor({
               onChangeJson({ ...editJson, bio: e.target.value })
             }
             placeholder="Brief bio or presentation summary..."
-            className="w-full text-xs p-2.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#115eff]"
+            className="w-full text-xs p-2.5 rounded-md border border-[#BFD5EA] bg-white text-[#004B87] focus:outline-none focus:ring-1 focus:ring-[#00629B]"
           />
         </div>
       </Card>
 
-      <Card>
-        <h3 className="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">
-          Unstructured JSON Attributes — Passport, Travel, Dietary & Tax Invoice
+      <Card className="border-[#D4E4F2]">
+        <h3 className="text-base font-bold text-[#004B87] border-b border-[#E6F0FA] pb-3">
+          Passport, Travel, Dietary & Tax Invoice Details
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -300,7 +300,7 @@ export function PortalProfileJsonEditor({
         />
 
         <div className="flex justify-end pt-2">
-          <Button type="submit" variant="ute" disabled={saving}>
+          <Button type="submit" variant="default" disabled={saving}>
             {saving ? (
               <Loader2 className="size-4 animate-spin" />
             ) : (
