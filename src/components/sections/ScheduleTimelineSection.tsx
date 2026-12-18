@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion, AnimatePresence, LayoutGroup } from "motion/react";
 import { MapPin, User, CalendarPlus } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import {
   subItemAttr,
@@ -9,6 +11,7 @@ import {
 } from "@/modules/website-builder/utils/sub-item-path";
 import { downloadIcsFile } from "@/lib/calendar-export";
 import { CONFERENCE_INFO } from "@/data/conference";
+import { SPRING_PILL, ViewportReveal } from "@/components/motion/motion-primitives";
 
 export interface TimelineEvent {
   time: string;
@@ -30,18 +33,20 @@ export const DEFAULT_DAYS: TimelineDay[] = [
   {
     dayNumber: 1,
     dateStr: "Wednesday, Oct 6, 2027",
+    shortDate: "Oct 6",
     theme: "Workshops, Tutorials & Welcome Reception",
     events: [
       {
         time: "08:30 – 12:00",
-        title: "Morning Hands-On Tutorials & Workshops",
+        title: "Morning Hands-On Tutorials & Technical Workshops",
         room: "Grand Ballroom A/B",
         track: "Workshops",
       },
       {
         time: "12:00 – 13:30",
-        title: "Buffet Lunch & Networking",
+        title: "Networking Buffet Lunch",
         room: "Saigon Foyer",
+        track: "Break",
       },
       {
         time: "13:30 – 17:00",
@@ -60,6 +65,7 @@ export const DEFAULT_DAYS: TimelineDay[] = [
   {
     dayNumber: 2,
     dateStr: "Thursday, Oct 7, 2027",
+    shortDate: "Oct 7",
     theme: "Opening Ceremony & Plenary Keynotes",
     events: [
       {
@@ -72,12 +78,12 @@ export const DEFAULT_DAYS: TimelineDay[] = [
         time: "10:45 – 12:00",
         title: "Plenary Keynote I: Autonomous Human-AI Systems",
         room: "Grand Opera Hall",
-        speakers: "Distinguished SMC Fellow",
+        speakers: "Distinguished IEEE SMC Fellow",
         track: "Keynote",
       },
       {
         time: "13:30 – 17:30",
-        title: "Parallel Oral Technical Sessions · Tracks A–F",
+        title: "Parallel Oral Technical Sessions • SSE, CYB & HMS",
         room: "Session Rooms 1–6",
         track: "Technical",
       },
@@ -86,7 +92,8 @@ export const DEFAULT_DAYS: TimelineDay[] = [
   {
     dayNumber: 3,
     dateStr: "Friday, Oct 8, 2027",
-    theme: "Flagship Keynotes & Industrial Symposia",
+    shortDate: "Oct 8",
+    theme: "Flagship Keynotes, Industry Forum & Gala Banquet",
     events: [
       {
         time: "09:00 – 10:15",
@@ -96,19 +103,19 @@ export const DEFAULT_DAYS: TimelineDay[] = [
       },
       {
         time: "10:45 – 12:30",
-        title: "Industry Forum: Sustainable Smart Manufacturing",
+        title: "Industry Forum: Autonomous & Sustainable Smart Manufacturing",
         room: "Ballroom B",
         track: "Industry",
       },
       {
         time: "14:00 – 17:30",
-        title: "Parallel Technical Sessions & Interactive Poster Demos",
+        title: "Parallel Oral & Interactive Poster Sessions",
         room: "Session Rooms 1–6",
         track: "Technical",
       },
       {
         time: "19:00 – 22:00",
-        title: "Gala Banquet & Best Paper Awards Ceremony",
+        title: "Gala Banquet & IEEE SMC Best Paper Awards Ceremony",
         room: "Grand Opera Ballroom",
         track: "Social",
       },
@@ -117,23 +124,24 @@ export const DEFAULT_DAYS: TimelineDay[] = [
   {
     dayNumber: 4,
     dateStr: "Saturday, Oct 9, 2027",
-    theme: "Advanced Tracks & Women in Engineering",
+    shortDate: "Oct 9",
+    theme: "Plenary III, Special Sessions & Young Professionals",
     events: [
       {
         time: "09:00 – 10:15",
-        title: "Plenary Keynote III: Ethical Autonomous Cyber-Physical Systems",
+        title: "Plenary Keynote III: Trustworthy Embodied Intelligence",
         room: "Grand Opera Hall",
         track: "Keynote",
       },
       {
         time: "10:45 – 12:30",
-        title: "IEEE Women in Engineering & Young Professionals Panel",
+        title: "Women in Engineering & Young Professionals Panel",
         room: "Ballroom A",
-        track: "WiE / YP",
+        track: "Panel",
       },
       {
         time: "13:30 – 17:30",
-        title: "Special Sessions on Human-Machine Symbiosis",
+        title: "Special Invited Sessions & Closing Technical Tracks",
         room: "Session Rooms 1–6",
         track: "Technical",
       },
@@ -142,201 +150,235 @@ export const DEFAULT_DAYS: TimelineDay[] = [
   {
     dayNumber: 5,
     dateStr: "Sunday, Oct 10, 2027",
-    theme: "Closing Plenary & Saigon Technical Excursion",
+    shortDate: "Oct 10",
+    theme: "Board Meetings & Cultural Technical Tours",
     events: [
       {
-        time: "09:30 – 11:30",
-        title: "Closing Ceremony & SMC 2028 Flag Passing",
-        room: "Grand Opera Hall",
-        track: "Closing",
+        time: "09:00 – 12:00",
+        title: "IEEE SMC Society Governance & Technical Committee Meetings",
+        room: "Executive Boardrooms",
+        track: "Society",
       },
       {
-        time: "13:00 – 18:00",
-        title: "Ho Chi Minh City High-Tech Park & Cultural Tour",
-        room: "Departure: Hotel Lobby",
-        track: "Excursion",
+        time: "13:00 – 17:30",
+        title: "Ho Chi Minh City Heritage & Academic Campus Excursion",
+        room: "Sheraton Lobby Departure",
+        track: "Social",
       },
     ],
   },
 ];
 
 export interface ScheduleTimelineProps {
-  days?: TimelineDay[];
   title?: string;
   subtitle?: string;
   venueBadge?: string;
+  days?: TimelineDay[];
+}
+
+function getTrackStyle(track?: string) {
+  const t = (track || "").toLowerCase();
+  if (t.includes("keynote") || t.includes("plenary")) {
+    return {
+      card: "bg-sky-50/70 border-[#00629B]/35 border-l-4 border-l-[#00629B]",
+      badge: "bg-[#00629B] text-white",
+    };
+  }
+  if (t.includes("social") || t.includes("banquet")) {
+    return {
+      card: "bg-amber-50/50 border-amber-200/90 border-l-4 border-l-amber-500",
+      badge: "bg-amber-100 text-amber-900 border border-amber-200",
+    };
+  }
+  if (t.includes("break") || t.includes("lunch")) {
+    return {
+      card: "bg-slate-50 border-slate-200/80",
+      badge: "bg-slate-200/80 text-slate-600",
+    };
+  }
+  return {
+    card: "bg-white border-slate-200/90",
+    badge: "bg-slate-100 text-slate-700 border border-slate-200",
+  };
 }
 
 export function ScheduleTimelineSection({
+  title = "5-Day Program Schedule at a Glance",
+  subtitle = "October 6–10, 2027 • Sheraton Saigon Grand Opera Hotel",
   days = DEFAULT_DAYS,
-  title = "Conference Schedule & Daily Timeline",
-  subtitle = "October 6–10, 2027 • Five days of research presentations, plenary keynotes, workshops, and networking",
-  venueBadge = "Sheraton Saigon Grand Opera Hotel",
 }: ScheduleTimelineProps) {
-  const safeDays = Array.isArray(days) ? days : DEFAULT_DAYS;
-  const [selectedDayIdx, setSelectedDayIdx] = useState(0);
-  const builderDayIdx = useActiveBuilderSubIndex("days", safeDays.length);
-  const [lastBuilderIdx, setLastBuilderIdx] = useState<number | null>(null);
+  const safeDays = Array.isArray(days) && days.length > 0 ? days : DEFAULT_DAYS;
+  const [requestedDay, setRequestedDay] = useState(0);
+  const builderIdx = useActiveBuilderSubIndex("days", safeDays.length);
+  const activeDayIdx =
+    builderIdx !== null
+      ? builderIdx
+      : Math.max(0, Math.min(requestedDay, safeDays.length - 1));
+  const currentDay = safeDays[activeDayIdx] || safeDays[0];
 
-  if (builderDayIdx !== lastBuilderIdx) {
-    setLastBuilderIdx(builderDayIdx);
-    if (builderDayIdx !== null) {
-      setSelectedDayIdx(builderDayIdx);
-    }
-  }
-
-  const activeDayIndex =
-    safeDays.length > 0
-      ? Math.max(0, Math.min(selectedDayIdx, safeDays.length - 1))
-      : 0;
-  const activeDay = safeDays[activeDayIndex];
-
-  const handleDownloadScheduleIcs = () => {
-    const calEvents = safeDays.map((d, idx) => ({
-      title: `IEEE SMC 2027 Day ${d.dayNumber ?? idx + 1}: ${d.theme}`,
-      dateText: d.dateStr,
-      description: (d.events || [])
-        .map((e) => `${e.time} — ${e.title} (${e.room})`)
-        .join("\n"),
-      location: venueBadge || CONFERENCE_INFO.venue,
-      url: CONFERENCE_INFO.website,
-    }));
-    downloadIcsFile(calEvents, "ieee-smc-2027-program-schedule.ics");
+  const handleExportScheduleIcs = () => {
+    downloadIcsFile(
+      [
+        {
+          title: "IEEE SMC 2027 Conference Program",
+          dateText: "October 6–10, 2027",
+          description: "IEEE SMC 2027 in Ho Chi Minh City, Vietnam.",
+          location: `${CONFERENCE_INFO.venue}, ${CONFERENCE_INFO.address}`,
+          url: CONFERENCE_INFO.website,
+        },
+      ],
+      "ieee-smc-2027-program.ics"
+    );
   };
 
   return (
-    <SectionContainer id="schedule" fullWidthBg="bg-[#F4F8FD]">
-      <div className="py-7 sm:py-9 w-full">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-5">
+    <SectionContainer id="schedule" fullWidthBg="bg-[#F8FAFC]">
+      <ViewportReveal className="py-8 sm:py-11 space-y-5">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1 max-w-2xl">
-            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] text-[#004B87] leading-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
               {title}
             </h2>
             {subtitle && (
-              <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
-                {subtitle}
-              </p>
+              <p className="text-xs sm:text-sm text-slate-600">{subtitle}</p>
             )}
           </div>
 
-          {safeDays.length > 0 && (
-            <button
-              type="button"
-              onClick={handleDownloadScheduleIcs}
-              className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-md bg-[#00629B] hover:bg-[#004F7C] text-white text-xs font-semibold transition-colors cursor-pointer self-start md:self-auto shrink-0"
-            >
-              <CalendarPlus className="w-3.5 h-3.5" />
-              <span>Download Schedule (.ics)</span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={handleExportScheduleIcs}
+            className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold shadow-2xs transition-colors cursor-pointer self-start md:self-auto shrink-0"
+          >
+            <CalendarPlus className="w-3.5 h-3.5 text-[#00629B]" />
+            <span>Add Schedule to Calendar</span>
+          </button>
         </div>
 
-        {/* Day Selector Tabs */}
-        <div className="flex flex-wrap gap-1.5 pb-4">
-          {safeDays.map((day, index) => {
-            const isSelected = activeDayIndex === index;
-            const parsedDate =
-              day.shortDate ||
-              (day.dateStr
-                ? day.dateStr.includes(",")
-                  ? day.dateStr.split(",").slice(1, 2).join("").trim()
-                  : day.dateStr
-                : "");
-            return (
-              <button
-                key={`${day.dayNumber}-${index}`}
-                type="button"
-                onClick={() => setSelectedDayIdx(index)}
-                {...subItemAttr(["days", index])}
-                className={`h-8.5 px-3 rounded-md text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer border ${
-                  isSelected
-                    ? "bg-[#00629B] text-white border-[#00629B]"
-                    : "bg-white text-[#004B87] border-[#D4E4F2] hover:border-[#00629B] hover:text-[#00629B]"
-                }`}
-              >
-                <span>Day {day.dayNumber ?? index + 1}</span>
-                {parsedDate && (
-                  <span
-                    className={`tabular-nums text-[11px] ${
-                      isSelected ? "text-sky-100" : "text-[#52739C]"
-                    }`}
-                  >
-                    · {parsedDate}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        {activeDay ? (
-          <div className="border border-[#D4E4F2] rounded-lg overflow-hidden bg-white">
-            {/* Active Day Header */}
-            <div className="px-4 sm:px-5 py-3 bg-[#EBF4FB] border-b border-[#D4E4F2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-              <div>
-                <span className="text-xs font-bold text-[#00629B] tabular-nums">
-                  {activeDay.dateStr}
-                </span>
-                <h3 className="text-sm sm:text-base font-bold text-[#004B87]">
-                  {activeDay.theme}
-                </h3>
-              </div>
-              {venueBadge && (
-                <span className="text-xs font-semibold text-[#004B87] bg-white border border-[#BFD5EA] px-2.5 py-1 rounded">
-                  {venueBadge}
-                </span>
-              )}
-            </div>
-
-            {/* Events Timetable */}
-            <div className="divide-y divide-[#E6F0FA]">
-              {(activeDay.events || []).length === 0 ? (
-                <p className="p-5 text-sm text-[#52739C]">
-                  No events scheduled for this day.
-                </p>
-              ) : (
-                (activeDay.events || []).map((evt, idx) => (
+        {/* Sticky Day Switcher with layoutId Spring Pill */}
+        <LayoutGroup id="schedule-day-tabs">
+          <div
+            role="tablist"
+            className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs"
+          >
+            {safeDays.map((day, idx) => {
+              const isActive = idx === activeDayIdx;
+              const shortLabel =
+                day.shortDate ||
+                day.dateStr.replace(/^[A-Za-z]+,\s*/, "").replace(/,\s*2027$/, "");
+              return (
+                <button
+                  key={day.dayNumber || idx}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  {...subItemAttr(["days", idx])}
+                  onClick={() => setRequestedDay(idx)}
+                  className={cn(
+                    "relative z-10 px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer select-none",
+                    isActive
+                      ? "text-white"
+                      : "text-slate-700 hover:bg-slate-50 hover:text-slate-950"
+                  )}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="schedule-active-day-pill"
+                      transition={SPRING_PILL}
+                      className="absolute inset-0 -z-10 rounded-xl bg-[#00629B] shadow-sm"
+                    />
+                  )}
                   <div
-                    key={idx}
-                    {...subItemAttr(["days", activeDayIndex, "events", idx])}
-                    className="px-4 sm:px-5 py-3 hover:bg-[#F4F8FD] transition-colors grid grid-cols-1 md:grid-cols-12 items-start md:items-center gap-2"
+                    className={cn(
+                      "text-[11px] font-mono font-bold uppercase",
+                      isActive ? "text-sky-200" : "text-[#00629B]"
+                    )}
                   >
-                    <div className="md:col-span-3 tabular-nums text-xs font-bold text-[#00629B]">
-                      {evt.time}
-                    </div>
-                    <div className="md:col-span-6 space-y-0.5">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="text-xs sm:text-sm font-bold text-[#004B87]">
-                          {evt.title}
-                        </h4>
-                        {evt.track && (
-                          <span className="text-[10.5px] font-semibold text-[#00629B] bg-[#EBF4FB] border border-[#BFD5EA] px-1.5 py-0.5 rounded">
-                            {evt.track}
-                          </span>
-                        )}
-                      </div>
-                      {evt.speakers && (
-                        <div className="flex items-center gap-1.5 text-xs text-[#3B5F8A]">
-                          <User className="w-3 h-3" />
-                          <span>{evt.speakers}</span>
+                    Day {day.dayNumber}
+                  </div>
+                  <div className="text-xs sm:text-sm font-extrabold leading-tight mt-0.5">
+                    {shortLabel}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </LayoutGroup>
+
+        {/* Animated Day Timetable */}
+        <AnimatePresence mode="wait">
+          {currentDay && (
+            <motion.div
+              key={activeDayIdx}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+              className="space-y-3"
+            >
+              <div className="px-4 py-3 rounded-xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+                <div className="text-sm font-bold">{currentDay.theme}</div>
+                <span className="text-xs font-mono text-sky-300">
+                  {currentDay.dateStr}
+                </span>
+              </div>
+
+              <div className="space-y-2.5">
+                {(currentDay.events || []).map((ev, eIdx) => {
+                  const st = getTrackStyle(ev.track);
+                  return (
+                    <div
+                      key={eIdx}
+                      {...subItemAttr(["days", activeDayIdx, "events", eIdx])}
+                      className={cn(
+                        "rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-shadow hover:shadow-xs",
+                        st.card
+                      )}
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 min-w-0">
+                        <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-900 shrink-0 sm:w-32">
+                          {ev.time}
+                        </span>
+                        <div className="space-y-0.5 min-w-0">
+                          <h4 className="text-sm font-bold text-slate-900 leading-snug">
+                            {ev.title}
+                          </h4>
+                          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                            {ev.room && (
+                              <span className="inline-flex items-center gap-1">
+                                <MapPin className="w-3.5 h-3.5 text-[#00629B]" />
+                                <span>{ev.room}</span>
+                              </span>
+                            )}
+                            {ev.speakers && (
+                              <span className="inline-flex items-center gap-1">
+                                <User className="w-3.5 h-3.5 text-slate-400" />
+                                <span>{ev.speakers}</span>
+                              </span>
+                            )}
+                          </div>
                         </div>
+                      </div>
+
+                      {ev.track && (
+                        <span
+                          className={cn(
+                            "self-start sm:self-center px-2.5 py-0.5 rounded-md text-[11px] font-bold shrink-0",
+                            st.badge
+                          )}
+                        >
+                          {ev.track}
+                        </span>
                       )}
                     </div>
-                    <div className="md:col-span-3 flex items-center md:justify-end gap-1.5 text-xs text-[#3B5F8A]">
-                      <MapPin className="w-3.5 h-3.5 text-[#00629B] shrink-0" />
-                      <span>{evt.room}</span>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-        ) : (
-          <p className="py-6 text-sm text-[#52739C]">
-            No schedule days added yet.
-          </p>
-        )}
-      </div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </ViewportReveal>
     </SectionContainer>
   );
 }
+
+export default ScheduleTimelineSection;

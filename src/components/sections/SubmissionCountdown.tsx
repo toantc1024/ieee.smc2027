@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import {
   Copy,
   Check,
@@ -18,6 +20,7 @@ import {
   downloadIcsFile,
   parseDateRangeToYmd,
 } from "@/lib/calendar-export";
+import { SPRING_LIFT } from "@/components/motion/motion-primitives";
 
 export interface SubmissionCountdownProps {
   title?: string;
@@ -33,21 +36,19 @@ export interface SubmissionCountdownProps {
   showCalendarActions?: boolean;
 }
 
-const DEFAULT_CALENDAR_3D = "/assets/3d/calendar-dates-3d.png";
-
 export function SubmissionCountdown({
-  title = "Paper Submission Deadline:",
+  title = "Paper Submission Deadline",
   deadlineText = "April 08, 2027",
-  iconImage = DEFAULT_CALENDAR_3D,
   calendarEventTitle = "IEEE SMC 2027 Paper Submission Deadline",
-  calendarDates = "20270408T165959Z/20270408T165959Z",
+  calendarDates = "20270409T115959Z/20270409T115959Z",
   calendarLocation = "Sheraton Saigon Grand Opera Hotel, Ho Chi Minh City, Vietnam",
   primaryButtonLabel = "Submit Paper",
   primaryButtonUrl = "/submissions",
-  secondaryButtonLabel = "Download CFP PDF",
+  secondaryButtonLabel = "CFP PDF",
   cfpPdfUrl = CONFERENCE_INFO.cfpPdfUrl,
   showCalendarActions = true,
 }: SubmissionCountdownProps) {
+  const pathname = usePathname();
   const [copiedDeadline, setCopiedDeadline] = useState(false);
   const [daysRemaining, setDaysRemaining] = useState<number | null>(null);
 
@@ -65,20 +66,19 @@ export function SubmissionCountdown({
       const diffDays = Math.ceil((targetUtc - Date.now()) / (1000 * 60 * 60 * 24));
       setDaysRemaining(diffDays >= 0 ? diffDays : null);
     };
-    const timerId = window.setTimeout(compute, 0);
+    compute();
     const intervalId = window.setInterval(compute, 60_000);
-    return () => {
-      window.clearTimeout(timerId);
-      window.clearInterval(intervalId);
-    };
+    return () => window.clearInterval(intervalId);
   }, [deadlineText]);
 
   const handleCopyDeadline = () => {
-    navigator.clipboard.writeText(
-      `IEEE SMC 2027 ${title} ${deadlineText} 23:59 AoE — ${calendarLocation}`
-    );
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard
+        .writeText(`IEEE SMC 2027 — ${title}: ${deadlineText} 23:59 AoE`)
+        .catch(() => {});
+    }
     setCopiedDeadline(true);
-    setTimeout(() => setCopiedDeadline(false), 2200);
+    setTimeout(() => setCopiedDeadline(false), 2000);
   };
 
   const milestoneEvent = {
@@ -105,127 +105,113 @@ export function SubmissionCountdown({
     downloadIcsFile([milestoneEvent], "ieee-smc-2027-submission-deadline.ics");
   };
 
-  const resolvedIcon = iconImage?.trim() || "";
-  const hasCustomIcon = Boolean(
-    resolvedIcon && resolvedIcon !== DEFAULT_CALENDAR_3D
-  );
-  const resolvedPdfUrl = (cfpPdfUrl ?? "").trim();
+  const resolvedPdfUrl = (cfpPdfUrl ?? "").trim() || "/cfp-ieee-smc-2027.pdf";
+  const onSubmissionsPage = pathname === "/submissions";
+  const safePrimaryUrl =
+    onSubmissionsPage
+      ? "#tracks"
+      : primaryButtonUrl === "#cfp" || primaryButtonUrl === "/#cfp"
+        ? "/submissions"
+        : primaryButtonUrl || "/submissions";
+  const safePrimaryLabel =
+    onSubmissionsPage &&
+    (primaryButtonLabel === "Submit Paper" || primaryButtonLabel === "Author Guidelines")
+      ? "Browse 69 CFP Topics"
+      : primaryButtonLabel === "Author Guidelines"
+        ? "Submit Paper"
+        : primaryButtonLabel;
 
   return (
     <SectionContainer
       id="submission-countdown"
-      fullWidthBg="bg-[#F2F7FC]"
-      borderColor="border-[#D4E4F2]"
+      fullWidthBg="bg-[#F8FAFC]"
+      borderColor="border-slate-200/80"
     >
-      <div className="py-4 sm:py-4.5">
-        <div className="w-full flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
-            <div className="w-10 h-10 shrink-0 rounded-md bg-[#00629B] text-white flex items-center justify-center">
-              {hasCustomIcon ? (
-                <Image
-                  src={resolvedIcon}
-                  alt="Deadline Calendar"
-                  width={28}
-                  height={28}
-                  unoptimized={
-                    resolvedIcon.startsWith("/api/") ||
-                    resolvedIcon.startsWith("http")
-                  }
-                  className="w-6 h-6 object-contain"
-                />
-              ) : (
-                <CalendarClock className="w-5 h-5" />
-              )}
-            </div>
-
-            <div className="space-y-1 text-left min-w-0">
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <h2 className="text-xs sm:text-sm font-semibold text-[#2A4D77]">
-                  {title}
-                </h2>
-                <span className="tabular-nums text-lg sm:text-xl font-bold text-[#004B87] tracking-tight">
-                  {deadlineText}
-                </span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#E2EFFA] text-[11px] font-bold text-[#00629B] border border-[#BFD5EA]">
-                  23:59 AoE
-                </span>
-                {daysRemaining !== null && (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#00629B] text-[11px] font-bold text-white tabular-nums">
-                    {daysRemaining} days left
-                  </span>
-                )}
-              </div>
-
-              {showCalendarActions && (
-                <div className="flex flex-wrap items-center justify-start gap-2.5 text-xs text-[#3B5F8A]">
-                  <button
-                    type="button"
-                    onClick={handleDownloadIcs}
-                    className="inline-flex items-center gap-1 font-semibold text-[#00629B] hover:text-[#004B87] transition-colors cursor-pointer"
-                  >
-                    <CalendarPlus className="w-3.5 h-3.5" />
-                    <span>Download .ics</span>
-                  </button>
-                  <span className="h-3 w-px bg-[#BFD5EA]" aria-hidden="true" />
-                  <a
-                    href={googleCalendarUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-[#2A4D77] hover:text-[#00629B] transition-colors"
-                  >
-                    <GoogleCalendarIcon className="w-3.5 h-3.5" />
-                    <span>Google Calendar</span>
-                  </a>
-                  <span className="h-3 w-px bg-[#BFD5EA]" aria-hidden="true" />
-                  <button
-                    type="button"
-                    onClick={handleCopyDeadline}
-                    className="inline-flex items-center gap-1 font-medium text-[#3B5F8A] hover:text-[#00629B] transition-colors cursor-pointer"
-                  >
-                    {copiedDeadline ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-[#00629B]" />
-                        <span className="text-[#00629B] font-semibold">
-                          Copied
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              )}
-            </div>
+      <div className="py-3.5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        {/* Left: Milestone & Days Remaining */}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-[#00629B]/10 text-[#00629B] flex items-center justify-center shrink-0">
+            <CalendarClock className="w-4 h-4" />
           </div>
+          <span className="text-xs sm:text-sm font-semibold text-slate-600">
+            {title.replace(/:$/, "")}:
+          </span>
+          <strong className="text-sm sm:text-base font-extrabold text-slate-900 font-mono">
+            {deadlineText}
+          </strong>
+          <span className="px-2 py-0.5 rounded-md bg-slate-200/70 text-slate-700 text-[11px] font-mono font-semibold">
+            23:59 AoE
+          </span>
+          {daysRemaining !== null && (
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-mono font-bold">
+              {daysRemaining} days left
+            </span>
+          )}
+        </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto justify-start lg:justify-end">
-            {primaryButtonLabel && (
-              <a
-                href={primaryButtonUrl || "/submissions"}
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 bg-[#00629B] hover:bg-[#004F7C] text-white font-semibold text-xs sm:text-sm rounded-md transition-colors group whitespace-nowrap"
+        {/* Right: Quick Calendar & Action Buttons */}
+        <div className="flex flex-wrap items-center gap-2">
+          {showCalendarActions && (
+            <div className="inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5 shadow-2xs">
+              <button
+                type="button"
+                onClick={handleDownloadIcs}
+                className="inline-flex items-center gap-1 px-2.5 h-8 rounded-md text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+                title="Save .ics to Calendar"
               >
-                <span>{primaryButtonLabel}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
-            )}
-
-            {secondaryButtonLabel && resolvedPdfUrl && (
+                <CalendarPlus className="w-3.5 h-3.5 text-[#00629B]" />
+                <span>.ics</span>
+              </button>
               <a
-                href={resolvedPdfUrl}
+                href={googleCalendarUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 bg-white hover:bg-[#EBF4FB] text-[#004B87] border border-[#BFD5EA] hover:border-[#00629B] font-semibold text-xs sm:text-sm rounded-md transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1 px-2.5 h-8 rounded-md text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+                title="Add to Google Calendar"
               >
-                <FileDown className="w-3.5 h-3.5 text-[#00629B]" />
-                <span>{secondaryButtonLabel}</span>
+                <GoogleCalendarIcon className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Google</span>
               </a>
-            )}
-          </div>
+              <button
+                type="button"
+                onClick={handleCopyDeadline}
+                className="inline-flex items-center gap-1 px-2.5 h-8 rounded-md text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+                title="Copy deadline"
+              >
+                {copiedDeadline ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5 text-slate-400" />
+                )}
+              </button>
+            </div>
+          )}
+
+          {resolvedPdfUrl && (
+            <a
+              href={resolvedPdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold shadow-2xs transition-colors"
+            >
+              <FileDown className="w-3.5 h-3.5 text-[#00629B]" />
+              <span>{secondaryButtonLabel}</span>
+            </a>
+          )}
+
+          <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.98 }} transition={SPRING_LIFT}>
+            <Link
+              href={safePrimaryUrl}
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#00629B] hover:bg-[#004B87] text-white text-xs font-bold shadow-xs transition-colors"
+            >
+              <span>{safePrimaryLabel}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </motion.div>
         </div>
       </div>
     </SectionContainer>
   );
 }
+
+export default SubmissionCountdown;

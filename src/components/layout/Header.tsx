@@ -116,20 +116,23 @@ function CompactSolidDropdown({
   if (flatLinks.length === 0) return null;
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 6, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
-        "absolute top-full z-[80] pt-0 min-w-[244px] max-w-[310px]",
+        "absolute top-full z-[80] pt-1.5 min-w-[252px] max-w-[320px]",
         alignRight ? "right-0" : "left-0"
       )}
     >
-      <div className="bg-white border border-[#D4E4F2] border-t-2 border-t-[#00629B] rounded-b-lg shadow-lg py-1.5 divide-y divide-[#EBF4FB] overflow-hidden">
+      <div className="bg-white border border-slate-200/90 rounded-xl shadow-xl py-1.5 divide-y divide-slate-100 overflow-hidden">
         {flatLinks.map((link) => {
           const isExt = isExternalOrFileHref(link.href || "", link.isExternal);
           const row = (
-            <div className="group/ddrow w-full px-4 py-2.5 flex items-center justify-between gap-3 text-[13.5px] font-semibold text-[#004B87] hover:bg-[#F2F7FC] hover:text-[#00629B] transition-colors duration-100 select-none">
+            <div className="group/ddrow w-full px-4 py-2.5 flex items-center justify-between gap-3 text-[13.5px] font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#00629B] transition-colors duration-150 select-none">
               <span className="leading-snug">{link.title}</span>
               {isExt ? (
-                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover/ddrow:opacity-100" />
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-slate-400 group-hover/ddrow:text-[#00629B] transition-colors" />
               ) : null}
             </div>
           );
@@ -161,7 +164,7 @@ function CompactSolidDropdown({
           );
         })}
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -695,10 +698,10 @@ function NavItems({
               : "";
 
         const triggerClasses = cn(
-          "group/btn inline-flex items-center justify-center gap-0.5 lg:gap-1 font-bold uppercase text-[11px] lg:text-[11.5px] xl:text-[12px] px-2 lg:px-2.5 xl:px-3 h-8 xl:h-9 rounded-md transition-colors duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
+          "group/btn inline-flex items-center justify-center gap-0.5 lg:gap-1 font-semibold text-[12.5px] xl:text-[13.5px] px-2.5 xl:px-3 h-9 rounded-lg transition-colors duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
           isActive
-            ? "bg-[#00629B] text-white hover:bg-[#004F7C] hover:text-white"
-            : "text-[#004B87] hover:bg-[#EBF4FB] hover:text-[#00629B]"
+            ? "bg-[#00629B] text-white hover:bg-[#004B87] hover:text-white shadow-xs"
+            : "text-slate-700 hover:bg-slate-100 hover:text-slate-950"
         );
 
         const isCompactDropdown = isCompactDropdownItem(item);
@@ -926,25 +929,24 @@ function MobileLinkItem({
 function MobileCategoryBranch({
   column,
   onClose,
+  showParentTitle = true,
 }: {
   column: NavColumnItem;
   onClose: () => void;
+  showParentTitle?: boolean;
 }) {
   return (
-    <div className="group/col flex flex-col gap-1.5 p-2 rounded-2xl bg-white/90 border border-slate-200/70 shadow-2xs">
-      <div className="flex items-center justify-between px-2 pt-1 pb-0.5">
-        <div className="flex items-center gap-1.5 min-w-0 flex-1 pr-2">
-          <div className="w-1.5 h-3.5 rounded-full bg-primary shrink-0" />
-          <span className="text-xs font-extrabold uppercase tracking-wide text-foreground truncate">
-            {column.title}
-          </span>
+    <div className="group/col flex flex-col gap-1 p-2 rounded-xl bg-white border border-slate-200/70">
+      {showParentTitle && (
+        <div className="flex items-center justify-between px-2 pt-1 pb-0.5">
+          <div className="flex items-center gap-1.5 min-w-0 flex-1 pr-2">
+            <div className="w-1.5 h-3.5 rounded-full bg-primary shrink-0" />
+            <span className="text-xs font-bold tracking-wide text-slate-800 truncate">
+              {column.title}
+            </span>
+          </div>
         </div>
-        {column.links.length > 0 && (
-          <Badge variant="secondary" className="text-[10px] font-bold px-1.5 py-0 rounded-md">
-            {column.links.length}
-          </Badge>
-        )}
-      </div>
+      )}
 
       {column.promoCard && column.promoPosition === "top" && (
         <MobilePromoCard promo={column.promoCard} onClose={onClose} />
@@ -1443,45 +1445,39 @@ export function Header({
 
   return (
     <>
-      {/* ── TopBar — IEEE Brand Blue utility bar ── */}
+      {/* ── TopBar — Sleek Obsidian Midnight utility bar ── */}
       {showTopbar && (
-        <div className="navbar-topbar hidden lg:block bg-[#00629B] py-1 text-white relative z-50 border-b border-[#004F7C]">
-          <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] flex h-8 items-center justify-between text-xs gap-2">
-            {/* Left Side: Hotline & Email & Quick Links */}
-            <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1 overflow-hidden">
-              {hotline && (
-                <a
-                  href={`tel:${hotlineRaw}`}
-                  className="flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs text-primary-foreground/95 font-semibold hover:text-white transition-colors shrink-0"
-                  title="Call Hotline"
-                >
-                  <Phone className="w-3 h-3 text-primary-foreground/80 shrink-0" />
-                  <span className="truncate">{hotline}</span>
-                </a>
-              )}
+        <div className="navbar-topbar hidden lg:block bg-[#07192F] py-1 text-white relative z-50 border-b border-white/10">
+          <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] flex h-8 items-center justify-between text-xs gap-3">
+            {/* Left Side: Dates/City + Hotline & Email */}
+            <div className="flex items-center gap-4 min-w-0 flex-1 overflow-hidden">
+              <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-sky-300 shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span>Oct 6–10, 2027 • Ho Chi Minh City</span>
+              </span>
 
               {email && (
                 <a
                   href={`mailto:${email}`}
-                  className="hidden md:flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs text-primary-foreground/90 font-medium hover:text-white transition-colors shrink-0"
+                  className="hidden md:flex items-center gap-1.5 text-[11.5px] text-slate-200 font-medium hover:text-white transition-colors shrink-0"
                   title="Send Email"
                 >
-                  <Mail className="w-3 h-3 text-primary-foreground/70 shrink-0" />
+                  <Mail className="w-3 h-3 text-sky-300 shrink-0" />
                   <span>{email}</span>
                 </a>
               )}
 
               {topbarQuickLinks.length > 0 && (
-                <div className="hidden lg:flex items-center shrink-0">
+                <div className="hidden xl:flex items-center shrink-0 pl-2 border-l border-white/15">
                   {topbarQuickLinks.map((ql, idx) => {
                     const isExtOrPdf = isExternalOrFileHref(ql.href, ql.isExternal);
                     const isFileDownload =
                       /\.(?:pdf|zip|docx?|pptx?|xlsx?|tex)(?:[?#]|$)/i.test(ql.href) ||
                       ql.href.startsWith("/api/images/");
                     const chip = (
-                      <span className="flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-semibold hover:bg-primary-foreground/10 transition-colors whitespace-nowrap">
+                      <span className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[11.5px] font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap">
                         {isFileDownload && (
-                          <FileDown className="w-3 h-3 text-primary-foreground/85 shrink-0" />
+                          <FileDown className="w-3 h-3 text-sky-300 shrink-0" />
                         )}
                         <span>{ql.label}</span>
                       </span>
@@ -1502,7 +1498,7 @@ export function Header({
                         )}
                         {idx < topbarQuickLinks.length - 1 && (
                           <span
-                            className="h-3 w-px bg-primary-foreground/20 mx-0.5 shrink-0"
+                            className="h-3 w-px bg-white/15 mx-0.5 shrink-0"
                             aria-hidden="true"
                           />
                         )}
@@ -1513,68 +1509,50 @@ export function Header({
               )}
             </div>
 
-            {/* Right Side: Rounded-Full Search Pill, Portal Login & Optional CTA */}
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Right Side: Search Trigger + Paper Deadline */}
+            <div className="flex items-center gap-2.5 shrink-0">
+              <span className="hidden xl:inline-flex items-center gap-1.5 text-[11.5px] text-slate-300">
+                <span>Paper Deadline:</span>
+                <strong className="font-mono font-bold text-white">Apr 08, 2027</strong>
+              </span>
+
               {showTopbarSearch && (
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
-                  className="text-white/95 hover:text-white bg-white/12 hover:bg-white/20 border border-white/25 hover:border-white/40 transition-colors h-7.5 min-w-[140px] lg:min-w-[175px] px-3 rounded-[4px] hidden sm:flex items-center justify-between gap-2 text-xs font-medium shrink-0 cursor-pointer select-none"
+                  className="text-slate-200 hover:text-white bg-white/10 hover:bg-white/15 border border-white/15 hover:border-white/30 transition-colors h-7 min-w-[148px] px-2.5 rounded-lg hidden sm:flex items-center justify-between gap-2 text-xs font-medium shrink-0 cursor-pointer select-none"
                   title={searchPlaceholder}
                   aria-label={searchPlaceholder}
                 >
                   <span className="flex items-center gap-1.5 min-w-0">
-                    <Search className="w-3.5 h-3.5 text-white/90 shrink-0" />
-                    <span className="truncate text-white/95">
-                      {searchPlaceholder}
-                    </span>
+                    <Search className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+                    <span className="truncate">{searchPlaceholder}</span>
                   </span>
-                  <kbd className="hidden lg:inline-flex items-center text-[10px] font-semibold text-white/95 bg-white/15 border border-white/25 rounded px-1.5 py-0.5 ml-1 shrink-0">
+                  <kbd className="hidden lg:inline-flex items-center text-[10px] font-semibold text-white bg-white/15 rounded px-1.5 py-0.5 ml-1 shrink-0">
                     ⌘K
                   </kbd>
                 </button>
-              )}
-
-              <Link
-                href={portalHref}
-                className="inline-flex items-center justify-center gap-1.5 h-7.5 px-2.5 text-xs font-bold uppercase text-white hover:bg-white/15 rounded-[4px] transition-colors shrink-0 select-none whitespace-nowrap"
-                title={portalLabel}
-              >
-                <User className="size-3.5 shrink-0" />
-                <span>{portalLabel}</span>
-              </Link>
-
-              {showCta && (
-                <a
-                  href={ctaHref}
-                  target={isExternalOrFileHref(ctaHref) ? "_blank" : undefined}
-                  rel={isExternalOrFileHref(ctaHref) ? "noopener noreferrer" : undefined}
-                  className="inline-flex items-center justify-center gap-1 h-7 px-3 text-xs font-bold uppercase bg-white text-[#00629B] hover:bg-[#EBF4FB] rounded-[4px] transition-colors shrink-0 select-none whitespace-nowrap"
-                >
-                  <span>{ctaLabel}</span>
-                  <ArrowUpRight className="size-3.5 shrink-0" />
-                </a>
               )}
             </div>
           </div>
         </div>
       )}
 
-      {/* ── Sticky White Header + Full-Width Mega Menu Dropdown (Matches hcmute-website-frontend Navbar 1:1) ── */}
+      {/* ── Genuinely Sticky White Glass Header ── */}
       <div
         className={cn(
           isSticky
-            ? "sticky top-0 z-50 w-full relative"
+            ? "sticky top-0 z-50 w-full"
             : "relative z-50 w-full"
         )}
       >
         <header
           ref={headerRef}
-          className="navbar-header w-full bg-white border-b border-[#D4E4F2] transition-shadow duration-200 ease-out relative"
+          className="navbar-header w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 transition-shadow duration-200 ease-out relative"
         >
           <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] relative">
-            {/* Mobile Header — matches hcmute-website-frontend mobile bar 1:1 */}
-            <div className="flex lg:hidden items-center justify-between w-full h-[59px] sm:h-[67px] gap-2">
+            {/* Mobile Header */}
+            <div className="flex lg:hidden items-center justify-between w-full h-[60px] sm:h-[68px] gap-2">
               <Link
                 href={logoHref}
                 onClick={() => {
@@ -1591,39 +1569,46 @@ export function Header({
                   <img
                     src={mobileLogoUrl}
                     alt={brandTitle}
-                    className="h-10 w-auto sm:h-12 object-contain"
+                    className="h-9 w-auto sm:h-11 object-contain"
                   />
                 ) : (
-                  <span className="font-extrabold text-base sm:text-lg text-foreground tracking-tight">
+                  <span className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
                     {brandTitle}
                   </span>
                 )}
               </Link>
 
-              <div className="flex items-center gap-1 sm:gap-1.5 shrink min-w-0">
+              <div className="flex items-center gap-1.5 shrink-0">
                 {showMobileSearch && (
                   <button
                     type="button"
                     onClick={() => setSearchOpen(true)}
-                    className="relative flex items-center gap-2 h-9 sm:h-10 px-3 sm:px-3.5 rounded-full transition-all duration-200 focus:outline-none cursor-pointer border shadow-2xs active:scale-[0.98] bg-slate-100/90 text-foreground border-slate-200/90 hover:bg-slate-200/80 w-32 sm:w-56 md:w-68 max-w-[260px] shrink min-w-0 text-left select-none group"
-                    aria-label={mobileSearchPlaceholder}
+                    className="flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 cursor-pointer transition-colors"
+                    aria-label="Search conference"
                   >
-                    <Search className="size-3.5 sm:size-4 shrink-0 text-foreground/60 group-hover:text-primary transition-colors" />
-                    <span className="truncate text-xs font-normal text-muted-foreground select-none">
-                      {mobileSearchPlaceholder}
-                    </span>
+                    <Search className="size-4" />
                   </button>
                 )}
 
-                {/* Apple-Style 2-Dash Hamburger to X Button */}
+                {showCta && (
+                  <Link
+                    href={ctaHref === "/#cfp" || ctaHref === "#cfp" ? "/submissions" : ctaHref}
+                    onClick={closeMenu}
+                    className="inline-flex items-center gap-1 h-9 px-3 rounded-xl bg-[#00629B] hover:bg-[#004B87] text-white text-xs font-bold shadow-xs transition-colors"
+                  >
+                    <span>{ctaLabel}</span>
+                  </Link>
+                )}
+
+                {/* Hamburger to X Button */}
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen((prev) => !prev)}
                   className={cn(
-                    "relative flex items-center justify-center w-11 h-9.5 sm:w-12 sm:h-10 ml-0.5 sm:ml-1 rounded-xl transition-all duration-200 focus:outline-none cursor-pointer border shadow-xs active:scale-95 shrink-0",
+                    "relative flex items-center justify-center w-10 h-9 rounded-xl transition-all duration-200 focus:outline-none cursor-pointer border active:scale-95 shrink-0",
                     mobileMenuOpen
-                      ? "bg-primary/10 text-primary border-primary/30"
-                      : "bg-slate-100/90 text-foreground border-slate-200/80 hover:bg-slate-200/70 hover:shadow-sm"
+                      ? "bg-[#00629B]/10 text-[#00629B] border-[#00629B]/30"
+                      : "bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100"
                   )}
                   aria-label={
                     mobileMenuOpen
@@ -1877,28 +1862,29 @@ export function Header({
                   />
                 </nav>
 
-                {/* Fallback Login + CTA when TopBar is disabled */}
-                {!showTopbar && variant !== "minimal" && (
-                  <div className="flex items-center gap-2 shrink-0">
-                    <Link
-                      href={portalHref}
-                      onClick={closeMenu}
-                      className="inline-flex items-center justify-center gap-1.5 h-8 xl:h-9 px-2.5 xl:px-3 text-xs font-bold uppercase text-foreground hover:bg-primary hover:text-primary-foreground rounded-lg transition-all duration-150 select-none whitespace-nowrap"
-                    >
-                      <User className="size-3.5 shrink-0" />
-                      <span>{portalLabel}</span>
-                    </Link>
-                    {showCta && (
+                {/* Always show Primary Submit Paper CTA in Sticky Desktop Navbar */}
+                {showCta && variant !== "minimal" && (
+                  <div className="flex items-center gap-2 shrink-0 pl-1">
+                    {isExternalOrFileHref(ctaHref) ? (
                       <a
                         href={ctaHref}
-                        target={isExternalOrFileHref(ctaHref) ? "_blank" : undefined}
-                        rel={isExternalOrFileHref(ctaHref) ? "noopener noreferrer" : undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         onClick={closeMenu}
-                        className="inline-flex items-center justify-center gap-1 h-8 xl:h-9 px-3 xl:px-3.5 text-xs font-bold uppercase text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg shadow-xs transition-all duration-150 select-none whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#00629B] hover:bg-[#004B87] rounded-xl shadow-sm transition-all duration-150 select-none whitespace-nowrap"
                       >
                         <span>{ctaLabel}</span>
                         <ArrowUpRight className="size-3.5 shrink-0" />
                       </a>
+                    ) : (
+                      <Link
+                        href={ctaHref === "/#cfp" || ctaHref === "#cfp" ? "/submissions" : ctaHref}
+                        onClick={closeMenu}
+                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#00629B] hover:bg-[#004B87] rounded-xl shadow-sm transition-all duration-150 select-none whitespace-nowrap"
+                      >
+                        <span>{ctaLabel}</span>
+                        <ArrowUpRight className="size-3.5 shrink-0" />
+                      </Link>
                     )}
                   </div>
                 )}
@@ -1970,28 +1956,14 @@ export function Header({
         {mobileMenuOpen && (
           <motion.div
             key="mobile-nav-drawer"
-            initial={{ opacity: 0, y: -16 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="lg:hidden fixed top-[59px] sm:top-[67px] left-0 right-0 bottom-0 bg-white z-[60] flex flex-col overflow-hidden shadow-xl border-t border-slate-200"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="lg:hidden fixed top-[60px] sm:top-[68px] left-0 right-0 bottom-0 bg-white z-[60] flex flex-col overflow-hidden shadow-xl border-t border-slate-200"
           >
-            {/* Quick Search inside Mobile Navigation */}
-            <div className="px-4 pt-3.5 pb-2 border-b border-slate-100">
-              <div className="relative flex items-center">
-                <Search className="absolute left-3 size-4 text-slate-400" />
-                <input
-                  type="text"
-                  value={mobileSearchFilter}
-                  onChange={(e) => setMobileSearchFilter(e.target.value)}
-                  placeholder={mobileSearchPlaceholder}
-                  className="w-full h-9.5 pl-9 pr-4 text-base rounded-xl bg-slate-100/80 border border-slate-200/70 focus:outline-none focus:ring-2 focus:ring-primary/30 touch-manipulation"
-                />
-              </div>
-            </div>
-
             {/* Scrollable Tree Navigation Body */}
-            <div className="flex-1 overflow-y-auto px-3.5 py-4 flex flex-col gap-2">
+            <div className="flex-1 overflow-y-auto px-3.5 py-3 flex flex-col gap-1.5">
               <div className="flex flex-col gap-1">
                 {filteredMobileNavItems.map((item) => {
                   const cols =
@@ -2013,6 +1985,7 @@ export function Header({
                   const isDirectLink =
                     item.type === "link" || (!hasCols && !hasDirectPromo);
                   const isExpanded = mobileExpandedIds.has(item.id);
+                  const totalSubLinks = cols.reduce((acc, c) => acc + (c.links?.length || 0), 0);
 
                   if (isDirectLink) {
                     const isExt = isExternalOrFileHref(
@@ -2027,7 +2000,7 @@ export function Header({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => setMobileMenuOpen(false)}
-                          className="group/btn relative flex items-center justify-between px-4 py-3.5 rounded-2xl text-[14px] font-bold uppercase text-foreground hover:text-primary hover:bg-primary/[0.06] transition-all border-b border-slate-100"
+                          className="group/btn relative flex items-center justify-between px-4 py-3 rounded-xl text-[14px] font-semibold text-slate-800 hover:text-[#00629B] hover:bg-slate-50 transition-all border-b border-slate-100"
                         >
                           <span>{item.name}</span>
                           <ArrowUpRight className="size-3.5 text-slate-400 shrink-0" />
@@ -2039,7 +2012,7 @@ export function Header({
                         key={item.id}
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="group/btn relative flex items-center justify-between px-4 py-3.5 rounded-2xl text-[14px] font-bold uppercase text-foreground hover:text-primary hover:bg-primary/[0.06] transition-all border-b border-slate-100"
+                        className="group/btn relative flex items-center justify-between px-4 py-3 rounded-xl text-[14px] font-semibold text-slate-800 hover:text-[#00629B] hover:bg-slate-50 transition-all border-b border-slate-100"
                       >
                         <span>{item.name}</span>
                         <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
@@ -2056,26 +2029,23 @@ export function Header({
                         type="button"
                         onClick={() => toggleMobileAccordion(item.id)}
                         className={cn(
-                          "group/btn relative flex items-center justify-between px-4 py-3.5 rounded-2xl text-[14px] font-bold uppercase text-left transition-all cursor-pointer",
+                          "group/btn relative flex items-center justify-between px-4 py-3 rounded-xl text-[14px] font-semibold text-left transition-all cursor-pointer",
                           isExpanded
-                            ? "text-primary bg-primary/[0.04]"
-                            : "text-foreground hover:text-primary hover:bg-slate-50"
+                            ? "text-[#00629B] bg-slate-50"
+                            : "text-slate-800 hover:text-[#00629B] hover:bg-slate-50"
                         )}
                       >
                         <span className="truncate">{item.name}</span>
                         <div className="flex items-center gap-2 shrink-0">
-                          {hasCols && (
-                            <Badge
-                              variant="outline"
-                              className="text-[9.5px] font-bold px-1.5 py-0 border-slate-200"
-                            >
-                              {cols.length} {cols.length === 1 ? "item" : "items"}
-                            </Badge>
+                          {totalSubLinks > 0 && (
+                            <span className="text-[11px] font-mono text-slate-400">
+                              {totalSubLinks}
+                            </span>
                           )}
                           <ChevronDown
                             className={cn(
-                              "w-4 h-4 text-slate-400 transition-transform duration-300",
-                              isExpanded && "rotate-180 text-primary"
+                              "w-4 h-4 text-slate-400 transition-transform duration-200",
+                              isExpanded && "rotate-180 text-[#00629B]"
                             )}
                           />
                         </div>
@@ -2088,10 +2058,10 @@ export function Header({
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
                             transition={{
-                              duration: 0.28,
-                              ease: [0.25, 0.1, 0.25, 1],
+                              duration: 0.24,
+                              ease: [0.22, 1, 0.36, 1],
                             }}
-                            className="overflow-hidden bg-slate-50/70 rounded-2xl my-1.5 p-2 flex flex-col gap-2.5 border border-slate-200/60"
+                            className="overflow-hidden bg-slate-50/80 rounded-xl my-1.5 p-2 flex flex-col gap-2 border border-slate-200/60"
                           >
                             {hasDirectPromo && item.promoCard && (
                               <MobilePromoCard
@@ -2104,6 +2074,7 @@ export function Header({
                               <MobileCategoryBranch
                                 key={col.id}
                                 column={col}
+                                showParentTitle={cols.length > 1}
                                 onClose={() => setMobileMenuOpen(false)}
                               />
                             ))}
@@ -2113,38 +2084,32 @@ export function Header({
                     </div>
                   );
                 })}
-
-                {filteredMobileNavItems.length === 0 && (
-                  <div className="py-12 text-center text-sm text-slate-400">
-                    No items found matching &ldquo;{mobileSearchFilter}&rdquo;
-                  </div>
-                )}
               </div>
             </div>
 
             {/* Bottom Footer inside Mobile Menu */}
-            <div className="p-4 border-t border-slate-200/80 bg-slate-50/90 flex flex-col gap-2.5 shrink-0">
-              <Link
-                href={portalHref}
+            <div className="p-4 border-t border-slate-200/80 bg-slate-50/90 flex flex-col gap-2 shrink-0">
+              <a
+                href="/cfp-ieee-smc-2027.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full h-11 inline-flex items-center justify-center gap-2 bg-white hover:bg-primary text-primary hover:text-white border border-primary font-bold text-sm uppercase rounded-xl transition-colors shadow-2xs"
+                className="w-full h-10 inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-semibold text-sm rounded-xl transition-colors"
               >
-                <User className="w-4 h-4 shrink-0" />
-                <span>{portalLabel}</span>
-              </Link>
+                <FileDown className="w-4 h-4 text-[#00629B] shrink-0" />
+                <span>Download CFP PDF</span>
+              </a>
 
               {showCta && (
-                <a
-                  href={ctaHref}
-                  target={isExternalOrFileHref(ctaHref) ? "_blank" : undefined}
-                  rel={isExternalOrFileHref(ctaHref) ? "noopener noreferrer" : undefined}
+                <Link
+                  href={ctaHref === "/#cfp" || ctaHref === "#cfp" ? "/submissions" : ctaHref}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full h-11 inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm uppercase rounded-xl shadow-sm transition-colors cursor-pointer"
+                  className="w-full h-11 inline-flex items-center justify-center gap-2 bg-[#00629B] hover:bg-[#004B87] text-white font-bold text-sm rounded-xl shadow-sm transition-colors cursor-pointer"
                 >
                   <FileText className="w-4 h-4 shrink-0" />
                   <span>{ctaLabel}</span>
                   <ArrowUpRight className="w-4 h-4 shrink-0" />
-                </a>
+                </Link>
               )}
             </div>
           </motion.div>
@@ -2189,27 +2154,43 @@ export function Header({
               <Search className="w-4.5 h-4.5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
-                placeholder="Search tracks, authors, venue, CFP, schedule..."
+                placeholder="Search 69 CFP topics, templates, dates, visa, registration..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
+                    const q = searchQuery.trim().toLowerCase();
                     setSearchOpen(false);
-                    router.push("/#tracks");
+                    if (q.includes("visa") || q.includes("hotel") || q.includes("sheraton") || q.includes("airport")) {
+                      router.push("/travel");
+                    } else if (q.includes("fee") || q.includes("register") || q.includes("price")) {
+                      router.push("/registration");
+                    } else if (q.includes("committee") || q.includes("chair")) {
+                      router.push("/committees");
+                    } else if (q.includes("template") || q.includes("latex") || q.includes("word")) {
+                      router.push("/submissions#templates");
+                    } else if (q.includes("date") || q.includes("deadline")) {
+                      router.push("/submissions#dates");
+                    } else if (q) {
+                      router.push(`/submissions?q=${encodeURIComponent(searchQuery.trim())}#tracks`);
+                    } else {
+                      router.push("/submissions#tracks");
+                    }
                   }
                 }}
-                className="w-full pl-11 pr-4 py-3 border border-border rounded-full text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all text-foreground placeholder:text-slate-400"
+                className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl text-base focus:outline-none focus:border-[#00629B] focus:ring-2 focus:ring-[#00629B]/15 transition-all text-slate-900 placeholder:text-slate-400"
                 autoFocus
               />
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-muted-foreground pt-1">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-500 pt-1">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="font-semibold text-foreground/80">Quick:</span>
+                <span className="font-semibold text-slate-700">Jump to:</span>
                 {[
-                  { label: "Systems Science", href: "/#tracks" },
-                  { label: "Cybernetics", href: "/#tracks" },
-                  { label: "Submissions", href: "/#cfp" },
+                  { label: "CFP & Apply", href: "/submissions" },
+                  { label: "69 Topics", href: "/submissions#tracks" },
+                  { label: "Templates", href: "/submissions#templates" },
+                  { label: "e-Visa & Hotel", href: "/travel" },
                 ].map((tag) => (
                   <button
                     key={tag.label}
@@ -2218,7 +2199,7 @@ export function Header({
                       setSearchOpen(false);
                       router.push(tag.href);
                     }}
-                    className="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-primary hover:text-primary-foreground text-foreground font-medium transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#00629B] hover:text-white text-slate-700 font-medium transition-colors cursor-pointer"
                   >
                     {tag.label}
                   </button>
@@ -2227,12 +2208,13 @@ export function Header({
               <button
                 type="button"
                 onClick={() => {
+                  const q = searchQuery.trim();
                   setSearchOpen(false);
-                  router.push("/#tracks");
+                  router.push(q ? `/submissions?q=${encodeURIComponent(q)}#tracks` : "/submissions#tracks");
                 }}
-                className="px-5 py-2 bg-primary text-primary-foreground font-bold text-sm rounded-full hover:bg-primary/90 shadow-xs cursor-pointer shrink-0 transition-colors self-end sm:self-auto"
+                className="px-5 py-2 bg-[#00629B] text-white font-bold text-sm rounded-xl hover:bg-[#004B87] shadow-xs cursor-pointer shrink-0 transition-colors self-end sm:self-auto"
               >
-                Search
+                Search Topics
               </button>
             </div>
           </div>

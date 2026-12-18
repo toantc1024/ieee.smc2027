@@ -1,9 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
-import { ChevronDown, ChevronUp, HelpCircle, Mail } from "lucide-react";
+import React, { useState, useMemo } from "react";
+import { HelpCircle, Mail } from "lucide-react";
 import { FAQS, CONFERENCE_INFO } from "@/data/conference";
 import { SectionContainer } from "@/components/layout/SectionContainer";
+import {
+  MotionPillTabs,
+  SmoothAccordionItem,
+  ViewportReveal,
+} from "@/components/motion/motion-primitives";
 import {
   subItemAttr,
   useActiveBuilderSubIndex,
@@ -28,13 +33,30 @@ export interface FAQProps {
 export function FAQ({
   items = FAQS,
   title = "Frequently Asked Questions",
-  subtitle = "Author & Attendee Assistance • Conference Policies & Guidance",
-  footerPrompt = "Need assistance with registration, invitation letters, or paper submissions?",
+  subtitle = "Quick answers on IEEE paper formatting, deadlines, registration, and Vietnam travel.",
+  footerPrompt = "Need assistance with paper submissions, invitation letters, or registration?",
   contactButtonLabel = "Email Secretariat",
   contactEmail = CONFERENCE_INFO.contactEmail,
   showFooterPrompt = true,
 }: FAQProps) {
-  const safeItems = Array.isArray(items) ? items : FAQS;
+  // Defensive sanitizer for legacy test-polluted DB entries
+  const isPollutedTitle =
+    typeof title === "string" && /Studio Live Synced Heading/i.test(title);
+  const resolvedTitle = isPollutedTitle
+    ? "Frequently Asked Questions"
+    : title || "Frequently Asked Questions";
+
+  const safeItems = useMemo(() => {
+    if (!Array.isArray(items) || items.length === 0) return FAQS;
+    if (
+      items.length <= 1 &&
+      (isPollutedTitle || /sample|test|placeholder/i.test(items[0]?.question || ""))
+    ) {
+      return FAQS;
+    }
+    return items;
+  }, [items, isPollutedTitle]);
+
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const builderActiveIndex = useActiveBuilderSubIndex("items", safeItems.length);
@@ -48,144 +70,125 @@ export function FAQ({
     }
   }
 
-  const hasAnyCategory = safeItems.some((item) => Boolean(item.category?.trim()));
-  const categories = hasAnyCategory
-    ? [
-        "All",
-        ...Array.from(
-          new Set(
-            safeItems.map((item) => item.category?.trim()).filter(Boolean) as string[]
-          )
-        ),
-      ]
-    : ["All"];
+  const indexedFaqs = useMemo(
+    () =>
+      safeItems.map((item, origIdx) => ({
+        ...item,
+        rawCategory: item.category?.trim() || "",
+        category: item.category?.trim() || "General",
+        origIdx,
+      })),
+    [safeItems]
+  );
 
-  const indexedFaqs = safeItems.map((item, origIdx) => ({
-    ...item,
-    rawCategory: item.category?.trim() || "",
-    category: item.category?.trim() || "General",
-    origIdx,
-  }));
+  const categoryTabs = useMemo(() => {
+    const uniqueCats = Array.from(
+      new Set(
+        safeItems
+          .map((item) => item.category?.trim())
+          .filter(Boolean) as string[]
+      )
+    );
+    if (uniqueCats.length <= 1) return [];
+    return [
+      { id: "All", label: "All", badge: safeItems.length },
+      ...uniqueCats.map((cat) => ({
+        id: cat,
+        label: cat,
+        badge: indexedFaqs.filter((f) => f.category === cat).length,
+      })),
+    ];
+  }, [safeItems, indexedFaqs]);
 
-  const filteredFaqs = indexedFaqs.filter((item) => {
-    if (activeCategory === "All") return true;
-    return item.category === activeCategory;
-  });
+  const filteredFaqs = useMemo(
+    () =>
+      indexedFaqs.filter(
+        (item) => activeCategory === "All" || item.category === activeCategory
+      ),
+    [indexedFaqs, activeCategory]
+  );
 
-  const toggleFaq = (origIndex: number) => {
-    setOpenIndex(openIndex === origIndex ? null : origIndex);
+  const handleCategoryChange = (cat: string) => {
+    setActiveCategory(cat);
+    const nextList = indexedFaqs.filter(
+      (item) => cat === "All" || item.category === cat
+    );
+    setOpenIndex(nextList.length > 0 ? nextList[0].origIdx : null);
   };
 
   return (
-    <SectionContainer id="faq" fullWidthBg="bg-white">
-      <div className="py-7 sm:py-9">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-4">
-          <div className="space-y-1 max-w-2xl">
-            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
-              {title}
+    <SectionContainer id="faq" fullWidthBg="bg-slate-50">
+      <div className="py-10 sm:py-14 space-y-6">
+        <ViewportReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#004B87]/8 text-[#004B87] text-[11px] font-bold uppercase tracking-wider">
+              <HelpCircle className="size-3.5" />
+              Author & Delegate Helpdesk
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+              {resolvedTitle}
             </h2>
             {subtitle && (
-              <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 {subtitle}
               </p>
             )}
           </div>
 
-          {categories.length > 1 && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  className={`h-8 px-3 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-                    activeCategory === cat
-                      ? "bg-[#00629B] text-white"
-                      : "bg-[#F4F8FD] hover:border-[#00629B] text-[#2A4D77] hover:text-[#00629B] border border-[#D4E4F2]"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
+          {categoryTabs.length > 1 && (
+            <MotionPillTabs
+              tabs={categoryTabs}
+              activeId={activeCategory}
+              onChange={handleCategoryChange}
+              groupId="faq-category-pill"
+              variant="light"
+            />
           )}
-        </div>
+        </ViewportReveal>
 
-        <div className="border border-[#D4E4F2] rounded-lg overflow-hidden bg-white">
-          <div className="divide-y divide-[#E6F0FA] bg-white">
-            {filteredFaqs.length === 0 ? (
-              <div className="px-4 py-6 text-center text-sm text-[#52739C]">
-                No FAQ entries available.
-              </div>
-            ) : (
-              filteredFaqs.map((faq) => {
-                const isOpen = openIndex === faq.origIdx;
-                return (
-                  <div
-                    key={faq.origIdx}
-                    {...subItemAttr(["items", faq.origIdx])}
-                    className={`px-4 sm:px-5 py-3.5 transition-colors ${
-                      isOpen ? "bg-[#F4F8FD]" : "hover:bg-[#F9FCFF]"
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => toggleFaq(faq.origIdx)}
-                      aria-expanded={isOpen}
-                      className="w-full text-left flex items-start justify-between gap-3 focus:outline-none cursor-pointer"
-                    >
-                      <div className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-5 flex-1 min-w-0">
-                        {faq.rawCategory && (
-                          <div className="w-24 sm:w-28 shrink-0 pt-0.5">
-                            <span className="inline-block text-[10.5px] font-bold uppercase tracking-wider text-[#00629B]">
-                              <span className="sr-only">Category: </span>
-                              {faq.rawCategory}
-                            </span>
-                          </div>
-                        )}
-
-                        <div className="flex-1 min-w-0 max-w-[74ch]">
-                          <span className="text-sm sm:text-[15px] font-bold text-[#004B87] leading-snug block">
-                            {faq.question}
-                          </span>
-                          {isOpen && (
-                            <div className="mt-2.5 text-xs sm:text-sm text-[#2A4D77] leading-relaxed border-t border-[#D4E4F2] pt-2.5">
-                              {faq.answer}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="text-[#52739C] p-0.5 shrink-0 mt-0.5">
-                        {isOpen ? (
-                          <ChevronUp className="w-4 h-4 text-[#00629B]" />
-                        ) : (
-                          <ChevronDown className="w-4 h-4" />
-                        )}
-                      </div>
-                    </button>
-                  </div>
-                );
-              })
-            )}
+        {filteredFaqs.length === 0 ? (
+          <div className="p-8 rounded-2xl bg-white border border-slate-200 text-center text-sm text-slate-500">
+            No FAQ entries available.
           </div>
-
-          {showFooterPrompt && (
-            <div className="px-4 sm:px-5 py-3 bg-[#EBF4FB] border-t border-[#D4E4F2] flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs sm:text-sm text-[#004B87] font-medium">
-                <HelpCircle className="w-4 h-4 text-[#00629B] shrink-0" />
-                <span>{footerPrompt}</span>
-              </div>
-              <a
-                href={`mailto:${contactEmail || CONFERENCE_INFO.contactEmail}`}
-                className="inline-flex items-center gap-1.5 h-8.5 px-4 bg-[#00629B] hover:bg-[#004F7C] text-white text-xs sm:text-sm font-semibold rounded-md transition-colors"
+        ) : (
+          <div className="grid grid-cols-1 gap-3">
+            {filteredFaqs.map((faq) => (
+              <div
+                key={faq.origIdx}
+                {...subItemAttr(["items", faq.origIdx])}
               >
-                <Mail className="w-3.5 h-3.5" />
-                <span>{contactButtonLabel}</span>
-              </a>
+                <SmoothAccordionItem
+                  isOpen={openIndex === faq.origIdx}
+                  onToggle={() =>
+                    setOpenIndex(openIndex === faq.origIdx ? null : faq.origIdx)
+                  }
+                  badge={faq.rawCategory || undefined}
+                  title={faq.question}
+                >
+                  <p className="text-slate-600 leading-relaxed">{faq.answer}</p>
+                </SmoothAccordionItem>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {showFooterPrompt && (
+          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 font-medium">
+              <div className="size-8 rounded-lg bg-[#00629B]/10 text-[#00629B] flex items-center justify-center shrink-0">
+                <HelpCircle className="size-4" />
+              </div>
+              <span>{footerPrompt}</span>
             </div>
-          )}
-        </div>
+            <a
+              href={`mailto:${contactEmail || CONFERENCE_INFO.contactEmail}`}
+              className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 bg-[#00629B] hover:bg-[#004B87] text-white text-xs sm:text-sm font-semibold rounded-xl transition-colors shrink-0"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>{contactButtonLabel}</span>
+            </a>
+          </div>
+        )}
       </div>
     </SectionContainer>
   );

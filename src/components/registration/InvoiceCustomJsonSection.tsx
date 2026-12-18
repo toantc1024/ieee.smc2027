@@ -5,7 +5,6 @@ import { Receipt } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { DynamicJsonFieldsEditor } from "@/components/shared/DynamicJsonFieldsEditor";
 import type { UnstructuredRegistrationFormData } from "@/types";
 
 interface InvoiceCustomJsonSectionProps {
@@ -19,14 +18,14 @@ export function InvoiceCustomJsonSection({
 }: InvoiceCustomJsonSectionProps) {
   return (
     <Card>
-      <div className="flex items-center gap-2.5 pb-3 border-b border-[#E6F0FA]">
+      <div className="flex items-center gap-2.5 pb-3 border-b border-slate-200/80">
         <Receipt className="size-5 text-[#00629B]" />
         <div>
-          <h3 className="text-base font-bold text-[#004B87]">
-            Institutional Invoice & Custom JSON Metadata
+          <h3 className="text-base font-bold text-slate-900">
+            Institutional Invoice & Billing Receipt
           </h3>
-          <p className="text-xs text-[#3B5F8A]">
-            Billing information for university reimbursement and custom key-value attributes
+          <p className="text-xs text-slate-600">
+            Optional organization details for official university or corporate reimbursement invoices
           </p>
         </div>
       </div>
@@ -35,7 +34,7 @@ export function InvoiceCustomJsonSection({
         <div className="space-y-1.5">
           <Label>Billing Organization Name</Label>
           <Input
-            placeholder="Organization name for receipt"
+            placeholder="University or organization name"
             value={formData.invoiceCompanyName || ""}
             onChange={(e) =>
               onChange({ ...formData, invoiceCompanyName: e.target.value })
@@ -65,11 +64,6 @@ export function InvoiceCustomJsonSection({
           />
         </div>
       </div>
-
-      <DynamicJsonFieldsEditor
-        fields={formData.customFields || {}}
-        onChange={(customFields) => onChange({ ...formData, customFields })}
-      />
     </Card>
   );
 }

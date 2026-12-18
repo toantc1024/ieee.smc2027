@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { ShieldCheck } from "lucide-react";
+import { Check } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
-import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 export type RegistrationStep = "TIER" | "INFO" | "PAYMENT";
 
@@ -11,59 +11,65 @@ interface RegistrationStepperHeaderProps {
   currentStep: RegistrationStep;
 }
 
+const STEPS: Array<{ id: RegistrationStep; num: number; label: string }> = [
+  { id: "TIER", num: 1, label: "Category & Rate" },
+  { id: "INFO", num: 2, label: "Delegate Profile" },
+  { id: "PAYMENT", num: 3, label: "Checkout" },
+];
+
 export function RegistrationStepperHeader({
   currentStep,
 }: RegistrationStepperHeaderProps) {
+  const activeIdx = STEPS.findIndex((s) => s.id === currentStep);
+
   return (
-    <div className="bg-white border-b border-[#D4E4F2]">
-      <SectionContainer id="reg-header" fullWidthBg="bg-white" borderBottom={false} className="py-7 sm:py-9">
-        <div className="max-w-3xl space-y-2">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#004B87] tracking-tight">
+    <div className="bg-white border-b border-slate-200/80">
+      <SectionContainer
+        id="reg-header"
+        fullWidthBg="bg-white"
+        borderBottom={false}
+        className="py-7 sm:py-9"
+      >
+        <div className="max-w-3xl space-y-3">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             Conference Registration <span className="text-[#00629B]">IEEE SMC 2027</span>
           </h1>
-          <p className="text-xs sm:text-sm text-[#3B5F8A]">
-            Ho Chi Minh City, Vietnam · October 6–10, 2027. Complete your registration to receive your delegate code, Payoo checkout, and Visa Support Letter.
+          <p className="text-xs sm:text-sm text-slate-600">
+            October 6–10, 2027 • Sheraton Saigon Grand Opera Hotel, Ho Chi Minh City
           </p>
 
-          <div className="pt-3 grid grid-cols-3 gap-2.5 max-w-xl text-xs sm:text-sm font-bold">
-            <div
-              className={`flex items-center gap-2 p-2.5 rounded-lg border ${
-                currentStep === "TIER"
-                  ? "bg-[#EBF4FB] border-[#00629B] text-[#00629B]"
-                  : "bg-white border-[#D4E4F2] text-[#52739C]"
-              }`}
-            >
-              <span className="size-5 rounded-full flex items-center justify-center bg-current text-white text-[11px]">
-                1
-              </span>
-              <span className="truncate">Category & Fee</span>
-            </div>
-
-            <div
-              className={`flex items-center gap-2 p-2.5 rounded-lg border ${
-                currentStep === "INFO"
-                  ? "bg-[#EBF4FB] border-[#00629B] text-[#00629B]"
-                  : "bg-white border-[#D4E4F2] text-[#52739C]"
-              }`}
-            >
-              <span className="size-5 rounded-full flex items-center justify-center bg-current text-white text-[11px]">
-                2
-              </span>
-              <span className="truncate">Delegate Profile</span>
-            </div>
-
-            <div
-              className={`flex items-center gap-2 p-2.5 rounded-lg border ${
-                currentStep === "PAYMENT"
-                  ? "bg-[#EBF4FB] border-[#00629B] text-[#00629B]"
-                  : "bg-white border-[#D4E4F2] text-[#52739C]"
-              }`}
-            >
-              <span className="size-5 rounded-full flex items-center justify-center bg-current text-white text-[11px]">
-                3
-              </span>
-              <span className="truncate">Payoo Checkout</span>
-            </div>
+          <div className="pt-2 grid grid-cols-3 gap-2.5 max-w-xl text-xs sm:text-sm font-bold">
+            {STEPS.map((step, idx) => {
+              const isActive = step.id === currentStep;
+              const isCompleted = idx < activeIdx;
+              return (
+                <div
+                  key={step.id}
+                  className={cn(
+                    "flex items-center gap-2 p-2.5 rounded-xl border transition-colors",
+                    isActive
+                      ? "bg-sky-50 border-[#00629B] text-[#00629B] shadow-2xs"
+                      : isCompleted
+                        ? "bg-emerald-50/70 border-emerald-200 text-emerald-800"
+                        : "bg-slate-50 border-slate-200 text-slate-500"
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "size-5.5 rounded-full flex items-center justify-center text-[11px] font-mono font-extrabold shrink-0",
+                      isActive
+                        ? "bg-[#00629B] text-white"
+                        : isCompleted
+                          ? "bg-emerald-600 text-white"
+                          : "bg-slate-200 text-slate-700"
+                    )}
+                  >
+                    {isCompleted ? <Check className="w-3 h-3" /> : step.num}
+                  </span>
+                  <span className="truncate">{step.label}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </SectionContainer>

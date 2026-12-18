@@ -1,21 +1,28 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { motion } from "motion/react";
 import {
   ArrowUpRight,
-  Clock,
   CalendarPlus,
   FileDown,
+  Clock,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
-import { GoogleCalendarIcon } from "@/components/common/ProviderIcons";
 import { CONFERENCE_INFO } from "@/data/conference";
 import {
-  buildGoogleCalendarUrl,
   downloadIcsFile,
+  parseDateRangeToYmd,
   type CalendarMilestoneEvent,
 } from "@/lib/calendar-export";
+import {
+  ViewportReveal,
+  BorderBeam,
+  SPRING_LIFT,
+} from "@/components/motion/motion-primitives";
 
 export interface ImportantDateItem {
   id: string;
@@ -31,6 +38,7 @@ export interface ImportantDateItem {
 export interface ImportantDatesProps {
   title?: string;
   subtitle?: string;
+  badge?: string;
   viewDetailsUrl?: string;
   colMilestoneLabel?: string;
   colDeadlineLabel?: string;
@@ -42,126 +50,163 @@ export interface ImportantDatesProps {
 export const OFFICIAL_2027_DATES: ImportantDateItem[] = [
   {
     id: "proposals",
-    title: "Submission of Proposals for Special Sessions, Tutorials and Workshops",
+    title: "Special Session, Tutorial & Workshop Proposals",
     date: "February 15, 2027",
     category: "Proposals",
+    highlight: true,
   },
   {
     id: "ss-notification",
-    title: "Special Sessions, Tutorials and Workshops Acceptance Notification",
+    title: "Special Session & Workshop Acceptance Notice",
     date: "March 04, 2027",
     category: "Notification",
   },
   {
     id: "paper-submission",
-    title: "Paper Submission for Workshops, Regular and Special Sessions",
+    title: "Full Paper Submission — Regular, Special & Workshops",
     date: "April 08, 2027",
     category: "Paper Submission",
     highlight: true,
-    status: "Key Deadline",
+    status: "Primary Deadline",
   },
   {
     id: "paper-acceptance",
-    title: "Notification of Papers Acceptance for Workshops, Regular and Special Sessions",
+    title: "Paper Acceptance Notification",
     date: "May 30, 2027",
     category: "Notification",
-    highlight: true,
   },
   {
     id: "early-bird",
-    title: "Deadline for Early Bird Registrations",
+    title: "Early Bird Registration Deadline",
     date: "July 05, 2027",
     category: "Registration",
   },
   {
     id: "camera-ready",
-    title: "Final Paper Camera-Ready Submission of Regular, Special Sessions and Workshops",
+    title: "Final Camera-Ready Paper Submission",
     date: "July 15, 2027",
-    category: "Final Submission",
+    category: "Camera-Ready",
     highlight: true,
   },
   {
     id: "late-reg-author",
-    title: "Deadline for Late Author Registration",
+    title: "Author Late Registration Deadline",
     date: "August 05, 2027",
     category: "Registration",
   },
   {
     id: "late-reg-non-author",
-    title: "Deadline for Late Non-Author Registration",
+    title: "Non-Author Late Registration Deadline",
     date: "October 04, 2027",
     category: "Registration",
   },
   {
     id: "conference-dates",
-    title: "IEEE SMC 2027 Conference Dates",
+    title: "IEEE SMC 2027 Conference in Ho Chi Minh City",
     date: "October 6–10, 2027",
-    category: "Conference Event",
+    category: "Conference",
     highlight: true,
-    status: "Conference",
   },
 ];
 
+function shortenVerboseDateTitle(raw: string): string {
+  const s = (raw || "").trim();
+  if (/Submission of Proposals for Special Sessions/i.test(s))
+    return "Special Session, Tutorial & Workshop Proposals";
+  if (/Special Sessions.*Acceptance Notification/i.test(s))
+    return "Special Session & Workshop Acceptance Notice";
+  if (/Paper Submission for Workshops, Regular/i.test(s))
+    return "Full Paper Submission — Regular, Special & Workshops";
+  if (/Notification of Papers Acceptance/i.test(s))
+    return "Paper Acceptance Notification";
+  if (/Early Bird/i.test(s)) return "Early Bird Registration Deadline";
+  if (/Camera-Ready/i.test(s)) return "Final Camera-Ready Paper Submission";
+  if (/Late.*Author/i.test(s) && !/Non-Author/i.test(s))
+    return "Author Late Registration Deadline";
+  if (/Non-Author/i.test(s)) return "Non-Author Late Registration Deadline";
+  return s;
+}
+
 function toCalendarEvent(item: ImportantDateItem): CalendarMilestoneEvent {
-  const effectiveDate = item.extendedDeadline || item.date || item.originalDeadline || "";
+  const effectiveDate =
+    item.extendedDeadline || item.date || item.originalDeadline || "";
   return {
-    title: `IEEE SMC 2027: ${item.title}`,
+    title: `IEEE SMC 2027: ${shortenVerboseDateTitle(item.title)}`,
     dateText: effectiveDate,
-    description: `${item.title} (${effectiveDate}, 23:59 AoE). IEEE SMC 2027 — Ho Chi Minh City, Vietnam.`,
+    description: `${shortenVerboseDateTitle(item.title)} — ${effectiveDate} 23:59 AoE. IEEE SMC 2027, Ho Chi Minh City, Vietnam.`,
     location: `${CONFERENCE_INFO.venue}, ${CONFERENCE_INFO.address}`,
     url: CONFERENCE_INFO.website,
   };
 }
 
+function computeDaysUntil(dateStr?: string): number | null {
+  if (!dateStr) return null;
+  const parsed = parseDateRangeToYmd(dateStr);
+  if (!parsed) return null;
+  const y = Number(parsed.startYmd.slice(0, 4));
+  const m = Number(parsed.startYmd.slice(4, 6));
+  const d = Number(parsed.startYmd.slice(6, 8));
+  const targetUtc = Date.UTC(y, m - 1, d + 1, 11, 59, 59);
+  const diff = Math.ceil((targetUtc - Date.now()) / (1000 * 60 * 60 * 24));
+  return diff;
+}
+
 export function ImportantDates({
-  title = "Important Dates",
-  subtitle = "Official IEEE SMC 2027 submission, notification, and registration deadlines",
-  viewDetailsUrl = "/submissions",
-  colMilestoneLabel = "Milestone",
-  colDeadlineLabel = "Date & Calendar",
+  title = "Important Dates & CFP Deadlines",
+  subtitle = "All submission deadlines close at 23:59 Anywhere on Earth.",
   timezoneNotice = "All deadlines close at 23:59 Anywhere on Earth.",
-  ctaLabel = "Submission Guidelines",
   dates = OFFICIAL_2027_DATES,
 }: ImportantDatesProps) {
-  const safeDates = Array.isArray(dates) ? dates : [];
+  const safeDates =
+    Array.isArray(dates) && dates.length > 0 ? dates : OFFICIAL_2027_DATES;
+  const [daysMap, setDaysMap] = useState<Record<number, number | null>>({});
+
+  useEffect(() => {
+    const next: Record<number, number | null> = {};
+    safeDates.forEach((d, idx) => {
+      next[idx] = computeDaysUntil(
+        d.extendedDeadline || d.date || d.originalDeadline
+      );
+    });
+    setDaysMap(next);
+  }, [safeDates]);
 
   const handleDownloadAllIcs = () => {
-    const allEvents = safeDates.map(toCalendarEvent);
-    downloadIcsFile(allEvents, "ieee-smc-2027-important-dates.ics");
+    downloadIcsFile(
+      safeDates.map(toCalendarEvent),
+      "ieee-smc-2027-important-dates.ics"
+    );
   };
 
   return (
     <SectionContainer id="dates" fullWidthBg="bg-white">
-      <div className="py-7 sm:py-9">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-4">
+      <ViewportReveal className="py-8 sm:py-11 space-y-6">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1 max-w-2xl">
-            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
               {title}
             </h2>
-            {subtitle && (
-              <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
-                {subtitle}
-              </p>
-            )}
+            <p className="text-xs sm:text-sm text-slate-600">
+              {subtitle || timezoneNotice}
+            </p>
           </div>
 
-          {/* Functional IEEE 2026 Toolbar: Download All .ics + Download CFP PDF */}
-          <div className="flex flex-wrap items-center gap-2">
-            {safeDates.length > 0 && (
-              <button
-                type="button"
-                onClick={handleDownloadAllIcs}
-                className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-md bg-[#00629B] hover:bg-[#004F7C] text-white text-xs font-semibold transition-colors cursor-pointer"
-              >
-                <CalendarPlus className="w-3.5 h-3.5" />
-                <span>Download All (.ics)</span>
-              </button>
-            )}
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleDownloadAllIcs}
+              className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <CalendarPlus className="w-3.5 h-3.5 text-[#00629B]" />
+              <span>Add All to Calendar</span>
+            </button>
+
             <a
               href={CONFERENCE_INFO.cfpPdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-md bg-[#F2F7FC] hover:bg-[#E2EFFA] border border-[#BFD5EA] text-[#004B87] text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold shadow-2xs transition-colors"
             >
               <FileDown className="w-3.5 h-3.5 text-[#00629B]" />
               <span>CFP PDF</span>
@@ -169,147 +214,140 @@ export function ImportantDates({
           </div>
         </div>
 
-        <div className="w-full bg-white border border-[#D4E4F2] rounded-lg overflow-hidden">
-          <div className="hidden sm:grid sm:grid-cols-12 gap-4 px-4 sm:px-5 py-2.5 bg-[#EBF4FB] border-b border-[#D4E4F2] text-[#004B87] text-[11px] font-bold uppercase tracking-wider">
-            <div className="sm:col-span-7">{colMilestoneLabel}</div>
-            <div className="sm:col-span-5 sm:text-right">{colDeadlineLabel}</div>
+        {/* 1-Second Dual Deadline Spotlight (Proposals Feb 15 + Full Papers Apr 08) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Card 1: Proposals Deadline */}
+          <div className="rounded-2xl bg-amber-50/70 border border-amber-200/90 p-5 flex items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+                <Clock className="w-3.5 h-3.5" />
+                <span>Next Proposal Deadline</span>
+              </span>
+              <div className="text-xl sm:text-2xl font-extrabold font-mono text-slate-900">
+                February 15, 2027
+              </div>
+              <div className="text-xs font-medium text-slate-700">
+                Special Sessions, Tutorials &amp; Workshops
+              </div>
+            </div>
+            <Link
+              href="/program#workshops"
+              className="inline-flex items-center gap-1 h-9 px-3.5 rounded-xl bg-white hover:bg-amber-100/60 border border-amber-300 text-amber-900 text-xs font-bold shrink-0 transition-colors"
+            >
+              <span>Details</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
-          {safeDates.length === 0 ? (
-            <div className="p-6 text-center text-sm text-[#52739C]">
-              No milestones added yet.
+          {/* Card 2: Main Paper Submission Deadline */}
+          <div className="relative rounded-2xl bg-[#07192F] text-white p-5 flex items-center justify-between gap-4 overflow-hidden shadow-md">
+            <BorderBeam size={80} duration={8} colorFrom="#38bdf8" colorTo="#0284c7" />
+            <div className="space-y-1">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span>Primary CFP Paper Deadline</span>
+              </span>
+              <div className="text-xl sm:text-2xl font-extrabold font-mono text-white">
+                April 08, 2027
+              </div>
+              <div className="text-xs font-medium text-slate-300">
+                Full Papers • Regular, Special &amp; Workshops
+              </div>
             </div>
-          ) : (
-            <div className="divide-y divide-[#E6F0FA]">
-              {safeDates.map((item, idx) => {
-                const isKey = Boolean(item.highlight);
-                const hasExtension = Boolean(
-                  item.extendedDeadline ||
-                    (item.originalDeadline &&
-                      item.date &&
-                      item.originalDeadline !== item.date)
-                );
-                const calEvent = toCalendarEvent(item);
-                const gcalHref = buildGoogleCalendarUrl(calEvent);
-
-                return (
-                  <div
-                    key={item.id || idx}
-                    {...subItemAttr(["dates", idx])}
-                    className={`px-4 sm:px-5 py-3 transition-colors hover:bg-[#F4F8FD] ${
-                      isKey
-                        ? "bg-[#F9FCFF] border-l-[3px] border-l-[#00629B]"
-                        : "bg-white"
-                    }`}
-                  >
-                    <div className="grid grid-cols-1 sm:grid-cols-12 items-start sm:items-center gap-2 sm:gap-4">
-                      <div className="sm:col-span-7 flex flex-wrap items-center gap-2">
-                        {item.category && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#EBF4FB] text-[#00629B] text-[10.5px] font-bold uppercase tracking-wide shrink-0">
-                            {item.category}
-                          </span>
-                        )}
-                        <a
-                          href={viewDetailsUrl || "/submissions"}
-                          className={`text-sm sm:text-[14.5px] leading-snug transition-colors hover:text-[#00629B] ${
-                            isKey
-                              ? "font-bold text-[#004B87]"
-                              : "font-medium text-[#2A4D77]"
-                          }`}
-                        >
-                          {item.title}
-                        </a>
-                      </div>
-
-                      <div className="sm:col-span-5 flex flex-wrap items-center justify-between sm:justify-end gap-2">
-                        <div className="flex items-center gap-2">
-                          {hasExtension ? (
-                            <div className="flex flex-wrap items-baseline gap-1.5 tabular-nums">
-                              {item.originalDeadline && (
-                                <span className="line-through text-xs text-[#7B99BD]">
-                                  {item.originalDeadline}
-                                </span>
-                              )}
-                              <span
-                                className={`text-xs sm:text-sm font-bold ${
-                                  isKey ? "text-[#00629B]" : "text-[#004B87]"
-                                }`}
-                              >
-                                {item.extendedDeadline || item.date}
-                              </span>
-                            </div>
-                          ) : (
-                            <span
-                              className={`tabular-nums text-xs sm:text-sm ${
-                                isKey
-                                  ? "font-bold text-[#00629B]"
-                                  : "font-semibold text-[#004B87]"
-                              }`}
-                            >
-                              {item.date || item.originalDeadline}
-                            </span>
-                          )}
-
-                          {item.status && item.status !== "Upcoming" && (
-                            <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#00629B] text-white">
-                              {item.status}
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Per-row Calendar Quick Actions */}
-                        <div className="inline-flex items-center gap-1 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              downloadIcsFile(
-                                [calEvent],
-                                `ieee-smc-2027-${item.id || idx}.ics`
-                              )
-                            }
-                            title="Download .ics calendar event"
-                            aria-label={`Download .ics for ${item.title}`}
-                            className="inline-flex items-center gap-1 h-7 px-2 rounded border border-[#D4E4F2] bg-white hover:bg-[#EBF4FB] hover:border-[#00629B] text-[#00629B] text-[11px] font-semibold transition-colors cursor-pointer"
-                          >
-                            <CalendarPlus className="w-3 h-3" />
-                            <span>.ics</span>
-                          </button>
-                          <a
-                            href={gcalHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="Add to Google Calendar"
-                            aria-label={`Add ${item.title} to Google Calendar`}
-                            className="inline-flex items-center justify-center w-7 h-7 rounded border border-[#D4E4F2] bg-white hover:bg-[#EBF4FB] hover:border-[#00629B] transition-colors"
-                          >
-                            <GoogleCalendarIcon className="w-3.5 h-3.5" />
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-
-          <div className="px-4 sm:px-5 py-3 bg-[#F4F8FD] border-t border-[#D4E4F2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
-            <div className="inline-flex items-center gap-1.5 text-xs text-[#3B5F8A] font-medium">
-              <Clock className="w-3.5 h-3.5 text-[#00629B] shrink-0" />
-              <span>{timezoneNotice}</span>
-            </div>
-            {ctaLabel && (
-              <a
-                href={viewDetailsUrl || "/submissions"}
-                className="inline-flex items-center justify-center gap-1.5 h-8.5 px-4 bg-[#00629B] hover:bg-[#004F7C] text-white text-xs sm:text-sm font-semibold rounded-md transition-colors w-full sm:w-auto"
-              >
-                <span>{ctaLabel}</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            )}
+            <Link
+              href="/submissions"
+              className="inline-flex items-center gap-1 h-9.5 px-4 rounded-xl bg-white hover:bg-sky-50 text-[#07192F] text-xs font-bold shrink-0 transition-colors"
+            >
+              <span>CFP Apply</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#00629B]" />
+            </Link>
           </div>
         </div>
-      </div>
+
+        {/* CFP PDF Page 2 Visual Milestone Grid (Date-First Typography, Zero Clutter) */}
+        <div className="relative rounded-2xl bg-slate-50/80 border border-slate-200/90 p-5 sm:p-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {safeDates.map((item, idx) => {
+              const displayDate =
+                item.extendedDeadline || item.date || item.originalDeadline || "";
+              const hasExtension = Boolean(
+                item.extendedDeadline &&
+                  item.originalDeadline &&
+                  item.extendedDeadline !== item.originalDeadline
+              );
+              const cleanTitle = shortenVerboseDateTitle(item.title);
+              const daysLeft = daysMap[idx];
+              const isPast = typeof daysLeft === "number" && daysLeft < 0;
+              const isPrimaryPaper = /April 08/i.test(displayDate);
+              const isReg = /Registration/i.test(cleanTitle);
+              const targetHref = isReg ? "/registration" : "/submissions";
+
+              return (
+                <motion.div
+                  key={item.id || idx}
+                  {...subItemAttr(["dates", idx])}
+                  whileHover={{ y: -2 }}
+                  transition={SPRING_LIFT}
+                  className={cn(
+                    "group relative rounded-xl p-4 border bg-white transition-all flex flex-col justify-between gap-2.5",
+                    isPrimaryPaper
+                      ? "border-[#00629B] ring-1 ring-[#00629B]/20 shadow-xs"
+                      : "border-slate-200/90 hover:border-slate-300 shadow-2xs",
+                    isPast && "opacity-60"
+                  )}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <span className="text-[10.5px] font-mono font-bold text-slate-400">
+                        0{idx + 1}
+                      </span>
+                      <div className="text-sm sm:text-base font-extrabold font-mono text-slate-900 tracking-tight">
+                        {hasExtension && (
+                          <span className="line-through text-slate-400 text-xs mr-1.5 font-normal">
+                            {item.originalDeadline}
+                          </span>
+                        )}
+                        <span className={isPrimaryPaper ? "text-[#00629B]" : ""}>
+                          {displayDate}
+                        </span>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        downloadIcsFile(
+                          [toCalendarEvent(item)],
+                          `ieee-smc-2027-${item.id || idx}.ics`
+                        )
+                      }
+                      title={`Save ${cleanTitle} to calendar`}
+                      aria-label={`Save ${cleanTitle} to calendar`}
+                      className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-[#00629B] text-slate-500 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                    >
+                      <CalendarPlus className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  <div className="flex items-end justify-between gap-2">
+                    <Link
+                      href={targetHref}
+                      className="text-xs sm:text-[13px] font-semibold text-slate-700 group-hover:text-[#00629B] leading-snug transition-colors"
+                    >
+                      {cleanTitle}
+                    </Link>
+                    {typeof daysLeft === "number" && daysLeft >= 0 && (
+                      <span className="text-[10.5px] font-mono font-semibold text-slate-400 shrink-0">
+                        {daysLeft}d
+                      </span>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </ViewportReveal>
     </SectionContainer>
   );
 }

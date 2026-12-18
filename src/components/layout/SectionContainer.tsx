@@ -19,7 +19,7 @@ export function SectionContainer({
   className = "",
   fullWidthBg = "bg-white",
   borderBottom = true,
-  borderColor = "border-[#D4E4F2]",
+  borderColor = "border-slate-200/80",
   id,
 }: SectionContainerProps) {
   return (

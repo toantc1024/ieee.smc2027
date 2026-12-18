@@ -14,25 +14,25 @@ export interface VatInvoiceNoticeBlockProps {
 }
 
 export function VatInvoiceNoticeBlock({
-  title = "Official VAT e-Invoice Request",
-  description = "Delegates and institutions requiring an official financial e-invoice, please submit your organization tax ID, legal address, and payment confirmation to the Finance Secretariat:",
+  title = "Institutional VAT e-Invoice",
+  description = "Need an official tax invoice for your university or company? Enter your billing details during registration or email",
   email = CONFERENCE_INFO.contactEmail,
-  buttonLabel = "Request VAT Invoice",
+  buttonLabel = "Email Finance Secretariat",
   emailSubject = "IEEE SMC 2027 VAT Invoice Request",
 }: VatInvoiceNoticeBlockProps) {
   return (
     <SectionContainer id="vat-invoice" fullWidthBg="bg-white">
-      <div className="py-5 sm:py-6">
-        <div className="p-4 sm:p-5 bg-[#F4F8FD] border border-[#D4E4F2] rounded-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="py-5">
+        <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-md bg-white text-[#00629B] border border-[#BFD5EA] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-white text-[#00629B] border border-slate-200 flex items-center justify-center shrink-0">
               <Receipt className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-sm sm:text-base font-bold text-[#004B87]">
+              <h4 className="text-sm sm:text-base font-bold text-slate-900">
                 {title}
               </h4>
-              <p className="text-xs sm:text-sm text-[#2A4D77] mt-0.5 max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                 {description}{" "}
                 {email && (
                   <strong className="text-[#00629B] font-semibold">
@@ -48,7 +48,7 @@ export function VatInvoiceNoticeBlock({
               href={`mailto:${email || CONFERENCE_INFO.contactEmail}?subject=${encodeURIComponent(
                 emailSubject || "IEEE SMC 2027 VAT Invoice Request"
               )}`}
-              className="shrink-0 h-9 px-4 bg-white hover:bg-[#EBF4FB] text-[#004B87] hover:text-[#00629B] font-semibold text-xs sm:text-sm rounded-md border border-[#BFD5EA] hover:border-[#00629B] transition-colors whitespace-nowrap flex items-center justify-center"
+              className="shrink-0 h-9.5 px-4 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm rounded-xl border border-slate-200 transition-colors whitespace-nowrap flex items-center justify-center shadow-2xs"
             >
               {buttonLabel}
             </a>
@@ -58,3 +58,5 @@ export function VatInvoiceNoticeBlock({
     </SectionContainer>
   );
 }
+
+export default VatInvoiceNoticeBlock;

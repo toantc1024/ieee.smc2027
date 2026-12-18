@@ -68,7 +68,6 @@ export function NewsDetailToolbar({
       }
     };
 
-    const intervalId = window.setInterval(checkPostUpdates, 5000);
     const handleVisibilityOrFocus = () => {
       if (document.visibilityState === "visible") {
         void checkPostUpdates();
@@ -89,7 +88,6 @@ export function NewsDetailToolbar({
     }
 
     return () => {
-      window.clearInterval(intervalId);
       window.removeEventListener("focus", handleVisibilityOrFocus);
       document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
       if (channel) channel.close();
@@ -310,7 +308,7 @@ export function NewsDetailToolbar({
 
       {/* ── 3. Mobile Floating Bottom Action Dock — Square Minimal Radius ── */}
       <div className="lg:hidden fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-auto">
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-sm bg-white/95 dark:bg-card/95 backdrop-blur-md border border-slate-200 shadow-md select-none">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg select-none">
           <Link
             href="/#news"
             className="size-9 rounded-sm flex items-center justify-center text-[#004776] hover:text-white hover:bg-primary transition-colors"

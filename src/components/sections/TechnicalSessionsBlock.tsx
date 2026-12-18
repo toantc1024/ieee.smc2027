@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useContext } from "react";
 import Link from "next/link";
-import { ArrowRight, Loader2, Download } from "lucide-react";
+import { ArrowRight, Loader2, Download, CalendarClock, FileCheck2 } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { Card } from "@/components/ui/card";
 import { SessionsFilterBar } from "@/components/program/SessionsFilterBar";
@@ -10,6 +10,7 @@ import {
   TechnicalSessionCard,
   type SessionItem,
 } from "@/components/program/TechnicalSessionCard";
+import { ViewportReveal } from "@/components/motion/motion-primitives";
 import {
   BuilderBlockContext,
   subItemAttr,
@@ -21,73 +22,111 @@ export const DEFAULT_TECHNICAL_SESSIONS: SessionItem[] = [
   {
     id: "s1",
     code: "ThA01",
-    title: "Autonomous Robotics & Intelligent Control",
+    title: "Autonomous Systems, Robotics & Model Predictive Control",
     track: "SSE",
     trackName: "Systems Science & Engineering",
     day: "2027-10-07",
-    dayLabel: "Day 1 · Oct 7, 2027",
-    timeSlot: "09:00 – 10:30",
+    dayLabel: "Day 2 · Oct 7, 2027",
+    timeSlot: "10:45 – 12:15",
     room: "Grand Ballroom A",
-    chair: "Prof. Dimitar Filev · IEEE Fellow",
-    coChair: "Assoc. Prof. Nguyen Van B",
+    chair: "SSE Technical Program Committee",
+    coChair: "Robotics & Mechatronics Track Chairs",
     papers: [
       {
-        id: "SMC27-101",
-        title: "Model Predictive Control for Multi-Agent Autonomous Navigation in GPS-Denied Environments",
-        authors: "Alex Chen, Min-Jun Kim, Sarah Connor",
-        time: "09:00 – 09:20",
+        id: "SSE-PREVIEW-01",
+        title: "Indicative Oral Slot — Multi-Agent Control & Autonomous Navigation",
+        authors: "Final accepted PaperCept papers assigned after May 30, 2027 notification",
+        time: "10:45 – 11:05",
       },
       {
-        id: "SMC27-102",
-        title: "Real-Time Trajectory Optimization for Quadruped Robots via Deep Reinforcement Learning",
-        authors: "Tran Minh Tri, Hiroshi Tanaka, David Lee",
-        time: "09:20 – 09:40",
+        id: "SSE-PREVIEW-02",
+        title: "Indicative Oral Slot — Smart Grids, Digital Twins & Industrial Automation",
+        authors: "Submit 4–6 page IEEE manuscript by April 08, 2027",
+        time: "11:05 – 11:25",
       },
     ],
   },
   {
     id: "s2",
-    code: "ThA02",
-    title: "Deep Learning Foundations & Biomedical Cybernetics",
+    code: "ThB02",
+    title: "Deep Learning, Computational Intelligence & Biomedical Cybernetics",
     track: "CYB",
     trackName: "Cybernetics",
     day: "2027-10-07",
-    dayLabel: "Day 1 · Oct 7, 2027",
-    timeSlot: "09:00 – 10:30",
-    room: "Ballroom B",
-    chair: "Prof. Witold Pedrycz · IEEE Life Fellow",
-    coChair: "Dr. Pham Thi C",
+    dayLabel: "Day 2 · Oct 7, 2027",
+    timeSlot: "13:30 – 15:00",
+    room: "Grand Ballroom B",
+    chair: "CYB Technical Program Committee",
+    coChair: "Machine Learning & Fuzzy Systems Track Chairs",
     papers: [
       {
-        id: "SMC27-201",
-        title: "Explainable Fuzzy Cognitive Maps for Personalized Cardiovascular Disease Diagnosis",
-        authors: "Michael Zhang, Maria Garcia, Oliver Brown",
-        time: "09:00 – 09:20",
+        id: "CYB-PREVIEW-01",
+        title: "Indicative Oral Slot — Agentic AI, Foundation Models & Evolutionary Optimization",
+        authors: "Final accepted PaperCept papers assigned after May 30, 2027 notification",
+        time: "13:30 – 13:50",
+      },
+      {
+        id: "CYB-PREVIEW-02",
+        title: "Indicative Oral Slot — Neuro-Symbolic Learning & Trustworthy Cybernetics",
+        authors: "Submit 4–6 page IEEE manuscript by April 08, 2027",
+        time: "13:50 – 14:10",
       },
     ],
   },
   {
     id: "s3",
     code: "FrA01",
-    title: "Human-Robot Collaborative Manufacturing & Brain-Computer Interfaces",
+    title: "Human-AI Symbiosis, Brain-Computer Interfaces & Wearable Systems",
     track: "HMS",
     trackName: "Human-Machine Systems",
     day: "2027-10-08",
-    dayLabel: "Day 2 · Oct 8, 2027",
+    dayLabel: "Day 3 · Oct 8, 2027",
     timeSlot: "10:45 – 12:15",
-    room: "Lotus Hall 1",
-    chair: "Prof. Sam Kwong · IEEE Fellow",
-    coChair: "Assoc. Prof. Le Hoang D",
+    room: "Saigon Hall 1",
+    chair: "HMS Technical Program Committee",
+    coChair: "Human Factors & Interactive Systems Track Chairs",
     papers: [
       {
-        id: "SMC27-301",
-        title: "Shared Autonomy and Intent Prediction for Industrial Exoskeleton Teleoperation",
-        authors: "Chen Wei, Hoang Gia Bao, Lukas Weber",
+        id: "HMS-PREVIEW-01",
+        title: "Indicative Oral Slot — Shared Autonomy, Exoskeletons & Cognitive Ergonomics",
+        authors: "Final accepted PaperCept papers assigned after May 30, 2027 notification",
         time: "10:45 – 11:05",
       },
     ],
   },
+  {
+    id: "s4",
+    code: "WeW01",
+    title: "Pre-Conference Workshops, Tutorials & Special Session Symposia",
+    track: "WS",
+    trackName: "Workshops & Tutorials",
+    day: "2027-10-06",
+    dayLabel: "Day 1 · Oct 6, 2027",
+    timeSlot: "09:00 – 12:30",
+    room: "Lotus Hall 1–2",
+    chair: "Workshops & Tutorials Chairs",
+    papers: [
+      {
+        id: "WS-PREVIEW-01",
+        title: "Proposal Submission Open Until February 15, 2027",
+        authors: "Accepted Special Sessions, Tutorials & Workshops notified March 04, 2027",
+        time: "09:00 – 12:30",
+      },
+    ],
+  },
 ];
+
+function sanitizeLegacyPlaceholderSessions(list: SessionItem[]): SessionItem[] {
+  const hasPlaceholderData = list.some(
+    (s) =>
+      /Nguyen Van B|Pham Thi C|Le Hoang D/i.test(`${s.chair || ""} ${s.coChair || ""}`) ||
+      (s.papers || []).some((p) => /Sarah Connor/i.test(p.authors || ""))
+  );
+  if (hasPlaceholderData) {
+    return DEFAULT_TECHNICAL_SESSIONS;
+  }
+  return list;
+}
 
 export interface TechnicalSessionsBlockProps {
   title?: string;
@@ -102,31 +141,45 @@ export interface TechnicalSessionsBlockProps {
 }
 
 export function TechnicalSessionsBlock({
-  title = "Technical Sessions & Tracks",
-  subtitle = "Schedule of oral presentations, special sessions, and PaperCept manuscripts at IEEE SMC 2027.",
+  title = "Technical Sessions & Track Structure",
+  subtitle = "Oral, poster, special session, and workshop slots across Systems Science & Engineering, Cybernetics, and Human-Machine Systems.",
   sessions: sessionsProp,
   syncFromDatabase = true,
-  ctaTitle = "Presenting an Accepted PaperCept Manuscript?",
-  ctaDescription = "Complete your Author Registration with your PaperCept ID to confirm inclusion in the technical program and IEEE Xplore proceedings.",
-  ctaButtonLabel = "Author Registration",
-  ctaButtonUrl = "/registration",
+  ctaTitle = "Submit Your Manuscript for IEEE SMC 2027",
+  ctaDescription = "Regular, Special Session, and Workshop full papers are due April 08, 2027. Accepted and presented papers are submitted to IEEE Xplore.",
+  ctaButtonLabel = "Submit Paper & CFP",
+  ctaButtonUrl = "/submissions",
   showCta = true,
 }: TechnicalSessionsBlockProps) {
   const isInsideBuilder = Boolean(useContext(BuilderBlockContext));
-  const hasExplicitSessions = Array.isArray(sessionsProp);
-  const [fetchedSessions, setFetchedSessions] = useState<SessionItem[] | null>(
-    null
-  );
+  const hasExplicitSessions = Array.isArray(sessionsProp) && sessionsProp.length > 0;
+  const [fetchedSessions, setFetchedSessions] = useState<SessionItem[] | null>(null);
   const [isFetching, setIsFetching] = useState(
     Boolean(!isInsideBuilder && syncFromDatabase && !hasExplicitSessions)
   );
-  const sessions = isInsideBuilder
+
+  const rawSessions = isInsideBuilder
     ? hasExplicitSessions
-      ? sessionsProp
+      ? sessionsProp!
       : DEFAULT_TECHNICAL_SESSIONS
-    : fetchedSessions ??
-      (hasExplicitSessions ? sessionsProp : DEFAULT_TECHNICAL_SESSIONS);
-  const loading = !isInsideBuilder && syncFromDatabase && isFetching && !hasExplicitSessions && fetchedSessions === null;
+    : fetchedSessions && fetchedSessions.length > 0
+      ? fetchedSessions
+      : hasExplicitSessions
+        ? sessionsProp!
+        : DEFAULT_TECHNICAL_SESSIONS;
+
+  const sessions = useMemo(
+    () => sanitizeLegacyPlaceholderSessions(rawSessions),
+    [rawSessions]
+  );
+
+  const loading =
+    !isInsideBuilder &&
+    syncFromDatabase &&
+    isFetching &&
+    !hasExplicitSessions &&
+    fetchedSessions === null;
+
   const [selectedTrack, setSelectedTrack] = useState<string>("ALL");
   const [selectedDay, setSelectedDay] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -152,8 +205,8 @@ export function TechnicalSessionsBlock({
         });
     };
 
-    if (!hasExplicitSessions || (sessionsProp?.length ?? 0) === 0) {
-      loadSessions(!hasExplicitSessions);
+    if (!hasExplicitSessions) {
+      loadSessions(true);
     }
     const unsubscribe = subscribeCmsUpdates((msg) => {
       if (msg.topic === "sessions" || msg.topic === "page") {
@@ -165,14 +218,14 @@ export function TechnicalSessionsBlock({
       mounted = false;
       unsubscribe();
     };
-  }, [isInsideBuilder, syncFromDatabase, hasExplicitSessions, sessionsProp?.length]);
+  }, [isInsideBuilder, syncFromDatabase, hasExplicitSessions]);
 
   const days = useMemo(() => {
     const map = new Map<string, string>();
     sessions.forEach((s) => {
       if (s.day) map.set(s.day, s.dayLabel || s.day);
     });
-    return Array.from(map.entries());
+    return Array.from(map.entries()).sort(([a], [b]) => a.localeCompare(b));
   }, [sessions]);
 
   const filteredSessions = useMemo(() => {
@@ -198,24 +251,55 @@ export function TechnicalSessionsBlock({
     });
   }, [sessions, selectedTrack, selectedDay, searchQuery]);
 
-  const toggleExpand = (id: string) => {
-    setExpandedIds((prev) => ({ ...prev, [id]: !(prev[id] ?? true) }));
+  const toggleExpand = (id: string, defaultOpen: boolean) => {
+    setExpandedIds((prev) => ({
+      ...prev,
+      [id]: !(prev[id] ?? defaultOpen),
+    }));
   };
 
   const handleExportSessionsCsv = () => {
     if (typeof window === "undefined") return;
     const esc = (v: string) => `"${String(v || "").replace(/"/g, '""')}"`;
-    const rows = ["Session Code,Track,Day,Time,Room,Session Title,Paper ID,Paper Title,Authors"];
+    const rows = [
+      "Session Code,Track,Day,Time,Room,Session Title,Paper ID,Paper Title,Notes",
+    ];
     filteredSessions.forEach((s) => {
       if (!s.papers || s.papers.length === 0) {
-        rows.push([esc(s.code), esc(s.trackName), esc(s.dayLabel), esc(s.timeSlot), esc(s.room), esc(s.title), "", "", ""].join(","));
+        rows.push(
+          [
+            esc(s.code),
+            esc(s.trackName),
+            esc(s.dayLabel),
+            esc(s.timeSlot),
+            esc(s.room),
+            esc(s.title),
+            "",
+            "",
+            "",
+          ].join(",")
+        );
       } else {
         s.papers.forEach((p) => {
-          rows.push([esc(s.code), esc(s.trackName), esc(s.dayLabel), esc(p.time || s.timeSlot), esc(s.room), esc(s.title), esc(p.id), esc(p.title), esc(p.authors)].join(","));
+          rows.push(
+            [
+              esc(s.code),
+              esc(s.trackName),
+              esc(s.dayLabel),
+              esc(p.time || s.timeSlot),
+              esc(s.room),
+              esc(s.title),
+              esc(p.id),
+              esc(p.title),
+              esc(p.authors),
+            ].join(",")
+          );
         });
       }
     });
-    const blob = new Blob([rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const blob = new Blob([rows.join("\r\n")], {
+      type: "text/csv;charset=utf-8",
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -227,20 +311,24 @@ export function TechnicalSessionsBlock({
   };
 
   return (
-    <div className="w-full bg-[#F4F8FD] pb-10">
+    <div className="w-full bg-slate-50 pb-12">
       <SectionContainer
         id="sessions-header"
         fullWidthBg="bg-white"
         borderBottom={true}
-        className="py-7 sm:py-9"
+        className="py-8 sm:py-10"
       >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="max-w-3xl space-y-1">
-            <h1 className="text-xl sm:text-2xl lg:text-[30px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
+        <ViewportReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="max-w-3xl space-y-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#004B87]/8 text-[#004B87] text-[11px] font-bold uppercase tracking-wider">
+              <CalendarClock className="size-3.5" />
+              October 6–10, 2027 · Sheraton Saigon
+            </span>
+            <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight leading-tight text-slate-900">
               {title}
             </h1>
             {subtitle && (
-              <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
                 {subtitle}
               </p>
             )}
@@ -249,22 +337,53 @@ export function TechnicalSessionsBlock({
             <button
               type="button"
               onClick={handleExportSessionsCsv}
-              className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-md bg-[#F2F7FC] hover:bg-[#E2EFFA] border border-[#BFD5EA] text-[#004B87] text-xs font-semibold transition-colors cursor-pointer self-start md:self-auto shrink-0"
+              className="inline-flex items-center gap-1.5 h-9.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-800 text-xs font-semibold transition-colors cursor-pointer self-start md:self-auto shrink-0"
             >
               <Download className="w-3.5 h-3.5 text-[#00629B]" />
-              <span>Export CSV</span>
+              <span>Export Schedule CSV</span>
             </button>
           )}
-        </div>
+        </ViewportReveal>
       </SectionContainer>
 
       <SectionContainer
         id="sessions-body"
         fullWidthBg="transparent"
         borderBottom={false}
-        className="pt-5"
+        className="pt-6"
       >
         <div className="space-y-4">
+          {/* High-contrast Pre-Acceptance Notice Banner */}
+          <div className="rounded-2xl bg-[#07192F] text-white p-4 sm:p-5 border border-sky-400/20 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="flex items-start gap-3.5">
+              <div className="size-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0 mt-0.5">
+                <FileCheck2 className="size-5 text-sky-300" />
+              </div>
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                    Call for Papers Active
+                  </span>
+                  <span className="text-xs text-slate-300 font-mono">
+                    · Full Paper Deadline: April 08, 2027
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  Final PaperCept presentation IDs and room assignments publish after{" "}
+                  <strong className="text-white">May 30, 2027</strong> acceptance
+                  notifications. Indicative track architecture is previewed below.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/submissions"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors shrink-0"
+            >
+              <span>Submit Paper</span>
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
+
           <SessionsFilterBar
             selectedTrack={selectedTrack}
             onSelectTrack={setSelectedTrack}
@@ -276,13 +395,13 @@ export function TechnicalSessionsBlock({
           />
 
           {loading ? (
-            <Card className="p-12 items-center justify-center text-[#52739C] border-[#D4E4F2]">
+            <Card className="p-12 items-center justify-center text-slate-500 border-slate-200 rounded-2xl">
               <Loader2 className="size-6 animate-spin text-[#00629B]" />
-              <span className="text-xs">Loading technical sessions...</span>
+              <span className="text-xs font-medium">Loading technical sessions...</span>
             </Card>
           ) : filteredSessions.length === 0 ? (
-            <Card className="p-8 text-center text-[#52739C] text-sm border-[#D4E4F2]">
-              No technical sessions match your criteria.
+            <Card className="p-8 text-center text-slate-600 text-sm border-slate-200 rounded-2xl">
+              No technical sessions match your current filter.
             </Card>
           ) : (
             <div className="space-y-3">
@@ -290,21 +409,22 @@ export function TechnicalSessionsBlock({
                 const origIdx = sessions.indexOf(session);
                 const effectiveIdx = origIdx >= 0 ? origIdx : sIdx;
                 const key = session.id || String(effectiveIdx);
+                const defaultOpen = sIdx === 0;
                 const isExpanded =
                   activeSubIndex === effectiveIdx ||
-                  (expandedIds[key] !== undefined ? expandedIds[key] : true);
+                  (expandedIds[key] !== undefined ? expandedIds[key] : defaultOpen);
 
                 return (
                   <div
                     key={key}
                     {...subItemAttr(["sessions", effectiveIdx])}
-                    className="rounded-lg"
+                    className="rounded-2xl"
                   >
                     <TechnicalSessionCard
                       session={session}
                       sessionIndex={effectiveIdx}
                       isExpanded={isExpanded}
-                      onToggleExpand={() => toggleExpand(key)}
+                      onToggleExpand={() => toggleExpand(key, defaultOpen)}
                     />
                   </div>
                 );
@@ -313,22 +433,26 @@ export function TechnicalSessionsBlock({
           )}
 
           {showCta && (
-            <div className="p-4 sm:p-5 rounded-lg bg-white border border-[#D4E4F2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <div>
-                <h3 className="text-sm sm:text-base font-bold text-[#004B87]">
+            <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="space-y-1 max-w-2xl">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900">
                   {ctaTitle}
                 </h3>
-                <p className="text-xs text-[#3B5F8A] mt-0.5">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {ctaDescription}
                 </p>
               </div>
               {ctaButtonLabel && (
                 <Link
-                  href={ctaButtonUrl || "/registration"}
-                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-md bg-[#00629B] hover:bg-[#004F7C] text-white text-xs sm:text-sm font-semibold transition-colors shrink-0"
+                  href={
+                    ctaButtonUrl === "#cfp"
+                      ? "/submissions"
+                      : ctaButtonUrl || "/submissions"
+                  }
+                  className="inline-flex items-center gap-1.5 h-10 px-5 rounded-xl bg-[#00629B] hover:bg-[#004B87] text-white text-xs sm:text-sm font-semibold transition-colors shrink-0"
                 >
                   <span>{ctaButtonLabel}</span>
-                  <ArrowRight className="size-3.5" />
+                  <ArrowRight className="size-4" />
                 </Link>
               )}
             </div>

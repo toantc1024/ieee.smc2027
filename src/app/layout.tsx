@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
+import { CfpQuickApplyDock } from "@/components/motion/motion-primitives";
 import { Toaster } from "@/components/ui/sonner";
 import { UmamiTracker } from "@/modules/analytics";
 import { cmsService } from "@/services";
@@ -187,13 +188,14 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdEvent) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-[#004B87] font-sans selection:bg-[#00629B] selection:text-white relative">
+      <body className="min-h-full flex flex-col bg-white text-slate-900 font-sans selection:bg-[#00629B] selection:text-white relative">
         <Header initialConfig={layoutSettings.header} />
 
         {/* Main Content */}
         <main className="grow w-full flex flex-col">{children}</main>
 
-        {/* Floating Move to Top button on scroll down */}
+        {/* Floating CFP Quick Apply Dock + Move to Top */}
+        <CfpQuickApplyDock />
         <ScrollToTop />
 
         <Footer initialConfig={layoutSettings.footer} />

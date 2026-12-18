@@ -39,18 +39,18 @@ export interface FooterConfigData {
 }
 
 export const DEFAULT_FOOTER_CONFIG: FooterConfigData = {
-  badgeText: "IEEE Flagship Conference",
-  datesText: CONFERENCE_INFO.dates,
-  heading: "IEEE SMC 2027 • Ho Chi Minh City, Vietnam",
-  description: `2027 IEEE International Conference on Systems, Man, and Cybernetics. Theme: "${CONFERENCE_INFO.theme}".`,
+  badgeText: "Call for Papers Open",
+  datesText: "Deadline: April 08, 2027",
+  heading: "Submit Your Research to IEEE SMC 2027",
+  description: "Full English PDF manuscripts across Systems Science & Engineering, Cybernetics, and Human-Machine Systems.",
   universityNote:
-    "IEEE Systems, Man, and Cybernetics Society",
+    "Hosted by Ho Chi Minh City University of Technology and Engineering • HCM-UTE",
   secondaryDescription:
-    "Flagship annual conference advancing systems science and engineering, human-machine systems, and cybernetics. Proceedings submitted to IEEE Xplore.",
-  cfpButtonLabel: "Download CFP PDF",
-  cfpPdfUrl: CONFERENCE_INFO.cfpPdfUrl,
-  portalButtonLabel: "PaperCept Portal",
-  websiteUrl: "https://ras.papercept.net/conferences/scripts/start.pl",
+    "Sponsored by the IEEE Systems, Man, and Cybernetics Society. Proceedings eligible for IEEE Xplore® Digital Library.",
+  cfpButtonLabel: "Submit Paper & CFP",
+  cfpPdfUrl: "/submissions",
+  portalButtonLabel: "Download CFP PDF",
+  websiteUrl: CONFERENCE_INFO.cfpPdfUrl,
   venueName: CONFERENCE_INFO.venue,
   address: CONFERENCE_INFO.address,
   hotline: CONFERENCE_INFO.hotline,
@@ -63,12 +63,12 @@ export const DEFAULT_FOOTER_CONFIG: FooterConfigData = {
       platform: "smc",
     },
     {
-      name: "IEEE Official",
+      name: "IEEE.org",
       href: "https://www.ieee.org",
       platform: "globe",
     },
     {
-      name: "IEEE Xplore Digital Library",
+      name: "IEEE Xplore",
       href: "https://ieeexplore.ieee.org",
       platform: "globe",
     },
@@ -77,7 +77,6 @@ export const DEFAULT_FOOTER_CONFIG: FooterConfigData = {
     {
       heading: "Conference",
       links: [
-        { label: "About IEEE SMC 2027", href: "/#about" },
         { label: "Organizing Committee", href: "/committees" },
         { label: "Important Dates", href: "/submissions#dates" },
         { label: "News & Announcements", href: "/news" },
@@ -85,39 +84,36 @@ export const DEFAULT_FOOTER_CONFIG: FooterConfigData = {
       ],
     },
     {
-      heading: "Calls & Authors",
+      heading: "Authors & CFP",
       links: [
-        { label: "Call for Papers", href: "/submissions" },
-        { label: "Download CFP Brochure", href: CONFERENCE_INFO.cfpPdfUrl },
-        { label: "PaperCept Submission", href: "https://ras.papercept.net/conferences/scripts/start.pl" },
+        { label: "Call for Papers & Apply", href: "/submissions" },
+        { label: "69 Technical Topics", href: "/submissions#tracks" },
         { label: "LaTeX & Word Templates", href: "/submissions#templates" },
-        { label: "Special Sessions & Workshops", href: "/submissions#submission-categories" },
+        { label: "Download CFP Brochure", href: CONFERENCE_INFO.cfpPdfUrl },
       ],
     },
     {
-      heading: "Program & Tracks",
+      heading: "Program",
       links: [
-        { label: "Systems Science & Engineering", href: "/program#tracks" },
-        { label: "Cybernetics", href: "/program#tracks" },
-        { label: "Human-Machine Systems", href: "/program#tracks" },
         { label: "Keynote Speakers", href: "/program#keynotes" },
+        { label: "Schedule at a Glance", href: "/program#schedule" },
+        { label: "Workshops & Tutorials", href: "/program#workshops" },
         { label: "Technical Sessions", href: "/program/sessions" },
       ],
     },
     {
-      heading: "Registration & Venue",
+      heading: "Registration & Travel",
       links: [
         { label: "Registration & Fees", href: "/registration" },
-        { label: "Sheraton Saigon Grand Opera", href: "/travel#venue" },
+        { label: "Sheraton Saigon Hotel", href: "/travel#venue" },
         { label: "Vietnam e-Visa Portal", href: CONFERENCE_INFO.visaUrl },
-        { label: "Frequently Asked Questions", href: "/#faq" },
-        { label: "Contact Secretariat", href: "/#contact" },
+        { label: "Airport & HCMC Guide", href: "/travel" },
       ],
     },
   ],
-  copyrightText: "© 2027 IEEE Systems, Man, and Cybernetics Society. All rights reserved.",
+  copyrightText: "© 2027 IEEE Systems, Man, and Cybernetics Society & HCM-UTE. All rights reserved.",
   footerRightText:
-    "October 6–10, 2027 • Sheraton Saigon Grand Opera Hotel, Ho Chi Minh City",
+    "October 6–10, 2027 • Ho Chi Minh City, Vietnam",
 };
 
 export function normalizeFooterHref(href?: string): string {

@@ -24,11 +24,11 @@ export function PaperceptSubmissionSection({
       <div className="flex items-center gap-2.5 pb-3 border-b border-[#E6F0FA]">
         <FileText className="size-5 text-[#00629B]" />
         <div>
-          <h3 className="text-base font-bold text-[#004B87]">
-            PaperCept Submission & Academic Proof
+          <h3 className="text-base font-bold text-slate-900">
+            PaperCept Manuscript & IEEE Proof
           </h3>
-          <p className="text-xs text-[#3B5F8A]">
-            Stored in structured JSON formData for manuscript verification and fee surcharges
+          <p className="text-xs text-slate-600">
+            Link your accepted PaperCept manuscript ID and IEEE or student membership proof
           </p>
         </div>
       </div>
@@ -105,6 +105,7 @@ export function PaperceptSubmissionSection({
         folder="public/proofs"
         accept="image/*,application/pdf"
         aspect="document"
+        showLibraryButton={false}
       />
     </Card>
   );

@@ -1,15 +1,20 @@
 "use client";
 
-import React from "react";
+import React, { useContext } from "react";
+import { motion } from "motion/react";
+import { CheckCircle2, BookOpen, Globe, Award, Layers } from "lucide-react";
 import { CONFERENCE_STATS } from "@/data/conference";
-import {
-  IeeeXploreIcon,
-  ScopusIcon,
-  EiCompendexIcon,
-  WebOfScienceIcon,
-} from "@/components/common/ProviderIcons";
 import { SectionContainer } from "@/components/layout/SectionContainer";
-import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
+import { NumberTicker } from "@/components/ui/number-ticker";
+import {
+  BuilderBlockContext,
+  subItemAttr,
+} from "@/modules/website-builder/utils/sub-item-path";
+import {
+  StaggerGroup,
+  StaggerItem,
+  SPRING_LIFT,
+} from "@/components/motion/motion-primitives";
 
 export interface IndexingBadgeItem {
   label: string;
@@ -31,94 +36,114 @@ export interface ConferenceHighlightsProps {
   indexingBadges?: IndexingBadgeItem[];
 }
 
-function renderBadgeIcon(iconType: IndexingBadgeItem["iconType"]) {
+function renderCleanIndexingIcon(iconType: IndexingBadgeItem["iconType"]) {
   switch (iconType) {
     case "scopus":
-      return <ScopusIcon className="w-4 h-4" />;
+      return <Globe className="w-3.5 h-3.5 text-amber-600 shrink-0" />;
     case "ei":
-      return <EiCompendexIcon className="w-4 h-4" />;
+      return <Layers className="w-3.5 h-3.5 text-teal-600 shrink-0" />;
     case "wos":
-      return <WebOfScienceIcon className="w-4 h-4" />;
+      return <Award className="w-3.5 h-3.5 text-indigo-600 shrink-0" />;
     default:
-      return <IeeeXploreIcon className="w-4 h-4" />;
+      return <BookOpen className="w-3.5 h-3.5 text-[#00629B] shrink-0" />;
   }
+}
+
+function parseLeadingNumber(raw: string): { num: number; suffix: string } | null {
+  const match = String(raw || "")
+    .trim()
+    .match(/^(\d+)(\+?)$/);
+  if (!match) return null;
+  return { num: Number(match[1]), suffix: match[2] || "" };
 }
 
 export function ConferenceHighlights({
   items = CONFERENCE_STATS,
   showIndexingBanner = true,
-  indexingTitle = "Publication & Global Indexing",
-  indexingDescription = "Accepted and presented papers are submitted for inclusion in IEEE Xplore upon IEEE quality review, and indexed in Scopus, EI Compendex, and Web of Science.",
+  indexingTitle = "Proceedings & Global Indexing",
   indexingBadges = DEFAULT_INDEXING_BADGES,
 }: ConferenceHighlightsProps) {
+  const builderCtx = useContext(BuilderBlockContext);
   const statList = Array.isArray(items) ? items : [];
   const badgeList = Array.isArray(indexingBadges) ? indexingBadges : [];
 
   return (
     <SectionContainer id="highlights" fullWidthBg="bg-white">
-      {statList.length === 0 ? (
-        <div className="py-6">
-          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-[#F4F8FD] p-5 text-center text-sm text-[#52739C]">
-            No highlight statistics added yet.
+      <div className="py-7 sm:py-9 space-y-5">
+        {statList.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 text-center text-sm text-slate-500">
+            No highlight statistics configured.
           </div>
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#D4E4F2]">
-          {statList.map((stat, i) => (
-            <div
-              key={i}
-              {...subItemAttr(["items", i])}
-              className={`py-5 flex flex-col justify-between ${
-                i === 0
-                  ? "pr-4 sm:pr-6"
-                  : i === statList.length - 1
-                    ? "pl-4 sm:pl-6"
-                    : "px-4 sm:px-6"
-              }`}
-            >
-              <div>
-                <span className="tabular-nums text-2xl sm:text-3xl font-bold text-[#00629B] tracking-[-0.025em] leading-none block">
-                  {stat.value}
-                </span>
-                <span className="text-sm sm:text-[15px] font-bold text-[#004B87] mt-1.5 block leading-snug">
-                  {stat.label}
-                </span>
-              </div>
-              <span className="text-xs text-[#52739C] mt-1 block leading-relaxed">
-                {stat.sub}
+        ) : (
+          <StaggerGroup className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+            {statList.map((stat, i) => {
+              const parsed = parseLeadingNumber(stat.value);
+              return (
+                <StaggerItem key={i}>
+                  <motion.div
+                    {...subItemAttr(["items", i])}
+                    whileHover={{ y: -2 }}
+                    transition={SPRING_LIFT}
+                    className="h-full rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/90 hover:border-[#00629B]/40 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="tabular-nums text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-[-0.03em] leading-none">
+                        {parsed ? (
+                          <>
+                            <NumberTicker
+                              value={parsed.num}
+                              isEditor={Boolean(builderCtx)}
+                              className="text-slate-900"
+                            />
+                            {parsed.suffix && (
+                              <span className="text-[#00629B]">{parsed.suffix}</span>
+                            )}
+                          </>
+                        ) : (
+                          <span>{stat.value}</span>
+                        )}
+                      </div>
+                      <div className="text-sm sm:text-[15px] font-bold text-slate-800 mt-2 leading-snug">
+                        {stat.label}
+                      </div>
+                    </div>
+                    <div className="text-xs font-medium text-slate-500 mt-1.5">
+                      {stat.sub}
+                    </div>
+                  </motion.div>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
+        )}
+
+        {showIndexingBanner && badgeList.length > 0 && (
+          <div className="rounded-2xl bg-slate-900 text-white px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-sm">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span className="text-white font-bold">{indexingTitle}:</span>
+              <span className="text-slate-300 hidden sm:inline">
+                Eligible upon IEEE quality review
               </span>
             </div>
-          ))}
-        </div>
-      )}
 
-      {showIndexingBanner && (
-        <div className="border-t border-[#D4E4F2] bg-[#F4F8FD] -mx-[var(--site-px)] lg:-mx-[var(--site-px-lg)] px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-3.5">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
-            <div className="space-y-0.5 max-w-[68ch]">
-              <h3 className="text-xs sm:text-sm font-bold text-[#004B87]">
-                {indexingTitle}
-              </h3>
-              <p className="text-xs text-[#3B5F8A] leading-relaxed">
-                {indexingDescription}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+            <div className="flex flex-wrap items-center gap-2">
               {badgeList.map((badge, bIdx) => (
                 <div
                   key={bIdx}
                   {...subItemAttr(["indexingBadges", bIdx])}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white text-[#004B87] border border-[#BFD5EA] rounded text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white text-slate-900 text-xs font-bold shadow-2xs"
                 >
-                  {renderBadgeIcon(badge.iconType)}
+                  {renderCleanIndexingIcon(badge.iconType)}
                   <span>{badge.label}</span>
                 </div>
               ))}
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </SectionContainer>
   );
 }
+
+export default ConferenceHighlights;

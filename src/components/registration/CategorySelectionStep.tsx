@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion } from "motion/react";
 import { CheckCircle2, Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -10,6 +11,7 @@ import {
   formatVND,
   formatUSD,
 } from "@/lib/conference-registration";
+import { SPRING_PILL, SPRING_LIFT, useMotionSafe } from "@/components/motion/motion-primitives";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
 
 interface CategorySelectionStepProps {
@@ -29,12 +31,13 @@ export function CategorySelectionStep({
   currency,
   tiers,
   heading = "1. Select Delegate Category",
-  subheading = "Registration fees cover technical sessions, proceedings, delegate kit, and gala banquet.",
+  subheading = "Early-bird fees include technical sessions, IEEE Xplore proceedings, delegate kit, and gala banquet.",
   continueLabel = "Continue to Delegate Details",
   onSelectTier,
   onChangeCurrency,
   onNext,
 }: CategorySelectionStepProps) {
+  const motionSafe = useMotionSafe();
   const tierList =
     Array.isArray(tiers) && tiers.length > 0
       ? tiers
@@ -44,35 +47,37 @@ export function CategorySelectionStep({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg sm:text-xl font-bold text-[#004B87]">
+          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
             {heading}
           </h2>
-          {subheading && <p className="text-xs sm:text-sm text-[#3B5F8A]">{subheading}</p>}
+          {subheading && (
+            <p className="text-xs sm:text-sm text-slate-600 mt-0.5">{subheading}</p>
+          )}
         </div>
 
-        <div className="inline-flex items-center bg-white border border-[#BFD5EA] rounded-md p-0.5 text-xs font-bold self-start sm:self-auto">
-          <button
-            type="button"
-            onClick={() => onChangeCurrency("VND")}
-            className={`px-3 py-1.5 rounded cursor-pointer transition-colors ${
-              currency === "VND"
-                ? "bg-[#00629B] text-white"
-                : "text-[#3B5F8A] hover:text-[#004B87]"
-            }`}
-          >
-            VND
-          </button>
-          <button
-            type="button"
-            onClick={() => onChangeCurrency("USD")}
-            className={`px-3 py-1.5 rounded cursor-pointer transition-colors ${
-              currency === "USD"
-                ? "bg-[#00629B] text-white"
-                : "text-[#3B5F8A] hover:text-[#004B87]"
-            }`}
-          >
-            USD
-          </button>
+        <div className="inline-flex items-center bg-slate-100 border border-slate-200 rounded-xl p-1 text-xs font-bold self-start sm:self-auto">
+          {(["USD", "VND"] as const).map((curr) => {
+            const active = currency === curr;
+            return (
+              <button
+                key={curr}
+                type="button"
+                onClick={() => onChangeCurrency(curr)}
+                className={`relative px-3.5 py-1.5 rounded-lg cursor-pointer transition-colors ${
+                  active ? "text-white" : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId={motionSafe ? "reg-currency-pill" : undefined}
+                    transition={SPRING_PILL}
+                    className="absolute inset-0 rounded-lg bg-[#00629B] shadow-xs"
+                  />
+                )}
+                <span className="relative z-10">{curr}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -81,46 +86,52 @@ export function CategorySelectionStep({
           const isSelected = selectedTier === tier.id;
 
           return (
-            <div
+            <motion.div
               key={tier.id || idx}
               {...subItemAttr(["tiers", idx])}
+              whileHover={motionSafe ? { y: -3 } : undefined}
+              transition={SPRING_LIFT}
               onClick={() => onSelectTier(tier.id)}
-              className={`relative rounded-lg border p-5 cursor-pointer transition-all flex flex-col justify-between ${
+              className={`relative rounded-2xl border p-5 cursor-pointer transition-all flex flex-col justify-between ${
                 isSelected
-                  ? "border-[#00629B] bg-white ring-2 ring-[#00629B]/15"
-                  : "border-[#D4E4F2] bg-white hover:border-[#00629B]"
+                  ? "border-[#00629B] bg-white ring-2 ring-[#00629B]/20 shadow-md"
+                  : "border-slate-200 bg-white hover:border-[#00629B]/50 shadow-xs"
               }`}
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-2.5">
+                <div className="flex items-center justify-between gap-2 mb-3">
                   <Badge variant={isSelected ? "default" : "ute"}>
                     {tier.badge}
                   </Badge>
-                  {isSelected && <CheckCircle2 className="size-4.5 text-[#00629B]" />}
+                  {isSelected && (
+                    <CheckCircle2 className="size-5 text-[#00629B]" />
+                  )}
                 </div>
 
-                <h3 className="text-base font-bold text-[#004B87] mb-1">
+                <h3 className="text-base font-bold text-slate-900 mb-1">
                   {tier.label}
                 </h3>
-                <p className="text-xs text-[#3B5F8A] mb-4">{tier.description}</p>
+                <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                  {tier.description}
+                </p>
               </div>
 
               <div>
-                <div className="pt-3 border-t border-[#E6F0FA] mb-3.5">
-                  <div className="text-xl sm:text-2xl font-extrabold text-[#004B87] tabular-nums">
+                <div className="pt-3.5 border-t border-slate-100 mb-3.5">
+                  <div className="text-2xl font-extrabold text-slate-900 tabular-nums tracking-tight">
                     {currency === "VND"
                       ? formatVND(Number(tier.vnd) || 0)
                       : formatUSD(Number(tier.usd) || 0)}
                   </div>
-                  <div className="text-xs text-[#52739C] font-medium tabular-nums">
-                    Equivalent to{" "}
+                  <div className="text-xs text-slate-500 font-medium tabular-nums mt-0.5">
+                    Approx.{" "}
                     {currency === "VND"
                       ? formatUSD(Number(tier.usd) || 0)
                       : formatVND(Number(tier.vnd) || 0)}
                   </div>
                 </div>
 
-                <ul className="space-y-1.5 text-xs text-[#2A4D77]">
+                <ul className="space-y-1.5 text-xs text-slate-700">
                   {(tier.features || []).map((perk: string, i: number) => (
                     <li key={i} className="flex items-start gap-2">
                       <Check className="size-3.5 text-[#00629B] shrink-0 mt-0.5" />
@@ -129,13 +140,19 @@ export function CategorySelectionStep({
                   ))}
                 </ul>
               </div>
-            </div>
+            </motion.div>
           );
         })}
       </div>
 
       <div className="flex justify-end pt-1">
-        <Button type="button" variant="default" size="lg" onClick={onNext}>
+        <Button
+          type="button"
+          variant="default"
+          size="lg"
+          onClick={onNext}
+          className="rounded-xl px-6 shadow-sm"
+        >
           {continueLabel}
           <ArrowRight className="size-4" />
         </Button>

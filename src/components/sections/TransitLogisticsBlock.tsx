@@ -1,11 +1,12 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import { motion } from "motion/react";
 import { Building2, ExternalLink, Globe, Plane } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { CONFERENCE_INFO } from "@/data/conference";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
+import { ViewportReveal, SPRING_LIFT } from "@/components/motion/motion-primitives";
 
 export interface TransitHighlightCard {
   image?: string;
@@ -18,26 +19,23 @@ export interface TransitHighlightCard {
 
 export const DEFAULT_TRANSIT_CARDS: TransitHighlightCard[] = [
   {
-    image: "/assets/3d/visa-travel-3d.png",
-    title: "Vietnam Visa Applications",
+    title: "90-Day Vietnam e-Visa",
     description:
-      "Citizens of all countries are eligible for a 90-day single or multiple-entry electronic visa via the official government portal.",
-    linkLabel: "evisa.gov.vn",
+      "Citizens of all countries can apply online for single or multiple-entry e-Visa in 3–5 business days.",
+    linkLabel: "Official Portal: evisa.gov.vn",
     linkUrl: CONFERENCE_INFO.visaUrl,
   },
   {
-    image: "/assets/3d/airport-plane-3d.png",
-    title: "Tan Son Nhat Airport",
+    title: "Tan Son Nhat Airport — SGN",
     description:
-      "Tan Son Nhat International Airport is located 7 km from the venue. Airport taxis, hotel transfers, and ride-hailing are readily available.",
-    footerText: "Distance to venue: ~7 km, 20–30 mins",
+      "International Terminal 2 is 7 km from Sheraton Saigon. Grab, Vinasun, and Mai Linh taxis run 24/7.",
+    footerText: "7 km • 20–30 min • $6–$10 USD",
   },
   {
-    image: "/assets/3d/hotel-venue-3d.png",
-    title: "Dong Khoi District & Metro Line 1",
+    title: "District 1 & Metro Line 1",
     description:
-      "Steps away from Saigon Opera House, Nguyen Hue Walking Street, and Metro Line 1 Station, with easy access to dining, landmarks, and hotels.",
-    footerText: "District 1, Ho Chi Minh City",
+      "200 m from Opera House Metro Station and steps from Nguyen Hue Walking Street, dining, and hotels.",
+    footerText: "Walkable Downtown Saigon",
   },
 ];
 
@@ -48,100 +46,75 @@ export interface TransitLogisticsBlockProps {
 }
 
 export function TransitLogisticsBlock({
-  title = "",
-  subtitle = "",
+  title = "Airport Transit & Local Access",
+  subtitle = "Seamless arrival from Tan Son Nhat International Airport to District 1.",
   cards = DEFAULT_TRANSIT_CARDS,
 }: TransitLogisticsBlockProps) {
-  const list = Array.isArray(cards) ? cards : [];
+  const list =
+    Array.isArray(cards) && cards.length > 0 ? cards : DEFAULT_TRANSIT_CARDS;
   const transitIcons = [Globe, Plane, Building2];
 
   return (
-    <SectionContainer id="transit-logistics" fullWidthBg="bg-[#F4F8FD]">
-      <div className="py-6 sm:py-8">
+    <SectionContainer id="transit-logistics" fullWidthBg="bg-[#F8FAFC]">
+      <ViewportReveal className="py-7 sm:py-9 space-y-5">
         {(title || subtitle) && (
-          <div className="pb-4 space-y-1 max-w-2xl">
+          <div className="space-y-1 max-w-2xl">
             {title && (
-              <h2 className="text-xl sm:text-2xl font-bold text-[#004B87] tracking-tight">
+              <h2 className="text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-tight">
                 {title}
               </h2>
             )}
             {subtitle && (
-              <p className="text-xs sm:text-sm text-[#3B5F8A]">{subtitle}</p>
+              <p className="text-xs sm:text-sm text-slate-600">{subtitle}</p>
             )}
           </div>
         )}
 
-        {list.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-white p-6 text-center text-sm text-[#52739C]">
-            No transit cards configured.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {list.map((card, idx) => {
-              const FallbackIcon = transitIcons[idx % transitIcons.length];
-              const showCustomImage =
-                card.image && !card.image.startsWith("/assets/3d/");
-
-              return (
-                <div
-                  key={idx}
-                  {...subItemAttr(["cards", idx])}
-                  className="p-4 sm:p-5 bg-white border border-[#D4E4F2] hover:border-[#00629B] rounded-lg flex flex-col justify-between transition-colors group"
-                >
-                  <div>
-                    <div className="w-9 h-9 rounded-md bg-[#EBF4FB] border border-[#BFD5EA] group-hover:bg-[#00629B] text-[#00629B] group-hover:text-white flex items-center justify-center mb-3 transition-colors">
-                      {showCustomImage ? (
-                        <Image
-                          src={card.image!}
-                          alt={card.title}
-                          width={24}
-                          height={24}
-                          unoptimized
-                          className="w-6 h-6 object-contain"
-                        />
-                      ) : (
-                        <FallbackIcon className="w-4 h-4" />
-                      )}
-                    </div>
-                    <h4 className="text-base font-bold text-[#004B87] tracking-tight">
-                      {card.title}
-                    </h4>
-                    <p className="mt-1.5 text-xs sm:text-sm text-[#2A4D77] leading-relaxed">
-                      {card.description}
-                    </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {list.map((card, idx) => {
+            const Icon = transitIcons[idx % transitIcons.length];
+            return (
+              <motion.div
+                key={idx}
+                {...subItemAttr(["cards", idx])}
+                whileHover={{ y: -2 }}
+                transition={SPRING_LIFT}
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#00629B]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-3.5"
+              >
+                <div className="space-y-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-[#00629B]/10 text-[#00629B] flex items-center justify-center">
+                    <Icon className="w-4.5 h-4.5" />
                   </div>
-
-                  {(card.linkLabel || card.footerText) && (
-                    <div className="mt-4 pt-3 border-t border-[#E6F0FA] text-xs font-semibold text-[#00629B] space-y-1">
-                      {card.footerText &&
-                        card.linkUrl &&
-                        card.linkLabel &&
-                        card.footerText !== card.linkLabel && (
-                          <div className="text-[#52739C]">
-                            {card.footerText}
-                          </div>
-                        )}
-                      {card.linkUrl ? (
-                        <a
-                          href={card.linkUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs font-bold text-[#00629B] hover:underline inline-flex items-center gap-1"
-                        >
-                          <span>{card.linkLabel || card.footerText}</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      ) : (
-                        <span className="text-[#3B5F8A]">{card.footerText || card.linkLabel}</span>
-                      )}
-                    </div>
-                  )}
+                  <h3 className="text-base font-extrabold text-slate-900">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {card.description}
+                  </p>
                 </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
+
+                {card.linkUrl ? (
+                  <a
+                    href={card.linkUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#00629B] hover:underline pt-3 border-t border-slate-100"
+                  >
+                    <span>{card.linkLabel || card.linkUrl}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                ) : card.footerText ? (
+                  <div className="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
+                    {card.footerText}
+                  </div>
+                ) : null}
+              </motion.div>
+            );
+          })}
+        </div>
+      </ViewportReveal>
     </SectionContainer>
   );
 }
+
+export default TransitLogisticsBlock;

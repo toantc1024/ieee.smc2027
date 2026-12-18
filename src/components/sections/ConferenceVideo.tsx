@@ -1,8 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, PlayCircle, Globe } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "motion/react";
+import { ArrowRight, Play, MapPin, Plane, ShieldCheck } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
+import {
+  MotionPillTabs,
+  ViewportReveal,
+  SPRING_LIFT,
+} from "@/components/motion/motion-primitives";
 
 export interface ConferenceVideoProps {
   badge?: string;
@@ -37,118 +45,165 @@ function formatYouTubeEmbedUrl(url?: string): string {
 }
 
 export function ConferenceVideo({
-  title = "IEEE SMC 2027 Comes to Ho Chi Minh City",
-  subtitle = "Where systems science, human-machine interaction, and cybernetics meet global research collaboration.",
+  title = "Host City: Ho Chi Minh City, Vietnam",
+  subtitle = "Dynamic innovation hub in Southeast Asia welcoming global researchers in October 2027.",
   viewDetailsUrl = "/travel",
   videoUrl = "https://www.youtube.com/embed/vTwRHpRNtls",
   qqVideoVid = "x3508h1k2m9",
-  cardTitle = "Destination: Ho Chi Minh City, Vietnam",
-  cardDescription = "Bringing together researchers, engineers, and practitioners from around the world at the Sheraton Saigon Grand Opera Hotel in central Ho Chi Minh City.",
-  buttonLabel = "Venue & Travel Guide",
-  youtubeTabLabel = "YouTube Stream",
+  buttonLabel = "Venue & e-Visa Guide",
+  youtubeTabLabel = "YouTube",
   qqTabLabel = "QQ Video",
 }: ConferenceVideoProps) {
-  const [playerSource, setPlayerSource] = useState<"YOUTUBE" | "QQ_VIDEO">(
-    "YOUTUBE"
-  );
+  const [playerSource, setPlayerSource] = useState<"YOUTUBE" | "QQ_VIDEO">("YOUTUBE");
+  const [isPlaying, setIsPlaying] = useState(false);
 
-  const safeSubtitle = subtitle?.includes("Pacific Northwest")
-    ? "Where systems science, human-machine interaction, and cybernetics meet global research collaboration."
-    : subtitle;
   const safeViewDetailsUrl =
-    viewDetailsUrl?.includes("2026") || !viewDetailsUrl
+    !viewDetailsUrl || viewDetailsUrl.includes("2026") || viewDetailsUrl === "#venue"
       ? "/travel"
       : viewDetailsUrl;
-  const safeYoutubeUrl = formatYouTubeEmbedUrl(videoUrl);
+  const baseYoutube = formatYouTubeEmbedUrl(videoUrl);
+  const autoplayYoutube = `${baseYoutube}${baseYoutube.includes("?") ? "&" : "?"}autoplay=1`;
   const qqEmbedUrl = `https://v.qq.com/txp/iframe/player.html?vid=${encodeURIComponent(
     qqVideoVid
   )}`;
 
   return (
-    <SectionContainer id="video" fullWidthBg="bg-[#F4F8FD]">
-      <div className="py-7 sm:py-9">
+    <SectionContainer id="video" fullWidthBg="bg-[#F8FAFC]">
+      <ViewportReveal className="py-8 sm:py-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5">
           <div className="space-y-1 max-w-2xl">
-            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
+            <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900">
               {title}
             </h2>
-            {safeSubtitle && (
-              <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
-                {safeSubtitle}
+            {subtitle && (
+              <p className="text-xs sm:text-sm text-slate-600">
+                {subtitle}
               </p>
             )}
           </div>
 
-          <div className="inline-flex flex-wrap items-center rounded-md border border-[#BFD5EA] bg-white p-0.5 shrink-0 self-start md:self-auto">
-            <button
-              type="button"
-              onClick={() => setPlayerSource("YOUTUBE")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold transition-colors cursor-pointer ${
-                playerSource === "YOUTUBE"
-                  ? "bg-[#00629B] text-white"
-                  : "text-[#3B5F8A] hover:text-[#004B87]"
-              }`}
-            >
-              <PlayCircle className="size-3.5" />
-              {youtubeTabLabel}
-            </button>
-            <button
-              type="button"
-              onClick={() => setPlayerSource("QQ_VIDEO")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold transition-colors cursor-pointer ${
-                playerSource === "QQ_VIDEO"
-                  ? "bg-[#00629B] text-white"
-                  : "text-[#3B5F8A] hover:text-[#004B87]"
-              }`}
-            >
-              <Globe className="size-3.5" />
-              {qqTabLabel}
-            </button>
-          </div>
+          <MotionPillTabs
+            groupId="conference-video-source"
+            tabs={[
+              { id: "YOUTUBE", label: youtubeTabLabel },
+              { id: "QQ_VIDEO", label: qqTabLabel },
+            ]}
+            activeId={playerSource}
+            onChange={(id) => {
+              setPlayerSource(id);
+              setIsPlaying(true);
+            }}
+          />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
-          <div className="lg:col-span-7 flex flex-col">
-            <div className="relative w-full h-full min-h-[220px] sm:min-h-[300px] aspect-video lg:aspect-auto rounded-lg overflow-hidden border border-[#D4E4F2] bg-[#EBF4FB]">
-              <iframe
-                key={playerSource}
-                src={playerSource === "QQ_VIDEO" ? qqEmbedUrl : safeYoutubeUrl}
-                title="IEEE SMC 2027 Video Presentation"
-                className="w-full h-full object-cover absolute inset-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 flex flex-col">
-            <div className="p-5 sm:p-6 bg-white border border-[#D4E4F2] rounded-lg flex flex-col justify-between h-full">
-              <div className="space-y-2.5">
-                <span className="inline-block px-2 py-0.5 rounded bg-[#EBF4FB] text-[#00629B] border border-[#BFD5EA] text-[10.5px] font-bold uppercase tracking-wider">
-                  October 6–10, 2027 · Vietnam
-                </span>
-                <h3 className="text-lg sm:text-xl font-bold text-[#004B87] tracking-tight leading-snug">
-                  {cardTitle}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#2A4D77] leading-relaxed">
-                  {cardDescription}
-                </p>
-              </div>
-
-              <div className="pt-4 mt-4 border-t border-[#E6F0FA]">
-                <a
-                  href={safeViewDetailsUrl}
-                  className="inline-flex items-center justify-center gap-1.5 h-9 px-4 bg-[#00629B] hover:bg-[#004F7C] text-white font-semibold text-xs sm:text-sm rounded-md transition-colors w-full"
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          {/* Lazy 16:9 Cinema Poster Facade */}
+          <div className="lg:col-span-7">
+            <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-slate-200 bg-slate-950 shadow-md">
+              {isPlaying ? (
+                <iframe
+                  key={playerSource}
+                  src={playerSource === "QQ_VIDEO" ? qqEmbedUrl : autoplayYoutube}
+                  title="Ho Chi Minh City Video Showcase"
+                  className="w-full h-full absolute inset-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setIsPlaying(true)}
+                  aria-label="Play Ho Chi Minh City showcase video"
+                  className="group absolute inset-0 w-full h-full cursor-pointer text-left"
                 >
-                  <span>{buttonLabel}</span>
-                  <ArrowRight className="size-3.5" />
-                </a>
+                  <Image
+                    src="/images/hcmc_skyline.jpg"
+                    alt="Ho Chi Minh City Skyline"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] opacity-80"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <motion.span
+                      whileHover={{ scale: 1.08 }}
+                      whileTap={{ scale: 0.95 }}
+                      transition={SPRING_LIFT}
+                      className="w-16 h-16 rounded-full bg-white text-slate-900 shadow-2xl flex items-center justify-center"
+                    >
+                      <Play className="w-6 h-6 fill-current ml-0.5 text-[#00629B]" />
+                    </motion.span>
+                  </div>
+                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-semibold">
+                    <span>Destination Showcase • Ho Chi Minh City</span>
+                    <span className="px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-md">
+                      Click to Play
+                    </span>
+                  </div>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* 3-Fact Scannable Destination Bento */}
+          <div className="lg:col-span-5 flex flex-col">
+            <div className="p-5 sm:p-6 bg-white border border-slate-200/90 rounded-2xl shadow-sm flex flex-col justify-between h-full gap-4">
+              <div className="space-y-3">
+                <h3 className="text-lg font-extrabold text-slate-900 tracking-tight">
+                  At-a-Glance Delegate Logistics
+                </h3>
+
+                <div className="space-y-2.5">
+                  <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                    <MapPin className="w-4 h-4 text-[#00629B] mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold text-slate-900">
+                        Sheraton Saigon Grand Opera Hotel
+                      </div>
+                      <div className="text-xs text-slate-500">
+                        No. 88 Dong Khoi, District 1 • Central Saigon
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                    <Plane className="w-4 h-4 text-[#00629B] mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold text-slate-900">
+                        Tan Son Nhat International Airport — SGN
+                      </div>
+                      <div className="text-xs text-slate-500">
+                        7 km to venue • 20 min via Grab or metered taxi
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold text-slate-900">
+                        90-Day Vietnam Electronic Visa
+                      </div>
+                      <div className="text-xs text-slate-500">
+                        Online portal evisa.gov.vn • 3–5 business days
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
+
+              <Link
+                href={safeViewDetailsUrl}
+                className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#00629B] hover:bg-[#004B87] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors w-full shadow-xs"
+              >
+                <span>{buttonLabel}</span>
+                <ArrowRight className="size-4" />
+              </Link>
             </div>
           </div>
         </div>
-      </div>
+      </ViewportReveal>
     </SectionContainer>
   );
 }

@@ -1,10 +1,11 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import { motion } from "motion/react";
 import { BookOpen, Check, FileText, Layers } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
+import { ViewportReveal, SPRING_LIFT } from "@/components/motion/motion-primitives";
 
 export interface SubmissionCategoryChecklistItem {
   text: string;
@@ -22,42 +23,39 @@ export interface SubmissionCategoryItem {
 
 export const DEFAULT_SUBMISSION_CATEGORIES: SubmissionCategoryItem[] = [
   {
-    image: "/assets/3d/paper-submission-3d.png",
-    badge: "Regular Track",
-    deadline: "April 08, 2027",
+    badge: "Regular Papers",
+    deadline: "Apr 08, 2027",
     title: "Regular Research Papers",
     description:
-      "Original research contributions presenting novel theory, experimental validations, or major system architectures in SSE, CYB, or HMS.",
+      "Original contributions presenting novel theory, algorithms, experiments, or systems architectures in SSE, CYB, or HMS.",
     checklist: [
-      { text: "Standard IEEE 2-column PDF format" },
-      { text: "Electronic submission via PaperCept", url: "https://ras.papercept.net" },
-      { text: "Oral presentation in podium sessions" },
+      { text: "IEEE 2-column US Letter PDF" },
+      { text: "Acceptance notice: May 30, 2027" },
+      { text: "Camera-ready PDF: Jul 15, 2027" },
     ],
   },
   {
-    image: "/assets/3d/special-sessions-3d.png",
     badge: "Special Sessions",
-    deadline: "April 08, 2027",
-    title: "Special Session Papers",
+    deadline: "Feb 15 / Apr 08",
+    title: "Special Session Proposals & Papers",
     description:
-      "Targeted research papers submitted to approved special sessions exploring focused multidisciplinary problems.",
+      "Focused multidisciplinary research sessions organized by 2–4 international domain experts.",
     checklist: [
-      { text: "Proposals deadline: Feb 15, 2027" },
-      { text: "Organized by domain experts" },
-      { text: "Rigorous IEEE peer review" },
+      { text: "Session proposals: Feb 15, 2027" },
+      { text: "Proposal decision: Mar 04, 2027" },
+      { text: "Full papers due: Apr 08, 2027" },
     ],
   },
   {
-    image: "/assets/3d/workshops-3d.png",
     badge: "Workshops & Tutorials",
     deadline: "Feb 15 / Apr 08",
-    title: "Workshops & Tutorials",
+    title: "Workshops & Hands-On Tutorials",
     description:
-      "Proposals for hands-on workshops, technical tutorials, and accepted workshop technical papers.",
+      "Half-day or full-day interactive workshops and tutorials preceding the main technical program.",
     checklist: [
-      { text: "Proposal submission: Feb 15, 2027" },
-      { text: "Acceptance notice: March 04, 2027" },
-      { text: "Workshop paper deadline: Apr 08, 2027" },
+      { text: "Proposal deadline: Feb 15, 2027" },
+      { text: "Acceptance notice: Mar 04, 2027" },
+      { text: "Workshop papers: Apr 08, 2027" },
     ],
   },
 ];
@@ -69,121 +67,81 @@ export interface SubmissionCategoriesBlockProps {
 }
 
 export function SubmissionCategoriesBlock({
-  title = "Submission Categories & Paper Tracks",
-  subtitle = "Choose the submission format aligned with your research contribution",
+  title = "Submission Tracks & Deadlines",
+  subtitle = "Select the contribution category matching your manuscript or session proposal.",
   categories = DEFAULT_SUBMISSION_CATEGORIES,
 }: SubmissionCategoriesBlockProps) {
-  const list = Array.isArray(categories) ? categories : [];
+  const list =
+    Array.isArray(categories) && categories.length > 0
+      ? categories
+      : DEFAULT_SUBMISSION_CATEGORIES;
   const fallbackIcons = [FileText, Layers, BookOpen];
 
   return (
-    <SectionContainer id="submission-categories" fullWidthBg="bg-white">
-      <div className="py-7 sm:py-9">
+    <SectionContainer id="submission-categories" fullWidthBg="bg-[#F8FAFC]">
+      <ViewportReveal className="py-7 sm:py-9 space-y-5">
         {(title || subtitle) && (
-          <div className="space-y-1 max-w-2xl pb-5">
+          <div className="space-y-1 max-w-2xl">
             {title && (
-              <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
+              <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900">
                 {title}
               </h2>
             )}
             {subtitle && (
-              <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
-                {subtitle}
-              </p>
+              <p className="text-xs sm:text-sm text-slate-600">{subtitle}</p>
             )}
           </div>
         )}
 
-        {list.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-[#F4F8FD] p-6 text-center text-sm text-[#52739C]">
-            No submission categories added yet.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {list.map((cat, idx) => {
-              const FallbackIcon = fallbackIcons[idx % fallbackIcons.length];
-              const showCustomImage =
-                cat.image && !cat.image.startsWith("/assets/3d/");
-
-              return (
-                <div
-                  key={idx}
-                  {...subItemAttr(["categories", idx])}
-                  className="p-4 sm:p-5 border border-[#D4E4F2] hover:border-[#00629B] bg-white rounded-lg transition-colors flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2 mb-3.5">
-                      <div className="w-9 h-9 rounded-md bg-[#EBF4FB] text-[#00629B] border border-[#BFD5EA] group-hover:bg-[#00629B] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
-                        {showCustomImage ? (
-                          <Image
-                            src={cat.image!}
-                            alt={cat.title}
-                            width={24}
-                            height={24}
-                            unoptimized
-                            className="w-6 h-6 object-contain"
-                          />
-                        ) : (
-                          <FallbackIcon className="w-4 h-4" />
-                        )}
-                      </div>
-                      <div className="flex flex-col items-end gap-1 text-right">
-                        {cat.badge && (
-                          <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#00629B]">
-                            {cat.badge}
-                          </span>
-                        )}
-                        {cat.deadline && (
-                          <span className="tabular-nums text-[11px] font-semibold px-2 py-0.5 bg-[#F2F7FC] text-[#004B87] rounded border border-[#D4E4F2]">
-                            {cat.deadline}
-                          </span>
-                        )}
-                      </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {list.map((cat, idx) => {
+            const Icon = fallbackIcons[idx % fallbackIcons.length];
+            return (
+              <motion.div
+                key={idx}
+                {...subItemAttr(["categories", idx])}
+                whileHover={{ y: -3 }}
+                transition={SPRING_LIFT}
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#00629B]/40 p-5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-9 h-9 rounded-xl bg-[#00629B]/10 text-[#00629B] flex items-center justify-center">
+                      <Icon className="w-4.5 h-4.5" />
                     </div>
-                    <h3 className="text-base font-bold text-[#004B87] tracking-tight">
+                    <span className="px-2.5 py-0.5 rounded-lg bg-sky-50 text-[#00629B] border border-sky-200 text-[11px] font-mono font-bold">
+                      {cat.deadline}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-extrabold text-slate-900 leading-snug">
                       {cat.title}
                     </h3>
-                    <p className="mt-1.5 text-xs sm:text-sm text-[#2A4D77] leading-relaxed">
+                    <p className="mt-1 text-xs text-slate-600 leading-relaxed">
                       {cat.description}
                     </p>
                   </div>
-
-                  {Array.isArray(cat.checklist) && cat.checklist.length > 0 && (
-                    <div className="mt-4 pt-3 border-t border-[#E6F0FA] text-xs text-[#2A4D77] space-y-1.5">
-                      {cat.checklist.map((item, cIdx) => (
-                        <div
-                          key={cIdx}
-                          {...subItemAttr([
-                            "categories",
-                            idx,
-                            "checklist",
-                            cIdx,
-                          ])}
-                          className="flex items-start gap-1.5"
-                        >
-                          <Check className="w-3.5 h-3.5 text-[#00629B] shrink-0 mt-0.5" />
-                          {item.url ? (
-                            <a
-                              href={item.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-[#004B87] font-semibold hover:text-[#00629B] underline underline-offset-2"
-                            >
-                              {item.text}
-                            </a>
-                          ) : (
-                            <span>{item.text}</span>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  )}
                 </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
+
+                <ul className="space-y-1.5 pt-3 border-t border-slate-100">
+                  {(cat.checklist || []).map((item, cIdx) => (
+                    <li
+                      key={cIdx}
+                      className="flex items-start gap-2 text-xs text-slate-700 font-medium"
+                    >
+                      <Check className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
+                      <span>{item.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            );
+          })}
+        </div>
+      </ViewportReveal>
     </SectionContainer>
   );
 }
+
+export default SubmissionCategoriesBlock;

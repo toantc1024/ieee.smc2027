@@ -105,12 +105,13 @@ export function PassportVisaSection({
       {formData.needsVisaSupport && (
         <ImageUploadField
           label="Passport Biographical Page Scan"
-          description="Upload a clear scan or photo of your passport information page for Admin verification."
+          description="Upload a clear scan or photo of your passport information page for visa invitation verification."
           value={formData.passportScanUrl || ""}
           onChange={(url) => onChange({ ...formData, passportScanUrl: url })}
           folder="private/passports"
           accept="image/*,application/pdf"
           aspect="document"
+          showLibraryButton={false}
         />
       )}
     </Card>

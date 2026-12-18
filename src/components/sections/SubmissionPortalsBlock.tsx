@@ -1,9 +1,11 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Send, ShieldCheck, FileCheck2 } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
+import { ViewportReveal, BorderBeam } from "@/components/motion/motion-primitives";
 
 export interface SubmissionPortalItem {
   name: string;
@@ -17,33 +19,33 @@ export interface SubmissionPortalItem {
 
 export const DEFAULT_SUBMISSION_PORTALS: SubmissionPortalItem[] = [
   {
-    name: "PaperCept Conference Management System",
-    system: "PaperCept",
-    badge: "Official Primary Portal",
+    name: "PaperCept Manuscript Submission",
+    system: "Phase 1 • Due Apr 08, 2027",
+    badge: "Initial Submission",
     description:
-      "Official manuscript submission system for IEEE SMC 2027. Submit Regular Papers, Special Session Papers, and Workshop Manuscripts, and obtain your PaperCept Paper ID for Author Registration.",
-    url: "https://ras.papercept.net",
-    buttonLabel: "Open PaperCept",
+      "Official electronic PDF submission system for Regular, Special Session, and Workshop manuscripts. IEEE SMC 2027 portal link opens shortly.",
+    url: "/#subscribe",
+    buttonLabel: "Get Portal Open Alert",
     primary: true,
   },
   {
     name: "IEEE PDF eXpress Verification",
-    system: "PDF eXpress",
-    badge: "Camera-Ready Check",
+    system: "Phase 2 • Due Jul 15, 2027",
+    badge: "After Acceptance Only",
     description:
-      "Mandatory IEEE Xplore compatibility verification tool for all accepted manuscripts prior to uploading the final camera-ready PDF to PaperCept.",
+      "Used only after May 30 acceptance notification to verify IEEE Xplore PDF font and layout compliance.",
     url: "https://ieee-pdf-express.org",
-    buttonLabel: "Open PDF eXpress",
+    buttonLabel: "IEEE PDF eXpress Info",
     primary: false,
   },
   {
     name: "IEEE Electronic Copyright Form",
-    system: "IEEE eCF",
-    badge: "Copyright Transfer",
+    system: "Phase 2 • Due Jul 15, 2027",
+    badge: "After Acceptance Only",
     description:
-      "Completed directly through your PaperCept author workspace during final camera-ready manuscript submission.",
-    url: "https://ras.papercept.net",
-    buttonLabel: "Open IEEE eCF",
+      "Completed inside your PaperCept author workspace during final camera-ready upload.",
+    url: "https://www.ieee.org/publications/rights/copyright-main.html",
+    buttonLabel: "IEEE Copyright Policy",
     primary: false,
   },
 ];
@@ -55,85 +57,156 @@ export interface SubmissionPortalsBlockProps {
 }
 
 export function SubmissionPortalsBlock({
-  title = "Official PaperCept Submission & Publication Workflow",
-  subtitle = "All manuscripts submitted to IEEE SMC 2027 are managed via PaperCept. Accepted authors must reference their PaperCept Paper ID during conference registration.",
+  title = "Submission & Publication Workflow",
+  subtitle = "Phase 1 requires only your formatted PDF manuscript on PaperCept. Phase 2 tools apply after paper acceptance.",
   portals = DEFAULT_SUBMISSION_PORTALS,
 }: SubmissionPortalsBlockProps) {
-  const list = Array.isArray(portals) ? portals : [];
+  const rawList =
+    Array.isArray(portals) && portals.length > 0
+      ? portals
+      : DEFAULT_SUBMISSION_PORTALS;
+
+  // Sanitize legacy ras.papercept.net links stored in DB so authors never land on IEEE RAS instead of SMC
+  const list = rawList.map((p, idx) => {
+    if (p.url?.includes("ras.papercept.net")) {
+      return idx === 0
+        ? {
+            ...p,
+            badge: "Portal Opens Shortly",
+            url: "/#subscribe",
+            buttonLabel: "Notify When PaperCept Opens",
+          }
+        : {
+            ...p,
+            badge: "After Acceptance Only",
+            url: "https://www.ieee.org/publications/rights/copyright-main.html",
+            buttonLabel: "IEEE Copyright Info",
+          };
+    }
+    return p;
+  });
+
+  const icons = [Send, ShieldCheck, FileCheck2];
 
   return (
-    <SectionContainer id="submission-portals" fullWidthBg="bg-[#F4F8FD]">
-      <div className="py-7 sm:py-9">
-        <div className="space-y-1 max-w-3xl pb-5">
-          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
+    <SectionContainer id="submission-portals" fullWidthBg="bg-white">
+      <ViewportReveal className="py-7 sm:py-9 space-y-5">
+        <div className="space-y-1 max-w-3xl">
+          <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
-              {subtitle}
-            </p>
+            <p className="text-xs sm:text-sm text-slate-600">{subtitle}</p>
           )}
         </div>
 
-        {list.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-white p-6 text-center text-sm text-[#52739C]">
-            No submission portals configured.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {list.map((portal, idx) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {list.map((portal, idx) => {
+            const Icon = icons[idx % icons.length];
+            const isPrimary = Boolean(portal.primary || idx === 0);
+            const isExternal = portal.url?.startsWith("http");
+
+            return (
               <div
                 key={idx}
                 {...subItemAttr(["portals", idx])}
-                className={`flex flex-col justify-between p-4 sm:p-5 rounded-lg bg-white transition-colors ${
-                  portal.primary
-                    ? "border border-[#00629B] ring-1 ring-[#00629B]/15"
-                    : "border border-[#D4E4F2] hover:border-[#00629B]"
-                }`}
+                className={
+                  isPrimary
+                    ? "relative rounded-2xl bg-[#07192F] text-white p-5 sm:p-6 border border-slate-800 shadow-lg flex flex-col justify-between gap-5 overflow-hidden"
+                    : "rounded-2xl bg-slate-50/90 border border-slate-200/90 p-5 sm:p-6 flex flex-col justify-between gap-5"
+                }
               >
-                <div className="space-y-2.5">
+                {isPrimary && (
+                  <BorderBeam size={80} duration={8} colorFrom="#38bdf8" colorTo="#0284c7" />
+                )}
+
+                <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
+                    <div
+                      className={
+                        isPrimary
+                          ? "w-9 h-9 rounded-xl bg-white/10 text-sky-300 flex items-center justify-center"
+                          : "w-9 h-9 rounded-xl bg-slate-200/80 text-slate-700 flex items-center justify-center"
+                      }
+                    >
+                      <Icon className="w-4.5 h-4.5" />
+                    </div>
                     <span
-                      className={`text-[10.5px] font-bold uppercase tracking-wide px-2 py-0.5 rounded ${
-                        portal.primary
-                          ? "bg-[#00629B] text-white"
-                          : "bg-[#EBF4FB] text-[#00629B] border border-[#BFD5EA]"
-                      }`}
+                      className={
+                        isPrimary
+                          ? "px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-[11px] font-bold"
+                          : "px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-600 text-[11px] font-semibold"
+                      }
                     >
                       {portal.badge}
                     </span>
-                    <span className="text-xs font-semibold text-[#52739C]">
-                      {portal.system}
-                    </span>
                   </div>
-                  <h3 className="text-base font-bold text-[#004B87] tracking-tight">
-                    {portal.name}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#2A4D77] leading-relaxed">
-                    {portal.description}
-                  </p>
+
+                  <div>
+                    <div
+                      className={
+                        isPrimary
+                          ? "text-[11px] font-mono font-semibold text-sky-300"
+                          : "text-[11px] font-mono font-semibold text-slate-500"
+                      }
+                    >
+                      {portal.system}
+                    </div>
+                    <h3
+                      className={
+                        isPrimary
+                          ? "text-base font-extrabold text-white mt-0.5"
+                          : "text-base font-extrabold text-slate-900 mt-0.5"
+                      }
+                    >
+                      {portal.name}
+                    </h3>
+                    <p
+                      className={
+                        isPrimary
+                          ? "mt-1.5 text-xs text-slate-300 leading-relaxed"
+                          : "mt-1.5 text-xs text-slate-600 leading-relaxed"
+                      }
+                    >
+                      {portal.description}
+                    </p>
+                  </div>
                 </div>
 
-                <a
-                  href={portal.url || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`mt-5 inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-md text-xs sm:text-sm font-semibold transition-colors w-full ${
-                    portal.primary
-                      ? "bg-[#00629B] hover:bg-[#004F7C] text-white"
-                      : "bg-[#F2F7FC] hover:bg-[#E2EFFA] text-[#004B87] border border-[#BFD5EA] hover:border-[#00629B]"
-                  }`}
-                >
-                  <span>
-                    {portal.buttonLabel || `Open ${portal.system || "Portal"}`}
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                {isExternal ? (
+                  <a
+                    href={portal.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={
+                      isPrimary
+                        ? "inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-sky-50 text-[#07192F] text-xs font-bold transition-colors"
+                        : "inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold transition-colors"
+                    }
+                  >
+                    <span>{portal.buttonLabel || "Open"}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                ) : (
+                  <Link
+                    href={portal.url || "/#subscribe"}
+                    className={
+                      isPrimary
+                        ? "inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-sky-50 text-[#07192F] text-xs font-bold transition-colors"
+                        : "inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold transition-colors"
+                    }
+                  >
+                    <span>{portal.buttonLabel || "Learn More"}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                )}
               </div>
-            ))}
-          </div>
-        )}
-      </div>
+            );
+          })}
+        </div>
+      </ViewportReveal>
     </SectionContainer>
   );
 }
+
+export default SubmissionPortalsBlock;

@@ -595,18 +595,16 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
                   <ChevronRight className="size-3.5 text-[#52739C] group-hover:text-[#00629B] transition-colors" />
                 </Link>
 
-                <a
-                  href="https://ras.papercept.net/conferences/scripts/start.pl"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/submissions"
                   className="flex items-center justify-between p-2.5 rounded-md border border-[#D4E4F2] hover:border-[#00629B] hover:bg-[#F4F8FD] transition-colors group"
                 >
                   <div className="flex items-center gap-2 text-[#004B87] font-semibold">
                     <GraduationCap className="size-3.5 text-[#00629B]" />
-                    <span>PaperCept Portal</span>
+                    <span>Submit Paper &amp; CFP</span>
                   </div>
-                  <ExternalLink className="size-3.5 text-[#52739C] group-hover:text-[#00629B] transition-colors" />
-                </a>
+                  <ChevronRight className="size-3.5 text-[#52739C] group-hover:text-[#00629B] transition-colors" />
+                </Link>
 
                 <Link
                   href="/#contact"

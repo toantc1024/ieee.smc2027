@@ -87,20 +87,19 @@ export interface HeaderConfig {
 export const TOPBAR_NAV_ITEMS: TopbarQuickLink[] = [
   {
     id: "top-cfp-pdf",
-    label: "Download CFP PDF",
-    href: "/CFP - IEEE SMC 2027.pdf",
+    label: "CFP Brochure PDF",
+    href: "/cfp-ieee-smc-2027.pdf",
     isExternal: true,
+  },
+  {
+    id: "top-tracks",
+    label: "69 CFP Topics",
+    href: "/submissions#tracks",
   },
   {
     id: "top-dates",
     label: "Important Dates",
     href: "/submissions#dates",
-  },
-  {
-    id: "top-papercept",
-    label: "PaperCept Portal",
-    href: "https://ras.papercept.net/conferences/scripts/start.pl",
-    isExternal: true,
   },
 ];
 
@@ -177,24 +176,14 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
           type: "category-links",
           links: [
             {
-              id: "sub-cfp-deadlines",
-              title: "Important Dates",
-              href: "/submissions#dates",
-            },
-            {
               id: "sub-cfp-call",
-              title: "Call for Papers",
+              title: "Call for Papers & Apply",
               href: "/submissions",
             },
             {
-              id: "sub-cfp-special",
-              title: "Call for Special Sessions",
-              href: "/submissions#submission-categories",
-            },
-            {
-              id: "sub-cfp-workshops",
-              title: "Call for Workshops & Tutorials",
-              href: "/program#workshops",
+              id: "sub-cfp-tracks",
+              title: "Technical Tracks — 69 Topics",
+              href: "/submissions#tracks",
             },
             {
               id: "sub-cfp-templates",
@@ -202,9 +191,20 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
               href: "/submissions#templates",
             },
             {
-              id: "sub-cfp-portal",
-              title: "PaperCept Submission Portal",
-              href: "/submissions#submission-portals",
+              id: "sub-cfp-deadlines",
+              title: "Important Dates",
+              href: "/submissions#dates",
+            },
+            {
+              id: "sub-cfp-workshops",
+              title: "Special Sessions & Workshops",
+              href: "/program#workshops",
+            },
+            {
+              id: "sub-cfp-pdf",
+              title: "Download Official CFP PDF",
+              href: "/cfp-ieee-smc-2027.pdf",
+              isExternal: true,
             },
           ],
         },

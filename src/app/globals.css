@@ -211,9 +211,9 @@
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: calc(var(--radius) - 1px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 1px);
-  --radius-2xl: calc(var(--radius) + 1px);
-  --radius-3xl: calc(var(--radius) + 1px);
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.25rem;
   --radius-full: 9999px;
 
   --shadow-2xs: var(--shadow-2xs);
@@ -718,67 +718,81 @@ body {
   scrollbar-width: none;
 }
 
-/* ── Public IEEE SMC 2027 Blue & White Theme (Admin stays completely untouched) ── */
-body:not(:has(.admin-page-root)) {
+/* ── Public IEEE SMC 2027 High-Contrast Editorial Theme (Admin stays completely untouched) ── */
+body:not(:has(.admin-page-root)):not(.dark) {
   --background: #ffffff;
-  --foreground: #004b87;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --card-foreground: #004b87;
+  --card-foreground: #0f172a;
   --popover: #ffffff;
-  --popover-foreground: #004b87;
+  --popover-foreground: #0f172a;
   --primary: #00629b;
   --primary-foreground: #ffffff;
-  --secondary: #f2f7fc;
-  --secondary-foreground: #004b87;
-  --muted: #eef5fc;
-  --muted-foreground: #3b5f8a;
-  --accent: #e6f1fb;
+  --secondary: #f8fafc;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #f0f7ff;
   --accent-foreground: #00629b;
-  --border: #d4e4f2;
-  --input: #bfd5ea;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
   --ring: #00629b;
-  color: #004b87;
+  color: #0f172a;
 }
 
-body:not(:has(.admin-page-root)) .post-reader {
-  color: #2a4d77;
+body:not(:has(.admin-page-root)) {
+  --shadow-2xs: 0 1px 2px 0 rgba(15, 23, 42, 0.03);
+  --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.07), 0 1px 2px -1px rgba(15, 23, 42, 0.05);
+  --shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.07), 0 1px 3px -1px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 6px 16px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 28px -6px rgba(15, 23, 42, 0.1), 0 4px 10px -3px rgba(15, 23, 42, 0.05);
+  --shadow-xl: 0 20px 40px -10px rgba(15, 23, 42, 0.13), 0 8px 16px -6px rgba(15, 23, 42, 0.05);
+  --shadow-2xl: 0 28px 56px -12px rgba(15, 23, 42, 0.18);
 }
 
-body:not(:has(.admin-page-root)) .post-reader h1,
-body:not(:has(.admin-page-root)) .post-reader h2,
-body:not(:has(.admin-page-root)) .post-reader h3,
-body:not(:has(.admin-page-root)) .post-reader h4 {
-  color: #004b87;
-}
+@layer base {
+  body:not(:has(.admin-page-root)) :where(.post-reader) {
+    color: #334155;
+  }
 
-body:not(:has(.admin-page-root)) .post-reader a {
-  color: #00629b;
-}
+  body:not(:has(.admin-page-root)) :where(.post-reader h1, .post-reader h2, .post-reader h3, .post-reader h4) {
+    color: #0f172a;
+  }
 
-body:not(:has(.admin-page-root)) .post-reader blockquote {
-  border-left-color: #00629b;
-  color: #2a4d77;
-  background: #f4f8fd;
-}
+  body:not(:has(.admin-page-root)) :where(.post-reader a) {
+    color: #00629b;
+  }
 
-body:not(:has(.admin-page-root)) .post-reader code {
-  background: #ebf4fb;
-  color: #004b87;
-}
+  body:not(:has(.admin-page-root)) :where(.post-reader blockquote) {
+    border-left-color: #00629b;
+    color: #334155;
+    background: #f8fafc;
+  }
 
-body:not(:has(.admin-page-root)) .post-reader pre {
-  background: #004b87;
-  color: #ffffff;
-}
+  body:not(:has(.admin-page-root)) :where(.post-reader code) {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
 
-body:not(:has(.admin-page-root)) .post-reader table td,
-body:not(:has(.admin-page-root)) .post-reader table th {
-  border-color: #d4e4f2;
-}
+  body:not(:has(.admin-page-root)) :where(.post-reader pre) {
+    background: #0b192c;
+    color: #f8fafc;
+  }
 
-body:not(:has(.admin-page-root)) .post-reader table th {
-  background-color: #f4f8fd;
-  color: #004b87;
+  body:not(:has(.admin-page-root)) :where(.post-reader pre code, .post-reader pre strong, .post-reader pre a) {
+    background: transparent;
+    color: inherit;
+  }
+
+  body:not(:has(.admin-page-root)) :where(.post-reader table td, .post-reader table th) {
+    border-color: #e2e8f0;
+  }
+
+  body:not(:has(.admin-page-root)) :where(.post-reader table th) {
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
 }
 
 /* Fix Vietnamese diacritics clipping in inputs on public forms */

@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { ExternalLink, FileDown } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { ExternalLink, FileDown, Eye } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { CONFERENCE_INFO } from "@/data/conference";
+import { ACCORDION_TRANSITION } from "@/components/motion/motion-primitives";
 
 export interface CfpBrochureBannerBlockProps {
   title?: string;
@@ -17,33 +19,31 @@ export interface CfpBrochureBannerBlockProps {
 }
 
 export function CfpBrochureBannerBlock({
-  title = "Official Call for Papers PDF Brochure",
-  description = "Official 2-page CFP brochure with complete track topics, submission dates, and committee directory.",
+  title = "Official 2-Page Call for Papers Brochure",
+  description = "Complete 69 technical topics, submission dates, and organizing committee directory in printable PDF.",
   cfpPdfUrl = CONFERENCE_INFO.cfpPdfUrl,
   previewButtonLabel = "Preview PDF",
-  hidePreviewButtonLabel = "Hide PDF Preview",
+  hidePreviewButtonLabel = "Hide Preview",
   openButtonLabel = "Download CFP PDF",
-  viewerHeading = "Official 2-Page Brochure",
+  viewerHeading = "Official IEEE SMC 2027 Call for Papers Brochure",
   defaultExpanded = false,
 }: CfpBrochureBannerBlockProps) {
   const [showPdfViewer, setShowPdfViewer] = useState(defaultExpanded);
-  const resolvedPdfUrl = (cfpPdfUrl ?? "").trim();
+  const resolvedPdfUrl = (cfpPdfUrl ?? "").trim() || "/cfp-ieee-smc-2027.pdf";
 
   return (
     <SectionContainer id="cfp-brochure" fullWidthBg="bg-white">
       <div className="py-5 sm:py-6">
-        <div className="p-4 sm:p-5 bg-[#F4F8FD] border border-[#D4E4F2] rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="flex items-start sm:items-center gap-3">
-            <div className="w-9 h-9 rounded-md bg-white border border-[#BFD5EA] flex items-center justify-center text-[#00629B] shrink-0">
-              <FileDown className="w-4 h-4" />
+        <div className="p-5 rounded-2xl bg-[#07192F] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
+          <div className="flex items-start sm:items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-sky-300 shrink-0">
+              <FileDown className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-sm sm:text-[15px] font-bold text-[#004B87]">
+              <h4 className="text-sm sm:text-base font-bold text-white">
                 {title}
               </h4>
-              <p className="text-xs text-[#3B5F8A] mt-0.5">
-                {description}
-              </p>
+              <p className="text-xs text-slate-300 mt-0.5">{description}</p>
             </div>
           </div>
 
@@ -51,12 +51,9 @@ export function CfpBrochureBannerBlock({
             <button
               type="button"
               onClick={() => setShowPdfViewer(!showPdfViewer)}
-              className={`inline-flex items-center justify-center gap-1.5 h-8.5 px-3.5 font-semibold text-xs sm:text-sm rounded-md transition-colors cursor-pointer ${
-                showPdfViewer
-                  ? "bg-[#E2EFFA] text-[#004B87] border border-[#00629B]"
-                  : "bg-white hover:bg-[#EBF4FB] text-[#004B87] border border-[#BFD5EA] hover:border-[#00629B]"
-              }`}
+              className="inline-flex items-center justify-center gap-1.5 h-9.5 px-3.5 font-semibold text-xs rounded-xl bg-white/10 hover:bg-white/18 border border-white/20 text-white transition-colors cursor-pointer"
             >
+              <Eye className="w-3.5 h-3.5 text-sky-300" />
               <span>
                 {showPdfViewer ? hidePreviewButtonLabel : previewButtonLabel}
               </span>
@@ -67,37 +64,50 @@ export function CfpBrochureBannerBlock({
                 href={resolvedPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 h-8.5 px-3.5 bg-[#00629B] hover:bg-[#004F7C] text-white font-semibold text-xs sm:text-sm rounded-md transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 bg-white hover:bg-sky-50 text-[#07192F] font-bold text-xs rounded-xl transition-colors"
               >
                 <span>{openButtonLabel}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#00629B]" />
               </a>
             )}
           </div>
         </div>
 
-        {showPdfViewer && resolvedPdfUrl && (
-          <div className="mt-3 border border-[#D4E4F2] rounded-lg overflow-hidden bg-[#F4F8FD]">
-            <div className="px-4 py-2 bg-white border-b border-[#D4E4F2] flex items-center justify-between text-xs font-semibold text-[#004B87]">
-              <span>{viewerHeading}</span>
-              <a
-                href={resolvedPdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#00629B] hover:underline flex items-center gap-1"
-              >
-                <span>Open in full tab</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
-            <iframe
-              src={resolvedPdfUrl}
-              title={title}
-              className="w-full h-[600px] border-0"
-            />
-          </div>
-        )}
+        <AnimatePresence initial={false}>
+          {showPdfViewer && resolvedPdfUrl && (
+            <motion.div
+              key="brochure-pdf-frame"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={ACCORDION_TRANSITION}
+              className="overflow-hidden"
+            >
+              <div className="mt-3 border border-slate-200 rounded-2xl overflow-hidden bg-slate-50 shadow-sm">
+                <div className="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between text-xs font-semibold text-slate-800">
+                  <span>{viewerHeading}</span>
+                  <a
+                    href={resolvedPdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#00629B] hover:underline flex items-center gap-1"
+                  >
+                    <span>Open in full tab</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+                <iframe
+                  src={resolvedPdfUrl}
+                  title="Official IEEE SMC 2027 CFP Brochure"
+                  className="w-full h-[560px] bg-white"
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </SectionContainer>
   );
 }
+
+export default CfpBrochureBannerBlock;

@@ -32,7 +32,7 @@ const EXTRA_BANQUET_RATE = { VND: 2250000, USD: 90 };
 export function RegistrationFallbackView() {
   const [currentStep, setCurrentStep] = useState<RegistrationStep>("TIER");
   const [selectedTier, setSelectedTier] = useState<FeeTier["id"]>("AUTHOR");
-  const [currency, setCurrency] = useState<"VND" | "USD">("VND");
+  const [currency, setCurrency] = useState<"VND" | "USD">("USD");
 
   const [basicInfo, setBasicInfo] = useState<BasicIdentityState>({
     fullName: "",

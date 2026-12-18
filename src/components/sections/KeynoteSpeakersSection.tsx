@@ -1,10 +1,14 @@
 "use client";
 
 import React from "react";
-import { Bell, ArrowRight, User } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "motion/react";
+import { Bell, ArrowRight, User, Layers, Cpu, Users } from "lucide-react";
 import { CONFERENCE_INFO } from "@/data/conference";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
+import { ViewportReveal, SPRING_LIFT } from "@/components/motion/motion-primitives";
 
 export interface SpeakerItem {
   name: string;
@@ -27,123 +31,149 @@ export interface KeynoteSpeakersProps {
   ctaUrl?: string;
 }
 
+const PLENARY_SLOTS = [
+  {
+    slot: "Plenary Keynote I",
+    pillar: "Systems Science & Engineering",
+    icon: Layers,
+    accent: "text-[#004B87] bg-sky-50 border-sky-200",
+  },
+  {
+    slot: "Plenary Keynote II",
+    pillar: "Cybernetics",
+    icon: Cpu,
+    accent: "text-[#B45309] bg-amber-50 border-amber-200",
+  },
+  {
+    slot: "Plenary Keynote III",
+    pillar: "Human-Machine Systems",
+    icon: Users,
+    accent: "text-[#0F766E] bg-teal-50 border-teal-200",
+  },
+];
+
 export function KeynoteSpeakersSection({
-  title = "Keynote Speakers & Plenary Sessions",
-  subtitle = "Distinguished global thought leaders across systems science, human–AI symbiosis, and cybernetics",
+  title = "Plenary Keynote Speakers",
+  subtitle = "Distinguished thought leaders across Systems Science, Cybernetics, and Human-Machine Systems.",
   speakers = [],
-  emptyTitle = "Plenary Keynote Lineup Announcement Forthcoming",
-  emptyDescription = "Plenary speakers from academia and industry leadership across Systems Science & Engineering, Cybernetics, and Human–Machine Systems are being finalized by the Program Committee.",
-  themeLabel = "2027 Plenary Theme",
   themeText = CONFERENCE_INFO.theme,
-  ctaLabel = "Receive Plenary Announcements",
+  ctaLabel = "Get Keynote Alerts",
   ctaUrl = "/#subscribe",
 }: KeynoteSpeakersProps) {
   const speakerList = Array.isArray(speakers) ? speakers : [];
+  const safeCtaUrl = ctaUrl === "/program#cfp" || ctaUrl === "#cfp" ? "/submissions" : ctaUrl;
 
   return (
     <SectionContainer id="keynotes" fullWidthBg="bg-white">
-      <div className="py-7 sm:py-9">
-        <div className="space-y-1 max-w-2xl pb-5">
-          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
-            {title}
-          </h2>
-          {subtitle && (
-            <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
-              {subtitle}
-            </p>
-          )}
+      <ViewportReveal className="py-8 sm:py-11 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-1 max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="text-xs sm:text-sm text-slate-600">{subtitle}</p>
+            )}
+          </div>
+
+          <Link
+            href={safeCtaUrl}
+            className="inline-flex items-center gap-1.5 h-9.5 px-4 rounded-xl bg-[#00629B] hover:bg-[#004B87] text-white text-xs font-bold shadow-xs transition-colors self-start md:self-auto shrink-0"
+          >
+            <Bell className="w-3.5 h-3.5" />
+            <span>{ctaLabel}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
 
         {speakerList.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {speakerList.map((spk, idx) => (
-              <div
+              <motion.article
                 key={idx}
                 {...subItemAttr(["speakers", idx])}
-                className="rounded-lg bg-white border border-[#D4E4F2] hover:border-[#00629B] transition-colors overflow-hidden flex flex-col"
+                whileHover={{ y: -3 }}
+                transition={SPRING_LIFT}
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#00629B]/40 shadow-2xs hover:shadow-md transition-colors overflow-hidden flex flex-col"
               >
-                <div className="w-full aspect-[4/3] bg-[#F4F8FD] border-b border-[#E6F0FA] overflow-hidden flex items-center justify-center">
+                <div className="relative w-full aspect-[4/3] bg-slate-100 overflow-hidden flex items-center justify-center">
                   {spk.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <Image
                       src={spk.photo}
                       alt={spk.name}
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover"
                     />
                   ) : (
-                    <User className="w-10 h-10 text-[#52739C]" />
+                    <User className="w-12 h-12 text-slate-300" />
                   )}
                 </div>
-                <div className="p-4 sm:p-5 flex flex-col flex-1">
-                  {spk.role && (
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#00629B] mb-1">
-                      {spk.role}
-                    </span>
-                  )}
-                  <h3 className="text-base sm:text-lg font-bold text-[#004B87] tracking-tight">
-                    {spk.name}
-                  </h3>
-                  <p className="text-xs font-medium text-[#3B5F8A] mt-0.5">
-                    {spk.affiliation}
-                  </p>
+                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    {spk.role && (
+                      <span className="inline-block px-2.5 py-0.5 rounded-md bg-sky-50 text-[#00629B] text-[11px] font-bold mb-1.5">
+                        {spk.role}
+                      </span>
+                    )}
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+                      {spk.name}
+                    </h3>
+                    <p className="text-xs font-medium text-slate-500 mt-0.5">
+                      {spk.affiliation}
+                    </p>
+                  </div>
                   {spk.topic && (
-                    <p className="italic text-xs sm:text-sm text-[#004B87] mt-2.5 pt-2.5 border-t border-[#E6F0FA] line-clamp-2">
-                      &ldquo;{spk.topic}&rdquo;
-                    </p>
-                  )}
-                  {spk.bio && (
-                    <p className="text-xs text-[#52739C] mt-1.5 line-clamp-3 leading-relaxed">
-                      {spk.bio}
+                    <p className="text-xs text-slate-700 font-medium pt-3 border-t border-slate-100">
+                      {spk.topic}
                     </p>
                   )}
                 </div>
-              </div>
+              </motion.article>
             ))}
           </div>
         ) : (
-          <div className="border border-[#D4E4F2] rounded-lg bg-[#F4F8FD] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between space-y-4">
-              <div className="space-y-2">
-                <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#EBF4FB] text-[#00629B] border border-[#BFD5EA] text-[10.5px] font-bold uppercase tracking-wider">
-                  Plenary Program
-                </span>
-                <h3 className="text-lg sm:text-xl font-bold text-[#004B87] tracking-tight">
-                  {emptyTitle}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#2A4D77] leading-relaxed max-w-[62ch]">
-                  {emptyDescription}
-                </p>
-              </div>
-
-              {ctaLabel && (
-                <div>
-                  <a
-                    href={ctaUrl || "/#subscribe"}
-                    className="inline-flex items-center gap-1.5 h-9 px-4 bg-[#00629B] hover:bg-[#004F7C] text-white font-semibold text-xs sm:text-sm rounded-md transition-colors"
-                  >
-                    <Bell className="w-3.5 h-3.5" />
-                    <span>{ctaLabel}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {PLENARY_SLOTS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.slot}
+                  className="rounded-2xl bg-slate-50/90 border border-slate-200/90 p-5 flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-bold ${item.accent}`}
+                      >
+                        <Icon className="w-3.5 h-3.5" />
+                        <span>{item.slot}</span>
+                      </span>
+                      <span className="text-[11px] font-mono font-semibold text-slate-400">
+                        TBA 2027
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="text-base font-extrabold text-slate-900">
+                        {item.pillar}
+                      </h3>
+                      <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                        Plenary speaker announcement forthcoming under the theme{" "}
+                        <span className="font-semibold text-slate-800">
+                          &ldquo;{themeText}&rdquo;
+                        </span>
+                        .
+                      </p>
+                    </div>
+                  </div>
                 </div>
-              )}
-            </div>
-
-            {themeText && (
-              <div className="lg:col-span-5 p-5 sm:p-6 bg-white border-t lg:border-t-0 lg:border-l border-[#D4E4F2] flex flex-col justify-center">
-                {themeLabel && (
-                  <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#00629B] mb-1.5">
-                    {themeLabel}
-                  </span>
-                )}
-                <p className="italic text-base sm:text-lg leading-snug text-[#004B87] font-medium">
-                  &ldquo;{themeText}&rdquo;
-                </p>
-              </div>
-            )}
+              );
+            })}
           </div>
         )}
-      </div>
+      </ViewportReveal>
     </SectionContainer>
   );
 }
+
+export default KeynoteSpeakersSection;

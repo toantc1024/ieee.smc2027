@@ -248,53 +248,63 @@ export function Footer(props: FooterProps = {}) {
   const footerRightText = props.footerRightText ?? base.footerRightText;
 
   return (
-    <footer className="relative z-10 bg-[#00629B] text-white border-t border-[#004F7C]">
-      <div className="relative overflow-hidden bg-[#00629B]">
+    <footer className="relative z-10 bg-[#061527] text-white border-t border-slate-800">
+      <div className="relative overflow-hidden bg-[#061527]">
         {/* Top CFP & Submission Action Band */}
         {(heading || cfpButtonLabel || portalButtonLabel) && (
-          <div className="relative z-10 border-b border-white/15 bg-[#005587]">
-            <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-5 lg:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              <div className="min-w-0 max-w-3xl">
+          <div className="relative z-10 border-b border-white/10 bg-[#091E36]">
+            <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-6 lg:py-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+              <div className="min-w-0 max-w-2xl">
                 {(badgeText || datesText) && (
-                  <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-white/15 border border-white/20 text-[11px] font-semibold uppercase tracking-wider text-white mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/25 text-[11px] font-semibold tracking-wide text-sky-300 mb-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                     {badgeText && <span>{badgeText}</span>}
-                    {badgeText && datesText && <span className="text-white/50">•</span>}
+                    {badgeText && datesText && <span className="text-sky-300/60">•</span>}
                     {datesText && <span>{datesText}</span>}
                   </div>
                 )}
                 {heading && (
-                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">
+                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
                     {heading}
                   </h3>
                 )}
                 {description && (
-                  <p className="mt-1 text-xs sm:text-sm text-white/85 leading-relaxed">
+                  <p className="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">
                     {description}
                   </p>
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
                 {cfpButtonLabel && (
-                  <a
-                    href={cfpPdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-white hover:bg-[#EBF4FB] text-[#004B87] font-bold text-xs sm:text-sm rounded-md transition-colors shadow-xs group"
-                  >
-                    <FileDown className="w-4 h-4 text-[#00629B]" />
-                    <span>{cfpButtonLabel}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#00629B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
+                  isExternalOrFileHref(cfpPdfUrl) ? (
+                    <a
+                      href={cfpPdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white hover:bg-sky-50 text-[#061527] font-bold text-xs sm:text-sm rounded-xl transition-colors shadow-sm group"
+                    >
+                      <span>{cfpButtonLabel}</span>
+                      <ArrowUpRight className="w-4 h-4 text-[#00629B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={cfpPdfUrl || "/submissions"}
+                      className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white hover:bg-sky-50 text-[#061527] font-bold text-xs sm:text-sm rounded-xl transition-colors shadow-sm group"
+                    >
+                      <span>{cfpButtonLabel}</span>
+                      <ArrowUpRight className="w-4 h-4 text-[#00629B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
+                  )
                 )}
                 {portalButtonLabel && (
                   <a
                     href={websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-white/12 hover:bg-white/20 border border-white/25 text-white font-semibold text-xs sm:text-sm rounded-md transition-colors"
+                    className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-xs sm:text-sm rounded-xl transition-colors"
                   >
-                    <Globe className="w-4 h-4" />
+                    <FileDown className="w-4 h-4 text-sky-300" />
                     <span>{portalButtonLabel}</span>
                   </a>
                 )}
@@ -304,14 +314,14 @@ export function Footer(props: FooterProps = {}) {
         )}
 
         {/* Main 12-Column Footer Grid */}
-        <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-8 lg:py-10 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+        <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-10 lg:py-12 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             {/* Left: IEEE SMC 2027 Identity & Contact (lg:col-span-4) */}
             <div className="lg:col-span-4">
               <div className="flex items-center mb-4">
                 <Link
                   href="/"
-                  className="inline-flex items-center bg-white rounded-lg px-3.5 py-2 shadow-xs transition-opacity hover:opacity-95 max-w-full"
+                  className="inline-flex items-center bg-white rounded-xl px-3.5 py-2 shadow-sm transition-opacity hover:opacity-95 max-w-full"
                   title="IEEE SMC 2027 • Ho Chi Minh City, Vietnam"
                 >
                   <Image
@@ -319,7 +329,7 @@ export function Footer(props: FooterProps = {}) {
                     alt="IEEE SMC 2027 • IEEE Systems, Man, and Cybernetics Society"
                     width={280}
                     height={64}
-                    className="h-10 sm:h-11 w-auto object-contain"
+                    className="h-9 sm:h-10 w-auto object-contain"
                   />
                 </Link>
               </div>
@@ -331,17 +341,17 @@ export function Footer(props: FooterProps = {}) {
               )}
 
               {secondaryDescription && (
-                <p className="text-white/85 text-xs sm:text-sm leading-relaxed mb-4">
+                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
                   {secondaryDescription}
                 </p>
               )}
 
               {!secondaryDescription && universityNote && <div className="mb-3" />}
 
-              <div className="space-y-2 text-xs sm:text-sm">
+              <div className="space-y-2 text-xs sm:text-sm text-slate-300">
                 {(venueName || address) && (
-                  <div className="flex items-start gap-2.5 text-white/90">
-                    <MapPin className="w-4 h-4 mt-0.5 text-sky-200 shrink-0" />
+                  <div className="flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 mt-0.5 text-sky-400 shrink-0" />
                     <span>
                       {venueName}
                       {venueName && address ? `, ${address}` : address}
@@ -349,8 +359,8 @@ export function Footer(props: FooterProps = {}) {
                   </div>
                 )}
                 {hotline && (
-                  <div className="flex items-center gap-2.5 text-white/90">
-                    <Phone className="w-4 h-4 text-sky-200 shrink-0" />
+                  <div className="flex items-center gap-2.5">
+                    <Phone className="w-4 h-4 text-sky-400 shrink-0" />
                     <a
                       href={`tel:${hotlineRaw}`}
                       className="hover:text-white transition-colors"
@@ -360,8 +370,8 @@ export function Footer(props: FooterProps = {}) {
                   </div>
                 )}
                 {contactEmail && (
-                  <div className="flex items-center gap-2.5 text-white/90">
-                    <Mail className="w-4 h-4 text-sky-200 shrink-0" />
+                  <div className="flex items-center gap-2.5">
+                    <Mail className="w-4 h-4 text-sky-400 shrink-0" />
                     <a
                       href={`mailto:${contactEmail}`}
                       className="hover:text-white transition-colors"
@@ -373,7 +383,7 @@ export function Footer(props: FooterProps = {}) {
               </div>
 
               {activeSocialLinks.length > 0 && (
-                <div className="flex items-center gap-2 mt-5">
+                <div className="flex flex-wrap items-center gap-2 mt-5">
                   {activeSocialLinks.map((social, sIdx) => (
                     <a
                       key={`${social.name}-${sIdx}`}
@@ -381,12 +391,11 @@ export function Footer(props: FooterProps = {}) {
                       target="_blank"
                       rel="noopener noreferrer"
                       {...subItemAttr(["socialLinks", sIdx])}
-                      className="p-2 rounded-md bg-white/12 border border-white/20 text-white transition-colors hover:bg-white/22"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.08] border border-white/15 text-xs font-medium text-slate-200 transition-colors hover:bg-white/15 hover:text-white"
                       title={social.name}
-                      aria-label={social.name}
                     >
                       {renderSocialIcon(social)}
-                      <span className="sr-only">{social.name}</span>
+                      <span>{social.name}</span>
                     </a>
                   ))}
                 </div>
@@ -397,7 +406,7 @@ export function Footer(props: FooterProps = {}) {
             <div className="lg:col-span-8">
               <div
                 className={cn(
-                  "grid gap-6 sm:gap-7",
+                  "grid gap-6 sm:gap-8",
                   activeLinkGroups.length === 1
                     ? "grid-cols-1"
                     : activeLinkGroups.length === 2
@@ -414,10 +423,10 @@ export function Footer(props: FooterProps = {}) {
                     key={`${group.heading}-${gIdx}`}
                     {...subItemAttr(["linkGroups", gIdx])}
                   >
-                    <h3 className="text-sky-100 font-bold text-xs uppercase mb-3 tracking-wider">
+                    <h3 className="text-white font-bold text-xs uppercase mb-3.5 tracking-wider">
                       {group.heading}
                     </h3>
-                    <ul className="space-y-1.5">
+                    <ul className="space-y-2">
                       {(group.links || []).map((link, lIdx) => {
                         const resolvedHref = normalizeFooterHref(link.href);
                         const isExternal = isExternalOrFileHref(resolvedHref);
@@ -436,19 +445,19 @@ export function Footer(props: FooterProps = {}) {
                                 href={resolvedHref}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-white/85 text-xs sm:text-sm hover:text-white transition-colors inline-flex items-center gap-1 group"
+                                className="text-slate-300 text-xs sm:text-sm hover:text-white transition-colors inline-flex items-center gap-1 group"
                               >
                                 <span>{link.label}</span>
-                                <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all duration-150 shrink-0" />
+                                <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all duration-150 shrink-0 text-sky-400" />
                               </a>
                             ) : (
                               <Link
                                 href={resolvedHref}
                                 prefetch={false}
-                                className="text-white/85 text-xs sm:text-sm hover:text-white transition-colors inline-flex items-center gap-1 group"
+                                className="text-slate-300 text-xs sm:text-sm hover:text-white transition-colors inline-flex items-center gap-1 group"
                               >
                                 <span>{link.label}</span>
-                                <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all duration-150 shrink-0" />
+                                <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all duration-150 shrink-0 text-sky-400" />
                               </Link>
                             )}
                           </li>
@@ -464,9 +473,9 @@ export function Footer(props: FooterProps = {}) {
       </div>
 
       {/* Bottom Copyright Bar */}
-      <div className="relative border-t border-white/15 bg-[#005587]">
+      <div className="relative border-t border-white/10 bg-[#040E1B]">
         <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-4">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-white/85">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-slate-400">
             {copyrightText ? (
               <p className="text-center md:text-left">
                 {copyrightText}
@@ -475,7 +484,7 @@ export function Footer(props: FooterProps = {}) {
               <div />
             )}
             {footerRightText && (
-              <p className="text-white/80">{footerRightText}</p>
+              <p className="text-slate-400 font-medium">{footerRightText}</p>
             )}
           </div>
         </div>

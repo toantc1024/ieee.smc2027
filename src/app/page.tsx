@@ -7,11 +7,16 @@ import { notFound } from "next/navigation";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { WelcomeLetter } from "@/components/sections/WelcomeLetter";
 import { ConferenceHighlights } from "@/components/sections/ConferenceHighlights";
+import { CallForPapers } from "@/components/sections/CallForPapers";
+import { TracksExplorer } from "@/components/sections/TracksExplorer";
+import { CommitteesSection } from "@/components/sections/CommitteesSection";
+import { Venue } from "@/components/sections/Venue";
 import { NewsList } from "@/components/sections/NewsList";
 import { ConferenceVideo } from "@/components/sections/ConferenceVideo";
 import { ContactCards } from "@/components/sections/ContactCards";
 import { ImportantDates } from "@/components/sections/ImportantDates";
 import { Sponsors } from "@/components/sections/Sponsors";
+import { FAQ } from "@/components/sections/FAQ";
 import { CfpSubscribe } from "@/components/sections/CfpSubscribe";
 import { PublicPageRenderer } from "@/app/(public)/[slug]/public-page-renderer";
 import type { PageBlock } from "@/modules/website-builder/types";
@@ -59,12 +64,17 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
   return (
     <div className="w-full flex flex-col">
       <HeroCarousel />
-      <WelcomeLetter />
       <ConferenceHighlights />
-      <NewsList />
+      <WelcomeLetter />
+      <CallForPapers />
+      <TracksExplorer />
       <ImportantDates />
+      <CommitteesSection />
+      <Venue showAttractions={false} />
       <ConferenceVideo />
+      <NewsList />
       <Sponsors />
+      <FAQ />
       <ContactCards />
       <CfpSubscribe />
     </div>
