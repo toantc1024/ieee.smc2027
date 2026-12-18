@@ -376,7 +376,7 @@ export function SmoothAccordionItem({
             transition={ACCORDION_TRANSITION}
             className="overflow-hidden"
           >
-            <div className="px-5 pb-4 pt-0.5 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+            <div className="px-5 pb-4 pt-0.5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 max-w-3xl">
               {children}
             </div>
           </motion.div>
@@ -428,12 +428,13 @@ export function CfpQuickApplyDock() {
     pathname?.startsWith("/admin") ||
       pathname?.startsWith("/login") ||
       pathname?.startsWith("/portal") ||
-      pathname?.startsWith("/registration")
+      pathname?.startsWith("/registration") ||
+      pathname?.startsWith("/submissions")
   );
 
   useEffect(() => {
     const target = new Date("2027-04-09T11:59:59Z").getTime();
-    const diff = Math.max(0, Math.ceil((target - Date.now()) / (1000 * 60 * 60 * 24)));
+    const diff = Math.max(0, Math.floor((target - Date.now()) / (1000 * 60 * 60 * 24)));
     setDaysLeft(diff);
   }, []);
 

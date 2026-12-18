@@ -61,6 +61,7 @@ export function ConferenceHighlights({
   items = CONFERENCE_STATS,
   showIndexingBanner = true,
   indexingTitle = "Proceedings & Global Indexing",
+  indexingDescription = "Eligible upon IEEE quality review",
   indexingBadges = DEFAULT_INDEXING_BADGES,
 }: ConferenceHighlightsProps) {
   const builderCtx = useContext(BuilderBlockContext);
@@ -84,7 +85,7 @@ export function ConferenceHighlights({
                     {...subItemAttr(["items", i])}
                     whileHover={{ y: -2 }}
                     transition={SPRING_LIFT}
-                    className="h-full rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/90 hover:border-[#00629B]/40 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between"
+                    className="h-full rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/90 hover:border-[#115eff]/40 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between"
                   >
                     <div>
                       <div className="tabular-nums text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-[-0.03em] leading-none">
@@ -96,7 +97,7 @@ export function ConferenceHighlights({
                               className="text-slate-900"
                             />
                             {parsed.suffix && (
-                              <span className="text-[#00629B]">{parsed.suffix}</span>
+                              <span className="text-[#115eff]">{parsed.suffix}</span>
                             )}
                           </>
                         ) : (
@@ -122,9 +123,11 @@ export function ConferenceHighlights({
             <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
               <span className="text-white font-bold">{indexingTitle}:</span>
-              <span className="text-slate-300 hidden sm:inline">
-                Eligible upon IEEE quality review
-              </span>
+              {indexingDescription && (
+                <span className="text-slate-300 hidden sm:inline">
+                  {indexingDescription}
+                </span>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">

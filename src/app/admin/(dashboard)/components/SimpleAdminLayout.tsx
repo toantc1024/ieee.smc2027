@@ -92,17 +92,17 @@ export function SimpleAdminLayout({ user, children }: SimpleAdminLayoutProps) {
   }, [pathname]);
 
   return (
-    <div className="admin-page-root">
+    <div className="admin-page-root [--primary:#115EFF] [--primary-foreground:#FFFFFF] [--ring:#115EFF] [--sidebar-primary:#115EFF] [--sidebar-primary-foreground:#FFFFFF]">
       <SidebarProvider className="fixed inset-0 z-30 h-svh max-h-svh overflow-hidden overscroll-none bg-background text-foreground antialiased font-sans">
         <AdminSidebar user={user} />
-        <SidebarInset className="flex flex-col h-full min-h-0 overflow-hidden bg-slate-50/60 dark:bg-[#070b14]">
+        <SidebarInset className="flex flex-col h-full min-h-0 overflow-hidden bg-slate-50/80 dark:bg-[#070b14]">
           <AdminHeader />
           <main
             id="admin-main-content"
             className={
               isFullBleed
                 ? "relative flex-1 min-h-0 overflow-hidden p-0"
-                : "relative flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 lg:p-8"
+                : "relative flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 lg:p-6"
             }
           >
             <div className={isFullBleed ? "h-full w-full" : "max-w-7xl mx-auto w-full"}>

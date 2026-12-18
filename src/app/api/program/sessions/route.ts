@@ -84,6 +84,27 @@ const INITIAL_DB_SESSIONS = [
     ],
   },
   {
+    id: "s3-ss",
+    code: "SaS01",
+    title: "Invited Special Sessions — Trustworthy Agentic AI & Smart Healthcare",
+    track: "SS",
+    trackName: "Special Sessions",
+    day: "2027-10-09",
+    dayLabel: "Day 4 · Oct 9, 2027",
+    timeSlot: "13:30 – 15:00",
+    room: "Mekong Hall 2",
+    chair: "Special Sessions Program Chairs",
+    coChair: "Invited Special Session Organizers",
+    papers: [
+      {
+        id: "SS-PREVIEW-01",
+        title: "Special Session Proposals Due February 15, 2027 · Full Papers Due April 08, 2027",
+        authors: "Accepted Special Session schedules published after May 30, 2027",
+        time: "13:30 – 15:00",
+      },
+    ],
+  },
+  {
     id: "s4",
     code: "WeW01",
     title: "Pre-Conference Workshops, Tutorials & Special Session Symposia",

@@ -17,102 +17,112 @@ export function PassportVisaSection({
   formData,
   onChange,
 }: PassportVisaSectionProps) {
+  const isOpen = Boolean(formData.needsVisaSupport);
+
   return (
     <Card>
-      <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E6F0FA]">
+      <div
+        className={`flex flex-wrap items-center justify-between gap-3 ${
+          isOpen ? "pb-3 border-b border-slate-200/80" : ""
+        }`}
+      >
         <div className="flex items-center gap-2.5">
-          <Globe className="size-5 text-[#00629B]" />
+          <Globe className="size-5 text-[#115EFF] shrink-0" />
           <div>
-            <h3 className="text-base font-bold text-[#004B87]">
-              Passport & Visa Support Letter
+            <h3 className="text-base font-bold text-slate-900">
+              Vietnam Visa Invitation Letter
             </h3>
-            <p className="text-xs text-[#3B5F8A]">
-              Required for international delegates requesting an official Vietnam entry visa letter
+            <p className="text-xs text-slate-600">
+              Optional official invitation letter for international delegates applying for entry visas
             </p>
           </div>
         </div>
 
-        <label className="inline-flex items-center gap-2 text-xs font-bold text-[#00629B] cursor-pointer">
+        <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800 hover:border-[#115EFF]/50 cursor-pointer select-none">
           <input
             type="checkbox"
-            checked={Boolean(formData.needsVisaSupport)}
+            checked={isOpen}
             onChange={(e) =>
               onChange({ ...formData, needsVisaSupport: e.target.checked })
             }
-            className="size-4 accent-[#00629B] rounded"
+            className="size-4 accent-[#115EFF] rounded"
           />
-          Request Visa Letter
+          <span>Request Visa Letter</span>
         </label>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="space-y-1.5">
-          <Label>Passport Number</Label>
-          <Input
-            placeholder="B12345678"
-            value={formData.passportNumber || ""}
-            onChange={(e) =>
-              onChange({ ...formData, passportNumber: e.target.value })
-            }
+      {isOpen && (
+        <div className="space-y-4 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <Label>Passport Number *</Label>
+              <Input
+                required={isOpen}
+                placeholder="B12345678"
+                value={formData.passportNumber || ""}
+                onChange={(e) =>
+                  onChange({ ...formData, passportNumber: e.target.value })
+                }
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label>Nationality *</Label>
+              <Input
+                required={isOpen}
+                placeholder="Nationality on passport"
+                value={formData.nationality || ""}
+                onChange={(e) =>
+                  onChange({ ...formData, nationality: e.target.value })
+                }
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label>Passport Issue Date</Label>
+              <Input
+                type="date"
+                value={formData.passportIssueDate || ""}
+                onChange={(e) =>
+                  onChange({ ...formData, passportIssueDate: e.target.value })
+                }
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label>Passport Expiry Date</Label>
+              <Input
+                type="date"
+                value={formData.passportExpiryDate || ""}
+                onChange={(e) =>
+                  onChange({ ...formData, passportExpiryDate: e.target.value })
+                }
+              />
+            </div>
+
+            <div className="sm:col-span-2 space-y-1.5">
+              <Label>Vietnamese Embassy / Consulate City</Label>
+              <Input
+                placeholder="Tokyo, Seoul, Frankfurt, San Francisco..."
+                value={formData.embassyCity || ""}
+                onChange={(e) =>
+                  onChange({ ...formData, embassyCity: e.target.value })
+                }
+              />
+            </div>
+          </div>
+
+          <ImageUploadField
+            label="Passport Biographical Page Scan"
+            description="Upload a clear scan or photo of your passport information page for visa invitation verification."
+            value={formData.passportScanUrl || ""}
+            onChange={(url) => onChange({ ...formData, passportScanUrl: url })}
+            folder="private/passports"
+            accept="image/*,application/pdf"
+            aspect="document"
+            showLibraryButton={false}
           />
         </div>
-
-        <div className="space-y-1.5">
-          <Label>Nationality</Label>
-          <Input
-            placeholder="Nationality on passport"
-            value={formData.nationality || ""}
-            onChange={(e) =>
-              onChange({ ...formData, nationality: e.target.value })
-            }
-          />
-        </div>
-
-        <div className="space-y-1.5">
-          <Label>Passport Issue Date</Label>
-          <Input
-            type="date"
-            value={formData.passportIssueDate || ""}
-            onChange={(e) =>
-              onChange({ ...formData, passportIssueDate: e.target.value })
-            }
-          />
-        </div>
-
-        <div className="space-y-1.5">
-          <Label>Passport Expiry Date</Label>
-          <Input
-            type="date"
-            value={formData.passportExpiryDate || ""}
-            onChange={(e) =>
-              onChange({ ...formData, passportExpiryDate: e.target.value })
-            }
-          />
-        </div>
-
-        <div className="sm:col-span-2 space-y-1.5">
-          <Label>Vietnamese Embassy / Consulate City for Visa Application</Label>
-          <Input
-            placeholder="Beijing, Shanghai, Tokyo, Seoul, Frankfurt..."
-            value={formData.embassyCity || ""}
-            onChange={(e) =>
-              onChange({ ...formData, embassyCity: e.target.value })
-            }
-          />
-        </div>
-      </div>
-
-      {formData.needsVisaSupport && (
-        <ImageUploadField
-          label="Passport Biographical Page Scan"
-          description="Upload a clear scan or photo of your passport information page for visa invitation verification."
-          value={formData.passportScanUrl || ""}
-          onChange={(url) => onChange({ ...formData, passportScanUrl: url })}
-          folder="private/passports"
-          accept="image/*,application/pdf"
-          aspect="document"
-          showLibraryButton={false}
-        />
       )}
     </Card>
   );

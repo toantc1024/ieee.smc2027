@@ -80,8 +80,8 @@ function PostCoverThumbnail({
     <button
       type="button"
       onClick={onClick}
-      className="group relative w-28 sm:w-32 aspect-video rounded-lg overflow-hidden bg-blue-50/50 border border-blue-100/90 hover:border-[#115eff] transition-colors shrink-0 cursor-pointer block shadow-2xs"
-      title="Click to preview post"
+      className="group relative w-22 sm:w-24 aspect-video rounded-md overflow-hidden bg-slate-50 border border-slate-200 hover:border-[#115EFF] transition-colors shrink-0 cursor-pointer block"
+      title="Preview post"
     >
       {src && !imgError ? (
         <Image
@@ -93,17 +93,17 @@ function PostCoverThumbnail({
           onError={() => setImgError(true)}
         />
       ) : (
-        <div className="size-full flex items-center justify-center p-2.5 bg-gradient-to-br from-blue-50/80 via-white to-blue-100/60">
+        <div className="size-full flex items-center justify-center p-2 bg-gradient-to-br from-slate-50 via-white to-blue-50/70">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo/ieee-smc-2027-conference-lockup-transparent.png"
             alt="IEEE SMC 2027"
-            className="max-h-full max-w-full object-contain opacity-85 group-hover:opacity-100 transition-opacity"
+            className="max-h-full max-w-full object-contain opacity-80 group-hover:opacity-100 transition-opacity"
           />
         </div>
       )}
       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 flex items-center justify-center transition-colors">
-        <Eye className="size-4 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+        <Eye className="size-3.5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
       </div>
     </button>
   );
@@ -119,6 +119,16 @@ export default function PostsManagementPage() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [activePost, setActivePost] = useState<PostItem | null>(null);
   const [duplicatingId, setDuplicatingId] = useState<string | null>(null);
+
+  const statusCounts = useMemo(
+    () => ({
+      all: posts.length,
+      published: posts.filter((p) => p.status === "PUBLISHED").length,
+      draft: posts.filter((p) => p.status === "DRAFT").length,
+      archived: posts.filter((p) => p.status === "ARCHIVED").length,
+    }),
+    [posts]
+  );
 
   const displayedPosts = useMemo(() => {
     if (activeTab === "published") return posts.filter((p) => p.status === "PUBLISHED");
@@ -338,7 +348,7 @@ export default function PostsManagementPage() {
         accessorKey: "coverImage",
         header: "Cover",
         enableSorting: false,
-        size: 128,
+        size: 108,
         meta: {
           align: "center",
         },
@@ -364,7 +374,7 @@ export default function PostsManagementPage() {
       {
         accessorKey: "title",
         header: "Post",
-        size: 260,
+        size: 320,
         meta: {
           align: "left",
           searchable: true,
@@ -372,25 +382,29 @@ export default function PostsManagementPage() {
         cell: ({ row }) => {
           const item = row.original;
           return (
-            <div className="w-full min-w-0 max-w-[240px] lg:max-w-[260px] xl:max-w-[320px] space-y-1 overflow-hidden">
+            <div className="w-full min-w-0 max-w-[280px] lg:max-w-[360px] xl:max-w-[440px] space-y-0.5 overflow-hidden">
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   router.push(`/admin/posts/${item.id}`);
                 }}
-                className="font-bold text-[#004776] hover:text-[#115eff] text-[15px] sm:text-base text-left truncate leading-snug transition-colors cursor-pointer block w-full"
+                className="font-semibold text-slate-900 hover:text-[#115EFF] text-sm text-left truncate leading-snug transition-colors cursor-pointer block w-full"
                 title={item.title}
               >
                 {item.title}
               </button>
 
-              {item.summary && (
+              {item.summary ? (
                 <p
-                  className="text-xs sm:text-[13px] text-slate-500 truncate leading-normal w-full"
+                  className="text-xs text-slate-600 truncate leading-normal w-full"
                   title={item.summary}
                 >
                   {item.summary}
+                </p>
+              ) : (
+                <p className="text-[11px] font-mono text-slate-400 truncate w-full">
+                  /{item.slug}
                 </p>
               )}
             </div>
@@ -400,7 +414,7 @@ export default function PostsManagementPage() {
       {
         accessorKey: "category",
         header: "Category",
-        size: 135,
+        size: 145,
         meta: {
           align: "left",
         },
@@ -409,33 +423,41 @@ export default function PostsManagementPage() {
           const cat = (row.getValue("category") as string) || item.category;
           return (
             <div
-              className="flex items-center justify-start min-w-0 max-w-[160px] overflow-hidden"
+              className="flex items-center justify-start min-w-0 max-w-[165px] overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1.5 py-1 px-2 -mx-2 max-w-full rounded-md text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-[#115eff] focus:outline-none transition-colors cursor-pointer group"
+                    className="inline-flex items-center gap-1.5 py-1 px-2 -mx-2 max-w-full rounded-md text-xs font-medium text-slate-700 hover:bg-[#115EFF]/8 hover:text-[#115EFF] focus:outline-none transition-colors cursor-pointer group"
                     title={cat}
                   >
                     <span className="truncate min-w-0">{cat}</span>
-                    <ChevronDown className="size-3.5 text-slate-400 group-hover:text-[#115eff] transition-colors shrink-0" />
+                    <ChevronDown className="size-3.5 text-slate-400 group-hover:text-[#115EFF] transition-colors shrink-0" />
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="w-56 p-1.5 rounded-xl border border-slate-200 bg-white shadow-lg">
-                  {POST_CATEGORIES.map((categoryOption) => (
-                    <DropdownMenuItem
-                      key={categoryOption}
-                      onClick={() => handleQuickCategoryChange(item.id, categoryOption)}
-                      className="flex items-center justify-between py-2 px-3 text-sm rounded-lg cursor-pointer text-slate-700 hover:bg-slate-50"
-                    >
-                      <span className="truncate" title={categoryOption}>{categoryOption}</span>
-                      {cat === categoryOption && (
-                        <Check className="size-4 text-[#115eff] shrink-0 ml-2" />
-                      )}
-                    </DropdownMenuItem>
-                  ))}
+                  {POST_CATEGORIES.map((categoryOption) => {
+                    const isActiveCat = cat === categoryOption;
+                    return (
+                      <DropdownMenuItem
+                        key={categoryOption}
+                        onClick={() => handleQuickCategoryChange(item.id, categoryOption)}
+                        className={cn(
+                          "flex items-center justify-between py-1.5 px-2.5 text-xs rounded-lg cursor-pointer transition-colors",
+                          isActiveCat
+                            ? "bg-[#115EFF]/10 text-[#115EFF] font-semibold"
+                            : "text-slate-700 hover:bg-slate-50 font-medium"
+                        )}
+                      >
+                        <span className="truncate" title={categoryOption}>{categoryOption}</span>
+                        {isActiveCat && (
+                          <Check className="size-3.5 text-[#115EFF] shrink-0 ml-2" />
+                        )}
+                      </DropdownMenuItem>
+                    );
+                  })}
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
@@ -445,13 +467,13 @@ export default function PostsManagementPage() {
       {
         accessorKey: "status",
         header: "Status",
-        size: 130,
+        size: 125,
         cell: ({ row }) => {
           const item = row.original;
           const status = (row.getValue("status") as string) || item.status;
           return (
             <div
-              className="flex items-center justify-center min-w-0 max-w-[130px] mx-auto overflow-hidden"
+              className="flex items-center justify-center min-w-0 max-w-[125px] mx-auto overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <DropdownMenu>
@@ -459,9 +481,9 @@ export default function PostsManagementPage() {
                   <button
                     type="button"
                     className={cn(
-                      "inline-flex items-center justify-between gap-1.5 h-7 px-3 max-w-full rounded-full text-xs font-semibold border transition-colors cursor-pointer group shadow-2xs",
+                      "inline-flex items-center justify-between gap-1.5 h-6.5 px-2.5 max-w-full rounded-full text-xs font-semibold border transition-colors cursor-pointer group",
                       status === "PUBLISHED"
-                        ? "bg-blue-50 text-[#115eff] border-blue-200 hover:bg-blue-100/80"
+                        ? "bg-[#115EFF]/10 text-[#115EFF] border-[#115EFF]/25 hover:bg-[#115EFF]/15"
                         : status === "DRAFT"
                         ? "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200/70"
                         : "bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100/80"
@@ -473,7 +495,7 @@ export default function PostsManagementPage() {
                         className={cn(
                           "size-1.5 rounded-full shrink-0",
                           status === "PUBLISHED"
-                            ? "bg-[#115eff]"
+                            ? "bg-[#115EFF]"
                             : status === "DRAFT"
                             ? "bg-slate-400"
                             : "bg-amber-500"
@@ -487,44 +509,59 @@ export default function PostsManagementPage() {
                           : "Archived"}
                       </span>
                     </span>
-                    <ChevronDown className="size-3 opacity-60 group-hover:opacity-100 transition-opacity shrink-0 ml-1" />
+                    <ChevronDown className="size-3 opacity-60 group-hover:opacity-100 transition-opacity shrink-0 ml-0.5" />
                   </button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="center" className="w-44 p-1.5 rounded-xl border border-slate-200 bg-white shadow-lg">
+                <DropdownMenuContent align="center" className="w-40 p-1.5 rounded-xl border border-slate-200 bg-white shadow-lg">
                   <DropdownMenuItem
                     onClick={() => handleQuickStatusChange(item.id, "PUBLISHED")}
-                    className="flex items-center justify-between py-2 px-3 text-sm rounded-lg cursor-pointer text-slate-700 hover:bg-slate-50"
+                    className={cn(
+                      "flex items-center justify-between py-1.5 px-2.5 text-xs rounded-lg cursor-pointer",
+                      status === "PUBLISHED"
+                        ? "bg-[#115EFF]/10 text-[#115EFF] font-semibold"
+                        : "text-slate-700 hover:bg-slate-50 font-medium"
+                    )}
                   >
-                    <span className="flex items-center gap-2 font-medium">
-                      <span className="size-2 rounded-full bg-[#115eff]" />
+                    <span className="flex items-center gap-2">
+                      <span className="size-2 rounded-full bg-[#115EFF]" />
                       Published
                     </span>
                     {status === "PUBLISHED" && (
-                      <Check className="size-4 text-[#115eff]" />
+                      <Check className="size-3.5 text-[#115EFF]" />
                     )}
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() => handleQuickStatusChange(item.id, "DRAFT")}
-                    className="flex items-center justify-between py-2 px-3 text-sm rounded-lg cursor-pointer text-slate-700 hover:bg-slate-50"
+                    className={cn(
+                      "flex items-center justify-between py-1.5 px-2.5 text-xs rounded-lg cursor-pointer",
+                      status === "DRAFT"
+                        ? "bg-[#115EFF]/10 text-[#115EFF] font-semibold"
+                        : "text-slate-700 hover:bg-slate-50 font-medium"
+                    )}
                   >
-                    <span className="flex items-center gap-2 font-medium">
+                    <span className="flex items-center gap-2">
                       <span className="size-2 rounded-full bg-slate-400" />
                       Draft
                     </span>
                     {status === "DRAFT" && (
-                      <Check className="size-4 text-[#115eff]" />
+                      <Check className="size-3.5 text-[#115EFF]" />
                     )}
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() => handleQuickStatusChange(item.id, "ARCHIVED")}
-                    className="flex items-center justify-between py-2 px-3 text-sm rounded-lg cursor-pointer text-slate-700 hover:bg-slate-50"
+                    className={cn(
+                      "flex items-center justify-between py-1.5 px-2.5 text-xs rounded-lg cursor-pointer",
+                      status === "ARCHIVED"
+                        ? "bg-[#115EFF]/10 text-[#115EFF] font-semibold"
+                        : "text-slate-700 hover:bg-slate-50 font-medium"
+                    )}
                   >
-                    <span className="flex items-center gap-2 font-medium">
+                    <span className="flex items-center gap-2">
                       <span className="size-2 rounded-full bg-amber-500" />
                       Archived
                     </span>
                     {status === "ARCHIVED" && (
-                      <Check className="size-4 text-[#115eff]" />
+                      <Check className="size-3.5 text-[#115EFF]" />
                     )}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -536,14 +573,14 @@ export default function PostsManagementPage() {
       {
         accessorKey: "views",
         header: "Views",
-        size: 90,
+        size: 80,
         sortingFn: (rowA, rowB) =>
           Number(rowA.original.views || 0) - Number(rowB.original.views || 0),
         cell: ({ row }) => {
           const val = Number(row.getValue("views") || 0);
           return (
             <div
-              className="text-center font-medium text-slate-700 text-xs sm:text-sm truncate px-1"
+              className="text-center font-medium text-slate-700 text-xs tabular-nums truncate px-1"
               title={`${val.toLocaleString("en-US")} views`}
             >
               {val.toLocaleString("en-US")}
@@ -553,8 +590,8 @@ export default function PostsManagementPage() {
       },
       {
         accessorKey: "createdAt",
-        header: "Created Date",
-        size: 130,
+        header: "Created",
+        size: 118,
         sortingFn: (rowA, rowB) =>
           new Date(rowA.original.createdAt).getTime() -
           new Date(rowB.original.createdAt).getTime(),
@@ -562,7 +599,7 @@ export default function PostsManagementPage() {
           const date = new Date(row.getValue("createdAt"));
           return (
             <div
-              className="text-center text-xs sm:text-sm text-slate-600 font-medium truncate px-1"
+              className="text-center text-xs text-slate-600 font-medium whitespace-nowrap px-1"
               title={date.toLocaleString("en-US")}
             >
               {date.toLocaleDateString("en-US", {
@@ -577,13 +614,13 @@ export default function PostsManagementPage() {
       {
         id: "actions",
         header: "Actions",
-        size: 140,
+        size: 132,
         cell: ({ row }) => {
           const item = row.original;
           const isDuplicating = duplicatingId === item.id;
           return (
             <div
-              className="flex items-center justify-center gap-1.5 shrink-0"
+              className="flex items-center justify-center gap-1 shrink-0"
               onClick={(e) => e.stopPropagation()}
             >
               {/* 1. Direct Post Detail View */}
@@ -593,10 +630,10 @@ export default function PostsManagementPage() {
                   e.stopPropagation();
                   router.push(`/admin/posts/${item.id}`);
                 }}
-                className="size-8 inline-flex items-center justify-center text-slate-500 hover:text-white hover:bg-[#115eff] hover:border-[#115eff] border border-slate-200 bg-white rounded-lg transition-colors cursor-pointer shadow-2xs"
-                title="View post detail page"
+                className="size-7.5 inline-flex items-center justify-center text-slate-600 hover:text-[#115EFF] hover:bg-[#115EFF]/10 hover:border-[#115EFF]/30 border border-slate-200 bg-white rounded-md transition-colors cursor-pointer"
+                title="View post"
               >
-                <Eye className="size-4" />
+                <Eye className="size-3.5" />
               </button>
 
               {/* 2. Direct Edit in Full Editor */}
@@ -606,10 +643,10 @@ export default function PostsManagementPage() {
                   e.stopPropagation();
                   router.push(`/admin/posts/${item.id}/edit`);
                 }}
-                className="size-8 inline-flex items-center justify-center text-slate-500 hover:text-white hover:bg-[#115eff] hover:border-[#115eff] border border-slate-200 bg-white rounded-lg transition-colors cursor-pointer shadow-2xs"
-                title="Edit post in full editor"
+                className="size-7.5 inline-flex items-center justify-center text-slate-600 hover:text-[#115EFF] hover:bg-[#115EFF]/10 hover:border-[#115EFF]/30 border border-slate-200 bg-white rounded-md transition-colors cursor-pointer"
+                title="Edit post"
               >
-                <Edit2 className="size-4" />
+                <Edit2 className="size-3.5" />
               </button>
 
               {/* 3. Real Duplicate & Edit Action */}
@@ -637,10 +674,10 @@ export default function PostsManagementPage() {
                     setDuplicatingId(null);
                   }
                 }}
-                className="size-8 inline-flex items-center justify-center text-slate-500 hover:text-white hover:bg-[#115eff] hover:border-[#115eff] border border-slate-200 bg-white rounded-lg transition-colors cursor-pointer disabled:opacity-50 shadow-2xs"
-                title="Duplicate & edit post"
+                className="size-7.5 inline-flex items-center justify-center text-slate-600 hover:text-[#115EFF] hover:bg-[#115EFF]/10 hover:border-[#115EFF]/30 border border-slate-200 bg-white rounded-md transition-colors cursor-pointer disabled:opacity-50"
+                title="Duplicate post"
               >
-                <CopyPlus className="size-4" />
+                <CopyPlus className="size-3.5" />
               </button>
 
               {/* 4. Delete Post */}
@@ -651,10 +688,10 @@ export default function PostsManagementPage() {
                   setActivePost(item);
                   setDeleteOpen(true);
                 }}
-                className="size-8 inline-flex items-center justify-center text-rose-500 hover:text-white hover:bg-rose-600 hover:border-rose-600 border border-slate-200 bg-white rounded-lg transition-colors cursor-pointer shadow-2xs"
+                className="size-7.5 inline-flex items-center justify-center text-slate-500 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 border border-slate-200 bg-white rounded-md transition-colors cursor-pointer"
                 title="Delete post"
               >
-                <Trash2 className="size-4" />
+                <Trash2 className="size-3.5" />
               </button>
             </div>
           );
@@ -666,31 +703,68 @@ export default function PostsManagementPage() {
   );
 
   return (
-    <div className="font-sans">
+    <div className="space-y-3.5 font-sans">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <h1 className="text-lg font-bold tracking-tight text-slate-900">
+            Posts &amp; Bulletins
+          </h1>
+          {!loading && (
+            <span className="inline-flex items-center rounded-md bg-[#115EFF]/10 px-2 py-0.5 text-xs font-semibold text-[#115EFF]">
+              {statusCounts.published} live
+            </span>
+          )}
+        </div>
+      </div>
+
       <DataTable
         columns={columns}
         data={displayedPosts}
         loading={loading}
         onRowClick={(item) => router.push(`/admin/posts/${item.id}`)}
-        searchPlaceholder="Search by title, slug, summary..."
+        searchPlaceholder="Search title, slug, or summary..."
         toolbarLeft={
           <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="h-9 bg-slate-100 p-0.5 rounded-lg border border-slate-200">
-              <TabsTrigger value="all" className="text-xs font-semibold px-3 h-8 rounded-md data-[state=active]:bg-white data-[state=active]:text-[#004776] data-[state=active]:shadow-xs">
-                <FileText className="mr-1.5 size-3.5" />
-                <span>All ({posts.length})</span>
+            <TabsList className="h-8.5 bg-slate-100 p-0.5 rounded-lg border border-slate-200/90">
+              <TabsTrigger
+                value="all"
+                className="group/tab text-xs font-semibold px-2.5 h-7.5 rounded-md text-slate-600 hover:text-slate-900 data-[state=active]:bg-[#115EFF] data-[state=active]:text-white data-[state=active]:shadow-2xs gap-1.5 cursor-pointer"
+              >
+                <FileText className="size-3.5" />
+                <span>All</span>
+                <span className="rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-slate-200/80 text-slate-700 group-data-[state=active]/tab:bg-white/20 group-data-[state=active]/tab:text-white tabular-nums">
+                  {statusCounts.all}
+                </span>
               </TabsTrigger>
-              <TabsTrigger value="published" className="text-xs font-semibold px-3 h-8 rounded-md data-[state=active]:bg-white data-[state=active]:text-[#115eff] data-[state=active]:shadow-xs">
-                <Check className="mr-1.5 size-3.5 text-[#115eff]" />
-                <span>Published ({posts.filter((p) => p.status === "PUBLISHED").length})</span>
+              <TabsTrigger
+                value="published"
+                className="group/tab text-xs font-semibold px-2.5 h-7.5 rounded-md text-slate-600 hover:text-slate-900 data-[state=active]:bg-[#115EFF] data-[state=active]:text-white data-[state=active]:shadow-2xs gap-1.5 cursor-pointer"
+              >
+                <Check className="size-3.5" />
+                <span>Published</span>
+                <span className="rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-slate-200/80 text-slate-700 group-data-[state=active]/tab:bg-white/20 group-data-[state=active]/tab:text-white tabular-nums">
+                  {statusCounts.published}
+                </span>
               </TabsTrigger>
-              <TabsTrigger value="draft" className="text-xs font-semibold px-3 h-8 rounded-md data-[state=active]:bg-white data-[state=active]:text-slate-700 data-[state=active]:shadow-xs">
-                <Edit2 className="mr-1.5 size-3.5 text-slate-500" />
-                <span>Drafts ({posts.filter((p) => p.status === "DRAFT").length})</span>
+              <TabsTrigger
+                value="draft"
+                className="group/tab text-xs font-semibold px-2.5 h-7.5 rounded-md text-slate-600 hover:text-slate-900 data-[state=active]:bg-[#115EFF] data-[state=active]:text-white data-[state=active]:shadow-2xs gap-1.5 cursor-pointer"
+              >
+                <Edit2 className="size-3.5" />
+                <span>Drafts</span>
+                <span className="rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-slate-200/80 text-slate-700 group-data-[state=active]/tab:bg-white/20 group-data-[state=active]/tab:text-white tabular-nums">
+                  {statusCounts.draft}
+                </span>
               </TabsTrigger>
-              <TabsTrigger value="archived" className="text-xs font-semibold px-3 h-8 rounded-md data-[state=active]:bg-white data-[state=active]:text-slate-700 data-[state=active]:shadow-xs">
-                <Archive className="mr-1.5 size-3.5 text-slate-400" />
-                <span>Archived ({posts.filter((p) => p.status === "ARCHIVED").length})</span>
+              <TabsTrigger
+                value="archived"
+                className="group/tab text-xs font-semibold px-2.5 h-7.5 rounded-md text-slate-600 hover:text-slate-900 data-[state=active]:bg-[#115EFF] data-[state=active]:text-white data-[state=active]:shadow-2xs gap-1.5 cursor-pointer"
+              >
+                <Archive className="size-3.5" />
+                <span>Archived</span>
+                <span className="rounded px-1.5 py-0.5 text-[10px] leading-none font-semibold bg-slate-200/80 text-slate-700 group-data-[state=active]/tab:bg-white/20 group-data-[state=active]/tab:text-white tabular-nums">
+                  {statusCounts.archived}
+                </span>
               </TabsTrigger>
             </TabsList>
           </Tabs>
@@ -703,18 +777,18 @@ export default function PostsManagementPage() {
               size="sm"
               onClick={() => fetchPosts(false)}
               disabled={loading}
-              className="h-9 w-9 p-0 text-slate-600 bg-white hover:bg-slate-50 border-slate-200 rounded-lg cursor-pointer"
+              className="h-8.5 w-8.5 p-0 text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-50 border-slate-200 rounded-lg cursor-pointer"
               title="Refresh"
               aria-label="Refresh posts"
             >
-              <RefreshCw className={cn("size-4", loading && "animate-spin text-[#115eff]")} />
+              <RefreshCw className={cn("size-3.5", loading && "animate-spin text-[#115EFF]")} />
             </Button>
             <Button
               size="sm"
               onClick={() => router.push("/admin/posts/create")}
-              className="bg-[#115eff] hover:bg-[#0a4de6] text-white gap-1.5 text-xs sm:text-sm font-semibold rounded-lg h-9 px-3.5 cursor-pointer"
+              className="bg-[#115EFF] hover:bg-[#0a4de6] text-white gap-1.5 text-xs font-semibold rounded-lg h-8.5 px-3.5 cursor-pointer shadow-2xs"
             >
-              <Plus className="size-4" />
+              <Plus className="size-3.5" />
               <span>New Post</span>
             </Button>
           </>
@@ -736,12 +810,12 @@ export default function PostsManagementPage() {
           },
         ]}
         batchActions={(selected, clear) => (
-          <div className="flex items-center gap-1.5 ml-2">
+          <div className="flex items-center gap-1.5 ml-1.5">
             <Button
               type="button"
               size="sm"
               onClick={() => handleBatchStatus(selected, "PUBLISHED", clear)}
-              className="h-7 px-3 text-xs font-semibold bg-[#115eff] hover:bg-[#0a4de6] text-white rounded-md shadow-none"
+              className="h-7 px-2.5 text-xs font-semibold bg-[#115EFF] hover:bg-[#0a4de6] text-white rounded-md shadow-none"
             >
               Publish
             </Button>
@@ -750,7 +824,7 @@ export default function PostsManagementPage() {
               size="sm"
               variant="outline"
               onClick={() => handleBatchStatus(selected, "DRAFT", clear)}
-              className="h-7 px-3 text-xs font-semibold bg-white text-[#004776] border-slate-200 hover:bg-slate-50 rounded-md shadow-none"
+              className="h-7 px-2.5 text-xs font-semibold bg-white text-slate-700 border-slate-200 hover:bg-slate-50 rounded-md shadow-none"
             >
               Set Draft
             </Button>
@@ -759,9 +833,9 @@ export default function PostsManagementPage() {
               variant="outline"
               size="sm"
               onClick={() => handleBatchDelete(selected, clear)}
-              className="h-7 px-3 text-xs font-semibold bg-white text-rose-600 border-slate-200 hover:bg-rose-50 hover:text-rose-700 rounded-md shadow-none"
+              className="h-7 px-2.5 text-xs font-semibold bg-white text-rose-600 border-slate-200 hover:bg-rose-50 hover:text-rose-700 rounded-md shadow-none"
             >
-              Delete selected
+              Delete
             </Button>
           </div>
         )}

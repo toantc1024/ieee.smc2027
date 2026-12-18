@@ -432,7 +432,9 @@ function ArrayField(props: InspectorFieldProps) {
   const { field, value, path, onChange, disabled } = props;
   const items = Array.isArray(value) ? value : [];
   const fields = field.itemFields || field.arrayFields || {};
-  const [expandedSet, setExpandedSet] = useState<Set<number>>(() => new Set([0]));
+  const [expandedSet, setExpandedSet] = useState<Set<number>>(() =>
+    path.length > 1 || items.length > 4 ? new Set() : new Set([0])
+  );
   const itemLabel = field.itemLabel || "item";
 
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);

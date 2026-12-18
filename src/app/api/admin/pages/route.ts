@@ -96,7 +96,6 @@ export const STANDARD_CONFERENCE_PAGES = [
       makeBlock("wizard-1", "RegistrationWizardBlock"),
       makeBlock("payment-channels-1", "PaymentChannelsBlock"),
       makeBlock("vat-invoice-1", "VatInvoiceNoticeBlock"),
-      makeBlock("dates-1", "ImportantDatesSection"),
       makeBlock("faq-1", "FaqAccordionSection"),
       makeBlock("contact-1", "ContactSupportSection", {
         title: "Contact Registration Desk",
@@ -126,7 +125,6 @@ export const STANDARD_CONFERENCE_PAGES = [
     metaDescription: "Technical sessions schedule, rooms, chairs, and PaperCept papers",
     blocks: [
       makeBlock("sessions-1", "TechnicalSessionsBlock"),
-      makeBlock("schedule-1", "ScheduleTimelineSection"),
       makeBlock("contact-1", "ContactSupportSection"),
     ],
   },
@@ -138,10 +136,8 @@ export const STANDARD_CONFERENCE_PAGES = [
     metaDescription: "Sheraton Saigon Grand Opera Hotel, travel guidance, and e-Visa instructions",
     blocks: [
       makeBlock("venue-overview-1", "VenueOverviewBlock"),
-      makeBlock("transit-1", "TransitLogisticsBlock"),
       makeBlock("accommodation-1", "TravelAccommodationSection"),
       makeBlock("visa-1", "VisaInformationSection"),
-      makeBlock("visitor-info-1", "VisitorInfoBlock"),
       makeBlock("attractions-1", "CityAttractionsBlock"),
       makeBlock("contact-1", "ContactSupportSection", {
         title: "Hospitality & Travel Inquiries",

@@ -247,11 +247,15 @@ export function Footer(props: FooterProps = {}) {
   const copyrightText = props.copyrightText ?? base.copyrightText;
   const footerRightText = props.footerRightText ?? base.footerRightText;
 
+  const isUtilityPortalRoute = Boolean(
+    pathname?.startsWith("/login") || pathname?.startsWith("/portal")
+  );
+
   return (
     <footer className="relative z-10 bg-[#061527] text-white border-t border-slate-800">
       <div className="relative overflow-hidden bg-[#061527]">
         {/* Top CFP & Submission Action Band */}
-        {(heading || cfpButtonLabel || portalButtonLabel) && (
+        {!isUtilityPortalRoute && (heading || cfpButtonLabel || portalButtonLabel) && (
           <div className="relative z-10 border-b border-white/10 bg-[#091E36]">
             <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-6 lg:py-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
               <div className="min-w-0 max-w-2xl">

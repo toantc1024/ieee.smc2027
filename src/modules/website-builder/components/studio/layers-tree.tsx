@@ -281,8 +281,9 @@ export function LayersTree() {
                 onMouseLeave={() => {
                   if (useBuilderStore.getState().hoveredBlockId === block.id) hoverBlock(null);
                 }}
+                title={`${label} (#${block.id})`}
                 className={cn(
-                  "flex items-center justify-between gap-2 rounded-xl border p-2.5 transition-all bg-white",
+                  "group/layer flex items-center justify-between gap-2 rounded-xl border p-2.5 transition-all bg-white",
                   selected
                     ? hidden
                       ? "border-amber-600 bg-white ring-1 ring-amber-600 shadow-xs"
@@ -300,25 +301,24 @@ export function LayersTree() {
                     selectBlock(block.id);
                     scrollBlockIntoCanvasView(block.id);
                   }}
-                  className="flex min-w-0 flex-1 items-center gap-2.5 text-left cursor-pointer"
+                  className="flex min-w-0 flex-1 items-center gap-2 text-left cursor-pointer"
                 >
-                  <span className="w-5 shrink-0 text-center font-bold text-xs text-slate-400">
+                  <span className="w-5 shrink-0 text-center font-bold text-xs text-slate-400 tabular-nums">
                     {index + 1}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span
                       className={cn(
-                        "block truncate text-sm font-bold",
-                        selected ? "text-slate-900" : "text-slate-800",
+                        "block truncate text-[13px] font-bold leading-snug",
+                        selected ? "text-[#115eff]" : "text-slate-800",
                         hidden && "line-through opacity-70"
                       )}
                     >
                       {label}
                     </span>
-                    <span className="block truncate text-xs text-slate-400">#{block.id}</span>
                   </span>
                   {hidden && (
-                    <span className="rounded border border-amber-600 bg-amber-600 px-1.5 py-0.5 text-xs font-bold text-white">
+                    <span className="rounded border border-amber-600 bg-amber-600 px-1.5 py-0.5 text-[10.5px] font-bold text-white shrink-0">
                       Hidden
                     </span>
                   )}
@@ -326,11 +326,13 @@ export function LayersTree() {
                 <div className="flex shrink-0 items-center gap-0.5">
                   <button type="button" aria-label={`Move ${label} up`} title="Move up" disabled={index === 0} onClick={() => moveBlockUp(block.id)} className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-20 cursor-pointer"><ChevronUp className="size-3.5" /></button>
                   <button type="button" aria-label={`Move ${label} down`} title="Move down" disabled={index === content.length - 1} onClick={() => moveBlockDown(block.id)} className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-20 cursor-pointer"><ChevronDown className="size-3.5" /></button>
-                  <button type="button" aria-label={`Copy ${label}`} title="Copy section" onClick={() => copyBlock(block.id)} className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"><Copy className="size-3.5" /></button>
-                  <button type="button" aria-label={`Cut ${label}`} title="Cut section" onClick={() => cutBlock(block.id)} className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"><Scissors className="size-3.5" /></button>
-                  <button type="button" aria-label={`Paste after ${label}`} title="Paste after section" disabled={!clipboardBlock} onClick={() => pasteAfter(block.id)} className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-20 cursor-pointer"><ClipboardPaste className="size-3.5" /></button>
+                  <div className={cn("items-center gap-0.5", selected ? "flex" : "hidden group-hover/layer:flex")}>
+                    <button type="button" aria-label={`Copy ${label}`} title="Copy section" onClick={() => copyBlock(block.id)} className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"><Copy className="size-3.5" /></button>
+                    <button type="button" aria-label={`Cut ${label}`} title="Cut section" onClick={() => cutBlock(block.id)} className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"><Scissors className="size-3.5" /></button>
+                    <button type="button" aria-label={`Paste after ${label}`} title="Paste after section" disabled={!clipboardBlock} onClick={() => pasteAfter(block.id)} className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-20 cursor-pointer"><ClipboardPaste className="size-3.5" /></button>
+                  </div>
                   <button type="button" aria-label={`${hidden ? "Show" : "Hide"} ${label}`} title={hidden ? "Show section" : "Hide section"} onClick={() => toggleBlockHidden(block.id)} className={cn("rounded p-1 cursor-pointer", hidden ? "bg-amber-600 text-white" : "text-slate-500 hover:text-slate-900 hover:bg-slate-100")}>{hidden ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}</button>
-                  <button type="button" aria-label={`Delete ${label}`} title="Delete section" onClick={() => removeBlock(block.id)} className="rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"><Trash2 className="size-3.5" /></button>
+                  <button type="button" aria-label={`Delete ${label}`} title="Delete section" onClick={() => removeBlock(block.id)} className={cn("rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer", selected ? "inline-flex" : "hidden group-hover/layer:inline-flex")}><Trash2 className="size-3.5" /></button>
                 </div>
               </div>
               <BlockSubItemsTree block={block} />

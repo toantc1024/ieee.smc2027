@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState, useEffect } from "react";
+import Link from "next/link";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { StatusAlertBanner } from "@/components/shared/StatusAlertBanner";
 import {
@@ -63,11 +64,11 @@ export interface RegistrationWizardBlockProps {
 
 export function RegistrationWizardBlock({
   title = "1. Select Delegate Category",
-  subtitle = "Registration fees cover technical sessions, proceedings, delegate kit, and gala banquet.",
+  subtitle = "Covers technical sessions, IEEE Xplore® proceedings, delegate kit & Gala Banquet.",
   continueLabel = "Continue to Delegate Details",
   defaultCurrency = "USD",
-  extraPageVnd = 2500000,
-  extraPageUsd = 100,
+  extraPageVnd = 3750000,
+  extraPageUsd = 150,
   extraBanquetVnd = 2250000,
   extraBanquetUsd = 90,
   tiers = DEFAULT_EDITABLE_REGISTRATION_TIERS,
@@ -111,10 +112,28 @@ export function RegistrationWizardBlock({
     email: "",
     phone: "",
     affiliation: "",
-    country: "Vietnam",
+    country: "",
     avatarUrl: "",
-    paymentMethod: "PAYOO_VIETQR",
+    paymentMethod: defaultCurrency === "USD" ? "PAYOO_CARD" : "PAYOO_VIETQR",
   });
+
+  const handleCurrencyChange = (nextCurrency: "VND" | "USD") => {
+    setCurrency(nextCurrency);
+    setBasicInfo((prev) => ({
+      ...prev,
+      paymentMethod: nextCurrency === "USD" ? "PAYOO_CARD" : "PAYOO_VIETQR",
+    }));
+  };
+
+  const scrollToWizardHeader = () => {
+    if (typeof window === "undefined") return;
+    const el = document.getElementById("reg-header");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   const [jsonForm, setJsonForm] = useState<UnstructuredRegistrationFormData>({
     paperId: "",
@@ -127,7 +146,7 @@ export function RegistrationWizardBlock({
     passportNumber: "",
     passportIssueDate: "",
     passportExpiryDate: "",
-    nationality: "Vietnam",
+    nationality: "",
     embassyCity: "",
     passportScanUrl: "",
     needsVisaSupport: false,
@@ -153,40 +172,49 @@ export function RegistrationWizardBlock({
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    fetch("/api/profile")
+    let cancelled = false;
+
+    fetch("/api/auth/me", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
+      .then((me) => {
+        if (cancelled || (!me?.authenticated && !me?.user)) return null;
+        return fetch("/api/profile").then((res) => (res.ok ? res.json() : null));
+      })
       .then((json) => {
-        if (json?.success && json.data?.user) {
-          const u = json.data.user;
-          const p =
-            u.profileData && typeof u.profileData === "object" ? u.profileData : {};
-          setBasicInfo((prev) => ({
-            ...prev,
-            fullName: u.name || prev.fullName,
-            email: u.email || prev.email,
-            avatarUrl: u.avatar || prev.avatarUrl,
-            phone: p.phone || prev.phone,
-            affiliation: p.affiliation || prev.affiliation,
-            country: p.country || prev.country,
-          }));
-          setJsonForm((prev) => ({
-            ...prev,
-            ieeeMemberNumber: p.ieeeMemberNumber || prev.ieeeMemberNumber,
-            passportNumber: p.passportNumber || prev.passportNumber,
-            passportIssueDate: p.passportIssueDate || prev.passportIssueDate,
-            passportExpiryDate: p.passportExpiryDate || prev.passportExpiryDate,
-            nationality: p.nationality || p.country || prev.nationality,
-            passportScanUrl: p.passportScanUrl || prev.passportScanUrl,
-            proofDocumentUrl: p.proofDocumentUrl || prev.proofDocumentUrl,
-            dietaryRequirement: p.dietaryRequirement || prev.dietaryRequirement,
-            invoiceCompanyName: p.invoiceCompanyName || prev.invoiceCompanyName,
-            invoiceTaxCode: p.invoiceTaxCode || prev.invoiceTaxCode,
-            invoiceAddress: p.invoiceAddress || prev.invoiceAddress,
-            customFields: p.customFields || prev.customFields || {},
-          }));
-        }
+        if (cancelled || !json?.success || !json.data?.user) return;
+        const u = json.data.user;
+        const p =
+          u.profileData && typeof u.profileData === "object" ? u.profileData : {};
+        setBasicInfo((prev) => ({
+          ...prev,
+          fullName: u.name || prev.fullName,
+          email: u.email || prev.email,
+          avatarUrl: u.avatar || prev.avatarUrl,
+          phone: p.phone || prev.phone,
+          affiliation: p.affiliation || prev.affiliation,
+          country: p.country || prev.country,
+        }));
+        setJsonForm((prev) => ({
+          ...prev,
+          ieeeMemberNumber: p.ieeeMemberNumber || prev.ieeeMemberNumber,
+          passportNumber: p.passportNumber || prev.passportNumber,
+          passportIssueDate: p.passportIssueDate || prev.passportIssueDate,
+          passportExpiryDate: p.passportExpiryDate || prev.passportExpiryDate,
+          nationality: p.nationality || p.country || prev.nationality,
+          passportScanUrl: p.passportScanUrl || prev.passportScanUrl,
+          proofDocumentUrl: p.proofDocumentUrl || prev.proofDocumentUrl,
+          dietaryRequirement: p.dietaryRequirement || prev.dietaryRequirement,
+          invoiceCompanyName: p.invoiceCompanyName || prev.invoiceCompanyName,
+          invoiceTaxCode: p.invoiceTaxCode || prev.invoiceTaxCode,
+          invoiceAddress: p.invoiceAddress || prev.invoiceAddress,
+          customFields: p.customFields || prev.customFields || {},
+        }));
       })
       .catch(() => null);
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const activeTier =
@@ -304,6 +332,27 @@ export function RegistrationWizardBlock({
     <div className="w-full bg-[#F4F8FD] pb-10">
       <RegistrationStepperHeader currentStep={currentStep} />
 
+      <div className="bg-white/85 border-b border-slate-200/80">
+        <SectionContainer
+          id="reg-portal-bar"
+          fullWidthBg="transparent"
+          borderBottom={false}
+          className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
+        >
+          <span className="font-medium text-slate-600">
+            Early Bird rates active through{" "}
+            <strong className="font-bold text-slate-900">July 05, 2027</strong> • Starting at{" "}
+            <strong className="font-mono font-bold text-[#115EFF]">$580</strong> for IEEE Member Authors
+          </span>
+          <Link
+            href="/portal"
+            className="inline-flex items-center font-bold text-[#115EFF] hover:text-[#0B4BE0] hover:underline transition-colors"
+          >
+            Already registered? View Delegate Portal →
+          </Link>
+        </SectionContainer>
+      </div>
+
       <SectionContainer id="reg-content" fullWidthBg="transparent" borderBottom={false} className="pt-6">
         {errorMsg && (
           <div className="mb-6">
@@ -324,10 +373,10 @@ export function RegistrationWizardBlock({
             subheading={subtitle}
             continueLabel={continueLabel}
             onSelectTier={setSelectedTier}
-            onChangeCurrency={setCurrency}
+            onChangeCurrency={handleCurrencyChange}
             onNext={() => {
               setCurrentStep("INFO");
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              scrollToWizardHeader();
             }}
           />
         )}

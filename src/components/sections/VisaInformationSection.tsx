@@ -32,13 +32,13 @@ export function buildDefaultVisaCards(
   return [
     {
       iconType: "evisa",
-      title: "90-Day Vietnam Electronic Visa",
+      title: "90-Day e-Visa at evisa.gov.vn",
       description:
-        "Citizens of all countries can apply online for a 90-day single or multiple-entry e-Visa. Visa exemptions of 15–45 days also apply to ASEAN, Japan, South Korea, UK, Germany, France, Italy, and Spain.",
+        "All nationalities can apply online for single or multiple entry. 15–45 day visa-free entry applies to ASEAN, Japan, South Korea, UK, Germany, France, Italy, and Spain.",
       bullets: [
-        { text: "Processing: 3 to 5 business days online" },
-        { text: "Passport: Minimum 6 months validity" },
-        { text: "Entry Port: Tan Son Nhat International Airport — SGN" },
+        { text: "3–5 business days online processing" },
+        { text: "6+ months passport validity required" },
+        { text: "Entry port: Tan Son Nhat Airport — SGN" },
       ],
       buttonLabel: "Apply at evisa.gov.vn",
       buttonUrl: cleanVisaUrl,
@@ -47,11 +47,11 @@ export function buildDefaultVisaCards(
       iconType: "letter",
       title: "Official IEEE SMC Visa Support Letter",
       description:
-        "Registered authors and delegates requiring a stamped Visa Invitation Letter can request one directly during conference registration.",
+        "Registered authors and delegates can request a stamped Visa Invitation Letter directly during Step 2 registration.",
       bullets: [
         { text: "Full legal name & passport number" },
-        { text: "Nationality & date of birth" },
-        { text: "Accepted Paper ID or Registration Code" },
+        { text: "Nationality & passport expiry date" },
+        { text: "Accepted Paper ID or SMC27 Registration Code" },
       ],
       contactLabel: "Request via Registration",
       contactEmail: visaLetterEmail,
@@ -68,8 +68,8 @@ interface VisaInformationProps {
 }
 
 export function VisaInformationSection({
-  title = "Vietnam Visa & Invitation Letters",
-  subtitle = "Fast online e-Visa application and official conference invitation letter support.",
+  title = "Vietnam 90-Day e-Visa & Support Letters",
+  subtitle = "3–5 business day online e-Visa at evisa.gov.vn plus official conference invitation letters.",
   evisaUrl = CONFERENCE_INFO.visaUrl,
   visaLetterEmail = "ieeesmc2027@hcmute.edu.vn",
   cards,
@@ -95,7 +95,7 @@ export function VisaInformationSection({
             {title}
           </h2>
           {subtitle && (
-            <p className="text-xs sm:text-sm text-slate-600">{subtitle}</p>
+            <p className="text-xs sm:text-sm font-medium text-slate-600">{subtitle}</p>
           )}
         </div>
 
@@ -108,10 +108,10 @@ export function VisaInformationSection({
               <div
                 key={idx}
                 {...subItemAttr(["cards", idx])}
-                className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-2xs flex flex-col justify-between gap-5"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#115EFF]/35 p-5 sm:p-6 shadow-2xs transition-colors flex flex-col justify-between gap-5"
               >
                 <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#00629B]/10 text-[#00629B] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[#115EFF]/10 text-[#115EFF] flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
 
@@ -143,7 +143,7 @@ export function VisaInformationSection({
                       href={card.buttonUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#00629B] hover:bg-[#004B87] text-white text-xs font-bold shadow-xs transition-colors"
+                      className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#115EFF] hover:bg-[#0B4BE0] text-white text-xs font-bold shadow-xs transition-colors"
                     >
                       <span>{card.buttonLabel || "Apply at evisa.gov.vn"}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -152,14 +152,14 @@ export function VisaInformationSection({
                     <>
                       <Link
                         href="/registration"
-                        className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#00629B] hover:bg-[#004B87] text-white text-xs font-bold shadow-xs transition-colors"
+                        className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#115EFF] hover:bg-[#0B4BE0] text-white text-xs font-bold shadow-xs transition-colors"
                       >
-                        <span>Request via Registration</span>
+                        <span>{card.contactLabel || "Request via Registration"}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </Link>
                       <a
                         href={`mailto:${card.contactEmail || visaLetterEmail}?subject=IEEE%20SMC%202027%20Visa%20Invitation%20Letter`}
-                        className="text-xs font-semibold text-slate-500 hover:text-[#00629B]"
+                        className="text-xs font-semibold text-slate-600 hover:text-[#115EFF] transition-colors"
                       >
                         {card.contactEmail || visaLetterEmail}
                       </a>

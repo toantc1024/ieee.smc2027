@@ -105,9 +105,9 @@ export const DEFAULT_FOOTER_CONFIG: FooterConfigData = {
       heading: "Registration & Travel",
       links: [
         { label: "Registration & Fees", href: "/registration" },
+        { label: "Delegate Portal & Badge", href: "/portal" },
         { label: "Sheraton Saigon Hotel", href: "/travel#venue" },
         { label: "Vietnam e-Visa Portal", href: CONFERENCE_INFO.visaUrl },
-        { label: "Airport & HCMC Guide", href: "/travel" },
       ],
     },
   ],

@@ -19,33 +19,33 @@ export interface TravelAccommodationCard {
 
 export function buildDefaultTravelCards(
   hotelBookingUrl = "https://www.marriott.com/en-us/hotels/sgnsi-sheraton-saigon-grand-opera-hotel/overview/",
-  airportDistance = "7 km from Tan Son Nhat Airport"
+  airportDistance = "7 km / 25 min from SGN Airport"
 ): TravelAccommodationCard[] {
   return [
     {
       iconType: "hotel",
-      title: "Headquarters Accommodation",
-      subtitle: "Sheraton Saigon Grand Opera Hotel",
+      title: "Headquarters Hotel Block",
+      subtitle: "Sheraton Saigon • 88 Dong Khoi",
       description:
-        "5-star conference venue at 88 Dong Khoi, District 1. Negotiated delegate room block details will be posted ahead of Early Bird registration.",
-      buttonLabel: "View Hotel Property",
+        "5-star conference venue in District 1. Delegate room block opens ahead of the July 05, 2027 Early Bird cutoff.",
+      buttonLabel: "Book Sheraton Saigon",
       buttonUrl: hotelBookingUrl,
     },
     {
       iconType: "plane",
-      title: "Nearby District 1 Hotels",
-      subtitle: "5–10 Minute Walk Radius",
+      title: "15+ Nearby 4–5★ Hotels",
+      subtitle: "5–10 Min Walk Radius",
       description:
-        "Over 15 international 4-star and 5-star hotels operate along Dong Khoi, Nguyen Hue, and Lam Son Square.",
+        "International hotels line Dong Khoi, Nguyen Hue, and Lam Son Square right around the conference halls.",
       footerNote: airportDistance.replace(/[()~]/g, "").trim(),
     },
     {
       iconType: "navigation",
-      title: "Time Zone & Connectivity",
-      subtitle: "Indochina Time • UTC+7",
+      title: "5G eSIM & Power Specs",
+      subtitle: "UTC+7 • 220V / 50Hz",
       description:
-        "5G eSIMs and high-speed fiber Wi-Fi are available directly at SGN Terminal 2 arrivals and throughout the hotel.",
-      footerNote: "Standard Voltage: 220V • 50Hz",
+        "Instant 5G tourist eSIMs at SGN Terminal 2 arrivals and high-speed Wi-Fi across all conference floors.",
+      footerNote: "Type A & C Plugs • UTC+7",
     },
   ];
 }
@@ -60,9 +60,9 @@ interface TravelAccommodationProps {
 
 export function TravelAccommodationSection({
   title = "Accommodation & Stay Options",
-  subtitle = "Headquarters hotel room block and walkable District 1 lodging options.",
+  subtitle = "5-star headquarters hotel and walkable District 1 lodging • 7 km / 25 min from SGN.",
   hotelBookingUrl = "https://www.marriott.com/en-us/hotels/sgnsi-sheraton-saigon-grand-opera-hotel/overview/",
-  airportDistance = "7 km from Tan Son Nhat Airport",
+  airportDistance = "7 km / 25 min from SGN Airport",
   cards,
 }: TravelAccommodationProps) {
   const safeCards =
@@ -85,7 +85,7 @@ export function TravelAccommodationSection({
             {title}
           </h2>
           {subtitle && (
-            <p className="text-xs sm:text-sm text-slate-600">{subtitle}</p>
+            <p className="text-xs sm:text-sm font-medium text-slate-600">{subtitle}</p>
           )}
         </div>
 
@@ -98,14 +98,14 @@ export function TravelAccommodationSection({
                 {...subItemAttr(["cards", idx])}
                 whileHover={{ y: -2 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#00629B]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-4"
+                className="rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#115EFF]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-[#00629B]/10 text-[#00629B] flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-xl bg-[#115EFF]/10 text-[#115EFF] flex items-center justify-center">
                     <Icon className="w-4.5 h-4.5" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#00629B]">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#115EFF]">
                       {card.subtitle}
                     </div>
                     <h3 className="text-base font-extrabold text-slate-900 mt-0.5">
@@ -118,17 +118,19 @@ export function TravelAccommodationSection({
                 </div>
 
                 {card.buttonUrl ? (
-                  <a
-                    href={card.buttonUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00629B] hover:underline pt-3 border-t border-slate-200/70"
-                  >
-                    <span>{card.buttonLabel || "Open"}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  <div className="pt-3 border-t border-slate-200/70">
+                    <a
+                      href={card.buttonUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 rounded-xl bg-[#115EFF] hover:bg-[#0B4BE0] text-white text-xs font-bold shadow-2xs transition-colors"
+                    >
+                      <span>{card.buttonLabel || "Book Hotel"}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 ) : card.footerNote ? (
-                  <div className="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-200/70">
+                  <div className="text-xs font-mono font-bold text-slate-700 pt-3 border-t border-slate-200/70">
                     {card.footerNote.replace(/[()~]/g, "")}
                   </div>
                 ) : null}

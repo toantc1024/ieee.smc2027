@@ -47,6 +47,9 @@ function formatYouTubeEmbedUrl(url?: string): string {
 export function ConferenceVideo({
   title = "Host City: Ho Chi Minh City, Vietnam",
   subtitle = "Dynamic innovation hub in Southeast Asia welcoming global researchers in October 2027.",
+  cardTitle = "At-a-Glance Delegate Logistics",
+  cardDescription,
+  venueName = "Sheraton Saigon Grand Opera Hotel",
   viewDetailsUrl = "/travel",
   videoUrl = "https://www.youtube.com/embed/vTwRHpRNtls",
   qqVideoVid = "x3508h1k2m9",
@@ -132,7 +135,7 @@ export function ConferenceVideo({
                       transition={SPRING_LIFT}
                       className="w-16 h-16 rounded-full bg-white text-slate-900 shadow-2xl flex items-center justify-center"
                     >
-                      <Play className="w-6 h-6 fill-current ml-0.5 text-[#00629B]" />
+                      <Play className="w-6 h-6 fill-current ml-0.5 text-[#115eff]" />
                     </motion.span>
                   </div>
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-semibold">
@@ -150,16 +153,23 @@ export function ConferenceVideo({
           <div className="lg:col-span-5 flex flex-col">
             <div className="p-5 sm:p-6 bg-white border border-slate-200/90 rounded-2xl shadow-sm flex flex-col justify-between h-full gap-4">
               <div className="space-y-3">
-                <h3 className="text-lg font-extrabold text-slate-900 tracking-tight">
-                  At-a-Glance Delegate Logistics
-                </h3>
+                <div>
+                  <h3 className="text-lg font-extrabold text-slate-900 tracking-tight">
+                    {cardTitle || "At-a-Glance Delegate Logistics"}
+                  </h3>
+                  {cardDescription && (
+                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                      {cardDescription}
+                    </p>
+                  )}
+                </div>
 
                 <div className="space-y-2.5">
                   <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <MapPin className="w-4 h-4 text-[#00629B] mt-0.5 shrink-0" />
+                    <MapPin className="w-4 h-4 text-[#115eff] mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold text-slate-900">
-                        Sheraton Saigon Grand Opera Hotel
+                        {venueName || "Sheraton Saigon Grand Opera Hotel"}
                       </div>
                       <div className="text-xs text-slate-500">
                         No. 88 Dong Khoi, District 1 • Central Saigon
@@ -168,7 +178,7 @@ export function ConferenceVideo({
                   </div>
 
                   <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <Plane className="w-4 h-4 text-[#00629B] mt-0.5 shrink-0" />
+                    <Plane className="w-4 h-4 text-[#115eff] mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold text-slate-900">
                         Tan Son Nhat International Airport — SGN
@@ -195,7 +205,7 @@ export function ConferenceVideo({
 
               <Link
                 href={safeViewDetailsUrl}
-                className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#00629B] hover:bg-[#004B87] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors w-full shadow-xs"
+                className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#115eff] hover:bg-[#0b4be0] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors w-full shadow-xs"
               >
                 <span>{buttonLabel}</span>
                 <ArrowRight className="size-4" />

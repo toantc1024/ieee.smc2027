@@ -24,7 +24,7 @@ import {
   ChevronRight,
   User,
 } from "lucide-react";
-import { CONFERENCE_INFO } from "@/data/conference";
+import { CONFERENCE_INFO, TECHNICAL_TRACKS } from "@/data/conference";
 import {
   HeaderConfig,
   NavLinkItem,
@@ -1077,58 +1077,6 @@ export function Header({
     !previewInBuilder &&
     !builderCtx;
   const router = useRouter();
-  const [scrollSectionHref, setScrollSectionHref] = useState<string | null>(null);
-  const [activeHash, setActiveHash] = useState<string>("");
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const syncHash = () => setActiveHash(window.location.hash || "");
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
-
-    if (pathname !== "/") {
-      setScrollSectionHref(null);
-      return () => window.removeEventListener("hashchange", syncHash);
-    }
-
-    const sectionMap: Array<{ id: string; navHref: string }> = [
-      { id: "cfp", navHref: "/submissions" },
-      { id: "tracks", navHref: "/submissions" },
-      { id: "dates", navHref: "/submissions" },
-      { id: "committees", navHref: "/committees" },
-      { id: "venue", navHref: "/travel" },
-      { id: "video", navHref: "/travel" },
-      { id: "news", navHref: "/news" },
-    ];
-
-    const handleScrollSpy = () => {
-      if (window.scrollY < 420) {
-        setScrollSectionHref("/");
-        return;
-      }
-      const probeY = window.scrollY + 180;
-      let matched = "/";
-      for (const s of sectionMap) {
-        const el = document.getElementById(s.id);
-        if (el) {
-          const top = el.getBoundingClientRect().top + window.scrollY;
-          const bottom = top + el.offsetHeight;
-          if (probeY >= top && probeY < bottom) {
-            matched = s.navHref;
-            break;
-          }
-        }
-      }
-      setScrollSectionHref(matched);
-    };
-
-    handleScrollSpy();
-    window.addEventListener("scroll", handleScrollSpy, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScrollSpy);
-      window.removeEventListener("hashchange", syncHash);
-    };
-  }, [pathname]);
   const routerRef = useRef(router);
   useEffect(() => {
     routerRef.current = router;
@@ -1372,15 +1320,15 @@ export function Header({
   );
 
   const portalHref = !isLoggedIn
-    ? "/admin/login"
+    ? "/login"
     : currentUser?.role === "ADMIN"
       ? "/admin"
       : "/portal";
   const portalLabel = !isLoggedIn
-    ? "Login"
+    ? "Delegate Portal"
     : currentUser?.role === "ADMIN"
-      ? "Dashboard"
-      : "Portal";
+      ? "Admin Studio"
+      : "My Portal";
 
   const toggleMobileAccordion = useCallback((id: string) => {
     setMobileExpandedIds((prev) => {
@@ -1587,7 +1535,12 @@ export function Header({
             <div className="flex items-center gap-4 min-w-0 flex-1 overflow-hidden">
               <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-sky-300 shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                <span>Oct 6–10, 2027 • Ho Chi Minh City</span>
+                <span>
+                  {(effectiveConfig.topbar?.hostBadgeText || "Oct 6–10, 2027 • Ho Chi Minh City").replace(
+                    "October",
+                    "Oct"
+                  )}
+                </span>
               </span>
 
               {email && (
@@ -1603,49 +1556,57 @@ export function Header({
 
               {topbarQuickLinks.length > 0 && (
                 <div className="hidden xl:flex items-center shrink-0 pl-2 border-l border-white/15">
-                  {topbarQuickLinks.map((ql, idx) => {
-                    const isExtOrPdf = isExternalOrFileHref(ql.href, ql.isExternal);
-                    const isFileDownload =
-                      /\.(?:pdf|zip|docx?|pptx?|xlsx?|tex)(?:[?#]|$)/i.test(ql.href) ||
-                      ql.href.startsWith("/api/images/");
-                    const chip = (
-                      <span className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[11.5px] font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap">
-                        {isFileDownload && (
-                          <FileDown className="w-3 h-3 text-sky-300 shrink-0" />
-                        )}
-                        <span>{ql.label}</span>
-                      </span>
-                    );
+                  {topbarQuickLinks
+                    .filter(
+                      (ql) =>
+                        ql.id !== "top-tracks" &&
+                        ql.id !== "top-dates" &&
+                        ql.label !== "69 CFP Topics" &&
+                        ql.label !== "Important Dates"
+                    )
+                    .map((ql, idx, arr) => {
+                      const isExtOrPdf = isExternalOrFileHref(ql.href, ql.isExternal);
+                      const isFileDownload =
+                        /\.(?:pdf|zip|docx?|pptx?|xlsx?|tex)(?:[?#]|$)/i.test(ql.href) ||
+                        ql.href.startsWith("/api/images/");
+                      const chip = (
+                        <span className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[11.5px] font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap">
+                          {isFileDownload && (
+                            <FileDown className="w-3 h-3 text-sky-300 shrink-0" />
+                          )}
+                          <span>{ql.label}</span>
+                        </span>
+                      );
 
-                    return (
-                      <React.Fragment key={ql.id}>
-                        {isExtOrPdf ? (
-                          <a
-                            href={ql.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {chip}
-                          </a>
-                        ) : (
-                          <Link href={ql.href}>{chip}</Link>
-                        )}
-                        {idx < topbarQuickLinks.length - 1 && (
-                          <span
-                            className="h-3 w-px bg-white/15 mx-0.5 shrink-0"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </React.Fragment>
-                    );
-                  })}
+                      return (
+                        <React.Fragment key={ql.id}>
+                          {isExtOrPdf ? (
+                            <a
+                              href={ql.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {chip}
+                            </a>
+                          ) : (
+                            <Link href={ql.href}>{chip}</Link>
+                          )}
+                          {idx < arr.length - 1 && (
+                            <span
+                              className="h-3 w-px bg-white/15 mx-0.5 shrink-0"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </React.Fragment>
+                      );
+                    })}
                 </div>
               )}
             </div>
 
-            {/* Right Side: Search Trigger + Paper Deadline */}
+            {/* Right Side: Search Trigger + Paper Deadline + Delegate Portal */}
             <div className="flex items-center gap-2.5 shrink-0">
-              <span className="hidden xl:inline-flex items-center gap-1.5 text-[11.5px] text-slate-300">
+              <span className="hidden 2xl:inline-flex items-center gap-1.5 text-[11.5px] text-slate-300">
                 <span>Paper Deadline:</span>
                 <strong className="font-mono font-bold text-white">Apr 08, 2027</strong>
               </span>
@@ -1654,7 +1615,7 @@ export function Header({
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
-                  className="text-slate-200 hover:text-white bg-white/10 hover:bg-white/15 border border-white/15 hover:border-white/30 transition-colors h-7 min-w-[148px] px-2.5 rounded-lg hidden sm:flex items-center justify-between gap-2 text-xs font-medium shrink-0 cursor-pointer select-none"
+                  className="text-slate-200 hover:text-white bg-white/10 hover:bg-white/15 border border-white/15 hover:border-white/30 transition-colors h-7 min-w-[140px] px-2.5 rounded-lg hidden sm:flex items-center justify-between gap-2 text-xs font-medium shrink-0 cursor-pointer select-none"
                   title={searchPlaceholder}
                   aria-label={searchPlaceholder}
                 >
@@ -1667,6 +1628,15 @@ export function Header({
                   </kbd>
                 </button>
               )}
+
+              <Link
+                href={portalHref}
+                onClick={closeMenu}
+                className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg bg-white/10 hover:bg-[#115eff] border border-white/15 hover:border-[#115eff] text-white text-[11.5px] font-semibold transition-colors shrink-0"
+              >
+                <User className="w-3 h-3 text-sky-300" />
+                <span>{portalLabel}</span>
+              </Link>
             </div>
           </div>
         </div>
@@ -1723,6 +1693,16 @@ export function Header({
                     <Search className="size-4" />
                   </button>
                 )}
+
+                <Link
+                  href={portalHref}
+                  onClick={closeMenu}
+                  className="flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-[#115eff] hover:border-[#115eff]/30 transition-colors"
+                  aria-label={portalLabel}
+                  title={portalLabel}
+                >
+                  <User className="size-4" />
+                </Link>
 
                 {showCta && (
                   <Link
@@ -2223,22 +2203,33 @@ export function Header({
 
             {/* Bottom Footer inside Mobile Menu */}
             <div className="p-4 border-t border-slate-200/80 bg-slate-50/90 flex flex-col gap-2 shrink-0">
-              <a
-                href="/cfp-ieee-smc-2027.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full h-10 inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-semibold text-sm rounded-xl transition-colors"
-              >
-                <FileDown className="w-4 h-4 text-[#00629B] shrink-0" />
-                <span>Download CFP PDF</span>
-              </a>
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  href={portalHref}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="h-10 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-semibold text-xs rounded-xl transition-colors"
+                >
+                  <User className="w-3.5 h-3.5 text-[#115eff] shrink-0" />
+                  <span>{portalLabel}</span>
+                </Link>
+
+                <a
+                  href="/cfp-ieee-smc-2027.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="h-10 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-semibold text-xs rounded-xl transition-colors"
+                >
+                  <FileDown className="w-3.5 h-3.5 text-[#115eff] shrink-0" />
+                  <span>CFP PDF</span>
+                </a>
+              </div>
 
               {showCta && (
                 <Link
                   href={ctaHref === "/#cfp" || ctaHref === "#cfp" ? "/submissions" : ctaHref}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full h-11 inline-flex items-center justify-center gap-2 bg-[#00629B] hover:bg-[#004B87] text-white font-bold text-sm rounded-xl shadow-sm transition-colors cursor-pointer"
+                  className="w-full h-11 inline-flex items-center justify-center gap-2 bg-[#115eff] hover:bg-[#0b4be0] text-white font-bold text-sm rounded-xl shadow-sm shadow-[#115eff]/25 transition-colors cursor-pointer"
                 >
                   <FileText className="w-4 h-4 shrink-0" />
                   <span>{ctaLabel}</span>
@@ -2312,10 +2303,76 @@ export function Header({
                     }
                   }
                 }}
-                className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl text-base focus:outline-none focus:border-[#00629B] focus:ring-2 focus:ring-[#00629B]/15 transition-all text-slate-900 placeholder:text-slate-400"
+                className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl text-base focus:outline-none focus:border-[#115eff] focus:ring-2 focus:ring-[#115eff]/15 transition-all text-slate-900 placeholder:text-slate-400"
                 autoFocus
               />
             </div>
+
+            {/* Live Omnibox Filter Results */}
+            {searchQuery.trim() && (() => {
+              const q = searchQuery.trim().toLowerCase();
+              const quickRoutes = [
+                { title: "Call for Papers & Quick Apply", tag: "Page", href: "/submissions", keywords: "cfp paper submit deadline page limit overlength" },
+                { title: "LaTeX & Microsoft Word Templates", tag: "Download", href: "/submissions#templates", keywords: "template latex word docx zip format pdf" },
+                { title: "Important Dates & Deadlines", tag: "Timeline", href: "/submissions#dates", keywords: "dates deadline april february may july october" },
+                { title: "Registration & Early Bird Fees ($580)", tag: "Registration", href: "/registration", keywords: "registration fee price early bird usd vnd payoo wire invoice" },
+                { title: "Delegate Pass, QR Badge & Visa Portal", tag: "Portal", href: "/portal", keywords: "portal login pass badge qr receipt visa code smc27" },
+                { title: "Vietnam 90-Day e-Visa & Sheraton Saigon Hotel", tag: "Travel", href: "/travel", keywords: "visa evisa hotel sheraton airport sgn travel hcmc" },
+                { title: "5-Day Program & Technical Sessions", tag: "Program", href: "/program/sessions", keywords: "program schedule sessions keynote workshop tutorial" },
+                { title: "Organizing & Technical Committees", tag: "Leadership", href: "/committees", keywords: "committee chair general steering program" },
+              ].filter(
+                (r) =>
+                  r.title.toLowerCase().includes(q) ||
+                  r.keywords.includes(q) ||
+                  r.tag.toLowerCase().includes(q)
+              );
+
+              const matchingTopics = TECHNICAL_TRACKS.flatMap((pillar) =>
+                pillar.topics
+                  .filter(
+                    (t) =>
+                      t.name.toLowerCase().includes(q) ||
+                      pillar.code.toLowerCase().includes(q) ||
+                      pillar.title.toLowerCase().includes(q)
+                  )
+                  .map((t) => ({
+                    title: t.name,
+                    tag: pillar.code,
+                    href: `/submissions?q=${encodeURIComponent(t.name)}#tracks`,
+                  }))
+              ).slice(0, 5);
+
+              const combined = [...quickRoutes.slice(0, 4), ...matchingTopics].slice(0, 6);
+
+              return (
+                <div className="rounded-xl border border-slate-200 bg-slate-50/70 divide-y divide-slate-200/70 max-h-60 overflow-y-auto">
+                  {combined.length === 0 ? (
+                    <div className="px-4 py-3 text-xs text-slate-500">
+                      No instant matches for &ldquo;{searchQuery.trim()}&rdquo; — press Enter to search all 69 CFP topics.
+                    </div>
+                  ) : (
+                    combined.map((item) => (
+                      <button
+                        key={`${item.tag}-${item.title}`}
+                        type="button"
+                        onClick={() => {
+                          setSearchOpen(false);
+                          router.push(item.href);
+                        }}
+                        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-blue-50/80 transition-colors cursor-pointer group"
+                      >
+                        <span className="text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-[#115eff] truncate">
+                          {item.title}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10.5px] font-bold text-[#115eff] shrink-0">
+                          {item.tag}
+                        </span>
+                      </button>
+                    ))
+                  )}
+                </div>
+              );
+            })()}
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-500 pt-1">
               <div className="flex items-center gap-1.5 flex-wrap">
@@ -2324,6 +2381,7 @@ export function Header({
                   { label: "CFP & Apply", href: "/submissions" },
                   { label: "69 Topics", href: "/submissions#tracks" },
                   { label: "Templates", href: "/submissions#templates" },
+                  { label: "Delegate Portal", href: "/portal" },
                   { label: "e-Visa & Hotel", href: "/travel" },
                 ].map((tag) => (
                   <button
@@ -2333,7 +2391,7 @@ export function Header({
                       setSearchOpen(false);
                       router.push(tag.href);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#00629B] hover:text-white text-slate-700 font-medium transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#115eff] hover:text-white text-slate-700 font-medium transition-colors cursor-pointer"
                   >
                     {tag.label}
                   </button>
@@ -2346,7 +2404,7 @@ export function Header({
                   setSearchOpen(false);
                   router.push(q ? `/submissions?q=${encodeURIComponent(q)}#tracks` : "/submissions#tracks");
                 }}
-                className="px-5 py-2 bg-[#00629B] text-white font-bold text-sm rounded-xl hover:bg-[#004B87] shadow-xs cursor-pointer shrink-0 transition-colors self-end sm:self-auto"
+                className="px-5 py-2 bg-[#115eff] text-white font-bold text-sm rounded-xl hover:bg-[#0b4be0] shadow-xs cursor-pointer shrink-0 transition-colors self-end sm:self-auto"
               >
                 Search Topics
               </button>

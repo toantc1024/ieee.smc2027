@@ -81,6 +81,11 @@ export default function AdminMediaLibraryPage() {
           throw new Error(json.error || `Failed to upload ${selected[i].name}`);
         }
       }
+      toast.success(
+        selected.length === 1
+          ? `Uploaded ${selected[0].name}`
+          : `Uploaded ${selected.length} files`
+      );
       await loadFiles();
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Upload failed");
@@ -115,6 +120,23 @@ export default function AdminMediaLibraryPage() {
     }
   };
 
+  const UPLOAD_FOLDERS: Array<{ value: StorageFolder; label: string }> = [
+    { value: "public/news", label: "News & CMS Assets" },
+    { value: "public/uploads", label: "General Uploads" },
+    { value: "public/avatars", label: "Delegate Avatars" },
+    { value: "public/proofs", label: "IEEE & Student Proofs" },
+    { value: "private/passports", label: "Passport Scans" },
+    { value: "private/invoices", label: "Receipts & Invoices" },
+    { value: "private/visa-letters", label: "Visa Support Letters" },
+  ];
+
+  const handleFolderFilterChange = (folder: string) => {
+    setActiveFolder(folder);
+    if (folder !== "all" && UPLOAD_FOLDERS.some((f) => f.value === folder)) {
+      setUploadFolder(folder as StorageFolder);
+    }
+  };
+
   const handleCopyUrl = (id: string, url: string) => {
     navigator.clipboard.writeText(url);
     setCopiedId(id);
@@ -122,38 +144,59 @@ export default function AdminMediaLibraryPage() {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-end gap-2">
-        <select
-          value={uploadFolder}
-          onChange={(e) => setUploadFolder(e.target.value as StorageFolder)}
-          className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700"
-        >
-          <option value="public/uploads">Upload to: General</option>
-          <option value="public/avatars">Upload to: Avatars</option>
-          <option value="public/proofs">Upload to: Proofs</option>
-          <option value="public/news">Upload to: News & CMS</option>
-          <option value="private/passports">Upload to: Passports</option>
-        </select>
+    <div className="space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5 shadow-xs">
+        <div className="flex items-center gap-2.5">
+          <h1 className="text-lg font-bold tracking-tight text-slate-900">
+            Media Library
+          </h1>
+          {!loading && (
+            <span className="inline-flex items-center rounded-md bg-[#115EFF]/10 px-2 py-0.5 text-xs font-semibold text-[#115EFF]">
+              {files.length} {files.length === 1 ? "file" : "files"}
+            </span>
+          )}
+        </div>
 
-        <input
-          ref={fileInputRef}
-          type="file"
-          multiple
-          accept={DEFAULT_ALL_MEDIA_ACCEPT}
-          onChange={handleUpload}
-          className="hidden"
-        />
-        <Button
-          type="button"
-          variant="ute"
-          size="sm"
-          disabled={uploading}
-          onClick={() => fileInputRef.current?.click()}
-        >
-          <Upload className="size-4" />
-          <span>{uploading ? "Uploading..." : "Upload Files"}</span>
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600">
+            <span>Target</span>
+            <select
+              value={uploadFolder}
+              onChange={(e) => setUploadFolder(e.target.value as StorageFolder)}
+              aria-label="Upload destination folder"
+              className="h-8 rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 text-xs font-semibold text-slate-900 hover:border-slate-300 focus:bg-white focus:border-[#115EFF] focus:outline-none focus:ring-2 focus:ring-[#115EFF]/15 transition-colors cursor-pointer"
+            >
+              {UPLOAD_FOLDERS.map((folder) => (
+                <option key={folder.value} value={folder.value}>
+                  {folder.label}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            multiple
+            accept={DEFAULT_ALL_MEDIA_ACCEPT}
+            onChange={handleUpload}
+            className="hidden"
+          />
+          <Button
+            type="button"
+            size="sm"
+            disabled={uploading}
+            onClick={() => fileInputRef.current?.click()}
+            className="h-8 px-3.5 rounded-lg bg-[#115EFF] hover:bg-[#0a4de6] text-white text-xs font-semibold gap-1.5 shadow-2xs"
+          >
+            {uploading ? (
+              <Loader2 className="size-3.5 animate-spin" />
+            ) : (
+              <Upload className="size-3.5" />
+            )}
+            <span>{uploading ? "Uploading..." : "Upload Files"}</span>
+          </Button>
+        </div>
       </div>
 
       <StatusAlertBanner
@@ -166,7 +209,7 @@ export default function AdminMediaLibraryPage() {
         files={files}
         loading={loading}
         activeFolder={activeFolder}
-        onFolderChange={setActiveFolder}
+        onFolderChange={handleFolderFilterChange}
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
         search={search}
@@ -184,17 +227,17 @@ export default function AdminMediaLibraryPage() {
           if (!open && !deleting) setPendingDelete(null);
         }}
       >
-        <DialogContent className="sm:max-w-[420px] bg-white">
+        <DialogContent className="sm:max-w-[400px] bg-white">
           <DialogHeader>
             <DialogTitle className="text-base font-bold text-slate-900">
               Delete File
             </DialogTitle>
             <DialogDescription className="text-sm text-slate-600">
-              Are you sure you want to permanently delete{" "}
+              Permanently delete{" "}
               <span className="font-semibold text-slate-900 break-all">
                 {pendingDelete?.filename}
               </span>
-              ? Pages or links using this file will stop loading it.
+              ? Existing page references to this URL will stop loading.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2 sm:gap-2">
@@ -204,6 +247,7 @@ export default function AdminMediaLibraryPage() {
               size="sm"
               disabled={deleting}
               onClick={() => setPendingDelete(null)}
+              className="text-slate-700 border-slate-200"
             >
               Cancel
             </Button>

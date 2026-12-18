@@ -9,22 +9,12 @@ import {
   ChevronRight,
   ChevronLeft,
   ChevronDown,
-  Home,
+  LayoutDashboard,
   ExternalLink,
+  Globe,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AUTH_CHANNEL_NAME } from "@/lib/session-guard";
-
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 
 import {
   Sidebar,
@@ -79,26 +69,24 @@ function getTimeGreeting(): string {
 }
 
 const LIGHT_AVATAR_COLORS = [
-  { bg: "#0d529c", text: "#ffffff" }, // Corporate Royal Blue
-  { bg: "#0f766e", text: "#ffffff" }, // Executive Deep Teal
-  { bg: "#1e3a8a", text: "#ffffff" }, // Deep Navy
-  { bg: "#0369a1", text: "#ffffff" }, // Ocean Sapphire
-  { bg: "#334155", text: "#ffffff" }, // Architectural Slate
-  { bg: "#4338ca", text: "#ffffff" }, // Refined Indigo
-  { bg: "#15803d", text: "#ffffff" }, // Forest Green
-  { bg: "#854d0e", text: "#ffffff" }, // Warm Amber Bronze
-  { bg: "#991b1b", text: "#ffffff" }, // Deep Crimson
+  { bg: "#115EFF", text: "#ffffff" },
+  { bg: "#0d529c", text: "#ffffff" },
+  { bg: "#0f766e", text: "#ffffff" },
+  { bg: "#1e3a8a", text: "#ffffff" },
+  { bg: "#0369a1", text: "#ffffff" },
+  { bg: "#334155", text: "#ffffff" },
+  { bg: "#15803d", text: "#ffffff" },
+  { bg: "#854d0e", text: "#ffffff" },
+  { bg: "#991b1b", text: "#ffffff" },
 ];
 
 const NIGHT_AVATAR_COLORS = [
-  { bg: "#1e293b", text: "#f8fafc" }, // Midnight Slate
-  { bg: "#312e81", text: "#e0e7ff" }, // Twilight Indigo
-  { bg: "#1e1b4b", text: "#c7d2fe" }, // Deepest Navy
-  { bg: "#134e4a", text: "#ccfbf1" }, // Dark Emerald Teal
-  { bg: "#3b0764", text: "#f3e8ff" }, // Royal Violet
-  { bg: "#0c4a6e", text: "#e0f2fe" }, // Nocturne Cyan
-  { bg: "#1f2937", text: "#f9fafb" }, // Rich Charcoal
-  { bg: "#450a0a", text: "#fee2e2" }, // Night Bordeaux
+  { bg: "#1e293b", text: "#f8fafc" },
+  { bg: "#1e3a8a", text: "#e0e7ff" },
+  { bg: "#1e1b4b", text: "#c7d2fe" },
+  { bg: "#134e4a", text: "#ccfbf1" },
+  { bg: "#0c4a6e", text: "#e0f2fe" },
+  { bg: "#1f2937", text: "#f9fafb" },
 ];
 
 function getAvatarSolidColor(name: string, isNight: boolean) {
@@ -120,18 +108,9 @@ interface AdminSidebarProps {
 export function AdminSidebar({ user }: AdminSidebarProps) {
   const pathname = usePathname();
   const { state, isMobile, setOpenMobile, toggleSidebar } = useSidebar();
-  const [isConfirmHomeOpen, setIsConfirmHomeOpen] = useState(false);
-
-  const handleGoHome = useCallback(() => {
-    setIsConfirmHomeOpen(false);
-    if (isMobile) {
-      setOpenMobile(false);
-    }
-  }, [isMobile, setOpenMobile]);
 
   const greeting = useMemo(() => getTimeGreeting(), []);
   const brandSiteName = "HCMUTE - IEEE SMC 2027";
-  const displayUnit = "HCMUTE - IEEE SMC 2027";
 
   const isNightTime = useMemo(() => {
     const hour = new Date().getHours();
@@ -185,6 +164,7 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
   }, [pathname]);
 
   const isActive = (href: string) => normalizeHref(href) === activeHref;
+  const isOverviewActive = pathname === "/admin";
   const isProfileActive =
     pathname === "/admin/profile" || pathname.startsWith("/admin/profile/");
 
@@ -200,13 +180,19 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
 
   const displayName = user?.name || "Administrator";
 
-  const handleItemClick = useCallback((e: React.MouseEvent<HTMLElement>) => {
-    try {
-      e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    } catch {
-      // ignore
-    }
-  }, []);
+  const handleItemClick = useCallback(
+    (e: React.MouseEvent<HTMLElement>) => {
+      try {
+        e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch {
+        // ignore
+      }
+      if (isMobile) {
+        setOpenMobile(false);
+      }
+    },
+    [isMobile, setOpenMobile]
+  );
 
   const handleLogout = useCallback(async () => {
     try {
@@ -250,12 +236,12 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
   return (
     <Sidebar
       collapsible="icon"
-      className="bg-white dark:bg-[#090e1a] group-data-[side=left]:border-r border-sidebar-border shadow-none relative overflow-hidden"
+      className="bg-white dark:bg-[#090e1a] group-data-[side=left]:border-r border-slate-200 dark:border-slate-800 shadow-none relative overflow-hidden"
     >
-      {/* ── Brand Header ── */}
+      {/* Brand Header */}
       <SidebarHeader
         className={cn(
-          "shrink-0 h-16 flex items-center",
+          "shrink-0 h-14 flex items-center border-b border-slate-100 dark:border-slate-800/80",
           state === "collapsed"
             ? "p-0 justify-center w-full"
             : "px-3 justify-center"
@@ -265,16 +251,16 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
           <Tooltip>
             <TooltipTrigger asChild>
               <Link
-                href="/admin/posts"
+                href="/admin"
                 className="size-9 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-200 hover:scale-105 outline-hidden aspect-square cursor-pointer"
               >
                 <Image
                   src="/logo/square-logo.png"
                   alt={brandSiteName}
-                  width={38}
-                  height={38}
+                  width={36}
+                  height={36}
                   priority
-                  className="size-8.5 object-contain"
+                  className="size-8 object-contain"
                 />
               </Link>
             </TooltipTrigger>
@@ -291,15 +277,15 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
                 className="data-[state=open]:bg-transparent hover:bg-transparent rounded-xl transition-all h-auto py-0.5 px-1 justify-center"
                 asChild
               >
-                <Link href="/admin/posts" className="flex items-center justify-center w-full">
-                  <div className="relative h-10 w-full flex items-center justify-center">
+                <Link href="/admin" className="flex items-center justify-center w-full">
+                  <div className="relative h-9 w-full flex items-center justify-center">
                     <Image
                       src="/logo/rectangle-logo.png"
                       alt={brandSiteName}
-                      width={260}
-                      height={70}
+                      width={240}
+                      height={64}
                       priority
-                      className="h-9 sm:h-10 w-auto max-w-full object-contain dark:brightness-110"
+                      className="h-8.5 w-auto max-w-full object-contain dark:brightness-110"
                     />
                   </div>
                 </Link>
@@ -309,118 +295,128 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
         )}
       </SidebarHeader>
 
-      {/* ── Profile Greeting Card ── */}
+      {/* Compact Profile Greeting Card */}
       {state !== "collapsed" && (
-        <div className="px-2 pt-4 pb-2 shrink-0 select-none">
+        <div className="px-2.5 pt-2.5 pb-1.5 shrink-0 select-none">
           <Link
             href="/admin/profile"
             prefetch={true}
             onClick={handleItemClick}
             className={cn(
-              "block relative overflow-hidden rounded-2xl text-white py-4.5 px-3.5 min-h-[92px] shadow-sm border border-white/20 bg-primary/20 backdrop-blur-md transition-all duration-200 group/greeting-card cursor-pointer",
+              "block relative overflow-hidden rounded-xl text-white py-3 px-3 shadow-xs border transition-all duration-200 group/greeting-card cursor-pointer",
               isProfileActive
-                ? "ring-2 ring-white/50 bg-white/15 backdrop-blur-md shadow-md"
-                : "hover:border-white/35 hover:shadow-md active:scale-[0.99]"
+                ? "ring-2 ring-[#115EFF] border-[#115EFF]"
+                : "border-slate-200/30 hover:border-white/40 hover:shadow-sm"
             )}
-            title="View Profile"
+            title="Account Profile"
           >
-            {/* Background Image Asset */}
             <div className="absolute inset-0 select-none pointer-events-none">
               <Image
                 src="/assets/sidebar-greeting-bg.jpg"
                 alt="HCMUTE Innovation"
                 fill
                 priority
-                sizes="(max-width: 768px) 100vw, 280px"
+                sizes="(max-width: 768px) 100vw, 260px"
                 className="object-cover object-right"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/25 to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-900/45 to-slate-900/20 pointer-events-none" />
             </div>
 
-            <div className="relative z-1 flex flex-col justify-between">
-              {/* Top Row: Avatar + Greeting + Display Name */}
-              <div className="flex items-center justify-between gap-2.5">
-                <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <Avatar className="size-11 rounded-xl shrink-0 shadow-sm border border-white/25 group-hover/greeting-card:border-white/40 transition-colors">
-                    <AvatarFallback
-                      style={{ backgroundColor: avatarColor.bg, color: avatarColor.text }}
-                      className="rounded-xl font-medium text-xs select-none tracking-normal"
-                    >
-                      {getUserInitials()}
-                    </AvatarFallback>
-                  </Avatar>
+            <div className="relative z-1 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                <Avatar className="size-9 rounded-lg shrink-0 shadow-xs border border-white/30">
+                  <AvatarFallback
+                    style={{ backgroundColor: avatarColor.bg, color: avatarColor.text }}
+                    className="rounded-lg font-bold text-xs select-none"
+                  >
+                    {getUserInitials()}
+                  </AvatarFallback>
+                </Avatar>
 
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[11.5px] font-medium text-white/80 leading-tight drop-shadow-xs">
-                      {greeting}
-                    </p>
-                    <p className="text-xs sm:text-sm font-semibold tracking-tight text-white truncate mt-0.5 drop-shadow-xs group-hover/greeting-card:text-white transition-colors">
-                      {displayName}
-                    </p>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10.5px] font-medium text-white/80 leading-none">
+                    {greeting}
+                  </p>
+                  <p className="text-xs font-bold tracking-tight text-white truncate mt-1">
+                    {displayName}
+                  </p>
+                  <div className="mt-1 flex items-center gap-1.5">
+                    <span className="inline-flex items-center text-[9.5px] font-semibold px-2 py-0.5 rounded-md bg-[#115EFF]/85 border border-white/25 text-white leading-none">
+                      {user.role === "ADMIN" ? "Admin" : "Organizer"}
+                    </span>
+                    <span className="text-[10px] font-medium text-white/85 truncate">
+                      IEEE SMC 2027
+                    </span>
                   </div>
                 </div>
-
-                <div
-                  className={cn(
-                    "size-8 rounded-full flex items-center justify-center shrink-0 border transition-all duration-200 shadow-2xs self-center",
-                    isProfileActive
-                      ? "opacity-100 bg-white/30 backdrop-blur-md border-white/55 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] ring-2 ring-white/35"
-                      : "opacity-0 translate-x-1 group-hover/greeting-card:opacity-100 group-hover/greeting-card:translate-x-0 bg-white/20 backdrop-blur-md border-white/35 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] group-hover/greeting-card:bg-white/30 group-hover/greeting-card:border-white/50"
-                  )}
-                  aria-hidden="true"
-                >
-                  <ChevronRight className="size-4 stroke-[2.4] shrink-0" />
-                </div>
               </div>
 
-              {/* Bottom Row: Role badge & Unit badge */}
-              <div className="mt-2.5 flex items-center gap-1.5 min-w-0">
-                <span className="inline-flex items-center text-[9.5px] font-semibold px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-2xs shrink-0 whitespace-nowrap">
-                  {user.role === "ADMIN" ? "Administrator" : "Organizer"}
-                </span>
-                <span
-                  className="inline-flex items-center gap-1 text-[9.5px] px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-2xs min-w-0 truncate max-w-full"
-                  title={`Unit: ${displayUnit}`}
-                >
-                  <span className="text-white/75 shrink-0">Unit: </span>
-                  <span className="font-semibold text-white truncate">{displayUnit}</span>
-                </span>
-              </div>
+              <ChevronRight
+                className={cn(
+                  "size-4 stroke-[2.4] shrink-0 text-white/80 transition-transform duration-200",
+                  isProfileActive
+                    ? "opacity-100"
+                    : "opacity-70 group-hover/greeting-card:opacity-100 group-hover/greeting-card:translate-x-0.5"
+                )}
+              />
             </div>
           </Link>
         </div>
       )}
 
-      {/* ── Scrollable Navigation Items Area with Progressive Blur ── */}
+      {/* Scrollable Navigation Items Area */}
       <div id="admin-sidebar-nav" className="relative flex-1 min-h-0 flex flex-col overflow-hidden">
         <SidebarContent
           ref={scrollContentRef}
           onScroll={checkScroll}
-          className="gap-1 px-1 group-data-[collapsible=icon]:px-0 flex-1 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-12"
+          className="gap-0.5 px-1 group-data-[collapsible=icon]:px-0 flex-1 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-10"
         >
-          {/* ── Quick Nav Items ── */}
+          {/* Top Operational Shortcuts: Overview & View Live Site */}
           {state === "collapsed" ? (
-            <SidebarGroup className="p-0 py-0.5 flex flex-col items-center justify-center w-full">
+            <SidebarGroup className="p-0 py-1.5 flex flex-col items-center justify-center w-full">
               <div className="flex flex-col items-center gap-1 w-full">
-                {/* Visit Homepage */}
+                {/* Overview (/admin) */}
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Link
+                      href="/admin"
+                      prefetch={true}
+                      onClick={handleItemClick}
+                      data-active-item={isOverviewActive ? "true" : undefined}
+                      className={cn(
+                        "size-9 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-150 outline-hidden cursor-pointer aspect-square",
+                        isOverviewActive
+                          ? "sidebar-nav-active !bg-[#115EFF] hover:!bg-[#0B4BE0] !text-white"
+                          : "hover:bg-[#115EFF]/10 text-slate-600 dark:text-slate-300 hover:text-[#115EFF]"
+                      )}
+                    >
+                      <LayoutDashboard
+                        className={cn(
+                          "size-4 shrink-0",
+                          isOverviewActive ? "!text-white" : ""
+                        )}
+                      />
+                    </Link>
+                  </TooltipTrigger>
+                  <TooltipContent side="right" align="center">
+                    Overview
+                  </TooltipContent>
+                </Tooltip>
+
+                {/* 1-Click View Live Site */}
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Link
                       href="/"
-                      onClick={(e) => {
-                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-                          return;
-                        }
-                        e.preventDefault();
-                        setIsConfirmHomeOpen(true);
-                      }}
-                      className="size-9 rounded-lg flex items-center justify-center shrink-0 transition-all duration-200 outline-hidden cursor-pointer aspect-square hover:bg-primary/10 text-muted-foreground hover:text-primary"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="size-9 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-150 outline-hidden cursor-pointer aspect-square hover:bg-[#115EFF]/10 text-slate-600 dark:text-slate-300 hover:text-[#115EFF]"
                     >
-                      <Home className="size-4.5 shrink-0 transition-colors duration-200" />
+                      <Globe className="size-4 shrink-0" />
                     </Link>
                   </TooltipTrigger>
                   <TooltipContent side="right" align="center">
-                    Visit Homepage
+                    View Live Site
                   </TooltipContent>
                 </Tooltip>
 
@@ -437,16 +433,16 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
                           onClick={handleItemClick}
                           data-active-item={active ? "true" : undefined}
                           className={cn(
-                            "size-9 rounded-lg flex items-center justify-center shrink-0 transition-all duration-200 outline-hidden cursor-pointer aspect-square",
+                            "size-9 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-150 outline-hidden cursor-pointer aspect-square",
                             active
-                              ? "sidebar-nav-active text-primary-foreground hover:brightness-95"
-                              : "hover:bg-primary/10 text-muted-foreground hover:text-primary"
+                              ? "sidebar-nav-active !bg-[#115EFF] hover:!bg-[#0B4BE0] !text-white"
+                              : "hover:bg-[#115EFF]/10 text-slate-600 dark:text-slate-300 hover:text-[#115EFF]"
                           )}
                         >
                           <Icon
                             className={cn(
-                              "size-4.5 shrink-0 transition-colors duration-200",
-                              active ? "text-primary-foreground" : ""
+                              "size-4 shrink-0",
+                              active ? "!text-white" : ""
                             )}
                           />
                         </Link>
@@ -463,30 +459,65 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
             <SidebarGroup className="px-2 py-1">
               <SidebarGroupContent>
                 <SidebarMenu className="gap-1">
-                  {/* Visit Homepage */}
+                  {/* Overview (/admin) */}
                   <SidebarMenuItem className="w-full">
                     <SidebarMenuButton
                       asChild
-                      tooltip="Visit Homepage"
-                      className="relative overflow-hidden rounded-xl px-2.5 py-2 h-auto flex items-center gap-3 transition-all duration-200 group/navitem border w-full border-transparent hover:border-primary/45 dark:hover:border-primary/50 hover:bg-primary/5 hover:text-primary text-foreground/80 hover:text-foreground cursor-pointer shadow-none"
+                      isActive={isOverviewActive}
+                      tooltip="Overview"
+                      data-active-item={isOverviewActive ? "true" : undefined}
+                      className={cn(
+                        "relative overflow-hidden rounded-lg px-2.5 py-2 h-auto flex items-center gap-2.5 transition-colors duration-150 group/navitem border w-full shadow-none",
+                        isOverviewActive
+                          ? "sidebar-nav-active !bg-[#115EFF] hover:!bg-[#0B4BE0] !border-[#115EFF] font-semibold !text-white"
+                          : "border-transparent hover:border-[#115EFF]/30 hover:bg-[#115EFF]/6 text-slate-700 dark:text-slate-200 hover:text-[#115EFF]"
+                      )}
                     >
                       <Link
-                        href="/"
-                        onClick={(e) => {
-                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-                            return;
-                          }
-                          e.preventDefault();
-                          setIsConfirmHomeOpen(true);
-                        }}
+                        href="/admin"
+                        prefetch={true}
+                        onClick={handleItemClick}
+                        className="relative z-1 min-w-0 flex items-center gap-2.5 w-full"
                       >
-                        <div className="relative z-1 size-7 flex items-center justify-center shrink-0">
-                          <Home className="size-4.5 shrink-0 text-muted-foreground group-hover/navitem:text-primary transition-colors duration-200" />
+                        <div className="relative z-1 size-6 flex items-center justify-center shrink-0">
+                          <LayoutDashboard
+                            className={cn(
+                              "size-4 shrink-0 transition-colors",
+                              isOverviewActive
+                                ? "!text-white"
+                                : "text-slate-500 dark:text-slate-400 group-hover/navitem:text-[#115EFF]"
+                            )}
+                          />
                         </div>
-                        <span className="relative z-1 truncate min-w-0 flex-1 text-xs font-medium group-hover/navitem:font-semibold transition-colors">
-                          Visit Homepage
+                        <span
+                          className={cn(
+                            "relative z-1 truncate min-w-0 flex-1 text-xs",
+                            isOverviewActive
+                              ? "font-semibold !text-white"
+                              : "font-medium group-hover/navitem:font-semibold"
+                          )}
+                        >
+                          Overview
                         </span>
-                        <ExternalLink className="relative z-1 size-3.5 text-muted-foreground/60 group-hover/navitem:text-primary/70 transition-colors shrink-0 mr-1" />
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+
+                  {/* 1-Click View Live Site */}
+                  <SidebarMenuItem className="w-full">
+                    <SidebarMenuButton
+                      asChild
+                      tooltip="View Live Site"
+                      className="relative overflow-hidden rounded-lg px-2.5 py-1.5 h-auto flex items-center gap-2.5 transition-colors duration-150 group/navitem border w-full border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/50 hover:border-[#115EFF]/40 hover:bg-[#115EFF]/6 text-slate-700 dark:text-slate-200 hover:text-[#115EFF] cursor-pointer shadow-none"
+                    >
+                      <Link href="/" target="_blank" rel="noreferrer">
+                        <div className="relative z-1 size-6 flex items-center justify-center shrink-0">
+                          <Globe className="size-4 shrink-0 text-slate-500 dark:text-slate-400 group-hover/navitem:text-[#115EFF] transition-colors" />
+                        </div>
+                        <span className="relative z-1 truncate min-w-0 flex-1 text-xs font-semibold">
+                          View Live Site
+                        </span>
+                        <ExternalLink className="relative z-1 size-3.5 text-slate-400 group-hover/navitem:text-[#115EFF] transition-colors shrink-0 mr-0.5" />
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -503,39 +534,33 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
                           tooltip={item.title}
                           data-active-item={active ? "true" : undefined}
                           className={cn(
-                            "relative overflow-hidden rounded-xl px-2.5 py-2 h-auto flex items-center gap-3 transition-all duration-200 group/navitem border w-full shadow-none",
+                            "relative overflow-hidden rounded-lg px-2.5 py-2 h-auto flex items-center gap-2.5 transition-colors duration-150 group/navitem border w-full shadow-none",
                             active
-                              ? "sidebar-nav-active font-semibold text-primary-foreground"
-                              : "border-transparent hover:border-primary/45 dark:hover:border-primary/50 hover:bg-primary/5 hover:text-primary text-foreground/80 hover:text-foreground"
+                              ? "sidebar-nav-active !bg-[#115EFF] hover:!bg-[#0B4BE0] !border-[#115EFF] font-semibold !text-white"
+                              : "border-transparent hover:border-[#115EFF]/30 hover:bg-[#115EFF]/6 text-slate-700 dark:text-slate-200 hover:text-[#115EFF]"
                           )}
                         >
                           <Link
                             href={item.href}
                             prefetch={true}
                             onClick={handleItemClick}
-                            className="relative z-1 min-w-0 flex items-center gap-3 w-full"
+                            className="relative z-1 min-w-0 flex items-center gap-2.5 w-full"
                           >
-                            {active && (
-                              <div
-                                className="sidebar-dot-pattern pointer-events-none absolute bottom-0 right-0 w-20 h-6 rounded-br-xl"
-                                aria-hidden="true"
-                              />
-                            )}
-                            <div className="relative z-1 size-7 flex items-center justify-center shrink-0">
+                            <div className="relative z-1 size-6 flex items-center justify-center shrink-0">
                               <Icon
                                 className={cn(
-                                  "size-4.5 shrink-0 transition-colors duration-200",
+                                  "size-4 shrink-0 transition-colors",
                                   active
-                                    ? "text-primary-foreground"
-                                    : "text-muted-foreground group-hover/navitem:text-primary"
+                                    ? "!text-white"
+                                    : "text-slate-500 dark:text-slate-400 group-hover/navitem:text-[#115EFF]"
                                 )}
                               />
                             </div>
                             <span
                               className={cn(
-                                "relative z-1 truncate min-w-0 flex-1 text-xs transition-colors",
+                                "relative z-1 truncate min-w-0 flex-1 text-xs",
                                 active
-                                  ? "font-semibold text-primary-foreground"
+                                  ? "font-semibold !text-white"
                                   : "font-medium group-hover/navitem:font-semibold"
                               )}
                             >
@@ -551,12 +576,15 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
             </SidebarGroup>
           )}
 
-          {/* ── Collapsible Menu Groups ── */}
+          {/* Collapsible Menu Groups */}
           {sidebarMenuGroups.map((group) => (
             <NavGroup
               key={group.id}
               group={group}
               isActive={isActive}
+              onItemNavigate={() => {
+                if (isMobile) setOpenMobile(false);
+              }}
             />
           ))}
         </SidebarContent>
@@ -564,37 +592,37 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
         {/* Bottom Progressive Blur */}
         <ProgressiveBlur
           position="bottom"
-          height="56px"
+          height="48px"
           className={cn(
             "pointer-events-none group-data-[collapsible=icon]:hidden z-10 transition-opacity duration-200",
             canScrollDown ? "opacity-100" : "opacity-0"
           )}
         />
 
-        {/* Bottom Chevron Scroll Indicator */}
         {canScrollDown && state !== "collapsed" && (
           <button
             type="button"
             onClick={() => scrollContentRef.current?.scrollBy({ top: 140, behavior: "smooth" })}
-            title="Scroll down for more"
-            aria-label="Scroll down for more"
-            className="absolute bottom-0 inset-x-0 z-20 h-10 w-full flex items-end justify-center bg-gradient-to-t from-white/95 via-white/70 to-transparent dark:from-[#090e1a]/95 dark:via-[#090e1a]/70 dark:to-transparent hover:via-white dark:hover:via-[#090e1a] transition-colors cursor-pointer group-data-[collapsible=icon]:hidden pb-2"
+            title="Scroll down"
+            aria-label="Scroll down"
+            className="absolute bottom-0 inset-x-0 z-20 h-9 w-full flex items-end justify-center bg-gradient-to-t from-white/95 via-white/75 to-transparent dark:from-[#090e1a]/95 dark:via-[#090e1a]/75 dark:to-transparent transition-colors cursor-pointer group-data-[collapsible=icon]:hidden pb-1.5"
           >
-            <ChevronDown className="size-5 shrink-0 stroke-[2.4] text-muted-foreground hover:text-primary transition-all hover:translate-y-0.5 mb-1.5" />
+            <ChevronDown className="size-4.5 shrink-0 stroke-[2.4] text-slate-500 hover:text-[#115EFF] transition-all mb-1" />
           </button>
         )}
       </div>
 
-      {/* ── Sidebar Footer: Collapse Toggle & Logout Action ── */}
+      {/* Sidebar Footer: Collapse Toggle & Logout Action */}
       <SidebarFooter
         className={cn(
-          "relative z-10 bg-white dark:bg-card border-t border-sidebar-border shrink-0 shadow-none",
-          state === "collapsed" ? "p-0 py-2 flex flex-col items-center justify-center gap-1.5 w-full" : "p-2"
+          "relative z-10 bg-white dark:bg-[#090e1a] border-t border-slate-200 dark:border-slate-800 shrink-0 shadow-none",
+          state === "collapsed"
+            ? "p-0 py-2 flex flex-col items-center justify-center gap-1.5 w-full"
+            : "p-2"
         )}
       >
         {state === "collapsed" ? (
           <div className="flex flex-col items-center gap-1.5 w-full">
-            {/* Collapse/Expand Toggle */}
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
@@ -602,9 +630,9 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
                   onClick={toggleSidebar}
                   data-testid="sidebar-collapse-toggle"
                   aria-label="Expand sidebar"
-                  className="size-9 rounded-lg flex items-center justify-center shrink-0 transition-all duration-200 outline-hidden cursor-pointer aspect-square bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 text-foreground/80 hover:bg-primary/10 hover:border-primary/40 hover:text-primary dark:hover:bg-primary/20 dark:hover:border-primary/50 group/toggle shadow-none"
+                  className="size-9 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-150 outline-hidden cursor-pointer aspect-square bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-[#115EFF]/10 hover:border-[#115EFF]/40 hover:text-[#115EFF] group/toggle shadow-none"
                 >
-                  <ChevronRight className="size-4 stroke-[2.2] transition-transform duration-200 group-hover/toggle:translate-x-0.5 text-muted-foreground group-hover/toggle:text-primary shrink-0" />
+                  <ChevronRight className="size-4 stroke-[2.2] transition-transform duration-150 group-hover/toggle:translate-x-0.5 shrink-0" />
                 </button>
               </TooltipTrigger>
               <TooltipContent side="right" align="center">
@@ -612,18 +640,15 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
               </TooltipContent>
             </Tooltip>
 
-            <div className="w-7 my-1 border-t border-sidebar-border" />
-
-            {/* Logout (Collapsed) */}
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
                   type="button"
                   onClick={handleLogout}
                   aria-label="Log out"
-                  className="size-9 rounded-lg flex items-center justify-center shrink-0 transition-all duration-200 outline-hidden cursor-pointer aspect-square bg-transparent hover:bg-red-50 dark:hover:bg-red-950/40 border border-transparent hover:border-red-200 dark:hover:border-red-900/60 text-slate-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 group/logout shadow-none"
+                  className="size-9 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-150 outline-hidden cursor-pointer aspect-square bg-transparent hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-transparent hover:border-rose-200 dark:hover:border-rose-900/60 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 group/logout shadow-none"
                 >
-                  <LogOut className="size-4 transition-transform group-hover/logout:-translate-x-0.5 text-slate-500 dark:text-slate-400 group-hover/logout:text-red-600 dark:group-hover/logout:text-red-400 shrink-0" />
+                  <LogOut className="size-4 shrink-0" />
                 </button>
               </TooltipTrigger>
               <TooltipContent side="right" align="center">
@@ -633,45 +658,41 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
           </div>
         ) : (
           <SidebarMenu className="items-center w-full gap-1">
-            {/* Collapse/Expand Toggle */}
             <SidebarMenuItem className="w-full">
               <SidebarMenuButton
                 onClick={toggleSidebar}
                 data-testid="sidebar-collapse-toggle"
                 tooltip="Collapse sidebar"
                 className={cn(
-                  "relative overflow-hidden rounded-lg px-2.5 py-1.5 h-8.5 flex items-center gap-2.5 w-full cursor-pointer transition-all duration-200 border group/collapse shadow-none",
-                  "bg-slate-50/80 dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800/80 text-foreground/80 font-medium",
-                  "hover:bg-primary/10 hover:border-primary/40 hover:text-primary dark:hover:bg-primary/20 dark:hover:border-primary/50"
+                  "relative overflow-hidden rounded-lg px-2.5 py-1.5 h-8 flex items-center gap-2.5 w-full cursor-pointer transition-colors duration-150 border group/collapse shadow-none",
+                  "bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-medium",
+                  "hover:bg-[#115EFF]/10 hover:border-[#115EFF]/40 hover:text-[#115EFF]"
                 )}
               >
                 <div className="size-5 flex items-center justify-center shrink-0">
-                  <ChevronLeft className="size-4 stroke-[2.2] transition-transform duration-200 group-hover/collapse:-translate-x-0.5 text-muted-foreground group-hover/collapse:text-primary" />
+                  <ChevronLeft className="size-4 stroke-[2.2] transition-transform duration-150 group-hover/collapse:-translate-x-0.5 text-slate-500 group-hover/collapse:text-[#115EFF]" />
                 </div>
-                <span className="text-xs font-semibold transition-colors group-hover/collapse:text-primary">
+                <span className="text-xs font-semibold">
                   Collapse sidebar
                 </span>
               </SidebarMenuButton>
             </SidebarMenuItem>
 
-            <div className="w-full my-1 border-t border-sidebar-border" />
-
-            {/* Logout button */}
             <SidebarMenuItem className="w-full">
               <SidebarMenuButton
                 type="button"
                 onClick={handleLogout}
                 tooltip="Log out"
                 className={cn(
-                  "relative overflow-hidden rounded-lg px-2.5 py-1.5 h-8.5 flex items-center gap-2.5 w-full cursor-pointer transition-all duration-200 border group/logout shadow-none",
-                  "bg-transparent border-transparent text-muted-foreground font-medium",
-                  "hover:bg-red-50 hover:border-red-200 hover:text-red-600 dark:hover:bg-red-950/40 dark:hover:border-red-900/60 dark:hover:text-red-400"
+                  "relative overflow-hidden rounded-lg px-2.5 py-1.5 h-8 flex items-center gap-2.5 w-full cursor-pointer transition-colors duration-150 border group/logout shadow-none",
+                  "bg-transparent border-transparent text-slate-600 dark:text-slate-400 font-medium",
+                  "hover:bg-rose-50 hover:border-rose-200 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:border-rose-900/60 dark:hover:text-rose-400"
                 )}
               >
                 <div className="size-5 flex items-center justify-center shrink-0">
-                  <LogOut className="size-4 transition-transform group-hover/logout:-translate-x-0.5 text-muted-foreground group-hover/logout:text-red-600 dark:group-hover/logout:text-red-400" />
+                  <LogOut className="size-4 text-slate-500 group-hover/logout:text-rose-600 dark:group-hover/logout:text-rose-400" />
                 </div>
-                <span className="text-xs font-semibold transition-colors group-hover/logout:text-red-600 dark:group-hover/logout:text-red-400">
+                <span className="text-xs font-semibold">
                   Log out
                 </span>
               </SidebarMenuButton>
@@ -680,28 +701,7 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
         )}
       </SidebarFooter>
 
-      {/* ── Resizable and Interactive Sidebar Rail (Drag to resize width) ── */}
       <SidebarRail />
-
-      {/* Confirmation Dialog: Leave Admin Console */}
-      <AlertDialog open={isConfirmHomeOpen} onOpenChange={setIsConfirmHomeOpen}>
-        <AlertDialogContent className="rounded-2xl">
-          <AlertDialogHeader>
-            <AlertDialogTitle>Leave Admin Console?</AlertDialogTitle>
-            <AlertDialogDescription>
-              Are you sure you want to visit the homepage? Any unsaved changes on your current page may be lost.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Stay Here</AlertDialogCancel>
-            <AlertDialogAction asChild>
-              <Link href="/" onClick={handleGoHome}>
-                Visit Homepage
-              </Link>
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </Sidebar>
   );
 }
@@ -709,9 +709,10 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
 interface NavGroupProps {
   group: SidebarMenuGroup;
   isActive: (href: string) => boolean;
+  onItemNavigate?: () => void;
 }
 
-function NavGroup({ group, isActive }: NavGroupProps) {
+function NavGroup({ group, isActive, onItemNavigate }: NavGroupProps) {
   const Icon = group.icon;
   const groupLabel = group.title;
   const { state } = useSidebar();
@@ -744,32 +745,17 @@ function NavGroup({ group, isActive }: NavGroupProps) {
     }
   }, [hasActiveChild, isOpen]);
 
-  const handleItemClick = useCallback((e: React.MouseEvent<HTMLElement>) => {
-    try {
-      e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  const handleLogout = useCallback(async () => {
-    try {
-      await fetch("/api/auth/logout", {
-        method: "POST",
-        credentials: "include",
-      });
-    } catch {
-      // ignore
-    }
-    try {
-      const ch = new BroadcastChannel(AUTH_CHANNEL_NAME);
-      ch.postMessage({ type: "LOGOUT" });
-      ch.close();
-    } catch {
-      // ignore
-    }
-    window.location.replace("/admin/login");
-  }, []);
+  const handleItemClick = useCallback(
+    (e: React.MouseEvent<HTMLElement>) => {
+      try {
+        e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch {
+        // ignore
+      }
+      onItemNavigate?.();
+    },
+    [onItemNavigate]
+  );
 
   const handleOpenChange = useCallback((open: boolean) => {
     setIsOpen(open);
@@ -791,7 +777,6 @@ function NavGroup({ group, isActive }: NavGroupProps) {
     }
   }, []);
 
-  // When collapsed to icon mode, render as a button with a clean flyout dropdown
   if (state === "collapsed") {
     return (
       <SidebarGroup className="p-0 py-0.5 flex justify-center items-center w-full">
@@ -803,16 +788,16 @@ function NavGroup({ group, isActive }: NavGroupProps) {
               aria-label={groupLabel}
               data-active-item={hasActiveChild ? "true" : undefined}
               className={cn(
-                "relative size-9 rounded-lg flex items-center justify-center shrink-0 transition-all duration-200 outline-hidden cursor-pointer aspect-square",
+                "relative size-9 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-150 outline-hidden cursor-pointer aspect-square",
                 hasActiveChild
-                  ? "sidebar-nav-active text-primary-foreground shadow-none hover:brightness-95"
-                  : "hover:bg-primary/10 text-muted-foreground hover:text-primary"
+                  ? "sidebar-nav-active !bg-[#115EFF] hover:!bg-[#0B4BE0] !text-white shadow-none"
+                  : "hover:bg-[#115EFF]/10 text-slate-600 dark:text-slate-300 hover:text-[#115EFF]"
               )}
             >
               <Icon
                 className={cn(
-                  "size-4.5 shrink-0 transition-colors duration-200",
-                  hasActiveChild ? "text-primary-foreground" : ""
+                  "size-4 shrink-0",
+                  hasActiveChild ? "!text-white" : ""
                 )}
               />
             </button>
@@ -821,9 +806,9 @@ function NavGroup({ group, isActive }: NavGroupProps) {
             side="right"
             align="start"
             sideOffset={10}
-            className="w-56 p-1.5 rounded-xl border border-border bg-popover shadow-lg space-y-1 z-50"
+            className="w-56 p-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-lg space-y-1 z-50"
           >
-            <div className="px-2.5 py-1.5 text-xs font-semibold text-foreground/70 border-b border-border/50">
+            <div className="px-2.5 py-1.5 text-xs font-bold text-slate-900 dark:text-slate-100 border-b border-slate-100 dark:border-slate-800">
               <span>{groupLabel}</span>
             </div>
             {group.items.map((item) => {
@@ -837,8 +822,8 @@ function NavGroup({ group, isActive }: NavGroupProps) {
                   className={cn(
                     "p-0 rounded-lg cursor-pointer",
                     active
-                      ? "!bg-primary focus:!bg-primary/90 data-[highlighted]:!bg-primary/90 !text-white focus:!text-white data-[highlighted]:!text-white"
-                      : "focus:bg-primary/10 focus:text-primary data-[highlighted]:bg-primary/10 data-[highlighted]:text-primary"
+                      ? "!bg-[#115EFF] focus:!bg-[#0B4BE0] data-[highlighted]:!bg-[#0B4BE0] !text-white focus:!text-white data-[highlighted]:!text-white"
+                      : "focus:bg-[#115EFF]/10 focus:text-[#115EFF] data-[highlighted]:bg-[#115EFF]/10 data-[highlighted]:text-[#115EFF]"
                   )}
                 >
                   <Link
@@ -848,14 +833,14 @@ function NavGroup({ group, isActive }: NavGroupProps) {
                     className={cn(
                       "flex items-center gap-2.5 px-2.5 py-1.5 text-xs rounded-lg w-full transition-colors",
                       active
-                        ? "bg-primary text-white font-semibold shadow-none hover:bg-primary/90 hover:text-white focus:bg-primary/90 focus:text-white"
-                        : "text-foreground/80 hover:bg-primary/10 hover:text-primary"
+                        ? "bg-[#115EFF] text-white font-semibold hover:bg-[#0B4BE0] hover:text-white"
+                        : "text-slate-700 dark:text-slate-200 hover:bg-[#115EFF]/10 hover:text-[#115EFF]"
                     )}
                   >
                     <ItemIcon
                       className={cn(
                         "size-4 shrink-0 transition-colors",
-                        active ? "!text-white text-primary-foreground" : "text-muted-foreground group-hover:text-primary"
+                        active ? "!text-white" : "text-slate-500 dark:text-slate-400"
                       )}
                     />
                     <span className="truncate">{item.title}</span>
@@ -869,7 +854,6 @@ function NavGroup({ group, isActive }: NavGroupProps) {
     );
   }
 
-  // Expanded mode: Collapsible menu with matching primary styling
   return (
     <SidebarGroup className="px-2 py-0.5">
       <SidebarMenu>
@@ -882,54 +866,46 @@ function NavGroup({ group, isActive }: NavGroupProps) {
             <CollapsibleTrigger asChild>
               <SidebarMenuButton
                 className={cn(
-                  "relative overflow-hidden rounded-xl px-2.5 py-2 h-auto flex items-center gap-3 transition-all duration-200 group/navitem min-w-0 border cursor-pointer w-full shadow-none",
+                  "relative overflow-hidden rounded-lg px-2.5 py-1.75 h-auto flex items-center gap-2.5 transition-colors duration-150 group/navitem min-w-0 border cursor-pointer w-full shadow-none",
                   hasActiveChild
-                    ? "sidebar-nav-active font-semibold text-primary-foreground"
-                    : "border-transparent hover:border-primary/45 dark:hover:border-primary/50 hover:bg-primary/5 hover:text-primary text-foreground/80 hover:text-foreground"
+                    ? "bg-[#115EFF]/10 hover:bg-[#115EFF]/15 border-[#115EFF]/25 text-[#115EFF] hover:text-[#115EFF] font-semibold"
+                    : "border-transparent hover:border-slate-200 dark:hover:border-slate-800 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white"
                 )}
               >
-                {hasActiveChild && (
-                  <div
-                    className="sidebar-dot-pattern pointer-events-none absolute bottom-0 right-0 w-20 h-6 rounded-br-xl"
-                    aria-hidden="true"
-                  />
-                )}
-                <div className="relative z-1 size-7 flex items-center justify-center shrink-0">
+                <div className="relative z-1 size-6 flex items-center justify-center shrink-0">
                   <Icon
                     className={cn(
-                      "size-4.5 shrink-0 transition-colors duration-200",
+                      "size-4 shrink-0 transition-colors",
                       hasActiveChild
-                        ? "text-primary-foreground"
-                        : "text-muted-foreground group-hover/navitem:text-primary"
+                        ? "text-[#115EFF]"
+                        : "text-slate-500 dark:text-slate-400 group-hover/navitem:text-[#115EFF]"
                     )}
                   />
                 </div>
                 <span
                   className={cn(
-                    "relative z-1 truncate min-w-0 flex-1 text-left text-xs transition-colors",
+                    "relative z-1 truncate min-w-0 flex-1 text-left text-xs",
                     hasActiveChild
-                      ? "font-semibold text-primary-foreground"
-                      : "font-medium group-hover/navitem:font-semibold"
+                      ? "font-bold text-[#115EFF]"
+                      : "font-semibold"
                   )}
                 >
                   {groupLabel}
                 </span>
-                <div
+                <ChevronRight
                   className={cn(
-                    "relative z-1 size-5.5 rounded-full flex items-center justify-center shrink-0 ml-auto border transition-all duration-200 group-data-[collapsible=icon]:hidden shadow-none",
+                    "relative z-1 size-3.5 stroke-[2.2] shrink-0 ml-auto transition-transform duration-200 group-data-[collapsible=icon]:hidden group-data-[state=open]/collapsible:rotate-90",
                     hasActiveChild
-                      ? "bg-white/20 backdrop-blur-xs border-white/35 text-primary-foreground"
-                      : "bg-background border-border text-muted-foreground group-hover/navitem:bg-muted/80 group-hover/navitem:text-primary group-hover/navitem:border-primary/30"
+                      ? "text-[#115EFF]"
+                      : "text-slate-400 group-hover/navitem:text-slate-700 dark:group-hover/navitem:text-slate-200"
                   )}
-                >
-                  <ChevronRight className="size-3 stroke-[2.4] shrink-0 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-                </div>
+                />
               </SidebarMenuButton>
             </CollapsibleTrigger>
             <CollapsibleContent>
               <SidebarMenuSub
                 ref={contentRef}
-                className="mx-0 ml-4.5 mr-0 translate-x-0 border-l-2 border-primary/25 pl-2.5 pr-0 my-1.5 space-y-1 w-[calc(100%-1.125rem)] min-w-0 flex flex-col"
+                className="mx-0 ml-4 mr-0 translate-x-0 border-l-2 border-slate-200 dark:border-slate-800 pl-2 pr-0 my-1 space-y-0.5 w-[calc(100%-1rem)] min-w-0 flex flex-col"
               >
                 {group.items.map((item) => {
                   const active = isActive(item.href);
@@ -942,40 +918,32 @@ function NavGroup({ group, isActive }: NavGroupProps) {
                         isActive={active}
                         data-active-item={active ? "true" : undefined}
                         className={cn(
-                          "w-full h-auto relative overflow-hidden rounded-lg px-2.5 py-1.5 min-w-0 transition-all duration-200 text-xs border group/subitem translate-x-0 shadow-none",
+                          "w-full h-auto relative overflow-hidden rounded-lg px-2.5 py-1.5 min-w-0 transition-colors duration-150 text-xs border group/subitem translate-x-0 shadow-none",
                           active
-                            ? "sidebar-nav-active font-semibold text-primary-foreground"
-                            : "border-transparent hover:border-primary/35 hover:bg-primary/6 text-foreground/80 hover:text-foreground"
+                            ? "sidebar-nav-active !bg-[#115EFF] hover:!bg-[#0B4BE0] !border-[#115EFF] font-semibold !text-white"
+                            : "border-transparent hover:border-[#115EFF]/30 hover:bg-[#115EFF]/6 text-slate-600 dark:text-slate-300 hover:text-[#115EFF]"
                         )}
                       >
                         <Link
                           href={item.href}
                           prefetch={true}
                           onClick={handleItemClick}
-                          className="relative z-1 min-w-0 flex items-center gap-2.5 w-full"
+                          className="relative z-1 min-w-0 flex items-center gap-2 w-full"
                         >
-                          {active && (
-                            <div
-                              className="sidebar-dot-pattern pointer-events-none absolute bottom-0 right-0 w-16 h-5 rounded-br-lg"
-                              aria-hidden="true"
-                            />
-                          )}
-                          <div className="relative z-1 size-3.5 flex items-center justify-center shrink-0">
-                            <ItemIcon
-                              className={cn(
-                                "size-3.5 shrink-0 transition-colors duration-200",
-                                active
-                                  ? "!text-white text-primary-foreground"
-                                  : "text-muted-foreground group-hover/subitem:text-primary"
-                              )}
-                            />
-                          </div>
+                          <ItemIcon
+                            className={cn(
+                              "size-3.5 shrink-0 transition-colors",
+                              active
+                                ? "!text-white"
+                                : "text-slate-400 dark:text-slate-400 group-hover/subitem:text-[#115EFF]"
+                            )}
+                          />
                           <span
                             className={cn(
-                              "relative z-1 truncate min-w-0 flex-1 text-left transition-colors",
+                              "relative z-1 truncate min-w-0 flex-1 text-left",
                               active
-                                ? "font-semibold text-primary-foreground"
-                                : "group-hover/subitem:text-primary font-normal"
+                                ? "font-semibold !text-white"
+                                : "font-medium group-hover/subitem:text-[#115EFF]"
                             )}
                           >
                             {item.title}

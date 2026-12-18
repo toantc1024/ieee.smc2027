@@ -67,6 +67,9 @@ export function BuilderHeader({ onSave, saving = false }: BuilderHeaderProps) {
     setPublishing(true);
     const nextPublished = !isPublished;
     try {
+      if (isDirty && nextPublished && onSave) {
+        await onSave();
+      }
       const res = await fetch(`/api/admin/pages/${pageId}/publish`, {
         method: "POST",
         cache: "no-store",

@@ -180,8 +180,8 @@ function getTrackStyle(track?: string) {
   const t = (track || "").toLowerCase();
   if (t.includes("keynote") || t.includes("plenary")) {
     return {
-      card: "bg-blue-50/60 border-[#115eff]/35 border-l-4 border-l-[#115eff]",
-      badge: "bg-[#115eff] text-white",
+      card: "bg-[#115EFF]/[0.05] border-[#115EFF]/35 border-l-4 border-l-[#115EFF]",
+      badge: "bg-[#115EFF] text-white",
     };
   }
   if (t.includes("social") || t.includes("banquet")) {
@@ -203,8 +203,8 @@ function getTrackStyle(track?: string) {
 }
 
 export function ScheduleTimelineSection({
-  title = "5-Day Program Schedule at a Glance",
-  subtitle = "October 6–10, 2027 • Sheraton Saigon Grand Opera Hotel",
+  title = "5-Day Program Schedule",
+  subtitle = "October 6–10, 2027 · Sheraton Saigon Grand Opera Hotel",
   days = DEFAULT_DAYS,
 }: ScheduleTimelineProps) {
   const safeDays = Array.isArray(days) && days.length > 0 ? days : DEFAULT_DAYS;
@@ -233,8 +233,8 @@ export function ScheduleTimelineSection({
 
   return (
     <SectionContainer id="schedule" fullWidthBg="bg-[#F8FAFC]">
-      <ViewportReveal className="py-8 sm:py-11 space-y-5">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <ViewportReveal className="py-7 sm:py-9 space-y-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3.5">
           <div className="space-y-1 max-w-2xl">
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
               {title}
@@ -244,17 +244,26 @@ export function ScheduleTimelineSection({
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={handleExportScheduleIcs}
-            className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold shadow-2xs transition-colors cursor-pointer self-start md:self-auto shrink-0"
-          >
-            <CalendarPlus className="w-3.5 h-3.5 text-[#00629B]" />
-            <span>Add Schedule to Calendar</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2 self-start md:self-auto shrink-0">
+            <button
+              type="button"
+              onClick={handleExportScheduleIcs}
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-white hover:bg-[#115EFF]/[0.05] border border-slate-200 hover:border-[#115EFF]/40 text-slate-800 hover:text-[#115EFF] text-xs font-bold shadow-2xs transition-colors cursor-pointer"
+            >
+              <CalendarPlus className="w-3.5 h-3.5 text-[#115EFF]" />
+              <span>Add to Calendar</span>
+            </button>
+
+            <a
+              href="/program/sessions"
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#115EFF] hover:bg-[#0B4BE0] text-white text-xs font-bold shadow-xs transition-colors"
+            >
+              <span>Technical Sessions</span>
+            </a>
+          </div>
         </div>
 
-        {/* Sticky Day Switcher with layoutId Spring Pill */}
+        {/* Day Switcher with layoutId Spring Pill */}
         <LayoutGroup id="schedule-day-tabs">
           <div
             role="tablist"
@@ -274,7 +283,7 @@ export function ScheduleTimelineSection({
                   {...subItemAttr(["days", idx])}
                   onClick={() => setRequestedDay(idx)}
                   className={cn(
-                    "relative z-10 px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer select-none",
+                    "relative z-10 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer select-none",
                     isActive
                       ? "text-white"
                       : "text-slate-700 hover:bg-slate-50 hover:text-slate-950"
@@ -284,13 +293,13 @@ export function ScheduleTimelineSection({
                     <motion.span
                       layoutId="schedule-active-day-pill"
                       transition={SPRING_PILL}
-                      className="absolute inset-0 -z-10 rounded-xl bg-[#115eff] shadow-sm shadow-[#115eff]/25"
+                      className="absolute inset-0 -z-10 rounded-xl bg-[#115EFF] shadow-sm shadow-[#115EFF]/25"
                     />
                   )}
                   <div
                     className={cn(
                       "text-[11px] font-mono font-bold uppercase",
-                      isActive ? "text-blue-100" : "text-[#115eff]"
+                      isActive ? "text-blue-100" : "text-[#115EFF]"
                     )}
                   >
                     Day {day.dayNumber}
@@ -304,7 +313,7 @@ export function ScheduleTimelineSection({
           </div>
         </LayoutGroup>
 
-        {/* Animated Day Timetable */}
+        {/* Compact Day Timetable */}
         <AnimatePresence mode="wait">
           {currentDay && (
             <motion.div
@@ -313,16 +322,16 @@ export function ScheduleTimelineSection({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.18 }}
-              className="space-y-3"
+              className="space-y-2"
             >
-              <div className="px-4 py-3 rounded-xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
-                <div className="text-sm font-bold">{currentDay.theme}</div>
-                <span className="text-xs font-mono text-sky-300">
+              <div className="px-4 py-2.5 rounded-xl bg-[#07192F] text-white flex flex-wrap items-center justify-between gap-2">
+                <div className="text-xs sm:text-sm font-bold">{currentDay.theme}</div>
+                <span className="text-xs font-mono text-[#93C5FD]">
                   {currentDay.dateStr}
                 </span>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 {(currentDay.events || []).map((ev, eIdx) => {
                   const st = getTrackStyle(ev.track);
                   return (
@@ -330,22 +339,22 @@ export function ScheduleTimelineSection({
                       key={eIdx}
                       {...subItemAttr(["days", activeDayIdx, "events", eIdx])}
                       className={cn(
-                        "rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-shadow hover:shadow-xs",
+                        "rounded-xl border px-3.5 py-2.5 sm:px-4 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-shadow hover:shadow-xs",
                         st.card
                       )}
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 min-w-0">
-                        <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-900 shrink-0 sm:w-32">
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4 min-w-0">
+                        <span className="text-xs sm:text-[13px] font-mono font-bold tabular-nums text-slate-900 shrink-0 sm:w-29">
                           {ev.time}
                         </span>
                         <div className="space-y-0.5 min-w-0">
-                          <h4 className="text-sm font-bold text-slate-900 leading-snug">
+                          <h4 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
                             {ev.title}
                           </h4>
                           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
                             {ev.room && (
                               <span className="inline-flex items-center gap-1">
-                                <MapPin className="w-3.5 h-3.5 text-[#00629B]" />
+                                <MapPin className="w-3.5 h-3.5 text-[#115EFF]" />
                                 <span>{ev.room}</span>
                               </span>
                             )}
@@ -362,7 +371,7 @@ export function ScheduleTimelineSection({
                       {ev.track && (
                         <span
                           className={cn(
-                            "self-start sm:self-center px-2.5 py-0.5 rounded-md text-[11px] font-bold shrink-0",
+                            "self-start sm:self-center px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0",
                             st.badge
                           )}
                         >

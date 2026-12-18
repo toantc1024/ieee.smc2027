@@ -23,10 +23,18 @@ export interface VenueOverviewBlockProps {
   showHeaderButtons?: boolean;
 }
 
-export function VenueOverviewBlock(props: VenueOverviewBlockProps) {
+export function VenueOverviewBlock({
+  title = "Headquarters Conference Venue",
+  subtitle = "Sheraton Saigon Grand Opera Hotel • 88 Dong Khoi, District 1 • 7 km / 25 min from SGN",
+  showHeaderButtons = true,
+  ...rest
+}: VenueOverviewBlockProps) {
   return (
     <Venue
-      {...props}
+      title={title}
+      subtitle={subtitle}
+      showHeaderButtons={showHeaderButtons}
+      {...rest}
       showTransitCards={false}
       showAttractions={false}
     />

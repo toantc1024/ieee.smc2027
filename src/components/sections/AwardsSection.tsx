@@ -27,7 +27,7 @@ export const AWARDS_LIST: Array<EditableAwardItem & { icon: typeof Trophy }> = [
     iconType: "trophy",
     title: "Best Overall Conference Paper Award",
     description:
-      "Honoring highest scientific novelty, rigorous methodology, and practical impact across all conference tracks.",
+      "Highest scientific novelty, methodology, and impact across all tracks.",
     prize: "IEEE SMC Plaque & Honorarium",
   },
   {
@@ -35,7 +35,7 @@ export const AWARDS_LIST: Array<EditableAwardItem & { icon: typeof Trophy }> = [
     iconType: "medal",
     title: "Best Student Paper Award",
     description:
-      "Recognizing an outstanding paper whose primary author and presenter is an enrolled student.",
+      "Outstanding paper authored and presented primarily by an enrolled student.",
     prize: "Student Honorarium & Certificate",
   },
   {
@@ -43,7 +43,7 @@ export const AWARDS_LIST: Array<EditableAwardItem & { icon: typeof Trophy }> = [
     iconType: "award",
     title: "Franklin V. Taylor Memorial Award",
     description:
-      "Flagship IEEE SMC Society distinction for exemplary research in human-machine systems.",
+      "Society distinction for exemplary research in human-machine systems.",
     prize: "Society Medal & Gala Recognition",
   },
   {
@@ -51,7 +51,7 @@ export const AWARDS_LIST: Array<EditableAwardItem & { icon: typeof Trophy }> = [
     iconType: "star",
     title: "Norbert Wiener Cybernetics Award",
     description:
-      "Celebrating breakthrough theoretical and experimental advances in cybernetics and adaptive systems.",
+      "Breakthrough theoretical and experimental advances in cybernetics.",
     prize: "Society Medal & Gala Recognition",
   },
 ];
@@ -74,13 +74,13 @@ function resolveAwardIcon(iconType: EditableAwardItem["iconType"], idx: number) 
 export function AwardsSection({
   awards = AWARDS_LIST,
   title = "IEEE SMC 2027 Honors & Paper Awards",
-  subtitle = "Presented at the Official Gala Banquet on October 8, 2027 at Sheraton Saigon Grand Opera Ballroom.",
+  subtitle = "Presented at the Gala Banquet on October 8, 2027 · Sheraton Saigon Grand Opera.",
 }: AwardsProps) {
   const safeAwards = Array.isArray(awards) && awards.length > 0 ? awards : AWARDS_LIST;
 
   return (
     <SectionContainer id="awards" fullWidthBg="bg-[#F8FAFC]">
-      <ViewportReveal className="py-8 sm:py-10 space-y-5">
+      <ViewportReveal className="py-7 sm:py-9 space-y-4">
         <div className="space-y-1 max-w-2xl">
           <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900">
             {title}
@@ -90,7 +90,7 @@ export function AwardsSection({
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {safeAwards.map((item, idx) => {
             const Icon = resolveAwardIcon(item.iconType, idx);
             return (
@@ -99,26 +99,31 @@ export function AwardsSection({
                 {...subItemAttr(["awards", idx])}
                 whileHover={{ y: -3 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-white border border-slate-200/90 hover:border-amber-300 p-5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-4"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#115EFF]/40 p-4 shadow-2xs hover:shadow-md transition-colors flex items-start gap-3.5"
               >
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-700 flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="text-base font-extrabold text-slate-900 leading-snug">
+                <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-700 flex items-center justify-center shrink-0">
+                  <Icon className="w-4.5 h-4.5" />
+                </div>
+                <div className="min-w-0 flex-1 space-y-2">
+                  <div>
+                    <h3 className="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
-                </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200/80 text-xs font-semibold">
-                    {item.prize}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-lg bg-[#115EFF]/8 text-[#115EFF] border border-[#115EFF]/20 text-[11px] font-bold">
+                      {item.prize}
+                    </span>
+                    {item.recognitionLabel && (
+                      <span className="text-[11px] font-medium text-slate-400">
+                        {item.recognitionLabel}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             );

@@ -438,7 +438,7 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
             initialUpdatedAt={post.updatedAt}
           />
 
-          <article className="post-public-article flex-1 min-w-0 w-full space-y-5 sm:space-y-6">
+          <article className="post-public-article flex-1 min-w-0 w-full max-w-3xl space-y-5 sm:space-y-6">
             {post.summary && (
               <div className="rounded-md border-l-4 border-[#00629B] bg-[#F4F8FD] p-4">
                 <p className="text-sm sm:text-[15px] font-normal text-[#2A4D77] leading-relaxed italic">

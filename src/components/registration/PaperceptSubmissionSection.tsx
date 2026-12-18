@@ -65,23 +65,23 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label>Extra Pages Beyond 6 Pages</Label>
+          <Label>Extra Pages Beyond 6 · +$150 / page, max 2</Label>
           <Input
             type="number"
             min={0}
-            max={4}
+            max={2}
             value={formData.extraPagesCount || 0}
             onChange={(e) =>
               onChange({
                 ...formData,
-                extraPagesCount: Number(e.target.value || 0),
+                extraPagesCount: Math.min(2, Math.max(0, Number(e.target.value || 0))),
               })
             }
           />
         </div>
 
         <div className="space-y-1.5">
-          <Label>Additional Gala Banquet Tickets</Label>
+          <Label>Extra Gala Banquet Tickets · +$90 / ticket</Label>
           <Input
             type="number"
             min={0}

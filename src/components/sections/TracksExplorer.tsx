@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useContext, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, LayoutGroup } from "motion/react";
 import {
   Search,
@@ -13,11 +14,14 @@ import {
   Copy,
   FileText,
   ArrowUpRight,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { TECHNICAL_TRACKS, type TrackPillar, type TrackTopic } from "@/data/conference";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import {
+  BuilderBlockContext,
   subItemAttr,
   useActiveBuilderSubIndex,
 } from "@/modules/website-builder/utils/sub-item-path";
@@ -25,6 +29,8 @@ import {
   SPRING_PILL,
   ViewportReveal,
 } from "@/components/motion/motion-primitives";
+
+const HOMEPAGE_TOPIC_LIMIT = 12;
 
 export interface EditableTrackPillar extends Omit<TrackPillar, "id"> {
   id: string;
@@ -48,8 +54,6 @@ interface PillarTheme {
 
 function getPillarTheme(idOrCode?: string): PillarTheme {
   const key = (idOrCode || "").toLowerCase();
-  // Matches Official CFP PDF Page 1 Color Coding:
-  // SSE = Royal Navy | CYB = Warm Copper-Amber | HMS = Deep Emerald-Teal
   if (key.includes("cyb")) {
     return {
       tabBg: "bg-[#B45309]",
@@ -69,28 +73,31 @@ function getPillarTheme(idOrCode?: string): PillarTheme {
     };
   }
   return {
-    tabBg: "bg-[#115eff]",
-    badgeBg: "bg-blue-50 text-[#115eff] border-blue-200",
-    borderHover: "hover:border-[#115eff]/60",
-    dot: "bg-[#115eff]",
-    accentText: "text-[#115eff]",
+    tabBg: "bg-[#115EFF]",
+    badgeBg: "bg-[#115EFF]/10 text-[#115EFF] border-[#115EFF]/25",
+    borderHover: "hover:border-[#115EFF]/60",
+    dot: "bg-[#115EFF]",
+    accentText: "text-[#115EFF]",
   };
 }
 
 export function TracksExplorer({
   pillars = TECHNICAL_TRACKS,
   title = "Technical Tracks & 69 CFP Topics",
-  subtitle = "Search across all 3 IEEE SMC pillars or select any topic to download templates and prepare your submission.",
+  subtitle = "Filter 69 topics across 3 IEEE SMC pillars or select a topic to copy and start your submission.",
   searchPlaceholder = "Search all 69 topics across SSE, CYB & HMS...",
 }: TracksExplorerProps) {
+  const pathname = usePathname();
+  const builderCtx = useContext(BuilderBlockContext);
+
   const safePillars = useMemo(
     () => (Array.isArray(pillars) && pillars.length > 0 ? pillars : TECHNICAL_TRACKS),
     [pillars]
   );
 
-  // "all" or pillar index string "0", "1", "2"
   const [selectedTab, setSelectedTab] = useState<string>("0");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [isHomepageExpanded, setIsHomepageExpanded] = useState<boolean>(false);
   const [selectedTopic, setSelectedTopic] = useState<{
     pillarCode: string;
     pillarTitle: string;
@@ -100,23 +107,30 @@ export function TracksExplorer({
 
   const activeSubIndex = useActiveBuilderSubIndex("pillars", safePillars.length);
 
-  // Hydrate initial ?pillar=... or ?q=... from URL when navigated from Hero or Search Modal
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const q = params.get("q");
-    const pillarParam = params.get("pillar");
-    if (q) {
-      setSearchQuery(q);
-      setSelectedTab("all");
-    } else if (pillarParam) {
-      const idx = safePillars.findIndex(
-        (p) =>
-          p.id.toLowerCase() === pillarParam.toLowerCase() ||
-          p.code.toLowerCase() === pillarParam.toLowerCase()
-      );
-      if (idx >= 0) setSelectedTab(String(idx));
-    }
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("q");
+      const pillarParam = params.get("pillar");
+      if (q) {
+        setSearchQuery(q);
+        setSelectedTab("all");
+      } else if (pillarParam) {
+        const idx = safePillars.findIndex(
+          (p) =>
+            p.id.toLowerCase() === pillarParam.toLowerCase() ||
+            p.code.toLowerCase() === pillarParam.toLowerCase()
+        );
+        if (idx >= 0) setSelectedTab(String(idx));
+      }
+    };
+    const frame = window.requestAnimationFrame(syncFromUrl);
+    window.addEventListener("popstate", syncFromUrl);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("popstate", syncFromUrl);
+    };
   }, [safePillars]);
 
   const effectiveTab =
@@ -128,7 +142,6 @@ export function TracksExplorer({
 
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
-  // Compute cross-pillar match counts for every tab so searching NEVER hits a false dead-end!
   const perPillarMatches = useMemo(() => {
     return safePillars.map((pillar, pIdx) => {
       const topics = (pillar.topics || [])
@@ -152,7 +165,6 @@ export function TracksExplorer({
     [perPillarMatches]
   );
 
-  // Auto-switch to "all" when user types a query that has 0 hits in current pillar but >0 hits in another pillar!
   const resolvedTab = useMemo(() => {
     if (effectiveTab === "all") return "all";
     const idx = Number(effectiveTab);
@@ -174,6 +186,19 @@ export function TracksExplorer({
     return perPillarMatches[idx] || [];
   }, [resolvedTab, perPillarMatches, safePillars.length]);
 
+  const canCollapseHomepage =
+    pathname === "/" &&
+    !trimmedQuery &&
+    !builderCtx &&
+    visibleItems.length > HOMEPAGE_TOPIC_LIMIT;
+
+  const displayedItems = useMemo(() => {
+    if (canCollapseHomepage && !isHomepageExpanded) {
+      return visibleItems.slice(0, HOMEPAGE_TOPIC_LIMIT);
+    }
+    return visibleItems;
+  }, [canCollapseHomepage, isHomepageExpanded, visibleItems]);
+
   const getPillarIcon = (pillar: EditableTrackPillar) => {
     const key = (pillar.iconType || pillar.id || pillar.code).toLowerCase();
     if (key.includes("cyb")) return Cpu;
@@ -194,9 +219,9 @@ export function TracksExplorer({
 
   return (
     <SectionContainer id="tracks" fullWidthBg="bg-[#F8FAFC]">
-      <ViewportReveal className="py-8 sm:py-11 space-y-5">
-        {/* Header & Global Cross-Pillar Instant Search */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <ViewportReveal className="py-7 sm:py-10 space-y-4">
+        {/* Header & Cross-Pillar Instant Search */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3.5">
           <div className="space-y-1 max-w-2xl">
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
               {title}
@@ -208,7 +233,7 @@ export function TracksExplorer({
             )}
           </div>
 
-          <div className="relative w-full lg:w-84 shrink-0">
+          <div className="relative w-full lg:w-80 shrink-0">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
             <input
               type="text"
@@ -221,7 +246,7 @@ export function TracksExplorer({
                   setSelectedTab("all");
                 }
               }}
-              className="w-full pl-10 pr-9 h-10 text-xs sm:text-sm bg-white border border-slate-200/90 rounded-xl shadow-2xs focus:outline-none focus:border-[#00629B] focus:ring-2 focus:ring-[#00629B]/15 transition-all text-slate-900 placeholder:text-slate-400"
+              className="w-full pl-9.5 pr-8.5 h-9.5 text-xs sm:text-sm bg-white border border-slate-200/90 rounded-xl shadow-2xs focus:outline-none focus:border-[#115EFF] focus:ring-2 focus:ring-[#115EFF]/15 transition-all text-slate-900 placeholder:text-slate-400"
             />
             {searchQuery && (
               <button
@@ -236,7 +261,7 @@ export function TracksExplorer({
           </div>
         </div>
 
-        {/* Color-Coded CFP Pillar Tabs (layoutId Spring Indicator) */}
+        {/* Color-Coded CFP Pillar Tabs */}
         <LayoutGroup id="cfp-pillar-tabs">
           <div
             role="tablist"
@@ -258,7 +283,7 @@ export function TracksExplorer({
                   {...subItemAttr(["pillars", idx])}
                   onClick={() => setSelectedTab(tabId)}
                   className={cn(
-                    "relative z-10 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer select-none",
+                    "relative z-10 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer select-none",
                     isActive
                       ? "text-white"
                       : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
@@ -301,7 +326,7 @@ export function TracksExplorer({
               aria-selected={resolvedTab === "all"}
               onClick={() => setSelectedTab("all")}
               className={cn(
-                "relative z-10 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer select-none ml-auto",
+                "relative z-10 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer select-none ml-auto",
                 resolvedTab === "all"
                   ? "text-white"
                   : "text-slate-600 hover:text-slate-950 hover:bg-slate-50"
@@ -329,7 +354,7 @@ export function TracksExplorer({
           </div>
         </LayoutGroup>
 
-        {/* Interactive Click-to-Apply Selected Topic Bar */}
+        {/* Quick-Apply Selected Topic Tray */}
         <AnimatePresence initial={false}>
           {selectedTopic && (
             <motion.div
@@ -338,10 +363,10 @@ export function TracksExplorer({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
-              className="rounded-2xl bg-[#07192F] text-white px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md"
+              className="rounded-2xl bg-[#07192F] border border-[#115EFF]/35 text-white px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-md"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-mono font-bold shrink-0">
+                <span className="px-2 py-0.5 rounded-md bg-[#115EFF] text-white text-xs font-mono font-bold shrink-0">
                   {selectedTopic.pillarCode}
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-white truncate">
@@ -353,29 +378,29 @@ export function TracksExplorer({
                 <button
                   type="button"
                   onClick={handleCopySelectedTopic}
-                  className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-lg bg-white/10 hover:bg-white/18 text-xs font-semibold text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-white/10 hover:bg-white/18 text-xs font-semibold text-white transition-colors cursor-pointer"
                 >
                   {copiedTopic ? (
                     <Check className="w-3.5 h-3.5 text-emerald-400" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5 text-sky-300" />
+                    <Copy className="w-3.5 h-3.5 text-[#60A5FA]" />
                   )}
                   <span>{copiedTopic ? "Copied" : "Copy Topic"}</span>
                 </button>
                 <a
                   href="/templates/IEEE-SMC-2027-LaTeX-Template.zip"
                   download
-                  className="inline-flex items-center gap-1 h-8.5 px-3 rounded-lg bg-white/10 hover:bg-white/18 text-xs font-semibold text-white transition-colors"
+                  className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg bg-white/10 hover:bg-white/18 text-xs font-semibold text-white transition-colors"
                 >
-                  <FileText className="w-3.5 h-3.5 text-sky-300" />
+                  <FileText className="w-3.5 h-3.5 text-[#60A5FA]" />
                   <span>LaTeX</span>
                 </a>
                 <Link
                   href="/submissions#cfp"
-                  className="inline-flex items-center gap-1 h-8.5 px-3.5 rounded-lg bg-white hover:bg-sky-50 text-[#07192F] text-xs font-bold transition-colors"
+                  className="inline-flex items-center gap-1 h-8 px-3.5 rounded-lg bg-[#115EFF] hover:bg-[#0B4EE0] text-white text-xs font-bold shadow-xs transition-colors"
                 >
                   <span>Apply in This Track</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#00629B]" />
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
                 <button
                   type="button"
@@ -390,9 +415,9 @@ export function TracksExplorer({
           )}
         </AnimatePresence>
 
-        {/* Clean 3-Column CFP Brochure Topic Grid (NO nested scroll trap!) */}
+        {/* Compact 3-Column CFP Topic Grid */}
         {visibleItems.length === 0 ? (
-          <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center space-y-2">
+          <div className="rounded-2xl bg-white border border-slate-200 p-6 text-center space-y-2">
             <p className="text-sm font-semibold text-slate-700">
               No CFP topics matched &ldquo;{searchQuery}&rdquo;.
             </p>
@@ -402,79 +427,107 @@ export function TracksExplorer({
                 setSearchQuery("");
                 setSelectedTab("0");
               }}
-              className="text-xs font-bold text-[#00629B] hover:underline cursor-pointer"
+              className="text-xs font-bold text-[#115EFF] hover:text-[#0B4EE0] hover:underline cursor-pointer"
             >
               Reset filter &amp; show all topics
             </button>
           </div>
         ) : (
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${resolvedTab}-${trimmedQuery}`}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.16 }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"
-            >
-              {visibleItems.map(({ topic, origIndex, pillar, pIdx }) => {
-                const theme = getPillarTheme(pillar.code || pillar.id);
-                const isSelected =
-                  selectedTopic?.pillarCode === pillar.code &&
-                  selectedTopic?.topic.name === topic.name;
+          <div className="space-y-3">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${resolvedTab}-${trimmedQuery}-${canCollapseHomepage ? isHomepageExpanded : "full"}`}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.15 }}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"
+              >
+                {displayedItems.map(({ topic, origIndex, pillar, pIdx }) => {
+                  const theme = getPillarTheme(pillar.code || pillar.id);
+                  const isSelected =
+                    selectedTopic?.pillarCode === pillar.code &&
+                    selectedTopic?.topic.name === topic.name;
 
-                return (
-                  <button
-                    key={`${pillar.code}-${topic.code || origIndex}`}
-                    type="button"
-                    {...subItemAttr(["pillars", pIdx, "topics", origIndex])}
-                    onClick={() =>
-                      setSelectedTopic(
+                  return (
+                    <button
+                      key={`${pillar.code}-${topic.code || origIndex}`}
+                      type="button"
+                      {...subItemAttr(["pillars", pIdx, "topics", origIndex])}
+                      onClick={() =>
+                        setSelectedTopic(
+                          isSelected
+                            ? null
+                            : {
+                                pillarCode: pillar.code,
+                                pillarTitle: pillar.title,
+                                topic,
+                              }
+                        )
+                      }
+                      className={cn(
+                        "group text-left px-3 py-2 rounded-xl border bg-white transition-all duration-150 flex items-center justify-between gap-2 cursor-pointer",
                         isSelected
-                          ? null
-                          : {
-                              pillarCode: pillar.code,
-                              pillarTitle: pillar.title,
-                              topic,
-                            }
-                      )
-                    }
-                    className={cn(
-                      "group text-left px-3.5 py-2.5 rounded-xl border bg-white transition-all duration-150 flex items-center justify-between gap-2.5 cursor-pointer",
-                      isSelected
-                        ? "border-[#00629B] ring-2 ring-[#00629B]/15 bg-sky-50/40"
-                        : cn("border-slate-200/85 shadow-2xs hover:shadow-xs", theme.borderHover)
-                    )}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span
-                        className={cn(
-                          "w-1.5 h-5 rounded-full shrink-0 transition-transform group-hover:scale-y-110",
-                          theme.dot
-                        )}
-                      />
-                      <span className="text-xs sm:text-[13.5px] font-semibold text-slate-800 group-hover:text-slate-950 leading-snug">
-                        {topic.name}
-                      </span>
-                    </div>
+                          ? "border-[#115EFF] ring-2 ring-[#115EFF]/15 bg-[#115EFF]/[0.05]"
+                          : cn("border-slate-200/85 shadow-2xs hover:shadow-xs", theme.borderHover)
+                      )}
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span
+                          className={cn(
+                            "w-1.5 h-4.5 rounded-full shrink-0 transition-transform group-hover:scale-y-110",
+                            theme.dot
+                          )}
+                        />
+                        <span className="text-xs sm:text-[13px] font-semibold text-slate-800 group-hover:text-slate-950 leading-snug">
+                          {topic.name}
+                        </span>
+                      </div>
 
-                    {resolvedTab === "all" ? (
-                      <span
-                        className={cn(
-                          "px-1.5 py-0.5 rounded text-[10px] font-mono font-bold border shrink-0",
-                          theme.badgeBg
-                        )}
-                      >
-                        {pillar.code}
-                      </span>
-                    ) : isSelected ? (
-                      <Check className="w-4 h-4 text-[#00629B] shrink-0" />
-                    ) : null}
-                  </button>
-                );
-              })}
-            </motion.div>
-          </AnimatePresence>
+                      {resolvedTab === "all" ? (
+                        <span
+                          className={cn(
+                            "px-1.5 py-0.5 rounded text-[10px] font-mono font-bold border shrink-0",
+                            theme.badgeBg
+                          )}
+                        >
+                          {pillar.code}
+                        </span>
+                      ) : isSelected ? (
+                        <Check className="w-3.5 h-3.5 text-[#115EFF] shrink-0" />
+                      ) : null}
+                    </button>
+                  );
+                })}
+              </motion.div>
+            </AnimatePresence>
+
+            {canCollapseHomepage && (
+              <div className="flex items-center justify-between gap-3 pt-1">
+                <span className="text-xs font-medium text-slate-500">
+                  {isHomepageExpanded
+                    ? `Showing all ${visibleItems.length} topics`
+                    : `Showing ${displayedItems.length} of ${visibleItems.length} topics`}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsHomepageExpanded((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-xl bg-white hover:bg-[#115EFF]/[0.06] border border-[#115EFF]/30 text-[#115EFF] text-xs font-bold shadow-2xs transition-colors cursor-pointer"
+                >
+                  <span>
+                    {isHomepageExpanded
+                      ? "Collapse topics"
+                      : `Show all ${visibleItems.length} topics`}
+                  </span>
+                  {isHomepageExpanded ? (
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              </div>
+            )}
+          </div>
         )}
       </ViewportReveal>
     </SectionContainer>

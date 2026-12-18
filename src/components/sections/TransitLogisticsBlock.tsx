@@ -19,23 +19,23 @@ export interface TransitHighlightCard {
 
 export const DEFAULT_TRANSIT_CARDS: TransitHighlightCard[] = [
   {
-    title: "90-Day Vietnam e-Visa",
+    title: "90-Day e-Visa at evisa.gov.vn",
     description:
-      "Citizens of all countries can apply online for single or multiple-entry e-Visa in 3–5 business days.",
-    linkLabel: "Official Portal: evisa.gov.vn",
+      "All nationalities eligible online in 3–5 business days for single or multiple entry.",
+    linkLabel: "Apply at evisa.gov.vn",
     linkUrl: CONFERENCE_INFO.visaUrl,
   },
   {
-    title: "Tan Son Nhat Airport — SGN",
+    title: "7 km / 25 min from SGN Airport",
     description:
-      "International Terminal 2 is 7 km from Sheraton Saigon. Grab, Vinasun, and Mai Linh taxis run 24/7.",
-    footerText: "7 km • 20–30 min • $6–$10 USD",
+      "Tan Son Nhat Terminal 2 to Sheraton Saigon via 24/7 Grab app, Vinasun, or Mai Linh taxi.",
+    footerText: "7 km • 25 min • $6–$10 USD",
   },
   {
-    title: "District 1 & Metro Line 1",
+    title: "200 m to Opera Metro Station",
     description:
-      "200 m from Opera House Metro Station and steps from Nguyen Hue Walking Street, dining, and hotels.",
-    footerText: "Walkable Downtown Saigon",
+      "Metro Line 1 access on Dong Khoi Street, steps from Nguyen Hue Boulevard and hotels.",
+    footerText: "Walkable District 1 Core",
   },
 ];
 
@@ -47,7 +47,7 @@ export interface TransitLogisticsBlockProps {
 
 export function TransitLogisticsBlock({
   title = "Airport Transit & Local Access",
-  subtitle = "Seamless arrival from Tan Son Nhat International Airport to District 1.",
+  subtitle = "7 km / 25 min arrival from Tan Son Nhat International Airport to District 1.",
   cards = DEFAULT_TRANSIT_CARDS,
 }: TransitLogisticsBlockProps) {
   const list =
@@ -65,7 +65,7 @@ export function TransitLogisticsBlock({
               </h2>
             )}
             {subtitle && (
-              <p className="text-xs sm:text-sm text-slate-600">{subtitle}</p>
+              <p className="text-xs sm:text-sm font-medium text-slate-600">{subtitle}</p>
             )}
           </div>
         )}
@@ -79,10 +79,10 @@ export function TransitLogisticsBlock({
                 {...subItemAttr(["cards", idx])}
                 whileHover={{ y: -2 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#00629B]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-3.5"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#115EFF]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-3.5"
               >
                 <div className="space-y-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-[#00629B]/10 text-[#00629B] flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-xl bg-[#115EFF]/10 text-[#115EFF] flex items-center justify-center">
                     <Icon className="w-4.5 h-4.5" />
                   </div>
                   <h3 className="text-base font-extrabold text-slate-900">
@@ -98,13 +98,13 @@ export function TransitLogisticsBlock({
                     href={card.linkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#00629B] hover:underline pt-3 border-t border-slate-100"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#115EFF] hover:text-[#0B4BE0] hover:underline pt-3 border-t border-slate-100"
                   >
                     <span>{card.linkLabel || card.linkUrl}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 ) : card.footerText ? (
-                  <div className="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
+                  <div className="text-xs font-mono font-bold text-slate-700 pt-3 border-t border-slate-100">
                     {card.footerText}
                   </div>
                 ) : null}

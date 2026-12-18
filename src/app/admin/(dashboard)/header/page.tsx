@@ -803,7 +803,7 @@ export default function HeaderStudioPage() {
   return (
     <div className="h-full w-full flex flex-col bg-slate-100 overflow-hidden">
       {/* Studio Top Toolbar */}
-      <header className="h-13 min-h-[52px] shrink-0 bg-white border-b border-slate-200 px-3 sm:px-4 flex items-center justify-between gap-2.5 overflow-x-auto [scrollbar-width:none] z-30">
+      <header className="h-12 min-h-[48px] shrink-0 bg-white border-b border-slate-200 px-3 sm:px-4 flex items-center justify-between gap-2 overflow-x-auto [scrollbar-width:none] z-30">
         {/* Left Controls */}
         <div className="flex items-center gap-2 shrink-0">
           <Link
@@ -816,45 +816,28 @@ export default function HeaderStudioPage() {
                 e.preventDefault();
               }
             }}
-            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-[#115eff] transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-[#115EFF]/40 hover:text-[#115EFF] transition-colors shrink-0"
             title="Back to Pages"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Back</span>
+            <span className="hidden sm:inline">Pages</span>
           </Link>
 
-          {(studioMode === "footer" || headerEditorView === "canvas") && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => setPaletteOpen((prev) => !prev)}
-              className="h-8 w-8 p-0 text-slate-600 hover:text-[#004776]"
-              title={paletteOpen ? "Collapse Left Palette" : "Expand Left Palette"}
-            >
-              {paletteOpen ? (
-                <PanelLeftClose className="w-4 h-4" />
-              ) : (
-                <PanelLeftOpen className="w-4 h-4" />
-              )}
-            </Button>
-          )}
-
           <div className="hidden md:flex items-center pr-2.5 border-r border-slate-200">
-            <span className="text-sm font-extrabold text-[#003359] tracking-tight">
+            <span className="text-sm font-bold text-slate-900 tracking-tight">
               Layout Studio
             </span>
           </div>
 
           {/* Header vs Footer Mode Switcher */}
-          <div className="inline-flex rounded-md bg-slate-100 p-0.5 border border-slate-200/80">
+          <div className="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200/90">
             <button
               type="button"
               onClick={() => setStudioMode("header")}
               className={cn(
-                "px-3 py-1 rounded text-xs font-semibold transition-all cursor-pointer",
+                "px-3 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer",
                 studioMode === "header"
-                  ? "bg-white text-[#115eff] shadow-2xs"
+                  ? "bg-[#115EFF] text-white shadow-2xs"
                   : "text-slate-600 hover:text-slate-900"
               )}
             >
@@ -864,9 +847,9 @@ export default function HeaderStudioPage() {
               type="button"
               onClick={() => setStudioMode("footer")}
               className={cn(
-                "px-3 py-1 rounded text-xs font-semibold transition-all cursor-pointer",
+                "px-3 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer",
                 studioMode === "footer"
-                  ? "bg-white text-[#115eff] shadow-2xs"
+                  ? "bg-[#115EFF] text-white shadow-2xs"
                   : "text-slate-600 hover:text-slate-900"
               )}
             >
@@ -875,14 +858,14 @@ export default function HeaderStudioPage() {
           </div>
 
           {studioMode === "header" && (
-            <div className="inline-flex rounded-md bg-slate-100 p-0.5 border border-slate-200/80">
+            <div className="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200/90">
               <button
                 type="button"
                 onClick={() => setHeaderEditorView("quick")}
                 className={cn(
-                  "px-2.5 py-1 rounded text-xs font-semibold transition-all cursor-pointer",
+                  "px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer",
                   headerEditorView === "quick"
-                    ? "bg-[#003359] text-white shadow-2xs"
+                    ? "bg-white text-[#115EFF] ring-1 ring-[#115EFF]/25 shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 )}
               >
@@ -892,9 +875,9 @@ export default function HeaderStudioPage() {
                 type="button"
                 onClick={() => setHeaderEditorView("canvas")}
                 className={cn(
-                  "px-2.5 py-1 rounded text-xs font-semibold transition-all cursor-pointer",
+                  "px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer",
                   headerEditorView === "canvas"
-                    ? "bg-[#003359] text-white shadow-2xs"
+                    ? "bg-white text-[#115EFF] ring-1 ring-[#115EFF]/25 shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 )}
               >
@@ -902,74 +885,80 @@ export default function HeaderStudioPage() {
               </button>
             </div>
           )}
+
+          {(studioMode === "footer" || headerEditorView === "canvas") && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => setPaletteOpen((prev) => !prev)}
+              className={cn(
+                "h-8 w-8 p-0 rounded-lg transition-colors",
+                paletteOpen
+                  ? "text-[#115EFF] bg-[#115EFF]/10 hover:bg-[#115EFF]/15"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+              )}
+              title={paletteOpen ? "Hide Sidebar Palette" : "Show Sidebar Palette"}
+            >
+              {paletteOpen ? (
+                <PanelLeftClose className="w-4 h-4" />
+              ) : (
+                <PanelLeftOpen className="w-4 h-4" />
+              )}
+            </Button>
+          )}
         </div>
 
-        {/* Center Viewport Controls (accessible from md+ laptops & tablets) */}
+        {/* Center Viewport Controls */}
         <div className="hidden md:flex items-center gap-2 shrink-0">
-          <div className="inline-flex rounded-md bg-slate-100 p-0.5 border border-slate-200/80">
+          <div className="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200/90">
             <button
               type="button"
               onClick={() => setViewport("desktop")}
               title="Desktop Viewport"
               className={cn(
-                "px-2 xl:px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1 cursor-pointer",
+                "px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer",
                 viewport === "desktop"
-                  ? "bg-white text-[#115eff] shadow-2xs"
-                  : "text-slate-500 hover:text-slate-800"
+                  ? "bg-white text-[#115EFF] ring-1 ring-[#115EFF]/25 shadow-2xs"
+                  : "text-slate-600 hover:text-slate-900"
               )}
             >
               <Monitor className="w-3.5 h-3.5" />
-              <span className="hidden 2xl:inline">Desktop</span>
+              <span className="hidden xl:inline">Desktop</span>
             </button>
             <button
               type="button"
               onClick={() => setViewport("tablet")}
               title="Tablet Viewport"
               className={cn(
-                "px-2 xl:px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1 cursor-pointer",
+                "px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer",
                 viewport === "tablet"
-                  ? "bg-white text-[#115eff] shadow-2xs"
-                  : "text-slate-500 hover:text-slate-800"
+                  ? "bg-white text-[#115EFF] ring-1 ring-[#115EFF]/25 shadow-2xs"
+                  : "text-slate-600 hover:text-slate-900"
               )}
             >
               <Tablet className="w-3.5 h-3.5" />
-              <span className="hidden 2xl:inline">Tablet</span>
+              <span className="hidden xl:inline">Tablet</span>
             </button>
             <button
               type="button"
               onClick={() => setViewport("mobile")}
               title="Mobile Viewport"
               className={cn(
-                "px-2 xl:px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1 cursor-pointer",
+                "px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer",
                 viewport === "mobile"
-                  ? "bg-white text-[#115eff] shadow-2xs"
-                  : "text-slate-500 hover:text-slate-800"
+                  ? "bg-white text-[#115EFF] ring-1 ring-[#115EFF]/25 shadow-2xs"
+                  : "text-slate-600 hover:text-slate-900"
               )}
             >
               <Smartphone className="w-3.5 h-3.5" />
-              <span className="hidden 2xl:inline">Mobile</span>
+              <span className="hidden xl:inline">Mobile</span>
             </button>
           </div>
         </div>
 
         {/* Right Actions */}
         <div className="flex items-center gap-1.5 shrink-0">
-          {isDirty ? (
-            <Badge
-              variant="outline"
-              size="sm"
-              className="bg-rose-50 text-rose-700 border-rose-200"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-              Unsaved Changes
-            </Badge>
-          ) : (
-            <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 px-2">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              Synced
-            </span>
-          )}
-
           <input
             ref={importInputRef}
             type="file"
@@ -978,47 +967,67 @@ export default function HeaderStudioPage() {
             className="hidden"
           />
 
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={handleExportJson}
-            title="Export JSON"
-            className="h-8 px-2 text-xs text-slate-600 hover:text-[#004776]"
-          >
-            <Download className="w-3.5 h-3.5 sm:mr-1" />
-            <span className="hidden lg:inline">Export</span>
-          </Button>
+          <div className="flex items-center gap-0.5">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={handleExportJson}
+              title="Export JSON"
+              className="h-8 px-2 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg"
+            >
+              <Download className="w-3.5 h-3.5 sm:mr-1" />
+              <span className="hidden lg:inline">Export</span>
+            </Button>
 
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => importInputRef.current?.click()}
-            title="Import JSON"
-            className="h-8 px-2 text-xs text-slate-600 hover:text-[#004776]"
-          >
-            <Upload className="w-3.5 h-3.5 sm:mr-1" />
-            <span className="hidden lg:inline">Import</span>
-          </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => importInputRef.current?.click()}
+              title="Import JSON"
+              className="h-8 px-2 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg"
+            >
+              <Upload className="w-3.5 h-3.5 sm:mr-1" />
+              <span className="hidden lg:inline">Import</span>
+            </Button>
 
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={handleResetDefaults}
-            title="Reset to Defaults"
-            className="h-8 px-2 text-xs text-slate-600 hover:text-red-600"
-          >
-            <RotateCcw className="w-3.5 h-3.5 sm:mr-1" />
-            <span className="hidden lg:inline">Reset</span>
-          </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={handleResetDefaults}
+              title="Reset defaults"
+              className="h-8 px-2 text-xs font-medium text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded-lg"
+            >
+              <RotateCcw className="w-3.5 h-3.5 sm:mr-1" />
+              <span className="hidden lg:inline">Reset</span>
+            </Button>
+          </div>
+
+          <span className="h-4 w-px bg-slate-200 mx-0.5" />
+
+          {isDirty ? (
+            <Badge
+              variant="outline"
+              size="sm"
+              className="bg-amber-50 text-amber-800 border-amber-200 font-semibold"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+              Unsaved
+            </Badge>
+          ) : (
+            <span className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 px-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+              Synced
+            </span>
+          )}
 
           <a
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 h-8 px-2.5 rounded-md border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-[#115eff] transition-colors"
+            className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-[#115EFF]/40 hover:text-[#115EFF] transition-colors"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Live Site</span>
@@ -1029,7 +1038,7 @@ export default function HeaderStudioPage() {
             size="sm"
             disabled={saving}
             onClick={handleSave}
-            className="h-8 px-3.5 text-xs font-bold bg-[#115eff] hover:bg-[#0a4de6] text-white shadow-xs"
+            className="h-8 px-3.5 rounded-lg text-xs font-semibold bg-[#115EFF] hover:bg-[#0a4de6] text-white shadow-2xs"
           >
             {saving ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
@@ -1049,7 +1058,7 @@ export default function HeaderStudioPage() {
           <div className="flex items-center gap-2 min-w-0">
             <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
             <span className="font-medium truncate">
-              {loadError} Showing fallback template; retry before saving to avoid overwriting live settings.
+              {loadError} Retry before saving to preserve live settings.
             </span>
           </div>
           <Button

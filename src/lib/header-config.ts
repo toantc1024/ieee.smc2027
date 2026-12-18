@@ -91,16 +91,6 @@ export const TOPBAR_NAV_ITEMS: TopbarQuickLink[] = [
     href: "/cfp-ieee-smc-2027.pdf",
     isExternal: true,
   },
-  {
-    id: "top-tracks",
-    label: "69 CFP Topics",
-    href: "/submissions#tracks",
-  },
-  {
-    id: "top-dates",
-    label: "Important Dates",
-    href: "/submissions#dates",
-  },
 ];
 
 export const DEFAULT_HEADER_DATA: HeaderConfig = {
@@ -115,7 +105,7 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
     hotline: "+84 981 479 507",
     hotlineRaw: "+84981479507",
     email: "ieeesmc2027@hcmute.edu.vn",
-    hostBadgeText: "October 6–10, 2027 • Ho Chi Minh City",
+    hostBadgeText: "Oct 6–10, 2027 • Ho Chi Minh City",
     societyBadgeText: "IEEE SMC Society",
     showSearch: true,
     searchPlaceholder: "Search...",

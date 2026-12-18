@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -14,6 +15,7 @@ import {
   User as UserIcon,
   Building2,
   UserPlus,
+  ExternalLink,
 } from "lucide-react";
 import { GridPattern } from "@/components/ui/grid-pattern";
 import { Button } from "@/components/ui/button";
@@ -21,36 +23,34 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 
-/* ── Poster Slideshow: Ho Chi Minh City Landmarks & HCMUTE ── */
 const SLIDES = [
   {
     image: "/login/posters/hcmc-skyline.jpg",
     title: "SAI GON",
-    subtitle: "Dynamic Metropolis & Warm Hospitality",
+    subtitle: "IEEE SMC 2027 Host City · October 2027",
   },
   {
     image: "/login/posters/1-sang-tao.jpg",
-    title: "INNOVATE",
-    subtitle: "Human-AI Symbiosis & Systems",
+    title: "SYSTEMS",
+    subtitle: "Systems Science & Autonomous Engineering",
   },
   {
     image: "/login/posters/hcmc-nguyen-hue.jpg",
-    title: "CONVERGE",
-    subtitle: "Uniting Global Pioneers at IEEE SMC 2027",
+    title: "HUMAN",
+    subtitle: "Human-Machine Systems & Interaction",
   },
   {
     image: "/login/posters/2-hien-dai.jpg",
-    title: "SYNERGY",
-    subtitle: "Autonomous & Sustainable Future",
+    title: "CYBERNETICS",
+    subtitle: "Intelligent Control & Computational Intelligence",
   },
   {
     image: "/login/posters/hcmc-ben-thanh.jpg",
-    title: "HERITAGE",
-    subtitle: "Rich Traditions & Welcoming Spirit",
+    title: "HCMUTE",
+    subtitle: "Ho Chi Minh City University of Technology and Education",
   },
 ] as const;
 
-/* ── Official Google 4-Color SVG Logo ── */
 function GoogleLogo({ className }: { className?: string }) {
   return (
     <svg className={className || "size-4"} viewBox="0 0 24 24">
@@ -88,7 +88,7 @@ function AdminLoginForm() {
   useEffect(() => {
     const timer = setInterval(() => {
       setSlideIdx((prev) => (prev + 1) % SLIDES.length);
-    }, 5000);
+    }, 5500);
     return () => clearInterval(timer);
   }, []);
 
@@ -100,17 +100,14 @@ function AdminLoginForm() {
   const [customError, setCustomError] = useState<string | null>(null);
   const [customSuccess, setCustomSuccess] = useState<string | null>(null);
 
-  // Common fields
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  // Sign up specific fields
   const [name, setName] = useState("");
   const [affiliation, setAffiliation] = useState("");
   const [conferenceRole, setConferenceRole] = useState<ConferenceRole>("SUBMITTER");
 
-  // OTP specific state
   const [otpCode, setOtpCode] = useState("");
   const [otpSent, setOtpSent] = useState(false);
 
@@ -120,7 +117,7 @@ function AdminLoginForm() {
       : errorParam === "invalid_oauth_state"
       ? "Your Google sign-in session expired or could not be verified. Please try again."
       : errorParam === "access_denied"
-      ? "Google sign-in was cancelled. Please try again when you're ready."
+      ? "Google sign-in was cancelled. Please try again when you are ready."
       : errorParam
       ? `Authentication message: ${errorParam}`
       : null;
@@ -132,7 +129,6 @@ function AdminLoginForm() {
     setCustomSuccess(null);
   };
 
-  /* ── Google OAuth 2.0 Sign In ── */
   const handleGoogleLogin = () => {
     if (googleLoading || loading) return;
     setGoogleLoading(true);
@@ -140,7 +136,6 @@ function AdminLoginForm() {
     window.location.assign("/api/auth/google");
   };
 
-  /* ── Password Login (Auto-creates account if not existing) ── */
   const handlePasswordLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
@@ -173,7 +168,6 @@ function AdminLoginForm() {
     }
   };
 
-  /* ── Explicit Account Creation (Sign Up) ── */
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password || !name || loading) return;
@@ -194,7 +188,7 @@ function AdminLoginForm() {
       });
       const data = await res.json();
       if (res.ok) {
-        setCustomSuccess("Account created successfully. Redirecting...");
+        setCustomSuccess("Account created. Redirecting...");
         setTimeout(() => {
           router.push(data.redirectTo || "/portal");
         }, 800);
@@ -208,7 +202,6 @@ function AdminLoginForm() {
     }
   };
 
-  /* ── Send OTP Code ── */
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || loading) return;
@@ -225,10 +218,10 @@ function AdminLoginForm() {
       if (res.ok) {
         setOtpSent(true);
         setCustomSuccess(
-          data.message || "A 6-digit verification code has been dispatched to your email."
+          data.message || "Verification code sent to your email."
         );
       } else {
-        setCustomError(data.error || "Failed to dispatch verification code.");
+        setCustomError(data.error || "Failed to send verification code.");
       }
     } catch {
       setCustomError("Unable to reach authentication server.");
@@ -237,7 +230,6 @@ function AdminLoginForm() {
     }
   };
 
-  /* ── Verify OTP Code ── */
   const verifyOtpCode = async (codeToVerify: string) => {
     if (!email || codeToVerify.length !== 6 || loading) return;
     setLoading(true);
@@ -267,99 +259,105 @@ function AdminLoginForm() {
   return (
     <div
       data-no-page-borders="true"
-      className="admin-page-root no-page-borders min-h-screen lg:h-dvh w-full flex flex-col lg:flex-row bg-[#F8FAFC] text-slate-900 font-sans antialiased p-3 sm:p-4 lg:p-4 gap-3 sm:gap-4 lg:overflow-hidden overflow-y-auto box-border select-none"
+      className="admin-page-root no-page-borders min-h-screen lg:h-dvh w-full flex flex-col lg:flex-row bg-[#F8FAFC] text-slate-900 font-sans antialiased p-3 sm:p-4 gap-3 sm:gap-4 lg:overflow-hidden overflow-y-auto box-border select-none"
     >
-      {/* ═══════════════════════════════════════════════════════════════════
-          LEFT CARD: Poster Slideshow Card
-         ═══════════════════════════════════════════════════════════════════ */}
-      <div className="w-full lg:w-[calc(58%-0.5rem)] xl:w-[calc(60%-0.5rem)] flex flex-col h-[320px] sm:h-[380px] lg:h-full min-h-0 min-w-0 shrink-0">
-        <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-md lg:shadow-[0_16px_48px_-12px_rgba(17,94,255,0.20)] border border-[#115eff]/20 flex flex-col justify-between select-none">
-          <div className="absolute inset-0 bg-[#115eff] overflow-hidden">
+      {/* Left Card: Executive Conference Visual */}
+      <div className="w-full lg:w-[calc(58%-0.5rem)] xl:w-[calc(60%-0.5rem)] flex flex-col h-[260px] sm:h-[320px] lg:h-full min-h-0 min-w-0 shrink-0">
+        <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-md lg:shadow-[0_16px_48px_-12px_rgba(17,94,255,0.20)] border border-[#115EFF]/20 flex flex-col justify-between select-none">
+          <div className="absolute inset-0 bg-[#115EFF] overflow-hidden">
             <AnimatePresence initial={false}>
               <motion.img
                 key={slideIdx}
                 src={currentSlide.image}
                 alt={currentSlide.title}
-                initial={{ opacity: 0, scale: 1.04 }}
+                initial={{ opacity: 0, scale: 1.03 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute inset-0 w-full h-full object-cover object-center"
               />
             </AnimatePresence>
 
-            <div className="absolute inset-x-0 top-0 h-28 sm:h-36 bg-gradient-to-b from-black/45 via-black/15 to-transparent pointer-events-none z-10" />
-            <div className="absolute inset-x-0 bottom-0 h-44 sm:h-64 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none z-10" />
+            <div className="absolute inset-x-0 top-0 h-28 sm:h-36 bg-gradient-to-b from-slate-950/75 via-slate-950/35 to-transparent pointer-events-none z-10" />
+            <div className="absolute inset-x-0 bottom-0 h-44 sm:h-60 bg-gradient-to-t from-slate-950/80 via-slate-950/40 to-transparent pointer-events-none z-10" />
 
             <GridPattern
               width={28}
               height={28}
               strokeDasharray="4 2"
-              className="absolute -bottom-8 -left-8 size-80 opacity-20 text-white pointer-events-none z-10 hidden sm:block"
+              className="absolute -bottom-8 -left-8 size-72 opacity-20 text-white pointer-events-none z-10 hidden sm:block"
             />
           </div>
 
-          {/* Top Brand Bar */}
-          <div className="relative z-20 p-4 sm:p-6 lg:p-7 flex items-center justify-between w-full">
-            <div className="flex items-center gap-3">
+          {/* Top Brand Bar + 1-Click Live Site Link */}
+          <div className="relative z-20 p-4 sm:p-6 flex items-center justify-between gap-3 w-full">
+            <div className="flex items-center gap-3 min-w-0">
               <img
                 src="/login/rectangle-logo-white.png"
                 alt="HCMUTE Logo"
-                className="h-8 sm:h-11 w-auto object-contain drop-shadow-xl"
+                className="h-8 sm:h-10 w-auto object-contain drop-shadow-xl shrink-0"
               />
-              <div className="hidden sm:flex flex-col border-l border-white/30 pl-3">
-                <span className="text-white font-extrabold text-sm sm:text-base tracking-tight leading-none drop-shadow-md">
+              <div className="hidden sm:flex flex-col border-l border-white/30 pl-3 min-w-0">
+                <span className="text-white font-extrabold text-sm tracking-tight leading-none drop-shadow-md">
                   IEEE SMC 2027
                 </span>
-                <span className="text-blue-100 text-[11px] font-medium tracking-wide mt-0.5 drop-shadow-sm">
+                <span className="text-blue-100 text-[11px] font-medium tracking-wide mt-1 drop-shadow-sm truncate">
                   Ho Chi Minh City, Vietnam
                 </span>
               </div>
             </div>
+
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950/40 hover:bg-[#115EFF] text-white text-xs font-semibold backdrop-blur-md border border-white/25 transition-colors shrink-0"
+            >
+              <span>View Live Site</span>
+              <ExternalLink className="size-3.5" />
+            </Link>
           </div>
 
-          {/* Bottom Typography */}
-          <div className="relative z-20 px-4 sm:px-6 pb-6 sm:pb-8 flex flex-col items-center text-center w-full max-w-full mt-auto overflow-visible">
+          {/* Bottom Typography + Slide Indicators */}
+          <div className="relative z-20 px-4 sm:px-6 pb-5 sm:pb-7 flex flex-col items-center text-center w-full max-w-full mt-auto overflow-visible">
             <AnimatePresence mode="wait">
               <motion.p
                 key={slideIdx + "-sub"}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-                className="text-white text-xs sm:text-sm lg:text-base font-medium tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] mb-1 max-w-full whitespace-nowrap text-center select-none"
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+                className="text-white/95 text-xs sm:text-sm font-medium tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] mb-1 max-w-full truncate text-center select-none"
               >
                 {currentSlide.subtitle}
               </motion.p>
             </AnimatePresence>
 
             <div
-              className="relative w-full max-w-full flex justify-center items-center py-1 overflow-visible"
+              className="relative w-full max-w-full flex justify-center items-center py-0.5 overflow-visible"
               style={{
                 maskImage:
-                  "linear-gradient(to bottom, #000 0%, #000 35%, rgba(0,0,0,0.6) 65%, rgba(0,0,0,0.2) 85%, transparent 100%)",
+                  "linear-gradient(to bottom, #000 0%, #000 45%, rgba(0,0,0,0.65) 75%, transparent 100%)",
                 WebkitMaskImage:
-                  "linear-gradient(to bottom, #000 0%, #000 35%, rgba(0,0,0,0.6) 65%, rgba(0,0,0,0.2) 85%, transparent 100%)",
+                  "linear-gradient(to bottom, #000 0%, #000 45%, rgba(0,0,0,0.65) 75%, transparent 100%)",
               }}
             >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={slideIdx}
-                  initial={{ opacity: 0, y: 14, scale: 0.97 }}
+                  initial={{ opacity: 0, y: 12, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -14, scale: 1.03 }}
-                  transition={{ duration: 0.45, ease: "easeOut" }}
+                  exit={{ opacity: 0, y: -12, scale: 1.02 }}
+                  transition={{ duration: 0.4, ease: "easeOut" }}
                   className="w-full max-w-full flex justify-center items-center select-none overflow-visible px-2"
                 >
                   <span
-                    className="font-black uppercase select-none leading-[1.05] pt-1 pb-2 whitespace-nowrap text-[36px] sm:text-[50px] lg:text-[clamp(2.5rem,6.2vw,96px)] tracking-[-0.03em] font-sans"
+                    className="font-black uppercase select-none leading-[1.05] pt-0.5 pb-1.5 whitespace-nowrap text-[32px] sm:text-[46px] lg:text-[clamp(2.25rem,5.4vw,84px)] tracking-[-0.03em] font-sans"
                     style={{
                       background:
-                        "linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 22%, #CBD5E1 48%, #94A3B8 72%, #E2E8F0 88%, rgba(255,255,255,0.75) 100%)",
+                        "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 35%, #CBD5E1 75%, rgba(255,255,255,0.8) 100%)",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       filter:
-                        "drop-shadow(0 4px 20px rgba(0, 34, 68, 0.85)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4))",
+                        "drop-shadow(0 4px 20px rgba(0, 24, 56, 0.85)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4))",
                     }}
                   >
                     {currentSlide.title}
@@ -367,70 +365,92 @@ function AdminLoginForm() {
                 </motion.div>
               </AnimatePresence>
             </div>
+
+            <div className="flex items-center gap-0.5 mt-2">
+              {SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.title}
+                  type="button"
+                  onClick={() => setSlideIdx(idx)}
+                  aria-label={`Show slide ${idx + 1}`}
+                  className="p-1.5 cursor-pointer flex items-center justify-center"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all ${
+                      idx === slideIdx
+                        ? "w-6 bg-[#115EFF] ring-1 ring-white/70"
+                        : "w-1.5 bg-white/45 hover:bg-white/80"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          RIGHT CARD: Authentication & Account Creation
-         ═══════════════════════════════════════════════════════════════════ */}
-      <div className="w-full lg:w-[calc(42%-0.5rem)] xl:w-[calc(40%-0.5rem)] flex flex-col h-auto lg:h-full min-h-0 min-w-0 shrink-0 relative z-20 pb-4 lg:pb-0">
-        <div className="relative z-10 flex flex-col justify-center items-center flex-1 min-h-0 rounded-2xl border border-slate-200/90 bg-white shadow-md lg:shadow-[0_16px_50px_rgba(17,94,255,0.08)] p-6 sm:p-8 lg:p-7 xl:p-9 overflow-y-auto">
+      {/* Right Card: Authentication & Account Creation */}
+      <div className="w-full lg:w-[calc(42%-0.5rem)] xl:w-[calc(40%-0.5rem)] flex flex-col h-auto lg:h-full min-h-0 min-w-0 shrink-0 relative z-20 pb-3 lg:pb-0">
+        <div className="relative z-10 flex flex-col justify-center items-center flex-1 min-h-0 rounded-2xl border border-slate-200 bg-white shadow-sm lg:shadow-[0_12px_40px_rgba(15,23,42,0.06)] p-5 sm:p-7 lg:px-7 lg:py-6 overflow-y-auto">
           <GridPattern
             width={32}
             height={32}
             strokeDasharray="0"
-            className="absolute inset-0 size-full stroke-[#115eff]/10 fill-none opacity-40 [mask-image:radial-gradient(450px_circle_at_center,white,transparent)] pointer-events-none"
+            className="absolute inset-0 size-full stroke-[#115EFF]/10 fill-none opacity-35 [mask-image:radial-gradient(420px_circle_at_center,white,transparent)] pointer-events-none"
           />
 
-          <div className="relative z-20 w-full max-w-[390px] mx-auto my-auto flex flex-col justify-center space-y-4">
-            {/* Header: Clean, without Admin Console badge */}
-            <div className="text-center space-y-1">
-              <h1 className="text-xl sm:text-2xl font-black text-[#004776] tracking-tight">
-                IEEE SMC 2027
+          <div className="relative z-20 w-full max-w-[380px] mx-auto my-auto flex flex-col justify-center space-y-3.5">
+            {/* Compact Executive Header */}
+            <div className="text-center space-y-0.5">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                Admin &amp; Secretariat Console
               </h1>
-              <p className="text-xs text-slate-500">
-                Conference portal & delegate management platform
+              <p className="text-xs font-medium text-slate-600">
+                IEEE SMC 2027 Operations •{" "}
+                <Link href="/login" className="text-[#115EFF] font-semibold hover:underline">
+                  Delegate Portal →
+                </Link>
               </p>
             </div>
 
-            {/* Primary Tab Toggle: Sign In vs Create Account */}
-            <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-xl text-xs font-semibold">
-              <button
-                type="button"
-                onClick={() => {
-                  setPrimaryTab("signin");
-                  clearMessages();
-                }}
-                className={`py-2 rounded-lg transition-all cursor-pointer ${
-                  primaryTab === "signin"
-                    ? "bg-white text-[#115eff] shadow-2xs font-bold"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                Sign In
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setPrimaryTab("signup");
-                  clearMessages();
-                }}
-                className={`py-2 rounded-lg transition-all cursor-pointer ${
-                  primaryTab === "signup"
-                    ? "bg-white text-[#115eff] shadow-2xs font-bold"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                Create Account
-              </button>
+            {/* Unified #115EFF Active Tab Toggle */}
+            <div className="grid grid-cols-2 p-1 bg-slate-100 border border-slate-200/80 rounded-xl text-xs font-semibold">
+              {(["signin", "signup"] as const).map((tab) => {
+                const active = primaryTab === tab;
+                return (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => {
+                      setPrimaryTab(tab);
+                      clearMessages();
+                    }}
+                    className={`relative py-2 rounded-lg transition-colors cursor-pointer ${
+                      active
+                        ? "text-white font-bold"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="login-primary-tab-pill"
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-lg bg-[#115EFF] shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {tab === "signin" ? "Sign In" : "Create Account"}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
             {/* Error & Success Feedback */}
             {errorMessage && (
               <div
                 role="alert"
-                className="flex items-start gap-2 p-3 bg-rose-50 border border-rose-200 rounded-lg text-rose-800 text-xs leading-relaxed"
+                className="flex items-start gap-2 p-2.5 bg-rose-50 border border-rose-200 rounded-lg text-rose-800 text-xs leading-relaxed"
               >
                 <AlertCircle className="size-4 shrink-0 mt-0.5 text-rose-600" />
                 <div>{errorMessage}</div>
@@ -438,7 +458,7 @@ function AdminLoginForm() {
             )}
 
             {customSuccess && (
-              <div className="flex items-start gap-2 p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-800 text-xs leading-relaxed">
+              <div className="flex items-start gap-2 p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-800 text-xs leading-relaxed">
                 <CheckCircle2 className="size-4 shrink-0 mt-0.5 text-emerald-600" />
                 <div>{customSuccess}</div>
               </div>
@@ -449,7 +469,7 @@ function AdminLoginForm() {
               type="button"
               onClick={handleGoogleLogin}
               disabled={googleLoading || loading}
-              className="w-full h-10 flex items-center justify-center gap-2.5 px-4 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm rounded-lg border border-slate-200 shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
+              className="w-full h-9.5 flex items-center justify-center gap-2.5 px-4 bg-white hover:bg-slate-50 text-slate-900 font-semibold text-xs sm:text-sm rounded-lg border border-slate-200 hover:border-slate-300 shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
             >
               <GoogleLogo className="size-4 shrink-0" />
               <span>{googleLoading ? "Connecting to Google..." : "Continue with Google"}</span>
@@ -458,29 +478,27 @@ function AdminLoginForm() {
             {/* Divider */}
             <div className="relative flex items-center py-0.5">
               <div className="flex-grow border-t border-slate-200" />
-              <span className="flex-shrink mx-3 text-[10px] text-slate-400 font-bold">
-                or continue with email
+              <span className="flex-shrink mx-3 text-[11px] text-slate-500 font-semibold">
+                or use email
               </span>
               <div className="flex-grow border-t border-slate-200" />
             </div>
 
-            {/* ═════════════════════════════════════════════════════════════
-                TAB 1: SIGN IN (Password or Email Code)
-               ═════════════════════════════════════════════════════════════ */}
+            {/* TAB 1: SIGN IN */}
             {primaryTab === "signin" && (
-              <div className="space-y-3.5">
-                {/* Secondary Pill: Password vs Email Code */}
-                <div className="flex items-center justify-center gap-4 text-xs border-b border-slate-100 pb-2">
+              <div className="space-y-3">
+                {/* Method Switcher: Password vs Email Code */}
+                <div className="grid grid-cols-2 gap-1.5 p-0.5 bg-slate-100/80 rounded-lg border border-slate-200/70 text-xs">
                   <button
                     type="button"
                     onClick={() => {
                       setSignInMethod("password");
                       clearMessages();
                     }}
-                    className={`pb-1 font-medium transition-colors cursor-pointer border-b-2 ${
+                    className={`py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
                       signInMethod === "password"
-                        ? "border-[#115eff] text-[#115eff] font-bold"
-                        : "border-transparent text-slate-500 hover:text-slate-800"
+                        ? "bg-[#115EFF] text-white shadow-2xs"
+                        : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     Password
@@ -491,22 +509,21 @@ function AdminLoginForm() {
                       setSignInMethod("otp");
                       clearMessages();
                     }}
-                    className={`pb-1 font-medium transition-colors cursor-pointer border-b-2 ${
+                    className={`py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
                       signInMethod === "otp"
-                        ? "border-[#115eff] text-[#115eff] font-bold"
-                        : "border-transparent text-slate-500 hover:text-slate-800"
+                        ? "bg-[#115EFF] text-white shadow-2xs"
+                        : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     Email Code
                   </button>
                 </div>
 
-                {/* Sub-mode 1: Password */}
                 {signInMethod === "password" && (
                   <form onSubmit={handlePasswordLogin} className="space-y-3">
                     <div className="space-y-1">
-                      <Label htmlFor="signin-email" className="text-xs font-bold text-slate-700">
-                        Email Address
+                      <Label htmlFor="signin-email" className="text-xs font-semibold text-slate-900">
+                        Email
                       </Label>
                       <div className="relative">
                         <Input
@@ -516,22 +533,22 @@ function AdminLoginForm() {
                           autoComplete="email"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          placeholder="your.email@example.com"
-                          className="pl-9 h-10 text-xs sm:text-sm bg-white"
+                          placeholder="name@university.edu"
+                          className="pl-9 h-9.5 text-xs sm:text-sm bg-white border-slate-200 focus-visible:ring-[#115EFF]"
                         />
-                        <Mail className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                        <Mail className="absolute left-3 top-2.75 size-4 text-slate-400 pointer-events-none" />
                       </div>
                     </div>
 
                     <div className="space-y-1">
                       <div className="flex items-center justify-between">
-                        <Label htmlFor="signin-password" className="text-xs font-bold text-slate-700">
+                        <Label htmlFor="signin-password" className="text-xs font-semibold text-slate-900">
                           Password
                         </Label>
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="text-[11px] font-semibold text-[#115eff] hover:underline cursor-pointer flex items-center gap-1"
+                          className="text-[11px] font-semibold text-[#115EFF] hover:text-[#0B4BE0] hover:underline cursor-pointer flex items-center gap-1"
                         >
                           {showPassword ? (
                             <>
@@ -555,20 +572,16 @@ function AdminLoginForm() {
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                           placeholder="••••••••"
-                          className="pl-9 h-10 text-xs sm:text-sm bg-white"
+                          className="pl-9 h-9.5 text-xs sm:text-sm bg-white border-slate-200 focus-visible:ring-[#115EFF]"
                         />
-                        <KeyRound className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                        <KeyRound className="absolute left-3 top-2.75 size-4 text-slate-400 pointer-events-none" />
                       </div>
                     </div>
-
-                    <p className="text-[11px] text-slate-500 leading-tight">
-                      First time here? An account will be automatically set up if you do not have one yet.
-                    </p>
 
                     <Button
                       type="submit"
                       disabled={loading}
-                      className="w-full h-10 bg-[#115eff] hover:bg-[#0a4de6] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs"
+                      className="w-full h-10 bg-[#115EFF] hover:bg-[#0B4BE0] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs cursor-pointer"
                     >
                       {loading ? "Signing in..." : "Sign In"}
                       <ArrowRight className="size-4 ml-1" />
@@ -576,14 +589,13 @@ function AdminLoginForm() {
                   </form>
                 )}
 
-                {/* Sub-mode 2: Email Code (OTP) */}
                 {signInMethod === "otp" && (
                   <div className="space-y-3">
                     {!otpSent ? (
                       <form onSubmit={handleSendOtp} className="space-y-3">
                         <div className="space-y-1">
-                          <Label htmlFor="otp-email" className="text-xs font-bold text-slate-700">
-                            Email Address
+                          <Label htmlFor="otp-email" className="text-xs font-semibold text-slate-900">
+                            Email
                           </Label>
                           <div className="relative">
                             <Input
@@ -593,17 +605,17 @@ function AdminLoginForm() {
                               autoComplete="email"
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
-                              placeholder="your.email@example.com"
-                              className="pl-9 h-10 text-xs sm:text-sm bg-white"
+                              placeholder="name@university.edu"
+                              className="pl-9 h-9.5 text-xs sm:text-sm bg-white border-slate-200 focus-visible:ring-[#115EFF]"
                             />
-                            <Mail className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                            <Mail className="absolute left-3 top-2.75 size-4 text-slate-400 pointer-events-none" />
                           </div>
                         </div>
 
                         <Button
                           type="submit"
                           disabled={loading}
-                          className="w-full h-10 bg-[#115eff] hover:bg-[#0a4de6] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs"
+                          className="w-full h-10 bg-[#115EFF] hover:bg-[#0B4BE0] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs cursor-pointer"
                         >
                           {loading ? "Sending code..." : "Send Verification Code"}
                           <ArrowRight className="size-4 ml-1" />
@@ -612,8 +624,8 @@ function AdminLoginForm() {
                     ) : (
                       <div className="space-y-3">
                         <div className="flex items-center justify-between text-xs text-slate-600">
-                          <span>
-                            Sent to: <strong className="text-slate-900">{email}</strong>
+                          <span className="truncate mr-2">
+                            Sent to <strong className="text-slate-900">{email}</strong>
                           </span>
                           <button
                             type="button"
@@ -621,15 +633,15 @@ function AdminLoginForm() {
                               setOtpSent(false);
                               clearMessages();
                             }}
-                            className="text-[#115eff] hover:underline cursor-pointer font-bold"
+                            className="text-[#115EFF] hover:text-[#0B4BE0] hover:underline cursor-pointer font-bold shrink-0"
                           >
                             Change
                           </button>
                         </div>
 
                         <div className="space-y-1">
-                          <Label htmlFor="otp-code" className="text-xs font-bold text-slate-700">
-                            6-Digit Verification Code
+                          <Label htmlFor="otp-code" className="text-xs font-semibold text-slate-900">
+                            6-Digit Code
                           </Label>
                           <Input
                             id="otp-code"
@@ -647,7 +659,7 @@ function AdminLoginForm() {
                               }
                             }}
                             placeholder="123456"
-                            className="h-11 tracking-widest text-center font-bold text-lg bg-white"
+                            className="h-10 tracking-widest text-center font-bold text-base bg-white border-slate-200 focus-visible:ring-[#115EFF]"
                           />
                         </div>
 
@@ -655,17 +667,17 @@ function AdminLoginForm() {
                           type="button"
                           onClick={() => verifyOtpCode(otpCode)}
                           disabled={loading || otpCode.length !== 6}
-                          className="w-full h-10 bg-[#115eff] hover:bg-[#0a4de6] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs"
+                          className="w-full h-10 bg-[#115EFF] hover:bg-[#0B4BE0] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs cursor-pointer"
                         >
                           {loading ? "Verifying..." : "Verify & Sign In"}
                         </Button>
 
-                        <div className="text-center pt-0.5">
+                        <div className="text-center">
                           <button
                             type="button"
                             onClick={handleSendOtp}
                             disabled={loading}
-                            className="text-xs text-slate-500 hover:text-[#115eff] font-medium cursor-pointer"
+                            className="text-xs text-slate-600 hover:text-[#115EFF] font-semibold cursor-pointer"
                           >
                             Resend code
                           </button>
@@ -677,13 +689,11 @@ function AdminLoginForm() {
               </div>
             )}
 
-            {/* ═════════════════════════════════════════════════════════════
-                TAB 2: CREATE ACCOUNT (Sign Up with Role Selection)
-               ═════════════════════════════════════════════════════════════ */}
+            {/* TAB 2: CREATE ACCOUNT */}
             {primaryTab === "signup" && (
-              <form onSubmit={handleSignUp} className="space-y-3">
+              <form onSubmit={handleSignUp} className="space-y-2.5">
                 <div className="space-y-1">
-                  <Label htmlFor="signup-name" className="text-xs font-bold text-slate-700">
+                  <Label htmlFor="signup-name" className="text-xs font-semibold text-slate-900">
                     Full Name
                   </Label>
                   <div className="relative">
@@ -694,15 +704,15 @@ function AdminLoginForm() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Nguyen Van A"
-                      className="pl-9 h-10 text-xs sm:text-sm bg-white"
+                      className="pl-9 h-9 text-xs sm:text-sm bg-white border-slate-200 focus-visible:ring-[#115EFF]"
                     />
-                    <UserIcon className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                    <UserIcon className="absolute left-3 top-2.5 size-4 text-slate-400 pointer-events-none" />
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="signup-email" className="text-xs font-bold text-slate-700">
-                    Email Address
+                  <Label htmlFor="signup-email" className="text-xs font-semibold text-slate-900">
+                    Email
                   </Label>
                   <div className="relative">
                     <Input
@@ -711,22 +721,22 @@ function AdminLoginForm() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="your.email@example.com"
-                      className="pl-9 h-10 text-xs sm:text-sm bg-white"
+                      placeholder="name@university.edu"
+                      className="pl-9 h-9 text-xs sm:text-sm bg-white border-slate-200 focus-visible:ring-[#115EFF]"
                     />
-                    <Mail className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                    <Mail className="absolute left-3 top-2.5 size-4 text-slate-400 pointer-events-none" />
                   </div>
                 </div>
 
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <Label htmlFor="signup-password" className="text-xs font-bold text-slate-700">
+                    <Label htmlFor="signup-password" className="text-xs font-semibold text-slate-900">
                       Password
                     </Label>
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="text-[11px] font-semibold text-[#115eff] hover:underline cursor-pointer flex items-center gap-1"
+                      className="text-[11px] font-semibold text-[#115EFF] hover:text-[#0B4BE0] hover:underline cursor-pointer flex items-center gap-1"
                     >
                       {showPassword ? (
                         <>
@@ -750,58 +760,46 @@ function AdminLoginForm() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="pl-9 h-10 text-xs sm:text-sm bg-white"
+                      className="pl-9 h-9 text-xs sm:text-sm bg-white border-slate-200 focus-visible:ring-[#115EFF]"
                     />
-                    <KeyRound className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                    <KeyRound className="absolute left-3 top-2.5 size-4 text-slate-400 pointer-events-none" />
                   </div>
                 </div>
 
-                {/* Conference Participation Role */}
-                <div className="space-y-1.5 pt-0.5">
-                  <Label className="text-xs font-bold text-slate-700">
-                    I am joining as:
-                  </Label>
-                  <div className="grid grid-cols-3 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setConferenceRole("SUBMITTER")}
-                      className={`py-2 px-2 rounded-lg text-[11px] font-semibold text-center border transition-all cursor-pointer ${
-                        conferenceRole === "SUBMITTER"
-                          ? "border-[#115eff] bg-blue-50/80 text-[#115eff] ring-1 ring-[#115eff]"
-                          : "border-slate-200/80 text-slate-600 hover:border-slate-300 bg-white"
-                      }`}
-                    >
-                      Submitter
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setConferenceRole("SPEAKER")}
-                      className={`py-2 px-2 rounded-lg text-[11px] font-semibold text-center border transition-all cursor-pointer ${
-                        conferenceRole === "SPEAKER"
-                          ? "border-[#115eff] bg-blue-50/80 text-[#115eff] ring-1 ring-[#115eff]"
-                          : "border-slate-200/80 text-slate-600 hover:border-slate-300 bg-white"
-                      }`}
-                    >
-                      Speaker
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setConferenceRole("ATTENDEE")}
-                      className={`py-2 px-2 rounded-lg text-[11px] font-semibold text-center border transition-all cursor-pointer ${
-                        conferenceRole === "ATTENDEE"
-                          ? "border-[#115eff] bg-blue-50/80 text-[#115eff] ring-1 ring-[#115eff]"
-                          : "border-slate-200/80 text-slate-600 hover:border-slate-300 bg-white"
-                      }`}
-                    >
-                      Attendee
-                    </button>
-                  </div>
-                </div>
-
-                {/* Affiliation */}
                 <div className="space-y-1">
-                  <Label htmlFor="signup-affiliation" className="text-xs font-bold text-slate-700">
-                    Affiliation or University
+                  <Label className="text-xs font-semibold text-slate-900">
+                    Participation Role
+                  </Label>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {(
+                      [
+                        { id: "SUBMITTER", label: "Submitter" },
+                        { id: "SPEAKER", label: "Speaker" },
+                        { id: "ATTENDEE", label: "Attendee" },
+                      ] as const
+                    ).map((roleOption) => {
+                      const active = conferenceRole === roleOption.id;
+                      return (
+                        <button
+                          key={roleOption.id}
+                          type="button"
+                          onClick={() => setConferenceRole(roleOption.id)}
+                          className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold text-center border transition-colors cursor-pointer ${
+                            active
+                              ? "border-[#115EFF] bg-[#115EFF] hover:bg-[#0B4BE0] text-white shadow-2xs"
+                              : "border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 bg-white"
+                          }`}
+                        >
+                          {roleOption.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <Label htmlFor="signup-affiliation" className="text-xs font-semibold text-slate-900">
+                    Affiliation
                   </Label>
                   <div className="relative">
                     <Input
@@ -809,17 +807,17 @@ function AdminLoginForm() {
                       type="text"
                       value={affiliation}
                       onChange={(e) => setAffiliation(e.target.value)}
-                      placeholder="e.g. HCMUTE, IEEE Member, University"
-                      className="pl-9 h-10 text-xs sm:text-sm bg-white"
+                      placeholder="HCMUTE, IEEE Member, University"
+                      className="pl-9 h-9 text-xs sm:text-sm bg-white border-slate-200 focus-visible:ring-[#115EFF]"
                     />
-                    <Building2 className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                    <Building2 className="absolute left-3 top-2.5 size-4 text-slate-400 pointer-events-none" />
                   </div>
                 </div>
 
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-10 bg-[#115eff] hover:bg-[#0a4de6] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs mt-2"
+                  className="w-full h-10 bg-[#115EFF] hover:bg-[#0B4BE0] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs mt-1 cursor-pointer"
                 >
                   <UserPlus className="size-4 mr-1.5" />
                   {loading ? "Creating account..." : "Create Account"}
@@ -828,31 +826,31 @@ function AdminLoginForm() {
             )}
 
             {/* Quick Switch Footer */}
-            <div className="pt-2 text-center text-xs text-slate-500 border-t border-slate-100">
+            <div className="pt-2 text-center text-xs text-slate-600 border-t border-slate-100">
               {primaryTab === "signin" ? (
                 <span>
-                  Don&apos;t have an account yet?{" "}
+                  New to IEEE SMC 2027?{" "}
                   <button
                     type="button"
                     onClick={() => {
                       setPrimaryTab("signup");
                       clearMessages();
                     }}
-                    className="font-bold text-[#115eff] hover:underline cursor-pointer"
+                    className="font-bold text-[#115EFF] hover:text-[#0B4BE0] hover:underline cursor-pointer"
                   >
                     Create account
                   </button>
                 </span>
               ) : (
                 <span>
-                  Already have an account?{" "}
+                  Already registered?{" "}
                   <button
                     type="button"
                     onClick={() => {
                       setPrimaryTab("signin");
                       clearMessages();
                     }}
-                    className="font-bold text-[#115eff] hover:underline cursor-pointer"
+                    className="font-bold text-[#115EFF] hover:text-[#0B4BE0] hover:underline cursor-pointer"
                   >
                     Sign in
                   </button>
@@ -870,7 +868,7 @@ export default function AdminLoginPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] p-4 font-sans">
+        <div className="admin-page-root min-h-screen flex items-center justify-center bg-[#F8FAFC] p-4 font-sans">
           <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 p-8 space-y-6">
             <div className="flex flex-col items-center gap-2">
               <Skeleton className="size-12 rounded-xl" />

@@ -191,20 +191,20 @@ export function NewsList({
     });
   }, [items, activeCategory, searchQuery]);
 
-  // On homepage, keep scannable 3 cards unless searching/filtering; on /news show all
+  // On homepage, keep scannable 3 cards; on /news or active search show all
   const visibleItems = useMemo(() => {
-    if (isNewsPage || searchQuery.trim() || activeCategory !== "All") {
+    if (isNewsPage || searchQuery.trim()) {
       return filteredAndSortedItems;
     }
     return filteredAndSortedItems.slice(0, 3);
-  }, [filteredAndSortedItems, isNewsPage, searchQuery, activeCategory]);
+  }, [filteredAndSortedItems, isNewsPage, searchQuery]);
 
   return (
     <SectionContainer id="news" fullWidthBg="bg-white">
       <div className="py-10 sm:py-14 space-y-6">
         <ViewportReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#004B87]/8 text-[#004B87] text-[11px] font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#115eff]/10 text-[#115eff] text-[11px] font-bold uppercase tracking-wider">
               <Newspaper className="size-3.5" />
               Conference Bulletin
             </span>
