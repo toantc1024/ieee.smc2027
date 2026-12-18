@@ -180,8 +180,8 @@ function getTrackStyle(track?: string) {
   const t = (track || "").toLowerCase();
   if (t.includes("keynote") || t.includes("plenary")) {
     return {
-      card: "bg-sky-50/70 border-[#00629B]/35 border-l-4 border-l-[#00629B]",
-      badge: "bg-[#00629B] text-white",
+      card: "bg-blue-50/60 border-[#115eff]/35 border-l-4 border-l-[#115eff]",
+      badge: "bg-[#115eff] text-white",
     };
   }
   if (t.includes("social") || t.includes("banquet")) {
@@ -284,13 +284,13 @@ export function ScheduleTimelineSection({
                     <motion.span
                       layoutId="schedule-active-day-pill"
                       transition={SPRING_PILL}
-                      className="absolute inset-0 -z-10 rounded-xl bg-[#00629B] shadow-sm"
+                      className="absolute inset-0 -z-10 rounded-xl bg-[#115eff] shadow-sm shadow-[#115eff]/25"
                     />
                   )}
                   <div
                     className={cn(
                       "text-[11px] font-mono font-bold uppercase",
-                      isActive ? "text-sky-200" : "text-[#00629B]"
+                      isActive ? "text-blue-100" : "text-[#115eff]"
                     )}
                   >
                     Day {day.dayNumber}

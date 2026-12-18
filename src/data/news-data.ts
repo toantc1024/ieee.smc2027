@@ -102,7 +102,7 @@ export const DEFAULT_NEWS_ITEMS: NewsItem[] = [
       "International delegates can apply online for 90-day single or multiple-entry Vietnam visas at evisa.gov.vn.",
     content:
       "The organizing committee has published travel and visa guidance for international attendees. Citizens of all countries and territories are eligible to apply directly through Vietnam's official government portal at https://evisa.gov.vn.",
-    image: "/images/saigon-river-skyline.jpg",
+    image: "/images/hcmc_skyline.jpg",
     viewCount: 3120,
     externalUrl: "https://evisa.gov.vn",
   },

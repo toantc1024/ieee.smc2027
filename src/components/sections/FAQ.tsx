@@ -182,7 +182,7 @@ export function FAQ({
             </div>
             <a
               href={`mailto:${contactEmail || CONFERENCE_INFO.contactEmail}`}
-              className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 bg-[#00629B] hover:bg-[#004B87] text-white text-xs sm:text-sm font-semibold rounded-xl transition-colors shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 bg-[#115eff] hover:bg-[#0b4be0] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-colors shrink-0"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>{contactButtonLabel}</span>

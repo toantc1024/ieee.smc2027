@@ -377,7 +377,7 @@ export function TechnicalSessionsBlock({
             </div>
             <Link
               href="/submissions"
-              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#115eff] hover:bg-[#0b4be0] text-white font-bold text-xs sm:text-sm shadow-sm shadow-[#115eff]/30 transition-colors shrink-0"
             >
               <span>Submit Paper</span>
               <ArrowRight className="size-4" />
@@ -449,7 +449,7 @@ export function TechnicalSessionsBlock({
                       ? "/submissions"
                       : ctaButtonUrl || "/submissions"
                   }
-                  className="inline-flex items-center gap-1.5 h-10 px-5 rounded-xl bg-[#00629B] hover:bg-[#004B87] text-white text-xs sm:text-sm font-semibold transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 h-10 px-5 rounded-xl bg-[#115eff] hover:bg-[#0b4be0] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors shrink-0"
                 >
                   <span>{ctaButtonLabel}</span>
                   <ArrowRight className="size-4" />

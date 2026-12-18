@@ -142,7 +142,7 @@ export function CfpSubscribe({
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="h-11 px-5 bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs sm:text-sm rounded-xl transition-colors shrink-0 flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer shadow-md"
+                        className="h-11 px-5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shrink-0 flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer shadow-md shadow-[#115eff]/30"
                       >
                         {submitting ? (
                           <Loader2 className="w-4 h-4 animate-spin" />

@@ -277,8 +277,8 @@ export function MotionPillTabs<T extends string = string>({
                   layoutId={`${groupId}-active-pill`}
                   transition={SPRING_PILL}
                   className={cn(
-                    "absolute inset-0 -z-10 rounded-lg shadow-sm",
-                    tab.accentBgClass || "bg-[#00629B]"
+                    "absolute inset-0 -z-10 rounded-lg shadow-sm shadow-[#115eff]/25",
+                    tab.accentBgClass || "bg-[#115eff]"
                   )}
                 />
               )}
@@ -335,7 +335,7 @@ export function SmoothAccordionItem({
       className={cn(
         "rounded-xl border transition-colors duration-200 overflow-hidden",
         isOpen
-          ? "bg-white border-[#00629B]/40 shadow-sm"
+          ? "bg-white border-[#115eff]/40 shadow-sm"
           : "bg-white border-slate-200/90 hover:border-slate-300",
         className
       )}
@@ -348,7 +348,7 @@ export function SmoothAccordionItem({
       >
         <div className="flex flex-wrap items-center gap-2.5 min-w-0">
           {badge}
-          <span className="text-sm sm:text-[15px] font-semibold text-slate-900 group-hover:text-[#00629B] transition-colors leading-snug">
+          <span className="text-sm sm:text-[15px] font-semibold text-slate-900 group-hover:text-[#115eff] transition-colors leading-snug">
             {title}
           </span>
         </div>
@@ -358,7 +358,7 @@ export function SmoothAccordionItem({
           className={cn(
             "w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors",
             isOpen
-              ? "bg-[#00629B] text-white"
+              ? "bg-[#115eff] text-white"
               : "bg-slate-100 text-slate-500 group-hover:bg-slate-200 group-hover:text-slate-800"
           )}
         >
@@ -567,7 +567,7 @@ export function CfpQuickApplyDock() {
                   <Link
                     href="/submissions"
                     onClick={() => setOpen(false)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-[#00629B] hover:bg-[#004B87] text-white text-xs font-bold shadow-sm transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-[#115eff] hover:bg-[#0b4be0] text-white text-xs font-bold shadow-sm shadow-[#115eff]/25 transition-colors"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>CFP &amp; Submit</span>
@@ -601,10 +601,10 @@ export function CfpQuickApplyDock() {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white hover:bg-sky-50 text-[#07192F] text-xs font-bold transition-transform active:scale-95 cursor-pointer shadow-sm"
+              className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[#115eff] hover:bg-[#0b4be0] text-white text-xs font-bold transition-transform active:scale-95 cursor-pointer shadow-sm shadow-[#115eff]/30"
             >
               <span>{open ? "Close" : "CFP Apply"}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#00629B]" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-white" />
             </button>
           </motion.div>
         </div>

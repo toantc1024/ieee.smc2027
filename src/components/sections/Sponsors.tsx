@@ -150,7 +150,7 @@ export function Sponsors({
           {prospectusLabel && (
             <a
               href={prospectusUrl || `mailto:${CONFERENCE_INFO.contactEmail}`}
-              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 bg-[#00629B] hover:bg-[#004B87] text-white font-semibold text-xs sm:text-sm rounded-xl transition-colors self-start md:self-auto shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-xs sm:text-sm rounded-xl shadow-xs transition-colors self-start md:self-auto shrink-0"
             >
               <span>{prospectusLabel}</span>
               <ArrowUpRight className="w-4 h-4" />

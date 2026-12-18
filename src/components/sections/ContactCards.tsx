@@ -307,7 +307,7 @@ export function ContactCards({
                           ? "noopener noreferrer"
                           : undefined
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-semibold bg-[#00629B] hover:bg-[#004B87] text-white transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-semibold bg-[#115eff] hover:bg-[#0b4be0] text-white transition-colors"
                     >
                       <span>{card.actionLabel || "Open"}</span>
                       <ExternalLink className="size-3" />

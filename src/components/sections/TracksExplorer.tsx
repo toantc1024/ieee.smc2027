@@ -69,11 +69,11 @@ function getPillarTheme(idOrCode?: string): PillarTheme {
     };
   }
   return {
-    tabBg: "bg-[#004B87]",
-    badgeBg: "bg-sky-50 text-[#004B87] border-sky-200",
-    borderHover: "hover:border-[#00629B]/60",
-    dot: "bg-[#004B87]",
-    accentText: "text-[#004B87]",
+    tabBg: "bg-[#115eff]",
+    badgeBg: "bg-blue-50 text-[#115eff] border-blue-200",
+    borderHover: "hover:border-[#115eff]/60",
+    dot: "bg-[#115eff]",
+    accentText: "text-[#115eff]",
   };
 }
 

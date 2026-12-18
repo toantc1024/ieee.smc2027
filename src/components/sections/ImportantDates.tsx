@@ -240,26 +240,26 @@ export function ImportantDates({
           </div>
 
           {/* Card 2: Main Paper Submission Deadline */}
-          <div className="relative rounded-2xl bg-[#07192F] text-white p-5 flex items-center justify-between gap-4 overflow-hidden shadow-md">
-            <BorderBeam size={80} duration={8} colorFrom="#38bdf8" colorTo="#0284c7" />
+          <div className="relative rounded-2xl bg-[#115eff] text-white p-5 flex items-center justify-between gap-4 overflow-hidden shadow-lg shadow-[#115eff]/20">
+            <BorderBeam size={80} duration={8} colorFrom="#93c5fd" colorTo="#ffffff" />
             <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-100">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
                 <span>Primary CFP Paper Deadline</span>
               </span>
               <div className="text-xl sm:text-2xl font-extrabold font-mono text-white">
                 April 08, 2027
               </div>
-              <div className="text-xs font-medium text-slate-300">
+              <div className="text-xs font-medium text-blue-100">
                 Full Papers • Regular, Special &amp; Workshops
               </div>
             </div>
             <Link
               href="/submissions"
-              className="inline-flex items-center gap-1 h-9.5 px-4 rounded-xl bg-white hover:bg-sky-50 text-[#07192F] text-xs font-bold shrink-0 transition-colors"
+              className="inline-flex items-center gap-1 h-9.5 px-4 rounded-xl bg-white hover:bg-blue-50 text-[#115eff] text-xs font-bold shrink-0 shadow-xs transition-colors"
             >
               <span>CFP Apply</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#00629B]" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#115eff]" />
             </Link>
           </div>
         </div>
@@ -291,8 +291,8 @@ export function ImportantDates({
                   className={cn(
                     "group relative rounded-xl p-4 border bg-white transition-all flex flex-col justify-between gap-2.5",
                     isPrimaryPaper
-                      ? "border-[#00629B] ring-1 ring-[#00629B]/20 shadow-xs"
-                      : "border-slate-200/90 hover:border-slate-300 shadow-2xs",
+                      ? "border-[#115eff] bg-blue-50/40 ring-2 ring-[#115eff]/15 shadow-xs"
+                      : "border-slate-200/90 hover:border-[#115eff]/40 shadow-2xs",
                     isPast && "opacity-60"
                   )}
                 >
@@ -307,7 +307,7 @@ export function ImportantDates({
                             {item.originalDeadline}
                           </span>
                         )}
-                        <span className={isPrimaryPaper ? "text-[#00629B]" : ""}>
+                        <span className={isPrimaryPaper ? "text-[#115eff]" : ""}>
                           {displayDate}
                         </span>
                       </div>
@@ -323,7 +323,7 @@ export function ImportantDates({
                       }
                       title={`Save ${cleanTitle} to calendar`}
                       aria-label={`Save ${cleanTitle} to calendar`}
-                      className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-[#00629B] text-slate-500 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                      className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-[#115eff] text-slate-500 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
                     >
                       <CalendarPlus className="w-3.5 h-3.5" />
                     </button>
@@ -332,7 +332,7 @@ export function ImportantDates({
                   <div className="flex items-end justify-between gap-2">
                     <Link
                       href={targetHref}
-                      className="text-xs sm:text-[13px] font-semibold text-slate-700 group-hover:text-[#00629B] leading-snug transition-colors"
+                      className="text-xs sm:text-[13px] font-semibold text-slate-700 group-hover:text-[#115eff] leading-snug transition-colors"
                     >
                       {cleanTitle}
                     </Link>

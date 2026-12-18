@@ -101,10 +101,14 @@ function isCompactDropdownItem(item: NavLinkItem): boolean {
 /* ─── Crisp Solid Anchored Dropdown Menu (Zero Pastel, Zero Clutter) ─── */
 function CompactSolidDropdown({
   item,
+  pathname,
+  activeHash,
   closeMenu,
   alignRight = false,
 }: {
   item: NavLinkItem;
+  pathname: string | null;
+  activeHash?: string;
   closeMenu: () => void;
   alignRight?: boolean;
 }) {
@@ -121,18 +125,40 @@ function CompactSolidDropdown({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
-        "absolute top-full z-[80] pt-1.5 min-w-[252px] max-w-[320px]",
+        "absolute top-full z-[80] pt-1.5 min-w-[256px] max-w-[320px]",
         alignRight ? "right-0" : "left-0"
       )}
     >
-      <div className="bg-white border border-slate-200/90 rounded-xl shadow-xl py-1.5 divide-y divide-slate-100 overflow-hidden">
+      <div className="bg-white border border-slate-200/90 border-t-2 border-t-[#115eff] rounded-b-xl rounded-t-sm shadow-xl py-1.5 divide-y divide-slate-100 overflow-hidden">
         {flatLinks.map((link) => {
-          const isExt = isExternalOrFileHref(link.href || "", link.isExternal);
+          const href = link.href || "/";
+          const isExt = isExternalOrFileHref(href, link.isExternal);
+          const [linkPath, linkHashRaw] = href.split("#");
+          const linkHash = linkHashRaw ? `#${linkHashRaw}` : "";
+          const isSubActive = Boolean(
+            !isExt &&
+              pathname &&
+              pathname === (linkPath || "/") &&
+              (linkHash ? activeHash === linkHash : !activeHash)
+          );
+
           const row = (
-            <div className="group/ddrow w-full px-4 py-2.5 flex items-center justify-between gap-3 text-[13.5px] font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#00629B] transition-colors duration-150 select-none">
-              <span className="leading-snug">{link.title}</span>
+            <div
+              className={cn(
+                "group/ddrow w-full px-4 py-2.5 flex items-center justify-between gap-3 text-[13.5px] font-semibold transition-colors duration-150 select-none",
+                isSubActive
+                  ? "bg-blue-50/90 text-[#115eff]"
+                  : "text-slate-800 hover:bg-blue-50/60 hover:text-[#115eff]"
+              )}
+            >
+              <span className="inline-flex items-center gap-2 leading-snug">
+                {isSubActive && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#115eff] shrink-0" />
+                )}
+                <span>{link.title}</span>
+              </span>
               {isExt ? (
-                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-slate-400 group-hover/ddrow:text-[#00629B] transition-colors" />
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-slate-400 group-hover/ddrow:text-[#115eff] transition-colors" />
               ) : null}
             </div>
           );
@@ -657,6 +683,58 @@ function NavItems({
   closeMenu: () => void;
 }) {
   const router = useRouter();
+  const [scrollSectionHref, setScrollSectionHref] = useState<string | null>(null);
+  const [activeHash, setActiveHash] = useState<string>("");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const syncHash = () => setActiveHash(window.location.hash || "");
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+
+    if (pathname !== "/") {
+      setScrollSectionHref(null);
+      return () => window.removeEventListener("hashchange", syncHash);
+    }
+
+    const sectionMap: Array<{ id: string; navHref: string }> = [
+      { id: "cfp", navHref: "/submissions" },
+      { id: "tracks", navHref: "/submissions" },
+      { id: "dates", navHref: "/submissions" },
+      { id: "committees", navHref: "/committees" },
+      { id: "venue", navHref: "/travel" },
+      { id: "video", navHref: "/travel" },
+      { id: "news", navHref: "/news" },
+    ];
+
+    const handleScrollSpy = () => {
+      if (window.scrollY < 420) {
+        setScrollSectionHref("/");
+        return;
+      }
+      const probeY = window.scrollY + 180;
+      let matched = "/";
+      for (const s of sectionMap) {
+        const el = document.getElementById(s.id);
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          const bottom = top + el.offsetHeight;
+          if (probeY >= top && probeY < bottom) {
+            matched = s.navHref;
+            break;
+          }
+        }
+      }
+      setScrollSectionHref(matched);
+    };
+
+    handleScrollSpy();
+    window.addEventListener("scroll", handleScrollSpy, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScrollSpy);
+      window.removeEventListener("hashchange", syncHash);
+    };
+  }, [pathname]);
 
   return (
     <div
@@ -678,12 +756,14 @@ function NavItems({
         const itemHref = item.href || "/";
 
         const isRouteActive = Boolean(
-          pathname &&
-            itemHref &&
-            !itemHref.startsWith("/#") &&
-            (itemHref === "/"
-              ? pathname === "/"
-              : pathname === itemHref || pathname.startsWith(`${itemHref}/`))
+          pathname === "/" && scrollSectionHref
+            ? itemHref === scrollSectionHref
+            : pathname &&
+                itemHref &&
+                !itemHref.startsWith("/#") &&
+                (itemHref === "/"
+                  ? pathname === "/"
+                  : pathname === itemHref || pathname.startsWith(`${itemHref}/`))
         );
         const isActive =
           activeMenuId === item.id || (!activeMenuId && isRouteActive);
@@ -698,10 +778,10 @@ function NavItems({
               : "";
 
         const triggerClasses = cn(
-          "group/btn inline-flex items-center justify-center gap-0.5 lg:gap-1 font-semibold text-[12.5px] xl:text-[13.5px] px-2.5 xl:px-3 h-9 rounded-lg transition-colors duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
+          "group/btn inline-flex items-center justify-center gap-0.5 lg:gap-1 font-semibold text-[12.5px] xl:text-[13.5px] px-2.5 xl:px-3 h-9 rounded-lg transition-all duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
           isActive
-            ? "bg-[#00629B] text-white hover:bg-[#004B87] hover:text-white shadow-xs"
-            : "text-slate-700 hover:bg-slate-100 hover:text-slate-950"
+            ? "bg-[#115eff] text-white hover:bg-[#0b4be0] hover:text-white shadow-sm shadow-[#115eff]/25"
+            : "text-slate-700 hover:bg-blue-50 hover:text-[#115eff]"
         );
 
         const isCompactDropdown = isCompactDropdownItem(item);
@@ -775,7 +855,7 @@ function NavItems({
                       ? "rotate-180 text-white"
                       : isActive
                         ? "text-white"
-                        : "text-[#52739C] group-hover/btn:text-[#00629B]"
+                        : "text-slate-400 group-hover/btn:text-[#115eff]"
                   )}
                 />
               </button>
@@ -784,6 +864,8 @@ function NavItems({
             {isCompactDropdown && activeMenuId === item.id && (
               <CompactSolidDropdown
                 item={item}
+                pathname={pathname}
+                activeHash={activeHash}
                 closeMenu={closeMenu}
                 alignRight={alignDropdownRight}
               />
@@ -995,6 +1077,58 @@ export function Header({
     !previewInBuilder &&
     !builderCtx;
   const router = useRouter();
+  const [scrollSectionHref, setScrollSectionHref] = useState<string | null>(null);
+  const [activeHash, setActiveHash] = useState<string>("");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const syncHash = () => setActiveHash(window.location.hash || "");
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+
+    if (pathname !== "/") {
+      setScrollSectionHref(null);
+      return () => window.removeEventListener("hashchange", syncHash);
+    }
+
+    const sectionMap: Array<{ id: string; navHref: string }> = [
+      { id: "cfp", navHref: "/submissions" },
+      { id: "tracks", navHref: "/submissions" },
+      { id: "dates", navHref: "/submissions" },
+      { id: "committees", navHref: "/committees" },
+      { id: "venue", navHref: "/travel" },
+      { id: "video", navHref: "/travel" },
+      { id: "news", navHref: "/news" },
+    ];
+
+    const handleScrollSpy = () => {
+      if (window.scrollY < 420) {
+        setScrollSectionHref("/");
+        return;
+      }
+      const probeY = window.scrollY + 180;
+      let matched = "/";
+      for (const s of sectionMap) {
+        const el = document.getElementById(s.id);
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          const bottom = top + el.offsetHeight;
+          if (probeY >= top && probeY < bottom) {
+            matched = s.navHref;
+            break;
+          }
+        }
+      }
+      setScrollSectionHref(matched);
+    };
+
+    handleScrollSpy();
+    window.addEventListener("scroll", handleScrollSpy, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScrollSpy);
+      window.removeEventListener("hashchange", syncHash);
+    };
+  }, [pathname]);
   const routerRef = useRef(router);
   useEffect(() => {
     routerRef.current = router;
@@ -1594,7 +1728,7 @@ export function Header({
                   <Link
                     href={ctaHref === "/#cfp" || ctaHref === "#cfp" ? "/submissions" : ctaHref}
                     onClick={closeMenu}
-                    className="inline-flex items-center gap-1 h-9 px-3 rounded-xl bg-[#00629B] hover:bg-[#004B87] text-white text-xs font-bold shadow-xs transition-colors"
+                    className="inline-flex items-center gap-1 h-9 px-3 rounded-xl bg-[#115eff] hover:bg-[#0b4be0] text-white text-xs font-bold shadow-sm shadow-[#115eff]/25 transition-colors"
                   >
                     <span>{ctaLabel}</span>
                   </Link>
@@ -1607,7 +1741,7 @@ export function Header({
                   className={cn(
                     "relative flex items-center justify-center w-10 h-9 rounded-xl transition-all duration-200 focus:outline-none cursor-pointer border active:scale-95 shrink-0",
                     mobileMenuOpen
-                      ? "bg-[#00629B]/10 text-[#00629B] border-[#00629B]/30"
+                      ? "bg-[#115eff]/10 text-[#115eff] border-[#115eff]/30"
                       : "bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100"
                   )}
                   aria-label={
@@ -1871,7 +2005,7 @@ export function Header({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={closeMenu}
-                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#00629B] hover:bg-[#004B87] rounded-xl shadow-sm transition-all duration-150 select-none whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#115eff] hover:bg-[#0b4be0] rounded-xl shadow-sm shadow-[#115eff]/25 transition-all duration-150 select-none whitespace-nowrap"
                       >
                         <span>{ctaLabel}</span>
                         <ArrowUpRight className="size-3.5 shrink-0" />
@@ -1880,7 +2014,7 @@ export function Header({
                       <Link
                         href={ctaHref === "/#cfp" || ctaHref === "#cfp" ? "/submissions" : ctaHref}
                         onClick={closeMenu}
-                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#00629B] hover:bg-[#004B87] rounded-xl shadow-sm transition-all duration-150 select-none whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#115eff] hover:bg-[#0b4be0] rounded-xl shadow-sm shadow-[#115eff]/25 transition-all duration-150 select-none whitespace-nowrap"
                       >
                         <span>{ctaLabel}</span>
                         <ArrowUpRight className="size-3.5 shrink-0" />

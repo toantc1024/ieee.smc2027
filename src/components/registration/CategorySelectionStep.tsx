@@ -71,7 +71,7 @@ export function CategorySelectionStep({
                   <motion.span
                     layoutId={motionSafe ? "reg-currency-pill" : undefined}
                     transition={SPRING_PILL}
-                    className="absolute inset-0 rounded-lg bg-[#00629B] shadow-xs"
+                    className="absolute inset-0 rounded-lg bg-[#115eff] shadow-xs"
                   />
                 )}
                 <span className="relative z-10">{curr}</span>
@@ -94,8 +94,8 @@ export function CategorySelectionStep({
               onClick={() => onSelectTier(tier.id)}
               className={`relative rounded-2xl border p-5 cursor-pointer transition-all flex flex-col justify-between ${
                 isSelected
-                  ? "border-[#00629B] bg-white ring-2 ring-[#00629B]/20 shadow-md"
-                  : "border-slate-200 bg-white hover:border-[#00629B]/50 shadow-xs"
+                  ? "border-[#115eff] bg-white ring-2 ring-[#115eff]/20 shadow-md"
+                  : "border-slate-200 bg-white hover:border-[#115eff]/50 shadow-xs"
               }`}
             >
               <div>
@@ -104,7 +104,7 @@ export function CategorySelectionStep({
                     {tier.badge}
                   </Badge>
                   {isSelected && (
-                    <CheckCircle2 className="size-5 text-[#00629B]" />
+                    <CheckCircle2 className="size-5 text-[#115eff]" />
                   )}
                 </div>
 

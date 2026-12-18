@@ -282,18 +282,18 @@ export function Footer(props: FooterProps = {}) {
                       href={cfpPdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white hover:bg-sky-50 text-[#061527] font-bold text-xs sm:text-sm rounded-xl transition-colors shadow-sm group"
+                      className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shadow-md shadow-[#115eff]/30 group"
                     >
                       <span>{cfpButtonLabel}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#00629B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="w-4 h-4 text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
                   ) : (
                     <Link
                       href={cfpPdfUrl || "/submissions"}
-                      className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white hover:bg-sky-50 text-[#061527] font-bold text-xs sm:text-sm rounded-xl transition-colors shadow-sm group"
+                      className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-[#115eff] hover:bg-[#0b4be0] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shadow-md shadow-[#115eff]/30 group"
                     >
                       <span>{cfpButtonLabel}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#00629B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="w-4 h-4 text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </Link>
                   )
                 )}

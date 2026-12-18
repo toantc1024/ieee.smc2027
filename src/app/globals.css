@@ -726,17 +726,17 @@ body:not(:has(.admin-page-root)):not(.dark) {
   --card-foreground: #0f172a;
   --popover: #ffffff;
   --popover-foreground: #0f172a;
-  --primary: #00629b;
+  --primary: #115eff;
   --primary-foreground: #ffffff;
   --secondary: #f8fafc;
   --secondary-foreground: #0f172a;
   --muted: #f1f5f9;
   --muted-foreground: #475569;
-  --accent: #f0f7ff;
-  --accent-foreground: #00629b;
+  --accent: #eff6ff;
+  --accent-foreground: #115eff;
   --border: #e2e8f0;
   --input: #cbd5e1;
-  --ring: #00629b;
+  --ring: #115eff;
   color: #0f172a;
 }
 

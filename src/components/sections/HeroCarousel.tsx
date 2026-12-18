@@ -277,14 +277,14 @@ export function HeroCarousel({
               fill
               priority
               sizes="100vw"
-              className="object-cover object-center opacity-40"
+              className="object-cover object-center opacity-60"
             />
           </motion.div>
         </AnimatePresence>
 
-        {/* High-Contrast Obsidian Directional Scrim (Guarantees >14:1 contrast everywhere) */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#04101F]/96 via-[#06182E]/88 to-[#051324]/75" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#04101F] via-transparent to-[#04101F]/50" />
+        {/* High-Contrast Directional Scrim (Rich photo visibility + >14:1 text contrast) */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#051326]/92 via-[#071A34]/78 to-[#061830]/45" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#051326]/95 via-transparent to-[#051326]/35" />
         <div className="absolute inset-0 bg-grid-dark opacity-35" />
       </div>
 
@@ -349,15 +349,15 @@ export function HeroCarousel({
               </motion.div>
             </AnimatePresence>
 
-            {/* Persistent High-Contrast CTA Bar (White on Obsidian = 17:1 Contrast) */}
+            {/* Persistent High-Contrast CTA Bar (Active Blue #115EFF Primary CTA) */}
             <div className="pt-1 flex flex-wrap items-center gap-3">
               <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={SPRING_LIFT}>
                 <Link
                   href={primaryHref}
-                  className="inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-6 rounded-xl bg-white hover:bg-sky-50 text-[#051324] font-bold text-sm shadow-lg transition-colors"
+                  className="inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-6 rounded-xl bg-[#115eff] hover:bg-[#0b4be0] text-white font-bold text-sm shadow-lg shadow-[#115eff]/30 transition-colors"
                 >
                   <span>{primaryLabel}</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#00629B]" />
+                  <ArrowUpRight className="w-4 h-4 text-white" />
                 </Link>
               </motion.div>
 
@@ -367,7 +367,7 @@ export function HeroCarousel({
                     href={secondaryHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-5 rounded-xl bg-white/10 hover:bg-white/18 border border-white/25 text-white font-semibold text-sm backdrop-blur-md transition-colors"
+                    className="inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm backdrop-blur-md transition-colors"
                   >
                     <FileDown className="w-4 h-4 text-sky-300" />
                     <span>{secondaryLabel}</span>
@@ -375,7 +375,7 @@ export function HeroCarousel({
                 ) : (
                   <Link
                     href={secondaryHref}
-                    className="inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-5 rounded-xl bg-white/10 hover:bg-white/18 border border-white/25 text-white font-semibold text-sm backdrop-blur-md transition-colors"
+                    className="inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm backdrop-blur-md transition-colors"
                   >
                     <FileText className="w-4 h-4 text-sky-300" />
                     <span>{secondaryLabel}</span>
@@ -383,13 +383,15 @@ export function HeroCarousel({
                 )}
               </motion.div>
 
-              <Link
-                href="/submissions#templates"
-                className="inline-flex items-center gap-1 px-2 py-2 text-xs sm:text-sm font-semibold text-sky-300 hover:text-white transition-colors group"
-              >
-                <span>LaTeX &amp; Word Templates</span>
-                <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
+              {!secondaryHref.includes("#templates") && (
+                <Link
+                  href="/submissions#templates"
+                  className="inline-flex items-center gap-1 px-2 py-2 text-xs sm:text-sm font-semibold text-sky-300 hover:text-white transition-colors group"
+                >
+                  <span>LaTeX &amp; Word Templates</span>
+                  <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              )}
             </div>
           </div>
 
@@ -513,14 +515,14 @@ export function HeroCarousel({
                       onClick={() => setCurrentSlide(idx)}
                       className={cn(
                         "relative z-10 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer",
-                        isActive ? "text-[#051324]" : "text-slate-300 hover:text-white"
+                        isActive ? "text-white" : "text-slate-300 hover:text-white"
                       )}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="hero-active-chapter"
                           transition={SPRING_PILL}
-                          className="absolute inset-0 -z-10 rounded-lg bg-white shadow-sm"
+                          className="absolute inset-0 -z-10 rounded-lg bg-[#115eff] shadow-sm shadow-[#115eff]/35"
                         />
                       )}
                       <span>{label}</span>

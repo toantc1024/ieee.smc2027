@@ -163,7 +163,7 @@ export function CallForPapers({
                   href={submissionUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#00629B] hover:bg-[#004B87] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
+                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#115eff] hover:bg-[#0b4be0] text-white text-xs sm:text-sm font-bold shadow-sm shadow-[#115eff]/25 transition-colors"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Submit on PaperCept</span>
@@ -173,7 +173,7 @@ export function CallForPapers({
                 <button
                   type="button"
                   onClick={() => setShowPortalDrawer((v) => !v)}
-                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#00629B] hover:bg-[#004B87] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#115eff] hover:bg-[#0b4be0] text-white text-xs sm:text-sm font-bold shadow-sm shadow-[#115eff]/25 transition-colors cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Submit via PaperCept</span>
