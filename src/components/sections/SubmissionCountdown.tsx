@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
@@ -11,7 +12,6 @@ import {
   FileDown,
   CalendarClock,
   CalendarPlus,
-  Layers,
 } from "lucide-react";
 import { CONFERENCE_INFO } from "@/data/conference";
 import { GoogleCalendarIcon } from "@/components/common/ProviderIcons";
@@ -73,19 +73,21 @@ function pad2(n: number): string {
 }
 
 export function SubmissionCountdown({
-  title = "Paper Deadline",
+  title = "Paper Submission Deadline",
   deadlineText = "April 08, 2027",
+  iconImage = "/assets/3d/calendar-dates-3d.png",
   calendarEventTitle = "IEEE SMC 2027 Paper Submission Deadline",
   calendarDates = "20270409T115959Z/20270409T115959Z",
   calendarLocation = "Sheraton Saigon Grand Opera Hotel, Ho Chi Minh City, Vietnam",
-  primaryButtonLabel = "Submit Paper",
-  primaryButtonUrl = "/submissions",
+  primaryButtonLabel = "Author Guidelines",
+  primaryButtonUrl = "#cfp",
   secondaryButtonLabel = "CFP PDF",
   cfpPdfUrl = CONFERENCE_INFO.cfpPdfUrl,
   showCalendarActions = true,
 }: SubmissionCountdownProps) {
   const pathname = usePathname();
   const [copiedDeadline, setCopiedDeadline] = useState(false);
+  const [iconFailed, setIconFailed] = useState(false);
   const [countdown, setCountdown] = useState<CountdownParts | null>(null);
 
   useEffect(() => {
@@ -96,8 +98,7 @@ export function SubmissionCountdown({
   }, [deadlineText]);
 
   const cleanTitle = title.replace(/:$/, "");
-  const compactLabel =
-    cleanTitle === "Paper Submission Deadline" ? "Paper Deadline" : cleanTitle;
+  const resolvedIcon = iconImage?.trim() || "/assets/3d/calendar-dates-3d.png";
 
   const handleCopyDeadline = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -133,21 +134,21 @@ export function SubmissionCountdown({
     downloadIcsFile([milestoneEvent], "ieee-smc-2027-submission-deadline.ics");
   };
 
-  const resolvedPdfUrl = (cfpPdfUrl ?? "").trim() || "/cfp-ieee-smc-2027.pdf";
+  const resolvedPdfUrl = (cfpPdfUrl ?? "").trim() || "/CFP - IEEE SMC 2027.pdf";
   const onSubmissionsPage = pathname === "/submissions";
-  const safePrimaryUrl = onSubmissionsPage
-    ? "#tracks"
-    : primaryButtonUrl === "#cfp" || primaryButtonUrl === "/#cfp"
-      ? "/submissions"
-      : primaryButtonUrl || "/submissions";
-  const safePrimaryLabel =
+
+  const resolvedPrimaryUrl =
     onSubmissionsPage &&
-    (primaryButtonLabel === "Submit Paper" ||
-      primaryButtonLabel === "Author Guidelines")
-      ? "69 CFP Topics"
-      : primaryButtonLabel === "Author Guidelines"
-        ? "Submit Paper"
-        : primaryButtonLabel;
+    (primaryButtonUrl === "/submissions" || !primaryButtonUrl)
+      ? "#cfp"
+      : primaryButtonUrl === "/#cfp"
+        ? "#cfp"
+        : primaryButtonUrl || "#cfp";
+
+  const cleanSecondaryLabel = (secondaryButtonLabel || "CFP PDF").replace(
+    /\s*\(PDF\)/i,
+    " PDF"
+  );
 
   const units = countdown
     ? [
@@ -166,133 +167,154 @@ export function SubmissionCountdown({
   return (
     <SectionContainer
       id="submission-countdown"
-      fullWidthBg="bg-[#07192F]"
-      borderColor="border-slate-800/90"
+      fullWidthBg="bg-white"
+      borderColor="border-slate-200/80"
     >
-      <div className="py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 text-white">
-        {/* Left: Compact Milestone & Live AoE Timestamp */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-[#115EFF]/25 border border-[#115EFF]/45 text-[#60A5FA] shrink-0">
-            <CalendarClock className="w-3.5 h-3.5" />
-          </span>
-          <span className="text-xs font-semibold text-slate-300">
-            {compactLabel}:
-          </span>
-          <strong className="text-xs sm:text-sm font-extrabold text-white font-mono tracking-tight">
-            {deadlineText}
-          </strong>
-          <span className="px-1.5 py-0.5 rounded bg-white/10 border border-white/15 text-sky-200 text-[10.5px] font-mono font-semibold leading-none">
-            23:59 AoE
-          </span>
-        </div>
+      <div className="py-5 sm:py-6">
+        <div className="relative overflow-hidden bg-gradient-to-br from-white via-[#F5F9FF] to-[#EBF3FF] border border-[#0066FF]/20 rounded-2xl shadow-sm px-5 py-5 sm:px-7 sm:py-6">
+          <div className="corner-dot-br opacity-60" />
 
-        {/* Center: Live Ticking DAYS : HRS : MIN : SEC Command Chips */}
-        <div
-          aria-live="off"
-          className="flex items-center gap-1 sm:gap-1.5"
-        >
-          {countdown?.expired ? (
-            <span className="px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs font-mono font-bold">
-              Deadline Passed
-            </span>
-          ) : (
-            units.map((unit, idx) => (
-              <React.Fragment key={unit.label}>
-                <div className="inline-flex items-baseline gap-1 px-2 py-1 rounded-md bg-white/[0.07] border border-white/12">
-                  <span className="text-xs sm:text-[13px] font-extrabold font-mono tabular-nums text-white leading-none">
-                    {unit.value}
-                  </span>
-                  <span className="text-[9.5px] font-bold font-mono tracking-wider text-[#60A5FA] leading-none">
-                    {unit.label}
+          <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+            {/* Left: 3D Calendar Visual Accent + Milestone Date & Calendar Export */}
+            <div className="flex items-center gap-4 sm:gap-5 min-w-0">
+              {resolvedIcon && !iconFailed ? (
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/90 border border-[#0066FF]/15 shadow-2xs p-1.5 shrink-0 flex items-center justify-center">
+                  <Image
+                    src={resolvedIcon}
+                    alt="Submission Deadline Calendar"
+                    width={80}
+                    height={80}
+                    unoptimized={
+                      resolvedIcon.startsWith("/api/") ||
+                      resolvedIcon.startsWith("http")
+                    }
+                    onError={() => setIconFailed(true)}
+                    className="w-full h-full object-contain drop-shadow-xs"
+                  />
+                </div>
+              ) : (
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#0066FF] text-white shadow-sm shrink-0 flex items-center justify-center">
+                  <CalendarClock className="w-7 h-7" />
+                </div>
+              )}
+
+              <div className="min-w-0 space-y-1.5">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#0066FF]">
+                  {cleanTitle}
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-none">
+                    {deadlineText}
+                  </h2>
+                  <span className="px-2 py-0.5 rounded-full bg-[#0066FF]/10 border border-[#0066FF]/20 text-[#0066FF] text-[11px] font-mono font-bold leading-none">
+                    23:59 AoE
                   </span>
                 </div>
-                {idx < units.length - 1 && (
-                  <span className="text-white/35 font-mono font-bold text-xs select-none">
-                    :
-                  </span>
-                )}
-              </React.Fragment>
-            ))
-          )}
-        </div>
 
-        {/* Right: 1-Click Calendar Tools & Non-Duplicating Jump Actions */}
-        <div className="flex flex-wrap items-center gap-2">
-          {showCalendarActions && (
-            <div className="inline-flex items-center rounded-lg border border-white/15 bg-white/[0.06] p-0.5">
-              <button
-                type="button"
-                onClick={handleDownloadIcs}
-                className="inline-flex items-center gap-1 px-2 h-7 rounded-md text-[11.5px] font-semibold text-slate-200 hover:bg-white/12 hover:text-white transition-colors cursor-pointer"
-                title="Download .ics Calendar Event"
-              >
-                <CalendarPlus className="w-3.5 h-3.5 text-[#60A5FA]" />
-                <span>.ics</span>
-              </button>
-              <a
-                href={googleCalendarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-2 h-7 rounded-md text-[11.5px] font-semibold text-slate-200 hover:bg-white/12 hover:text-white transition-colors"
-                title="Add to Google Calendar"
-              >
-                <GoogleCalendarIcon className="w-3.5 h-3.5" />
-                <span>Google</span>
-              </a>
-              <button
-                type="button"
-                onClick={handleCopyDeadline}
-                className="inline-flex items-center gap-1 px-2 h-7 rounded-md text-[11.5px] font-semibold text-slate-200 hover:bg-white/12 hover:text-white transition-colors cursor-pointer"
-                title="Copy AoE deadline"
-              >
-                {copiedDeadline ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-emerald-300">Copied</span>
-                  </>
-                ) : (
-                  <Copy className="w-3.5 h-3.5 text-slate-400" />
+                {showCalendarActions && (
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={handleDownloadIcs}
+                      className="inline-flex items-center gap-1 px-2.5 h-7 rounded-lg bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/20 text-xs font-semibold text-[#0066FF] transition-colors cursor-pointer"
+                      title="Download .ics Calendar Event"
+                    >
+                      <CalendarPlus className="w-3.5 h-3.5 text-[#0066FF]" />
+                      <span>Save .ics</span>
+                    </button>
+
+                    <a
+                      href={googleCalendarUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-2.5 h-7 rounded-lg bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/20 text-xs font-semibold text-slate-700 hover:text-[#0066FF] transition-colors"
+                      title="Add to Google Calendar"
+                    >
+                      <GoogleCalendarIcon className="w-3.5 h-3.5" />
+                      <span>Google Calendar</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyDeadline}
+                      className="inline-flex items-center gap-1 px-2.5 h-7 rounded-lg bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/20 text-xs font-semibold text-slate-600 hover:text-[#0066FF] transition-colors cursor-pointer"
+                      title="Copy deadline"
+                    >
+                      {copiedDeadline ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <span className="text-emerald-700 font-bold">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 text-[#0066FF]" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 )}
-              </button>
+              </div>
             </div>
-          )}
 
-          {/* Avoid duplicating CFP PDF button right above CallForPapers on /submissions */}
-          {onSubmissionsPage ? (
-            <Link
-              href="#templates"
-              className="inline-flex items-center gap-1 h-8 px-3 rounded-lg bg-white/[0.08] hover:bg-white/15 border border-white/15 text-slate-100 text-xs font-semibold transition-colors"
-            >
-              <span>Templates</span>
-            </Link>
-          ) : (
-            resolvedPdfUrl && (
-              <a
-                href={resolvedPdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-white/[0.08] hover:bg-white/15 border border-white/15 text-slate-100 text-xs font-semibold transition-colors"
-              >
-                <FileDown className="w-3.5 h-3.5 text-[#60A5FA]" />
-                <span>{secondaryButtonLabel}</span>
-              </a>
-            )
-          )}
+            {/* Center: Vibrant Active-Blue (#0066FF) Tabular Countdown Tiles */}
+            <div aria-live="off" className="flex items-center gap-1.5 sm:gap-2">
+              {countdown?.expired ? (
+                <span className="px-3.5 py-2 rounded-xl bg-white border border-[#0066FF]/25 text-[#0066FF] text-xs font-mono font-bold shadow-2xs">
+                  Submission Window Closed
+                </span>
+              ) : (
+                units.map((unit, idx) => (
+                  <React.Fragment key={unit.label}>
+                    <div className="min-w-[58px] sm:min-w-[66px] rounded-xl bg-white border border-[#0066FF]/20 px-2.5 py-2 text-center shadow-2xs">
+                      <div className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-[#0066FF] leading-none">
+                        {unit.value}
+                      </div>
+                      <div className="mt-1 text-[10px] font-bold font-mono tracking-wider text-slate-500 leading-none">
+                        {unit.label}
+                      </div>
+                    </div>
+                    {idx < units.length - 1 && (
+                      <span className="text-[#0066FF]/45 font-mono font-bold text-sm select-none">
+                        :
+                      </span>
+                    )}
+                  </React.Fragment>
+                ))
+              )}
+            </div>
 
-          <motion.div
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.98 }}
-            transition={SPRING_LIFT}
-          >
-            <Link
-              href={safePrimaryUrl}
-              className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#115EFF] hover:bg-[#0B4BE0] text-white text-xs font-bold shadow-xs shadow-[#115EFF]/30 transition-colors"
-            >
-              {onSubmissionsPage && <Layers className="w-3.5 h-3.5" />}
-              <span>{safePrimaryLabel}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-          </motion.div>
+            {/* Right: Primary Active-Blue Author Guidelines CTA & CFP PDF */}
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              {primaryButtonLabel && (
+                <motion.div
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={SPRING_LIFT}
+                >
+                  <Link
+                    href={resolvedPrimaryUrl}
+                    className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shadow-sm shadow-[#0066FF]/25 transition-colors whitespace-nowrap"
+                  >
+                    <span>{primaryButtonLabel}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </motion.div>
+              )}
+
+              {cleanSecondaryLabel && resolvedPdfUrl && (
+                <a
+                  href={resolvedPdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-[#0066FF] text-[#0066FF] hover:text-white border border-[#0066FF]/30 text-xs sm:text-sm font-bold shadow-2xs transition-colors whitespace-nowrap"
+                >
+                  <FileDown className="w-4 h-4" />
+                  <span>{cleanSecondaryLabel}</span>
+                </a>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </SectionContainer>

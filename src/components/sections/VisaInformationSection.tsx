@@ -108,10 +108,10 @@ export function VisaInformationSection({
               <div
                 key={idx}
                 {...subItemAttr(["cards", idx])}
-                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#115EFF]/35 p-5 sm:p-6 shadow-2xs transition-colors flex flex-col justify-between gap-5"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF]/35 p-5 sm:p-6 shadow-2xs transition-colors flex flex-col justify-between gap-5"
               >
                 <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#115EFF]/10 text-[#115EFF] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
 
@@ -143,7 +143,7 @@ export function VisaInformationSection({
                       href={card.buttonUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#115EFF] hover:bg-[#0B4BE0] text-white text-xs font-bold shadow-xs transition-colors"
+                      className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs transition-colors"
                     >
                       <span>{card.buttonLabel || "Apply at evisa.gov.vn"}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -152,14 +152,14 @@ export function VisaInformationSection({
                     <>
                       <Link
                         href="/registration"
-                        className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#115EFF] hover:bg-[#0B4BE0] text-white text-xs font-bold shadow-xs transition-colors"
+                        className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs transition-colors"
                       >
                         <span>{card.contactLabel || "Request via Registration"}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </Link>
                       <a
                         href={`mailto:${card.contactEmail || visaLetterEmail}?subject=IEEE%20SMC%202027%20Visa%20Invitation%20Letter`}
-                        className="text-xs font-semibold text-slate-600 hover:text-[#115EFF] transition-colors"
+                        className="text-xs font-semibold text-slate-600 hover:text-[#0066FF] transition-colors"
                       >
                         {card.contactEmail || visaLetterEmail}
                       </a>

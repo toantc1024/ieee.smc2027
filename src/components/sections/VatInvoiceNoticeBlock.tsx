@@ -23,9 +23,9 @@ export function VatInvoiceNoticeBlock({
   return (
     <SectionContainer id="vat-invoice" fullWidthBg="bg-white">
       <div className="py-5">
-        <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#F5F9FF] border border-[#0066FF]/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-xl bg-white text-[#00629B] border border-slate-200 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-white text-[#0066FF] border border-slate-200 flex items-center justify-center shrink-0">
               <Receipt className="w-4 h-4" />
             </div>
             <div>
@@ -35,7 +35,7 @@ export function VatInvoiceNoticeBlock({
               <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                 {description}{" "}
                 {email && (
-                  <strong className="text-[#00629B] font-semibold">
+                  <strong className="text-[#0066FF] font-semibold">
                     {email}
                   </strong>
                 )}

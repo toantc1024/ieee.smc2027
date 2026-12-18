@@ -86,12 +86,56 @@ export interface HeaderConfig {
 
 export const TOPBAR_NAV_ITEMS: TopbarQuickLink[] = [
   {
+    id: "top-news",
+    label: "News",
+    href: "/news",
+  },
+  {
     id: "top-cfp-pdf",
     label: "CFP Brochure PDF",
     href: "/cfp-ieee-smc-2027.pdf",
     isExternal: true,
   },
 ];
+
+export const DEFAULT_NAV_PROMO_CARDS: Record<string, NavPromoCard> = {
+  "nav-committees": {
+    title: "IEEE SMC 2027 Leadership",
+    description:
+      "Meet the General Chairs, Technical Program Chairs, and International Advisory Board hosted by HCM-UTE.",
+    image: "/carousel/hero-desktop.jpg",
+    href: "/committees",
+    badge: "Leadership",
+    ctaText: "Meet the Board",
+  },
+  "nav-submissions": {
+    title: "Online Submission Portal",
+    description:
+      "Submit original 6-page English PDF manuscripts and special session papers across 69 technical topics.",
+    image: "/carousel/hero-desktop.jpg",
+    href: "/submissions",
+    badge: "CFP Open",
+    ctaText: "Submit Paper",
+  },
+  "nav-program": {
+    title: "5-Day Technical Program",
+    description:
+      "Explore keynote addresses, tutorials, workshops, and parallel sessions across Systems, Cybernetics, and HMS.",
+    image: "/images/cybernetics_ai.jpg",
+    href: "/program/sessions",
+    badge: "Oct 6–10, 2027",
+    ctaText: "Browse Schedule",
+  },
+  "nav-travel": {
+    title: "Sheraton Saigon & Ho Chi Minh City",
+    description:
+      "5-star conference venue at 88 Dong Khoi Street, 90-day Vietnam e-Visa guide, and iconic Saigon landmarks.",
+    image: "/images/sheraton-saigon-card.jpg",
+    href: "/travel",
+    badge: "Host Destination",
+    ctaText: "Explore Venue",
+  },
+};
 
 export const DEFAULT_HEADER_DATA: HeaderConfig = {
   variant: "left-aligned",
@@ -105,10 +149,10 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
     hotline: "+84 981 479 507",
     hotlineRaw: "+84981479507",
     email: "ieeesmc2027@hcmute.edu.vn",
-    hostBadgeText: "Oct 6–10, 2027 • Ho Chi Minh City",
+    hostBadgeText: "Host: HCM-UTE Vietnam",
     societyBadgeText: "IEEE SMC Society",
     showSearch: true,
-    searchPlaceholder: "Search...",
+    searchPlaceholder: "Search 69 topics, CFP...",
     quickLinks: TOPBAR_NAV_ITEMS,
   },
   brand: {
@@ -117,7 +161,7 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
   },
   mobileHeader: {
     showSearch: true,
-    searchPlaceholder: "Search conference...",
+    searchPlaceholder: "Search topics, templates, venue...",
   },
   navLinks: [
     {
@@ -131,110 +175,143 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
       id: "nav-committees",
       name: "Committees",
       href: "/committees",
-      type: "dropdown",
+      type: "link",
       position: "left",
-      columns: [
-        {
-          id: "col-committees",
-          title: "Committees",
-          type: "category-links",
-          links: [
-            {
-              id: "sub-comm-org",
-              title: "Organizing Committee",
-              href: "/committees",
-            },
-            {
-              id: "sub-comm-steering",
-              title: "Advisory & Steering Board",
-              href: "/committees#committees",
-            },
-          ],
-        },
-      ],
     },
     {
       id: "nav-submissions",
       name: "Calls & Submissions",
       href: "/submissions",
-      type: "dropdown",
+      type: "mega",
       position: "left",
       columns: [
         {
           id: "col-cfp-info",
-          title: "Calls & Submissions",
+          title: "Call for Papers & Scope",
           type: "category-links",
           links: [
             {
               id: "sub-cfp-call",
               title: "Call for Papers & Apply",
               href: "/submissions",
+              icon: "FileText",
+              badge: "Open",
+              wordWrap: true,
             },
             {
               id: "sub-cfp-tracks",
               title: "Technical Tracks — 69 Topics",
               href: "/submissions#tracks",
+              icon: "Cpu",
+              wordWrap: true,
             },
+            {
+              id: "sub-cfp-deadlines",
+              title: "Important Dates & Deadlines",
+              href: "/submissions#dates",
+              icon: "Calendar",
+              wordWrap: true,
+            },
+          ],
+        },
+        {
+          id: "col-cfp-resources",
+          title: "Templates & Author Resources",
+          type: "category-links",
+          links: [
             {
               id: "sub-cfp-templates",
               title: "LaTeX & Word Templates",
               href: "/submissions#templates",
-            },
-            {
-              id: "sub-cfp-deadlines",
-              title: "Important Dates",
-              href: "/submissions#dates",
+              icon: "FileDown",
+              wordWrap: true,
             },
             {
               id: "sub-cfp-workshops",
               title: "Special Sessions & Workshops",
               href: "/program#workshops",
+              icon: "BookOpen",
+              wordWrap: true,
             },
             {
               id: "sub-cfp-pdf",
               title: "Download Official CFP PDF",
               href: "/cfp-ieee-smc-2027.pdf",
+              icon: "FileDown",
               isExternal: true,
+              wordWrap: true,
             },
           ],
         },
       ],
+      promoCard: DEFAULT_NAV_PROMO_CARDS["nav-submissions"],
     },
     {
       id: "nav-program",
       name: "Program",
       href: "/program",
-      type: "dropdown",
+      type: "mega",
       position: "right",
       columns: [
         {
-          id: "col-program",
-          title: "Program",
+          id: "col-program-pillars",
+          title: "3 Technical Pillars",
+          type: "category-links",
+          links: [
+            {
+              id: "sub-track-sse",
+              title: "Systems Science & Engineering",
+              href: "/program/sessions?track=SSE",
+              icon: "Cpu",
+              wordWrap: true,
+            },
+            {
+              id: "sub-track-cyb",
+              title: "Cybernetics",
+              href: "/program/sessions?track=CYB",
+              icon: "Bot",
+              wordWrap: true,
+            },
+            {
+              id: "sub-track-hms",
+              title: "Human-Machine Systems",
+              href: "/program/sessions?track=HMS",
+              icon: "UserCheck",
+              wordWrap: true,
+            },
+          ],
+        },
+        {
+          id: "col-program-schedule",
+          title: "Schedule & Highlights",
           type: "category-links",
           links: [
             {
               id: "sub-prog-keynotes",
               title: "Keynote Speakers",
               href: "/program#keynotes",
+              icon: "Award",
+              wordWrap: true,
             },
             {
               id: "sub-prog-glance",
               title: "Schedule at a Glance",
               href: "/program#schedule",
+              icon: "Calendar",
+              wordWrap: true,
             },
             {
               id: "sub-prog-sessions",
               title: "Technical Sessions",
               href: "/program/sessions",
-            },
-            {
-              id: "sub-prog-tracks",
-              title: "Technical Tracks & Pillars",
-              href: "/program#tracks",
+              icon: "Layers",
+              badge: "Tracks",
+              wordWrap: true,
             },
           ],
         },
       ],
+      promoCard: DEFAULT_NAV_PROMO_CARDS["nav-program"],
     },
     {
       id: "nav-registration",
@@ -247,37 +324,54 @@ export const DEFAULT_HEADER_DATA: HeaderConfig = {
       id: "nav-travel",
       name: "Venue & Travel",
       href: "/travel",
-      type: "dropdown",
+      type: "mega",
       position: "right",
       columns: [
         {
-          id: "col-travel",
-          title: "Venue & Travel",
+          id: "col-travel-venue",
+          title: "Venue & Local Transit",
           type: "category-links",
           links: [
             {
               id: "sub-venue-hotel",
-              title: "Venue & Accommodation",
+              title: "Sheraton Saigon Grand Opera Hotel",
               href: "/travel#venue",
-            },
-            {
-              id: "sub-venue-visa",
-              title: "Visa Information",
-              href: "/travel#visa",
+              icon: "Building2",
+              wordWrap: true,
             },
             {
               id: "sub-venue-transit",
-              title: "Airport & Local Transit",
+              title: "Airport & Metro Line 1 Transit",
               href: "/travel#transit-logistics",
+              icon: "MapPin",
+              wordWrap: true,
+            },
+          ],
+        },
+        {
+          id: "col-travel-guide",
+          title: "Visa & Destination Guide",
+          type: "category-links",
+          links: [
+            {
+              id: "sub-venue-visa",
+              title: "Vietnam 90-Day e-Visa Guide",
+              href: "/travel#visa",
+              icon: "FileText",
+              badge: "e-Visa",
+              wordWrap: true,
             },
             {
               id: "sub-venue-sights",
-              title: "Ho Chi Minh City Guide",
+              title: "Explore Ho Chi Minh City",
               href: "/travel#travel-attractions",
+              icon: "Compass",
+              wordWrap: true,
             },
           ],
         },
       ],
+      promoCard: DEFAULT_NAV_PROMO_CARDS["nav-travel"],
     },
     {
       id: "nav-news",
@@ -338,12 +432,11 @@ export function normalizeHeaderConfig(raw?: Partial<HeaderConfig> | null): Heade
     }
 
     const inferredType: "link" | "dropdown" | "mega" =
-      link.type ||
-      (Boolean(link.promoCard) || columns.length > 1
-        ? "mega"
-        : columns.length === 1
-          ? "dropdown"
-          : "link");
+      link.type === "link"
+        ? "link"
+        : Boolean(link.promoCard) || columns.length > 0
+          ? "mega"
+          : link.type || "link";
 
     return {
       ...link,
@@ -397,7 +490,8 @@ export function normalizeHeaderConfig(raw?: Partial<HeaderConfig> | null): Heade
       searchPlaceholder:
         source.topbar?.searchPlaceholder !== undefined
           ? source.topbar.searchPlaceholder
-          : DEFAULT_HEADER_DATA.topbar?.searchPlaceholder || "Search conference, tracks...",
+          : DEFAULT_HEADER_DATA.topbar?.searchPlaceholder ||
+            "Search 69 topics, CFP...",
       quickLinks: Array.isArray(source.topbar?.quickLinks)
         ? source.topbar.quickLinks
         : DEFAULT_HEADER_DATA.topbar?.quickLinks || [],

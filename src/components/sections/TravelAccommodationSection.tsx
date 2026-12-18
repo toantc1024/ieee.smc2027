@@ -98,14 +98,14 @@ export function TravelAccommodationSection({
                 {...subItemAttr(["cards", idx])}
                 whileHover={{ y: -2 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#115EFF]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-4"
+                className="rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#0066FF]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-[#115EFF]/10 text-[#115EFF] flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
                     <Icon className="w-4.5 h-4.5" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#115EFF]">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
                       {card.subtitle}
                     </div>
                     <h3 className="text-base font-extrabold text-slate-900 mt-0.5">
@@ -123,7 +123,7 @@ export function TravelAccommodationSection({
                       href={card.buttonUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 rounded-xl bg-[#115EFF] hover:bg-[#0B4BE0] text-white text-xs font-bold shadow-2xs transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-2xs transition-colors"
                     >
                       <span>{card.buttonLabel || "Book Hotel"}</span>
                       <ExternalLink className="w-3.5 h-3.5" />

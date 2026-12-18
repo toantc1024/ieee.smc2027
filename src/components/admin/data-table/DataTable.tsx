@@ -186,28 +186,28 @@ function ColumnHeaderMenu<TData>({
         <button
           type="button"
           className={cn(
-            "inline-flex items-center gap-1.5 px-1.5 py-1 -mx-1.5 rounded-md hover:bg-blue-50/80 hover:text-[#115eff] transition-colors cursor-pointer group",
+            "inline-flex items-center gap-1.5 px-1.5 py-1 -mx-1.5 rounded-md border border-transparent hover:bg-[#EBF3FF] hover:text-[#0066FF] transition-colors cursor-pointer group",
             align === "center"
               ? "justify-center mx-auto"
               : align === "right"
               ? "justify-end ml-auto"
               : "justify-start",
-            isActive && "text-[#115eff] bg-blue-50/70"
+            isActive && "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/25"
           )}
           title={`Search, filter & sort ${title}`}
         >
           <span>{title}</span>
           {sortDirection === "asc" ? (
-            <ArrowUp className="size-3.5 text-[#115eff] shrink-0" />
+            <ArrowUp className="size-3.5 text-[#0066FF] shrink-0" />
           ) : sortDirection === "desc" ? (
-            <ArrowDown className="size-3.5 text-[#115eff] shrink-0" />
+            <ArrowDown className="size-3.5 text-[#0066FF] shrink-0" />
           ) : (
             <ListFilter
               className={cn(
                 "size-3.5 shrink-0 transition-opacity",
                 isActive
-                  ? "text-[#115eff] opacity-100"
-                  : "text-slate-400 opacity-55 group-hover:opacity-100 group-hover:text-[#115eff]"
+                  ? "text-[#0066FF] opacity-100"
+                  : "text-slate-400 opacity-55 group-hover:opacity-100 group-hover:text-[#0066FF]"
               )}
             />
           )}
@@ -221,7 +221,7 @@ function ColumnHeaderMenu<TData>({
       >
         {/* Header + Reset */}
         <div className="flex items-center justify-between px-1">
-          <span className="text-sm font-bold text-[#004776]">{title}</span>
+          <span className="text-sm font-bold text-slate-900">{title}</span>
           {isActive && (
             <button
               type="button"
@@ -229,7 +229,7 @@ function ColumnHeaderMenu<TData>({
                 onResetColumn();
                 setOpen(false);
               }}
-              className="text-xs font-semibold text-[#115eff] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#0066FF] hover:underline cursor-pointer"
             >
               Reset
             </button>
@@ -248,7 +248,7 @@ function ColumnHeaderMenu<TData>({
               if (e.key === "Escape" || e.key === "Enter") setOpen(false);
             }}
             placeholder={`Search ${title.toLowerCase()}...`}
-            className="h-9 pl-9 pr-8 text-sm bg-slate-50/70 border-slate-200 rounded-lg focus:bg-white focus:border-[#115eff]"
+            className="h-9 pl-9 pr-8 text-sm bg-slate-50/70 border-slate-200 rounded-lg focus:bg-white focus:border-[#0066FF]"
           />
           {searchValue && (
             <button
@@ -275,10 +275,10 @@ function ColumnHeaderMenu<TData>({
                 setOpen(false);
               }}
               className={cn(
-                "w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-sm transition-colors cursor-pointer",
+                "w-full flex items-center justify-between px-2.5 py-2 rounded-lg border text-sm transition-colors cursor-pointer",
                 sortDirection === "asc"
-                  ? "bg-blue-50 text-[#115eff] font-semibold"
-                  : "text-slate-700 hover:bg-slate-50 font-medium"
+                  ? "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/25 font-semibold"
+                  : "border-transparent text-slate-700 hover:bg-slate-50 font-medium"
               )}
             >
               <span className="inline-flex items-center gap-2">
@@ -294,10 +294,10 @@ function ColumnHeaderMenu<TData>({
                 setOpen(false);
               }}
               className={cn(
-                "w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-sm transition-colors cursor-pointer",
+                "w-full flex items-center justify-between px-2.5 py-2 rounded-lg border text-sm transition-colors cursor-pointer",
                 sortDirection === "desc"
-                  ? "bg-blue-50 text-[#115eff] font-semibold"
-                  : "text-slate-700 hover:bg-slate-50 font-medium"
+                  ? "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/25 font-semibold"
+                  : "border-transparent text-slate-700 hover:bg-slate-50 font-medium"
               )}
             >
               <span className="inline-flex items-center gap-2">
@@ -322,10 +322,10 @@ function ColumnHeaderMenu<TData>({
                 setOpen(false);
               }}
               className={cn(
-                "w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-sm transition-colors cursor-pointer",
+                "w-full flex items-center justify-between px-2.5 py-2 rounded-lg border text-sm transition-colors cursor-pointer",
                 !hasFilter
-                  ? "bg-blue-50 text-[#115eff] font-semibold"
-                  : "text-slate-700 hover:bg-slate-50 font-medium"
+                  ? "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/25 font-semibold"
+                  : "border-transparent text-slate-700 hover:bg-slate-50 font-medium"
               )}
             >
               <span>All</span>
@@ -342,10 +342,10 @@ function ColumnHeaderMenu<TData>({
                     setOpen(false);
                   }}
                   className={cn(
-                    "w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-sm transition-colors cursor-pointer",
+                    "w-full flex items-center justify-between px-2.5 py-2 rounded-lg border text-sm transition-colors cursor-pointer",
                     selected
-                      ? "bg-blue-50 text-[#115eff] font-semibold"
-                      : "text-slate-700 hover:bg-slate-50 font-medium"
+                      ? "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/25 font-semibold"
+                      : "border-transparent text-slate-700 hover:bg-slate-50 font-medium"
                   )}
                 >
                   <span className="truncate">{opt.label}</span>
@@ -493,13 +493,13 @@ export function DataTable<TData, TValue = unknown>({
             {toolbarLeft}
 
             {globalFilter.trim() && (
-              <span className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-md bg-blue-50 border border-blue-200 text-xs font-medium text-[#004776]">
-                <Search className="size-3 text-[#115eff]" />
+              <span className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-md bg-[#EBF3FF] border border-[#0066FF]/25 text-xs font-medium text-[#0066FF]">
+                <Search className="size-3 text-[#0066FF]" />
                 <span className="max-w-[140px] truncate">{globalFilter.trim()}</span>
                 <button
                   type="button"
                   onClick={() => setGlobalFilter("")}
-                  className="p-0.5 rounded hover:bg-blue-100 text-slate-500 hover:text-slate-800 cursor-pointer"
+                  className="p-0.5 rounded hover:bg-[#0066FF]/10 text-[#0066FF]/70 hover:text-[#0066FF] cursor-pointer"
                   aria-label="Clear search"
                 >
                   <X className="size-3" />
@@ -508,17 +508,17 @@ export function DataTable<TData, TValue = unknown>({
             )}
 
             {activeSort && (
-              <span className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-md bg-blue-50 border border-blue-200 text-xs font-medium text-[#004776]">
+              <span className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-md bg-[#EBF3FF] border border-[#0066FF]/25 text-xs font-medium text-[#0066FF]">
                 {activeSort.desc ? (
-                  <ArrowDown className="size-3 text-[#115eff]" />
+                  <ArrowDown className="size-3 text-[#0066FF]" />
                 ) : (
-                  <ArrowUp className="size-3 text-[#115eff]" />
+                  <ArrowUp className="size-3 text-[#0066FF]" />
                 )}
                 <span>{columnTitleMap.get(activeSort.id) || activeSort.id}</span>
                 <button
                   type="button"
                   onClick={() => setSorting([])}
-                  className="p-0.5 rounded hover:bg-blue-100 text-slate-500 hover:text-slate-800 cursor-pointer"
+                  className="p-0.5 rounded hover:bg-[#0066FF]/10 text-[#0066FF]/70 hover:text-[#0066FF] cursor-pointer"
                   aria-label="Clear sort"
                 >
                   <X className="size-3" />
@@ -529,9 +529,9 @@ export function DataTable<TData, TValue = unknown>({
             {activeSearchEntries.map(([colId, q]) => (
               <span
                 key={`search-${colId}`}
-                className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-md bg-blue-50 border border-blue-200 text-xs font-medium text-[#004776]"
+                className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-md bg-[#EBF3FF] border border-[#0066FF]/25 text-xs font-medium text-[#0066FF]"
               >
-                <span className="text-slate-400">
+                <span className="text-[#0066FF]/70">
                   {columnTitleMap.get(colId) || colId}:
                 </span>
                 <span className="max-w-[120px] truncate">{q.trim()}</span>
@@ -540,7 +540,7 @@ export function DataTable<TData, TValue = unknown>({
                   onClick={() =>
                     setColumnSearches((prev) => ({ ...prev, [colId]: "" }))
                   }
-                  className="p-0.5 rounded hover:bg-blue-100 text-slate-500 hover:text-slate-800 cursor-pointer"
+                  className="p-0.5 rounded hover:bg-[#0066FF]/10 text-[#0066FF]/70 hover:text-[#0066FF] cursor-pointer"
                   aria-label={`Clear ${colId} search`}
                 >
                   <X className="size-3" />
@@ -555,16 +555,16 @@ export function DataTable<TData, TValue = unknown>({
               return (
                 <span
                   key={`filter-${key}`}
-                  className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-md bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700"
+                  className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-md bg-[#EBF3FF] border border-[#0066FF]/25 text-xs font-medium text-[#0066FF]"
                 >
-                  <span className="text-slate-400">{fc?.title || key}:</span>
+                  <span className="text-[#0066FF]/70">{fc?.title || key}:</span>
                   <span>{optLabel}</span>
                   <button
                     type="button"
                     onClick={() =>
                       setColumnFilters((prev) => ({ ...prev, [key]: "ALL" }))
                     }
-                    className="p-0.5 rounded hover:bg-slate-200 text-slate-500 hover:text-slate-800 cursor-pointer"
+                    className="p-0.5 rounded hover:bg-[#0066FF]/10 text-[#0066FF]/70 hover:text-[#0066FF] cursor-pointer"
                     aria-label={`Clear ${fc?.title || key} filter`}
                   >
                     <X className="size-3" />
@@ -577,7 +577,7 @@ export function DataTable<TData, TValue = unknown>({
               <button
                 type="button"
                 onClick={clearAll}
-                className="text-xs font-medium text-slate-500 hover:text-[#115eff] px-1.5 py-1 rounded transition-colors cursor-pointer"
+                className="text-xs font-medium text-slate-500 hover:text-[#0066FF] px-1.5 py-1 rounded transition-colors cursor-pointer"
               >
                 Reset
               </button>
@@ -586,8 +586,8 @@ export function DataTable<TData, TValue = unknown>({
 
           <div className="flex items-center gap-1.5 shrink-0">
             {selectedRows.length > 0 && batchActions && (
-              <div className="flex items-center gap-2 bg-blue-50/70 px-2.5 h-9 rounded-lg border border-blue-200 mr-1">
-                <span className="text-xs font-semibold text-[#004776]">
+              <div className="flex items-center gap-2 bg-[#EBF3FF] px-2.5 h-9 rounded-lg border border-[#0066FF]/25 mr-1">
+                <span className="text-xs font-semibold text-[#0066FF]">
                   {selectedRows.length} selected
                 </span>
                 {batchActions(selectedRows, clearSelection)}
@@ -610,16 +610,16 @@ export function DataTable<TData, TValue = unknown>({
                   variant="outline"
                   size="sm"
                   className={cn(
-                    "relative h-9 w-9 p-0 rounded-lg border-slate-200 bg-white hover:bg-slate-50 hover:border-blue-300 transition-colors cursor-pointer",
+                    "relative h-9 w-9 p-0 rounded-lg border-slate-200 bg-white hover:bg-[#F5F9FF] hover:border-[#0066FF]/35 transition-colors cursor-pointer",
                     globalFilter.trim() &&
-                      "border-[#115eff] bg-blue-50/60 text-[#115eff]"
+                      "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/25"
                   )}
                   title="Search"
                   aria-label="Search table"
                 >
                   <Search className="size-4" />
                   {globalFilter.trim() && (
-                    <span className="absolute -top-1 -right-1 size-2.5 rounded-full bg-[#115eff] ring-2 ring-white" />
+                    <span className="absolute -top-1 -right-1 size-2.5 rounded-full bg-[#0066FF] ring-2 ring-white" />
                   )}
                 </Button>
               </PopoverTrigger>
@@ -639,7 +639,7 @@ export function DataTable<TData, TValue = unknown>({
                       if (e.key === "Escape") setSearchOpen(false);
                     }}
                     placeholder={searchPlaceholder}
-                    className="h-9 pl-8 pr-8 text-sm bg-slate-50/70 border-slate-200 rounded-lg focus:bg-white focus:border-[#115eff]"
+                    className="h-9 pl-8 pr-8 text-sm bg-slate-50/70 border-slate-200 rounded-lg focus:bg-white focus:border-[#0066FF]"
                   />
                   {globalFilter && (
                     <button
@@ -810,7 +810,7 @@ export function DataTable<TData, TValue = unknown>({
                         <button
                           type="button"
                           onClick={clearAll}
-                          className="text-xs text-[#115eff] hover:underline cursor-pointer"
+                          className="text-xs text-[#0066FF] hover:underline cursor-pointer"
                         >
                           Clear current filters
                         </button>
@@ -827,7 +827,7 @@ export function DataTable<TData, TValue = unknown>({
                     className={cn(
                       "group/row transition-colors",
                       onRowClick
-                        ? "cursor-pointer hover:bg-blue-50/35"
+                        ? "cursor-pointer hover:bg-[#F5F9FF]"
                         : "hover:bg-slate-50/60"
                     )}
                   >
@@ -855,7 +855,7 @@ export function DataTable<TData, TValue = unknown>({
                               ? "text-right"
                               : "text-left",
                             isStickyActions &&
-                              "sticky right-0 z-10 bg-white group-hover/row:bg-[#f4f8ff] border-l border-slate-100 shadow-[-6px_0_10px_-6px_rgba(15,23,42,0.08)] transition-colors",
+                              "sticky right-0 z-10 bg-white group-hover/row:bg-[#F5F9FF] border-l border-slate-100 shadow-[-6px_0_10px_-6px_rgba(15,23,42,0.08)] transition-colors",
                             cellClassName
                           )}
                           style={{

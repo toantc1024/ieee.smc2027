@@ -78,7 +78,7 @@ export function SubmissionCategoriesBlock({
   const fallbackIcons = [FileText, Layers, BookOpen];
 
   return (
-    <SectionContainer id="submission-categories" fullWidthBg="bg-[#F8FAFC]">
+    <SectionContainer id="submission-categories" fullWidthBg="bg-[#F5F9FF]">
       <ViewportReveal className="py-7 sm:py-9 space-y-5">
         {(title || subtitle) && (
           <div className="space-y-1 max-w-2xl">
@@ -102,14 +102,14 @@ export function SubmissionCategoriesBlock({
                 {...subItemAttr(["categories", idx])}
                 whileHover={{ y: -3 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#00629B]/40 p-5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-4"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF]/40 p-5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#00629B]/10 text-[#00629B] flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-xl bg-[#EBF3FF] text-[#0066FF] flex items-center justify-center">
                       <Icon className="w-4.5 h-4.5" />
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-lg bg-sky-50 text-[#00629B] border border-sky-200 text-[11px] font-mono font-bold">
+                    <span className="px-2.5 py-0.5 rounded-lg bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/20 text-[11px] font-mono font-bold">
                       {cat.deadline}
                     </span>
                   </div>

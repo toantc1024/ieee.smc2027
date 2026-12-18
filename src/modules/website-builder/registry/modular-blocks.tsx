@@ -71,12 +71,12 @@ function RichTextBlockRender({
         )}
       >
         {heading && (
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#004776]">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             {heading}
           </h2>
         )}
         {subheading && (
-          <p className="text-base sm:text-lg font-medium text-[#115eff]">
+          <p className="text-base sm:text-lg font-medium text-[#0066FF]">
             {subheading}
           </p>
         )}
@@ -229,7 +229,7 @@ function DataSheetBlockRender({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1">
             {title && (
-              <h3 className="text-xl sm:text-2xl font-bold text-[#004776]">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
                 {title}
               </h3>
             )}
@@ -245,7 +245,7 @@ function DataSheetBlockRender({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Filter rows..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#115eff]"
+                className="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#0066FF]"
               />
             </div>
           )}
@@ -329,9 +329,9 @@ function CalloutBlockRender({
   const styles = {
     info: {
       box: "bg-blue-50/70 border-blue-200 text-slate-800",
-      iconWrap: "bg-[#115eff] text-white",
-      title: "text-[#004776]",
-      btn: "bg-[#115eff] hover:bg-[#0a4de6] text-white",
+      iconWrap: "bg-[#0066FF] text-white",
+      title: "text-slate-900",
+      btn: "bg-[#0066FF] hover:bg-[#0052CC] text-white",
       Icon: Info,
     },
     warning: {
@@ -428,7 +428,7 @@ function StatsRowBlockRender({
     <div className="w-full py-8 px-4 sm:px-8 bg-white">
       <div className="max-w-5xl mx-auto space-y-4">
         {title && (
-          <h3 className="text-xl sm:text-2xl font-bold text-[#004776]">
+          <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
             {title}
           </h3>
         )}
@@ -440,9 +440,9 @@ function StatsRowBlockRender({
               <div
                 key={idx}
                 {...subItemAttr(["items", idx])}
-                className="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#115eff] transition-colors"
+                className="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#0066FF] transition-colors"
               >
-                <div className="text-2xl sm:text-3xl font-black text-[#115eff]">
+                <div className="text-2xl sm:text-3xl font-black text-[#0066FF]">
                   {item.value}
                 </div>
                 <div className="text-sm sm:text-base font-bold text-slate-900 mt-1">
@@ -513,7 +513,7 @@ function CardGridBlockRender({
         {(title || subtitle) && (
           <div className="space-y-1">
             {title && (
-              <h3 className="text-xl sm:text-2xl font-bold text-[#004776]">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
                 {title}
               </h3>
             )}
@@ -527,7 +527,7 @@ function CardGridBlockRender({
             <div
               key={idx}
               {...subItemAttr(["cards", idx])}
-              className="p-5 sm:p-6 rounded-xl bg-white border border-slate-200 hover:border-[#115eff] shadow-2xs transition-all flex flex-col justify-between"
+              className="p-5 sm:p-6 rounded-xl bg-white border border-slate-200 hover:border-[#0066FF] shadow-2xs transition-all flex flex-col justify-between"
             >
               <div className="space-y-2">
                 <h4 className="text-base sm:text-lg font-bold text-slate-900">
@@ -541,7 +541,7 @@ function CardGridBlockRender({
                 <div className="pt-4 mt-4 border-t border-slate-100">
                   <a
                     href={card.linkUrl || "#"}
-                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#115eff] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#0066FF] hover:underline"
                   >
                     <span>{card.linkText}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -561,7 +561,7 @@ function CardGridBlockRender({
  * ───────────────────────────────────────────────────────────────────────────── */
 function TwoColumnBlockRender({
   title = "Host Institution: HCMUTE",
-  content = "Ho Chi Minh City University of Technology and Education is a premier public university in Vietnam specializing in engineering, robotics, cybernetics, and applied technology.",
+  content = "Ho Chi Minh City University of Technology and Engineering is a premier public university in Vietnam specializing in engineering, robotics, cybernetics, and applied technology.",
   imageUrl = "/hero/slide-1-hcmc.jpg",
   imagePosition = "right",
   buttonText = "Learn More",
@@ -584,7 +584,7 @@ function TwoColumnBlockRender({
           )}
         >
           {title && (
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#004776] tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
               {title}
             </h3>
           )}
@@ -603,7 +603,7 @@ function TwoColumnBlockRender({
             <div className="pt-1">
               <a
                 href={buttonUrl || "#"}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#115eff] hover:bg-[#0a4de6] text-white text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white text-sm font-bold transition-colors"
               >
                 <span>{buttonText}</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -682,8 +682,8 @@ function ButtonsBlockRender({
                   className={cn(
                     "inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold transition-colors",
                     isPrimary
-                      ? "bg-[#115eff] hover:bg-[#0a4de6] text-white"
-                      : "bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-[#115eff]"
+                      ? "bg-[#0066FF] hover:bg-[#0052CC] text-white"
+                      : "bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-[#0066FF]"
                   )}
                 >
                   <span>{btn.label}</span>
@@ -697,7 +697,7 @@ function ButtonsBlockRender({
             {primaryLabel && (
               <a
                 href={primaryUrl || "#"}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#115eff] hover:bg-[#0a4de6] text-white text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white text-sm font-bold transition-colors"
               >
                 <span>{primaryLabel}</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -706,7 +706,7 @@ function ButtonsBlockRender({
             {secondaryLabel && (
               <a
                 href={secondaryUrl || "#"}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-[#115eff] text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-[#0066FF] text-sm font-bold transition-colors"
               >
                 <span>{secondaryLabel}</span>
               </a>
@@ -757,7 +757,7 @@ function CompactFaqBlockRender({
         {(title || subtitle) && (
           <div className="space-y-1">
             {title && (
-              <h3 className="text-xl sm:text-2xl font-bold text-[#004776]">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
                 {title}
               </h3>
             )}
@@ -781,7 +781,7 @@ function CompactFaqBlockRender({
                   >
                     <span>{item.question}</span>
                     {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-[#115eff] shrink-0" />
+                      <ChevronUp className="w-4 h-4 text-[#0066FF] shrink-0" />
                     ) : (
                       <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
                     )}
@@ -824,7 +824,7 @@ function CompactTimelineBlockRender({
         {(title || subtitle) && (
           <div className="space-y-1">
             {title && (
-              <h3 className="text-xl sm:text-2xl font-bold text-[#004776]">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
                 {title}
               </h3>
             )}
@@ -846,7 +846,7 @@ function CompactTimelineBlockRender({
                 <span className="text-sm sm:text-base font-semibold text-slate-900">
                   {item.title}
                 </span>
-                <span className="inline-flex items-center px-3 py-1 rounded-md bg-blue-50 text-[#115eff] font-bold text-xs sm:text-sm shrink-0">
+                <span className="inline-flex items-center px-3 py-1 rounded-md bg-blue-50 text-[#0066FF] font-bold text-xs sm:text-sm shrink-0">
                   {item.date}
                 </span>
               </div>
@@ -1113,7 +1113,7 @@ export const MODULAR_BLOCK_DEFINITIONS: Record<string, ComponentDefinition> = {
     defaultProps: {
       title: "Host Institution: HCMUTE",
       content:
-        "Ho Chi Minh City University of Technology and Education is a premier public university in Vietnam specializing in engineering, robotics, cybernetics, and applied technology.",
+        "Ho Chi Minh City University of Technology and Engineering is a premier public university in Vietnam specializing in engineering, robotics, cybernetics, and applied technology.",
       imageUrl: "/hero/slide-1-hcmc.jpg",
       imagePosition: "right",
       buttonText: "Learn More",

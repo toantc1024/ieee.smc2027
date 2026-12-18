@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { StatusAlertBanner } from "@/components/shared/StatusAlertBanner";
 import {
@@ -234,6 +235,9 @@ export function RegistrationWizardBlock({
   const formatMoney = (amount: number) =>
     currency === "VND" ? formatVND(amount) : formatUSD(amount);
 
+  const stepProgressPercent =
+    currentStep === "TIER" ? 33.33 : currentStep === "INFO" ? 66.66 : 100;
+
   const handleSubmitRegistration = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
@@ -329,24 +333,39 @@ export function RegistrationWizardBlock({
   };
 
   return (
-    <div className="w-full bg-[#F4F8FD] pb-10">
+    <div className="w-full bg-[#F5F9FF] pb-10">
       <RegistrationStepperHeader currentStep={currentStep} />
 
-      <div className="bg-white/85 border-b border-slate-200/80">
+      {/* Crisp #0066FF Stepper Progress Bar */}
+      <div className="w-full h-1 bg-[#EBF3FF]">
+        <motion.div
+          className="h-full bg-[#0066FF]"
+          initial={false}
+          animate={{ width: `${stepProgressPercent}%` }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
+        />
+      </div>
+
+      <div className="bg-white border-b border-slate-200/80">
         <SectionContainer
           id="reg-portal-bar"
           fullWidthBg="transparent"
           borderBottom={false}
           className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
         >
-          <span className="font-medium text-slate-600">
-            Early Bird rates active through{" "}
-            <strong className="font-bold text-slate-900">July 05, 2027</strong> • Starting at{" "}
-            <strong className="font-mono font-bold text-[#115EFF]">$580</strong> for IEEE Member Authors
-          </span>
+          <div className="flex flex-wrap items-center gap-2 font-medium text-slate-600">
+            <span className="px-2 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-[11px] font-bold">
+              Early Bird Active
+            </span>
+            <span>
+              Through <strong className="font-bold text-[#0F172A]">July 05, 2027</strong> •{" "}
+              <strong className="font-mono font-bold text-[#0066FF]">$580</strong> IEEE Member Author •{" "}
+              <strong className="font-mono font-bold text-[#0066FF]">$450</strong> IEEE SMCS Member
+            </span>
+          </div>
           <Link
             href="/portal"
-            className="inline-flex items-center font-bold text-[#115EFF] hover:text-[#0B4BE0] hover:underline transition-colors"
+            className="inline-flex items-center font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline transition-colors"
           >
             Already registered? View Delegate Portal →
           </Link>
@@ -384,9 +403,9 @@ export function RegistrationWizardBlock({
         {currentStep === "INFO" && (
           <form
             onSubmit={handleSubmitRegistration}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-7"
           >
-            <div className="lg:col-span-8 space-y-6">
+            <div className="lg:col-span-8 space-y-5">
               <DelegateIdentitySection
                 value={basicInfo}
                 onChange={setBasicInfo}
@@ -414,7 +433,7 @@ export function RegistrationWizardBlock({
               />
             </div>
 
-            <div className="lg:col-span-4 space-y-6">
+            <div className="lg:col-span-4 space-y-5">
               <RegistrationFeeSummaryCard
                 categoryLabel={activeTier.label}
                 baseFeeFormatted={formatMoney(baseFee)}
@@ -449,4 +468,3 @@ export function RegistrationWizardBlock({
     </div>
   );
 }
-

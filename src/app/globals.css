@@ -17,38 +17,38 @@
   --header-h: 72px;
   /* White sticky header height */
 
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: oklch(0.5505 0.2485 262.5896);
-  --primary-foreground: oklch(0.9801 0.0096 252.8096);
-  --secondary: #f8fafc;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
+  --background: #FFFFFF;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #0066FF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F5F9FF;
+  --secondary-foreground: #0F172A;
+  --muted: #F1F5F9;
   --muted-foreground: #475569;
-  --accent: #eff6ff;
-  --accent-foreground: #115eff;
+  --accent: #EBF3FF;
+  --accent-foreground: #0052CC;
   --destructive: oklch(0.6207 0.2306 24.9164);
   --destructive-foreground: oklch(0.9801 0.0096 252.8096);
-  --border: #e2e8f0;
-  --input: #cbd5e1;
-  --ring: oklch(0.632 0.1979 260.8448);
-  --chart-1: oklch(0.6723 0.1606 244.9955);
+  --border: #E2E8F0;
+  --input: #CBD5E1;
+  --ring: #0066FF;
+  --chart-1: oklch(0.562 0.242 259.8);
   --chart-2: oklch(0.6907 0.1554 160.3454);
   --chart-3: oklch(0.8214 0.16 82.5337);
   --chart-4: oklch(0.7064 0.1822 151.7125);
   --chart-5: oklch(0.5919 0.2186 10.5826);
   --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.2798 0.0693 255.0816);
-  --sidebar-primary: oklch(0.5505 0.2485 262.5896);
-  --sidebar-primary-foreground: oklch(0.9801 0.0096 252.8096);
-  --sidebar-accent: oklch(0.9299 0.0305 249.6895);
-  --sidebar-accent-foreground: oklch(0.4 0.0999 254.9438);
-  --sidebar-border: oklch(0.891 0.0151 251.1685);
-  --sidebar-ring: oklch(0.6 0.1994 262.7563);
+  --sidebar-foreground: #0F172A;
+  --sidebar-primary: #0066FF;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EBF3FF;
+  --sidebar-accent-foreground: #0052CC;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #0066FF;
   --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: var(--font-newsreader), Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
@@ -92,12 +92,11 @@
   --color-4: oklch(80.2% 0.134 225);
   --color-5: oklch(90.7% 0.231 133);
 
-  /* Legacy HCMUTE Blue-Black aliases */
-  --hcmute-blue-black: rgb(0, 71, 118);
-  --hcmute-blue-black-hex: #004776;
-  --xanh-den-dam: rgb(0, 71, 118);
-  --xanh-den-dark: #05225c;
-  --xanh-den-medium: #082445;
+  /* Active Blue brand surface tokens */
+  --brand-blue: #0066FF;
+  --brand-blue-hover: #0052CC;
+  --brand-blue-tint: #EBF3FF;
+  --brand-surface-ice: #F5F9FF;
 }
 
 .dark {
@@ -362,23 +361,23 @@ body {
 
 .bg-grid-pattern-fine {
   background-image: 
-    linear-gradient(to right, rgba(17, 94, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 94, 255, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 102, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 102, 255, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .bg-dot-pattern {
-  background-image: radial-gradient(rgba(17, 94, 255, 0.36) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(rgba(0, 102, 255, 0.36) 1.5px, transparent 1.5px);
   background-size: 20px 20px;
 }
 
 .bg-dot-pattern-light {
-  background-image: radial-gradient(rgba(17, 94, 255, 0.12) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(rgba(0, 102, 255, 0.12) 1.2px, transparent 1.2px);
   background-size: 20px 20px;
 }
 
 .bg-dot-pattern-dense {
-  background-image: radial-gradient(rgba(17, 94, 255, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(0, 102, 255, 0.12) 1px, transparent 1px);
   background-size: 16px 16px;
 }
 
@@ -519,7 +518,7 @@ body {
   right: 0;
   width: 14rem;
   height: 10rem;
-  background-image: radial-gradient(rgba(17, 94, 255, 0.18) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(rgba(0, 102, 255, 0.18) 1.2px, transparent 1.2px);
   background-size: 18px 18px;
   mask-image: radial-gradient(ellipse at bottom right, black 20%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse at bottom right, black 20%, transparent 75%);
@@ -529,7 +528,7 @@ body {
 /* Continuous full-width borders with no gaps */
 .divider-full {
   width: 100%;
-  border-top: 1px solid rgba(17, 94, 255, 0.12);
+  border-top: 1px solid rgba(0, 102, 255, 0.12);
 }
 
 /* ── Navbar scroll state (attribute-driven, no React re-renders) ── */
@@ -708,7 +707,88 @@ body {
   will-change: transform;
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   Signature Page Borders: Fixed lines at --site-width boundaries
+   ═══════════════════════════════════════════════════════════════ */
+.page-border-x::before,
+.page-border-x::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+  z-index: 10;
+  pointer-events: none;
+}
 
+/* Explicitly disable fixed side borders on login and admin routes */
+body:has(.no-page-borders)::before,
+body:has(.no-page-borders)::after,
+body:has(.admin-page-root)::before,
+body:has(.admin-page-root)::after,
+body.no-page-borders::before,
+body.no-page-borders::after {
+  display: none !important;
+}
+
+.page-border-x::before {
+  left: max(0px, calc((100% - var(--site-width)) / 2));
+}
+
+.page-border-x::after {
+  right: max(0px, calc((100% - var(--site-width)) / 2));
+}
+
+/* ── Colored section: white border-x overlay ── */
+.page-border-x-light:not(.sticky):not([class*="sticky"]) {
+  position: relative;
+}
+
+.page-border-x-light::before,
+.page-border-x-light::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.page-border-x-light::before {
+  left: max(0px, calc((100% - var(--site-width)) / 2));
+}
+
+.page-border-x-light::after {
+  right: max(0px, calc((100% - var(--site-width)) / 2));
+}
+
+/* ── Standard section: border-color overlay for white/light backgrounds ── */
+.page-border-x-dark:not(.sticky):not([class*="sticky"]) {
+  position: relative;
+}
+
+.page-border-x-dark::before,
+.page-border-x-dark::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.page-border-x-dark::before {
+  left: max(0px, calc((100% - var(--site-width)) / 2));
+}
+
+.page-border-x-dark::after {
+  right: max(0px, calc((100% - var(--site-width)) / 2));
+}
 
 .scrollbar-none::-webkit-scrollbar {
   display: none;
@@ -720,24 +800,24 @@ body {
 
 /* ── Public IEEE SMC 2027 High-Contrast Editorial Theme (Admin stays completely untouched) ── */
 body:not(:has(.admin-page-root)):not(.dark) {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #115eff;
-  --primary-foreground: #ffffff;
-  --secondary: #f8fafc;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
+  --background: #FFFFFF;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #0066FF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F5F9FF;
+  --secondary-foreground: #0F172A;
+  --muted: #F1F5F9;
   --muted-foreground: #475569;
-  --accent: #eff6ff;
-  --accent-foreground: #115eff;
-  --border: #e2e8f0;
-  --input: #cbd5e1;
-  --ring: #115eff;
-  color: #0f172a;
+  --accent: #EBF3FF;
+  --accent-foreground: #0052CC;
+  --border: #E2E8F0;
+  --input: #CBD5E1;
+  --ring: #0066FF;
+  color: #0F172A;
 }
 
 body:not(:has(.admin-page-root)) {
@@ -761,13 +841,13 @@ body:not(:has(.admin-page-root)) {
   }
 
   body:not(:has(.admin-page-root)) :where(.post-reader a) {
-    color: #00629b;
+    color: #0066FF;
   }
 
   body:not(:has(.admin-page-root)) :where(.post-reader blockquote) {
-    border-left-color: #00629b;
+    border-left-color: #0066FF;
     color: #334155;
-    background: #f8fafc;
+    background: #F5F9FF;
   }
 
   body:not(:has(.admin-page-root)) :where(.post-reader code) {
@@ -776,7 +856,7 @@ body:not(:has(.admin-page-root)) {
   }
 
   body:not(:has(.admin-page-root)) :where(.post-reader pre) {
-    background: #0b192c;
+    background: #0F172A;
     color: #f8fafc;
   }
 
@@ -847,7 +927,7 @@ body:not(:has(.admin-page-root)) select {
   line-height: 1.3;
   margin-top: 1.5em;
   margin-bottom: 0.5em;
-  color: rgb(0, 71, 118);
+  color: #0F172A;
 }
 
 .tiptap h2 {
@@ -856,7 +936,7 @@ body:not(:has(.admin-page-root)) select {
   line-height: 1.35;
   margin-top: 1.35em;
   margin-bottom: 0.5em;
-  color: rgb(0, 71, 118);
+  color: #0F172A;
 }
 
 .tiptap h3 {
@@ -865,7 +945,7 @@ body:not(:has(.admin-page-root)) select {
   line-height: 1.4;
   margin-top: 1.2em;
   margin-bottom: 0.4em;
-  color: rgb(0, 71, 118);
+  color: #0F172A;
 }
 
 .tiptap h4 {
@@ -874,7 +954,7 @@ body:not(:has(.admin-page-root)) select {
   line-height: 1.45;
   margin-top: 1em;
   margin-bottom: 0.35em;
-  color: rgb(0, 71, 118);
+  color: #0F172A;
 }
 
 .tiptap ul {
@@ -897,7 +977,7 @@ body:not(:has(.admin-page-root)) select {
 }
 
 .tiptap blockquote {
-  border-left: 3px solid #115eff;
+  border-left: 3px solid #0066FF;
   padding-left: 1rem;
   margin-left: 0;
   margin-right: 0;
@@ -905,7 +985,7 @@ body:not(:has(.admin-page-root)) select {
   margin-bottom: 1em;
   font-style: italic;
   color: #334155;
-  background: #f8fafc;
+  background: #F5F9FF;
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
   border-radius: 0 0.35rem 0.35rem 0;
@@ -944,7 +1024,7 @@ body:not(:has(.admin-page-root)) select {
 }
 
 .tiptap a {
-  color: #115eff;
+  color: #0066FF;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -984,7 +1064,7 @@ body:not(:has(.admin-page-root)) select {
 .tiptap table th {
   background-color: #f1f5f9;
   font-weight: 600;
-  color: rgb(0, 71, 118);
+  color: #0F172A;
 }
 
 /* ── Sidebar Active Nav Item Aesthetics (HCMUTE 100% Brand) ── */
@@ -1922,17 +2002,17 @@ div[data-type="layout-column"] > blockquote:last-child {
 /* Studio Canvas Sub-Item Reflection Highlights (Builder Edit Mode Only — Crisp Square Frames) */
 [data-builder-block] [data-builder-substate="hovered"],
 [data-builder-nested] [data-builder-substate="hovered"] {
-  outline: 1.5px dashed rgba(17, 94, 255, 0.85);
+  outline: 1.5px dashed rgba(0, 102, 255, 0.85);
   outline-offset: 2px;
   border-radius: 0 !important;
 }
 
 [data-builder-block] [data-builder-substate="selected"],
 [data-builder-nested] [data-builder-substate="selected"] {
-  outline: 2px solid #115eff;
+  outline: 2px solid #0066FF;
   outline-offset: 2px;
   border-radius: 0 !important;
-  box-shadow: 0 0 0 4px rgba(17, 94, 255, 0.14);
+  box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.14);
 }
 
 

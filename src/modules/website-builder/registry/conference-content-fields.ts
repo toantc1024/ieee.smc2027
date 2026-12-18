@@ -566,7 +566,7 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
           {
             name: "New Member",
             role: "Committee Member",
-            affiliation: "Ho Chi Minh City University of Technology and Education",
+            affiliation: "Ho Chi Minh City University of Technology and Engineering",
             country: "Vietnam",
             photo: "",
             gender: "auto",
@@ -584,7 +584,7 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
           defaultItem: {
             name: "New Member",
             role: "Committee Member",
-            affiliation: "Ho Chi Minh City University of Technology and Education",
+            affiliation: "Ho Chi Minh City University of Technology and Engineering",
             country: "Vietnam",
             photo: "",
             gender: "auto",
@@ -633,7 +633,7 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
       defaultItem: {
         id: "new-milestone",
         title: "New Conference Milestone",
-        date: "June 15, 2027",
+        date: "May 30, 2027",
         originalDeadline: "",
         extendedDeadline: "",
         category: "Papers",
@@ -905,7 +905,7 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
         image: "",
         name: "New Conference Chair",
         role: "General Chair",
-        affiliation: "Ho Chi Minh City University of Technology and Education",
+        affiliation: "Ho Chi Minh City University of Technology and Engineering",
         country: "Vietnam",
         gender: "auto",
       },
@@ -1099,7 +1099,7 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
     }),
     cardDescription: paragraph("Side card description", {
       defaultValue:
-        "Hosted by Ho Chi Minh City University of Technology and Education in Vietnam's vibrant technological hub — where systems science, human-machine interaction, and cybernetics converge for global research collaboration.",
+        "Hosted by Ho Chi Minh City University of Technology and Engineering in Vietnam's vibrant technological hub — where systems science, human-machine interaction, and cybernetics converge for global research collaboration.",
     }),
     buttonLabel: text("Side card button label", {
       defaultValue: "Explore Venue & City Details",

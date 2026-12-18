@@ -9,7 +9,7 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-white [a&]:hover:bg-primary/90",
+        default: "bg-[#0066FF] text-white [a&]:hover:bg-[#0052CC]",
         secondary:
           "bg-slate-100 text-slate-800 border-slate-200/80 [a&]:hover:bg-slate-200",
         destructive:
@@ -17,8 +17,8 @@ const badgeVariants = cva(
         outline:
           "border-slate-200 text-slate-700 bg-white [a&]:hover:bg-slate-50",
         ghost: "hover:bg-slate-100 text-slate-700",
-        link: "text-primary underline-offset-4 hover:underline",
-        ute: "bg-blue-50 text-[#004776] border border-blue-200/80",
+        link: "text-[#0066FF] underline-offset-4 hover:text-[#0052CC] hover:underline",
+        ute: "bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/20 [a&]:hover:bg-[#EBF3FF]/80",
         success: "bg-emerald-50 text-emerald-800 border border-emerald-200/80",
         warning: "bg-amber-50 text-amber-900 border border-amber-200/80",
       },

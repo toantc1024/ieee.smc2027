@@ -99,7 +99,7 @@ export function AwardsSection({
                 {...subItemAttr(["awards", idx])}
                 whileHover={{ y: -3 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#115EFF]/40 p-4 shadow-2xs hover:shadow-md transition-colors flex items-start gap-3.5"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF]/40 p-4 shadow-2xs hover:shadow-md transition-colors flex items-start gap-3.5"
               >
                 <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-700 flex items-center justify-center shrink-0">
                   <Icon className="w-4.5 h-4.5" />
@@ -115,7 +115,7 @@ export function AwardsSection({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-lg bg-[#115EFF]/8 text-[#115EFF] border border-[#115EFF]/20 text-[11px] font-bold">
+                    <span className="px-2.5 py-0.5 rounded-lg bg-[#0066FF]/8 text-[#0066FF] border border-[#0066FF]/20 text-[11px] font-bold">
                       {item.prize}
                     </span>
                     {item.recognitionLabel && (

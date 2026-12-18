@@ -19,14 +19,14 @@ export async function generateMetadata({
   const page = await cmsService.getPageByIdOrSlug("submissions").catch(() => null);
   if (page?.meta_title || page?.meta_description) {
     return {
-      title: page.meta_title || "Submissions & CFP | IEEE SMC 2027",
+      title: (page.meta_title || "Call for Papers & Submissions").replace(/\s*\|\s*IEEE SMC 2027$/i, ""),
       description:
         page.meta_description ||
         "Author submission guidelines, templates, and key paper submission deadlines for IEEE SMC 2027.",
     };
   }
   return {
-    title: "Call for Papers & Submissions | IEEE SMC 2027",
+    title: "Call for Papers & Submissions",
     description:
       "Author submission guidelines, IEEE manuscript templates, and key paper submission deadlines for IEEE SMC 2027 in Ho Chi Minh City, Vietnam.",
     openGraph: {

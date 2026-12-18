@@ -34,16 +34,16 @@ export function CfpBrochureBannerBlock({
   return (
     <SectionContainer id="cfp-brochure" fullWidthBg="bg-white">
       <div className="py-5 sm:py-6">
-        <div className="p-5 rounded-2xl bg-[#07192F] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
+        <div className="p-5 rounded-2xl bg-gradient-to-r from-[#0052CC] via-[#0066FF] to-[#0284C7] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md shadow-[#0066FF]/15">
           <div className="flex items-start sm:items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-sky-300 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-white shrink-0">
               <FileDown className="w-5 h-5" />
             </div>
             <div>
               <h4 className="text-sm sm:text-base font-bold text-white">
                 {title}
               </h4>
-              <p className="text-xs text-slate-300 mt-0.5">{description}</p>
+              <p className="text-xs text-white/90 mt-0.5">{description}</p>
             </div>
           </div>
 
@@ -51,9 +51,9 @@ export function CfpBrochureBannerBlock({
             <button
               type="button"
               onClick={() => setShowPdfViewer(!showPdfViewer)}
-              className="inline-flex items-center justify-center gap-1.5 h-9.5 px-3.5 font-semibold text-xs rounded-xl bg-white/10 hover:bg-white/18 border border-white/20 text-white transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 h-9.5 px-3.5 font-semibold text-xs rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white transition-colors cursor-pointer"
             >
-              <Eye className="w-3.5 h-3.5 text-sky-300" />
+              <Eye className="w-3.5 h-3.5 text-white" />
               <span>
                 {showPdfViewer ? hidePreviewButtonLabel : previewButtonLabel}
               </span>
@@ -64,10 +64,10 @@ export function CfpBrochureBannerBlock({
                 href={resolvedPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 bg-white hover:bg-sky-50 text-[#07192F] font-bold text-xs rounded-xl transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 bg-white hover:bg-blue-50 text-[#0066FF] font-bold text-xs rounded-xl shadow-xs transition-colors"
               >
                 <span>{openButtonLabel}</span>
-                <ExternalLink className="w-3.5 h-3.5 text-[#00629B]" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#0066FF]" />
               </a>
             )}
           </div>
@@ -90,7 +90,7 @@ export function CfpBrochureBannerBlock({
                     href={resolvedPdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#00629B] hover:underline flex items-center gap-1"
+                    className="text-[#0066FF] hover:underline flex items-center gap-1"
                   >
                     <span>Open in full tab</span>
                     <ExternalLink className="w-3 h-3" />

@@ -19,14 +19,14 @@ export async function generateMetadata({
   const page = await cmsService.getPageByIdOrSlug("travel").catch(() => null);
   if (page?.meta_title || page?.meta_description) {
     return {
-      title: page.meta_title || "Travel & Accommodation | IEEE SMC 2027",
+      title: (page.meta_title || "Travel & Accommodation").replace(/\s*\|\s*IEEE SMC 2027$/i, ""),
       description:
         page.meta_description ||
         "Venue, hotel accommodation, and Ho Chi Minh City travel guide for IEEE SMC 2027 delegates.",
     };
   }
   return {
-    title: "Travel & Accommodation | IEEE SMC 2027",
+    title: "Travel & Accommodation",
     description:
       "Essential guide to the conference venue at Sheraton Saigon Grand Opera Hotel, international arrivals, visa regulations, and iconic destinations in Ho Chi Minh City.",
     openGraph: {

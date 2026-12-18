@@ -55,13 +55,13 @@ export async function generateMetadata({
     );
     if (std) {
       return {
-        title: std.metaTitle || `${std.title} | IEEE SMC 2027`,
+        title: (std.metaTitle || std.title).replace(/\s*\|\s*IEEE SMC 2027$/i, ""),
         description:
           std.metaDescription ||
           "Official Conference Website for IEEE SMC 2027 in Ho Chi Minh City, Vietnam",
       };
     }
-    return { title: "Page Not Found | IEEE SMC 2027" };
+    return { title: "Page Not Found" };
   }
 
   const user =
@@ -70,13 +70,13 @@ export async function generateMetadata({
       : null;
   if (!canViewPage(page.is_published, preview, user?.role)) {
     return {
-      title: "Page Not Found | IEEE SMC 2027",
+      title: "Page Not Found",
       robots: { index: false, follow: false },
     };
   }
 
   return {
-    title: page.meta_title || `${page.title} | IEEE SMC 2027`,
+    title: (page.meta_title || page.title).replace(/\s*\|\s*IEEE SMC 2027$/i, ""),
     description:
       page.meta_description ||
       "Official Conference Website for IEEE SMC 2027 in Ho Chi Minh City, Vietnam",

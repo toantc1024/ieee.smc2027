@@ -117,11 +117,11 @@ export function FAQ({
   };
 
   return (
-    <SectionContainer id="faq" fullWidthBg="bg-slate-50">
+    <SectionContainer id="faq" fullWidthBg="bg-[#F5F9FF]">
       <div className="py-10 sm:py-14 space-y-6">
         <ViewportReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#004B87]/8 text-[#004B87] text-[11px] font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] text-[11px] font-bold uppercase tracking-wider">
               <HelpCircle className="size-3.5" />
               Author & Delegate Helpdesk
             </span>
@@ -175,14 +175,14 @@ export function FAQ({
         {showFooterPrompt && (
           <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 font-medium">
-              <div className="size-8 rounded-lg bg-[#00629B]/10 text-[#00629B] flex items-center justify-center shrink-0">
+              <div className="size-8 rounded-lg bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center shrink-0">
                 <HelpCircle className="size-4" />
               </div>
               <span>{footerPrompt}</span>
             </div>
             <a
               href={`mailto:${contactEmail || CONFERENCE_INFO.contactEmail}`}
-              className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 bg-[#115eff] hover:bg-[#0b4be0] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-colors shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-colors shrink-0"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>{contactButtonLabel}</span>

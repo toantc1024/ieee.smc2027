@@ -33,18 +33,18 @@ function wrapBrandedEmailHtml(params: {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IEEE SMC 2027 Official Communication</title>
 </head>
-<body style="margin:0;padding:24px 12px;background-color:#F1F5F9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#004776;">
+<body style="margin:0;padding:24px 12px;background-color:#F1F5F9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px;overflow:hidden;">
     <tr>
-      <td style="background:linear-gradient(135deg,#004776 0%,#115eff 100%);padding:24px 28px;color:#FFFFFF;">
+      <td style="background:linear-gradient(135deg,#0052CC 0%,#0066FF 100%);padding:24px 28px;color:#FFFFFF;">
         <div style="display:inline-block;background-color:rgba(255,255,255,0.18);color:#FFFFFF;font-size:11px;font-weight:700;letter-spacing:1px;padding:4px 10px;border-radius:999px;text-transform:uppercase;margin-bottom:10px;">
           ${params.badge}
         </div>
         <h1 style="margin:0;font-size:21px;font-weight:800;line-height:1.3;color:#FFFFFF;">
           ${params.headline}
         </h1>
-        <p style="margin:6px 0 0;font-size:12px;opacity:0.9;color:#E2E8F0;">
-          IEEE SMC 2027 • Ho Chi Minh City University of Technology and Education
+        <p style="margin:6px 0 0;font-size:12px;opacity:0.95;color:#EBF3FF;">
+          IEEE SMC 2027 • Ho Chi Minh City University of Technology and Engineering
         </p>
       </td>
     </tr>
@@ -54,7 +54,7 @@ function wrapBrandedEmailHtml(params: {
         ${
           params.ctaLabel && params.ctaUrl
             ? `<div style="margin:24px 0 8px;text-align:center;">
-                <a href="${params.ctaUrl}" style="display:inline-block;background-color:#115eff;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;padding:12px 26px;border-radius:6px;">
+                <a href="${params.ctaUrl}" style="display:inline-block;background-color:#0066FF;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;padding:12px 26px;border-radius:6px;">
                   ${params.ctaLabel}
                 </a>
               </div>`
@@ -63,10 +63,10 @@ function wrapBrandedEmailHtml(params: {
       </td>
     </tr>
     <tr>
-      <td style="background-color:#05225C;padding:20px 28px;color:#CBD5E1;font-size:12px;line-height:1.5;">
+      <td style="background-color:#0066FF;padding:20px 28px;color:#EBF3FF;font-size:12px;line-height:1.5;">
         <strong style="color:#FFFFFF;display:block;margin-bottom:4px;">IEEE International Conference on Systems, Man, and Cybernetics 2027</strong>
-        <span>Host Institution: Ho Chi Minh City University of Technology and Education — 01 Vo Van Ngan, Thu Duc City, Ho Chi Minh City, Vietnam</span><br/>
-        <span>Official Portal: <a href="${env.app.url}" style="color:#93C5FD;text-decoration:none;">${env.app.url}</a></span>
+        <span>Host Institution: Ho Chi Minh City University of Technology and Engineering — 01 Vo Van Ngan, Thu Duc City, Ho Chi Minh City, Vietnam</span><br/>
+        <span>Official Portal: <a href="${env.app.url}" style="color:#FFFFFF;text-decoration:underline;">${env.app.url}</a></span>
       </td>
     </tr>
   </table>
@@ -210,7 +210,7 @@ export const DEFAULT_MILESTONE_TEMPLATES: MilestoneTemplateSeed[] = [
       headline: "Official Visa Support Letter Issued",
       bodyHtml: `
         <p>Dear <strong>{{FullName}}</strong>,</p>
-        <p>The Local Arrangements Committee at Ho Chi Minh City University of Technology and Education has approved your <strong>Official Visa Support Letter</strong> for registration <strong>{{RegistrationCode}}</strong>.</p>
+        <p>The Local Arrangements Committee at Ho Chi Minh City University of Technology and Engineering has approved your <strong>Official Visa Support Letter</strong> for registration <strong>{{RegistrationCode}}</strong>.</p>
         <p>Please log in to the Delegate Portal to download and print the signed document for your Vietnamese Embassy or E-Visa application.</p>
       `,
       ctaLabel: "Download Visa Support Letter",

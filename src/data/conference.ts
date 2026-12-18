@@ -302,7 +302,7 @@ export const COMMITTEE_GROUPS: CommitteeGroup[] = [
       {
         name: "Dinh-Thanh Chau",
         role: "General Chair",
-        photo: "/api/images/public/uploads/1794554803734-Dinh-Thanh_Chau.png",
+        photo: "/chairs/prof-dinh-thanh-chau.webp",
         country: "Vietnam",
         affiliation: "Vice President, HCM-UTE",
       },

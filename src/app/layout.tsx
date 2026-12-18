@@ -32,7 +32,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = {
-  themeColor: "#00629B",
+  themeColor: "#0066FF",
   width: "device-width",
   initialScale: 1,
 };

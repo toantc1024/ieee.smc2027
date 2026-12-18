@@ -156,11 +156,11 @@ export function PaymentChannelsBlock({
               <div
                 key={idx}
                 {...subItemAttr(["channels", idx])}
-                className="rounded-2xl bg-slate-50/90 border border-slate-200/90 hover:border-[#115EFF]/35 p-5 flex flex-col justify-between gap-4 transition-colors"
+                className="rounded-2xl bg-slate-50/90 border border-slate-200/90 hover:border-[#0066FF]/35 p-5 flex flex-col justify-between gap-4 transition-colors"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#115EFF]/10 text-[#115EFF] flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
                       <Icon className="w-4.5 h-4.5" />
                     </div>
                     <span className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-slate-700">
@@ -208,7 +208,7 @@ export function PaymentChannelsBlock({
                               className={
                                 isCopied
                                   ? "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold shrink-0 cursor-pointer transition-colors"
-                                  : "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#115EFF]/10 hover:bg-[#115EFF] text-[#115EFF] hover:text-white text-[11px] font-bold shrink-0 cursor-pointer transition-colors"
+                                  : "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0066FF]/10 hover:bg-[#0066FF] text-[#0066FF] hover:text-white text-[11px] font-bold shrink-0 cursor-pointer transition-colors"
                               }
                               title={`Copy ${det.label}`}
                             >
@@ -250,7 +250,7 @@ export function PaymentChannelsBlock({
                       <div className="flex items-center justify-between gap-2 text-[11.5px] font-semibold text-slate-500">
                         <span>{ch.footerLeft}</span>
                         {ch.footerRight && (
-                          <span className="font-mono font-bold text-[#115EFF]">
+                          <span className="font-mono font-bold text-[#0066FF]">
                             {ch.footerRight}
                           </span>
                         )}
@@ -260,7 +260,7 @@ export function PaymentChannelsBlock({
                     {ch.ctaUrl && (
                       <a
                         href={ch.ctaUrl}
-                        className="inline-flex items-center justify-center gap-1.5 w-full h-9 px-3.5 rounded-xl bg-[#115EFF] hover:bg-[#0B4BE0] text-white text-xs font-bold transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 w-full h-9 px-3.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold transition-colors"
                       >
                         <span>{ch.ctaLabel || "Proceed"}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />

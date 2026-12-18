@@ -44,14 +44,14 @@ export class DocumentService {
     table { width: 100%; border-collapse: collapse; margin-top: 20px; }
     th, td { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
     th { background: #f8fafc; color: #475569; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
-    .total { font-size: 18px; font-weight: 800; color: #115eff; }
+    .total { font-size: 18px; font-weight: 800; color: #0066ff; }
   </style>
 </head>
 <body>
   <div class="header">
     <div>
       <h1 class="title">IEEE SMC 2027 — OFFICIAL PAYMENT RECEIPT</h1>
-      <p class="subtitle">Ho Chi Minh City University of Technology and Education · October 6–10, 2027</p>
+      <p class="subtitle">Ho Chi Minh City University of Technology and Engineering · October 6–10, 2027</p>
     </div>
     <span class="badge">PAID & VERIFIED</span>
   </div>
@@ -124,8 +124,8 @@ export class DocumentService {
   <title>Visa Support Letter - ${reg.registrationCode}</title>
   <style>
     body { font-family: Georgia, "Times New Roman", serif; padding: 56px; color: #0f172a; line-height: 1.7; max-width: 820px; margin: 0 auto; }
-    .letterhead { border-bottom: 2px solid #115eff; padding-bottom: 16px; margin-bottom: 32px; }
-    .org { color: #115eff; font-size: 20px; font-weight: bold; margin: 0; }
+    .letterhead { border-bottom: 2px solid #0066ff; padding-bottom: 16px; margin-bottom: 32px; }
+    .org { color: #0066ff; font-size: 20px; font-weight: bold; margin: 0; }
     .sub { font-size: 13px; color: #475569; margin: 4px 0 0 0; }
     .grid { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px 24px; margin: 24px 0; }
     .grid p { margin: 6px 0; font-size: 14px; }
@@ -134,7 +134,7 @@ export class DocumentService {
 <body>
   <div class="letterhead">
     <p class="org">IEEE SMC 2027 ORGANIZING COMMITTEE</p>
-    <p class="sub">Ho Chi Minh City University of Technology and Education · 01 Vo Van Ngan, Thu Duc City, Ho Chi Minh City, Vietnam</p>
+    <p class="sub">Ho Chi Minh City University of Technology and Engineering · 01 Vo Van Ngan, Thu Duc City, Ho Chi Minh City, Vietnam</p>
   </div>
 
   <p><strong>Date of Issue:</strong> ${issuedAt.slice(0, 10)}</p>
@@ -154,9 +154,9 @@ export class DocumentService {
 
   <p>To Whom It May Concern,</p>
   <p>This official letter confirms that <strong>${reg.fullName}</strong> from <strong>${reg.affiliation}</strong> is registered and has paid the conference registration fee in full to attend the <strong>2027 IEEE International Conference on Systems, Man, and Cybernetics</strong> in Ho Chi Minh City, Vietnam from <strong>October 6 to October 10, 2027</strong>.</p>
-  <p>We kindly request that the Embassy or Consulate of the Socialist Republic of Vietnam grant an entry visa to the above-named delegate to participate in the scientific sessions at Ho Chi Minh City University of Technology and Education.</p>
+  <p>We kindly request that the Embassy or Consulate of the Socialist Republic of Vietnam grant an entry visa to the above-named delegate to participate in the scientific sessions at Sheraton Saigon Grand Opera Hotel, hosted by Ho Chi Minh City University of Technology and Engineering.</p>
   <br />
-  <p>Sincerely,<br /><strong>IEEE SMC 2027 Local Organizing Committee</strong><br />Ho Chi Minh City University of Technology and Education</p>
+  <p>Sincerely,<br /><strong>IEEE SMC 2027 Local Organizing Committee</strong><br />Ho Chi Minh City University of Technology and Engineering</p>
 </body>
 </html>`;
 

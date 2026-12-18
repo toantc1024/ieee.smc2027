@@ -37,7 +37,7 @@ const PLENARY_SLOTS = [
     pillar: "Systems Science & Engineering",
     summary: "Large-scale systems modeling, resilient infrastructure, and autonomous optimization.",
     icon: Layers,
-    accent: "text-[#115EFF] bg-[#115EFF]/10 border-[#115EFF]/25",
+    accent: "text-[#0066FF] bg-[#0066FF]/10 border-[#0066FF]/25",
   },
   {
     slot: "Plenary Keynote II",
@@ -81,7 +81,7 @@ export function KeynoteSpeakersSection({
 
           <Link
             href={safeCtaUrl}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#115EFF] hover:bg-[#0B4EE0] text-white text-xs font-bold shadow-xs shadow-[#115EFF]/20 transition-colors self-start md:self-auto shrink-0"
+            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs shadow-[#0066FF]/20 transition-colors self-start md:self-auto shrink-0"
           >
             <Bell className="w-3.5 h-3.5" />
             <span>{ctaLabel}</span>
@@ -97,7 +97,7 @@ export function KeynoteSpeakersSection({
                 {...subItemAttr(["speakers", idx])}
                 whileHover={{ y: -3 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#115EFF]/45 shadow-2xs hover:shadow-md transition-colors overflow-hidden flex flex-col"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF]/45 shadow-2xs hover:shadow-md transition-colors overflow-hidden flex flex-col"
               >
                 <div className="relative w-full aspect-[16/10] bg-slate-100 overflow-hidden flex items-center justify-center">
                   {spk.photo ? (
@@ -115,7 +115,7 @@ export function KeynoteSpeakersSection({
                 <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
                   <div>
                     {spk.role && (
-                      <span className="inline-block px-2 py-0.5 rounded-md bg-[#115EFF]/10 text-[#115EFF] text-[11px] font-bold mb-1.5">
+                      <span className="inline-block px-2 py-0.5 rounded-md bg-[#0066FF]/10 text-[#0066FF] text-[11px] font-bold mb-1.5">
                         {spk.role}
                       </span>
                     )}
@@ -143,7 +143,7 @@ export function KeynoteSpeakersSection({
                 return (
                   <div
                     key={item.slot}
-                    className="rounded-2xl bg-slate-50/90 border border-slate-200/90 hover:border-[#115EFF]/35 p-4 flex flex-col justify-between gap-3 transition-colors"
+                    className="rounded-2xl bg-slate-50/90 border border-slate-200/90 hover:border-[#0066FF]/35 p-4 flex flex-col justify-between gap-3 transition-colors"
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between gap-2">

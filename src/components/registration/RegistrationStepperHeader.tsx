@@ -32,7 +32,7 @@ export function RegistrationStepperHeader({
       >
         <div className="max-w-3xl space-y-3">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Conference Registration <span className="text-[#115eff]">IEEE SMC 2027</span>
+            Conference Registration <span className="text-[#0066FF]">IEEE SMC 2027</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-600">
             October 6–10, 2027 • Sheraton Saigon Grand Opera Hotel, Ho Chi Minh City
@@ -48,7 +48,7 @@ export function RegistrationStepperHeader({
                   className={cn(
                     "flex items-center gap-2 p-2.5 rounded-xl border transition-colors",
                     isActive
-                      ? "bg-[#115eff] border-[#115eff] text-white shadow-sm shadow-[#115eff]/20"
+                      ? "bg-[#0066FF] border-[#0066FF] text-white shadow-sm shadow-[#0066FF]/20"
                       : isCompleted
                         ? "bg-emerald-50/80 border-emerald-200 text-emerald-800"
                         : "bg-slate-50 border-slate-200 text-slate-500"
@@ -58,7 +58,7 @@ export function RegistrationStepperHeader({
                     className={cn(
                       "size-5.5 rounded-full flex items-center justify-center text-[11px] font-mono font-extrabold shrink-0",
                       isActive
-                        ? "bg-white text-[#115eff]"
+                        ? "bg-white text-[#0066FF]"
                         : isCompleted
                           ? "bg-emerald-600 text-white"
                           : "bg-slate-200 text-slate-700"

@@ -20,11 +20,13 @@ export function PaperceptSubmissionSection({
   onChange,
 }: PaperceptSubmissionSectionProps) {
   return (
-    <Card>
-      <div className="flex items-center gap-2.5 pb-3 border-b border-[#E6F0FA]">
-        <FileText className="size-5 text-[#00629B]" />
+    <Card className="rounded-2xl border-slate-200/90 shadow-2xs">
+      <div className="flex items-center gap-3 pb-3 border-b border-slate-200/80">
+        <div className="size-9 rounded-xl bg-[#EBF3FF] border border-[#0066FF]/25 text-[#0066FF] flex items-center justify-center shrink-0">
+          <FileText className="size-4.5" />
+        </div>
         <div>
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-bold text-[#0F172A]">
             PaperCept Manuscript & IEEE Proof
           </h3>
           <p className="text-xs text-slate-600">
@@ -35,7 +37,7 @@ export function PaperceptSubmissionSection({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <Label>PaperCept Paper ID {isAuthorTier ? "*" : ""}</Label>
+          <Label className="text-[#0F172A]">PaperCept Paper ID {isAuthorTier ? "*" : ""}</Label>
           <Input
             required={isAuthorTier}
             placeholder="SMC27-1042"
@@ -45,7 +47,7 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label>IEEE Membership Number</Label>
+          <Label className="text-[#0F172A]">IEEE Membership Number</Label>
           <Input
             placeholder="98765432"
             value={formData.ieeeMemberNumber || ""}
@@ -56,7 +58,7 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="sm:col-span-2 space-y-1.5">
-          <Label>Accepted Paper Title</Label>
+          <Label className="text-[#0F172A]">Accepted Paper Title</Label>
           <Input
             placeholder="Cybernetic Human-Machine Teaming for Autonomous Systems..."
             value={formData.paperTitle || ""}
@@ -65,7 +67,7 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label>Extra Pages Beyond 6 · +$150 / page, max 2</Label>
+          <Label className="text-[#0F172A]">Extra Pages Beyond 6 • +$150 / page, max 2</Label>
           <Input
             type="number"
             min={0}
@@ -81,7 +83,7 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label>Extra Gala Banquet Tickets · +$90 / ticket</Label>
+          <Label className="text-[#0F172A]">Extra Gala Banquet Tickets • +$90 / ticket</Label>
           <Input
             type="number"
             min={0}

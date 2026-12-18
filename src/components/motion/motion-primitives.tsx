@@ -170,7 +170,7 @@ export function BorderBeam({
   delay = 0,
   duration = 7,
   colorFrom = "#38bdf8",
-  colorTo = "#115eff",
+  colorTo = "#0066FF",
   borderWidth = 1.5,
 }: {
   className?: string;
@@ -277,8 +277,8 @@ export function MotionPillTabs<T extends string = string>({
                   layoutId={`${groupId}-active-pill`}
                   transition={SPRING_PILL}
                   className={cn(
-                    "absolute inset-0 -z-10 rounded-lg shadow-sm shadow-[#115eff]/25",
-                    tab.accentBgClass || "bg-[#115eff]"
+                    "absolute inset-0 -z-10 rounded-lg text-white shadow-md shadow-[#0066FF]/25",
+                    tab.accentBgClass || "bg-[#0066FF]"
                   )}
                 />
               )}
@@ -335,7 +335,7 @@ export function SmoothAccordionItem({
       className={cn(
         "rounded-xl border transition-colors duration-200 overflow-hidden",
         isOpen
-          ? "bg-white border-[#115eff]/40 shadow-sm"
+          ? "bg-white border-[#0066FF]/40 shadow-sm"
           : "bg-white border-slate-200/90 hover:border-slate-300",
         className
       )}
@@ -348,7 +348,7 @@ export function SmoothAccordionItem({
       >
         <div className="flex flex-wrap items-center gap-2.5 min-w-0">
           {badge}
-          <span className="text-sm sm:text-[15px] font-semibold text-slate-900 group-hover:text-[#115eff] transition-colors leading-snug">
+          <span className="text-sm sm:text-[15px] font-semibold text-slate-900 group-hover:text-[#0066FF] transition-colors leading-snug">
             {title}
           </span>
         </div>
@@ -358,7 +358,7 @@ export function SmoothAccordionItem({
           className={cn(
             "w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors",
             isOpen
-              ? "bg-[#115eff] text-white"
+              ? "bg-[#0066FF] text-white"
               : "bg-slate-100 text-slate-500 group-hover:bg-slate-200 group-hover:text-slate-800"
           )}
         >
@@ -469,12 +469,12 @@ export function CfpQuickApplyDock() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 12, scale: 0.96 }}
                 transition={SPRING_DRAWER}
-                className="pointer-events-auto mb-2.5 w-full sm:w-[460px] rounded-2xl bg-white border border-slate-200/90 shadow-2xl p-4 sm:p-5 text-slate-900"
+                className="pointer-events-auto mb-2.5 w-full sm:w-[460px] rounded-2xl bg-white/98 backdrop-blur-xl border border-[#0066FF]/20 shadow-[0_16px_44px_-10px_rgba(0,102,255,0.22)] p-4 sm:p-5 text-slate-900"
               >
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#00629B]">
+                    <span className="w-2 h-2 rounded-full bg-[#0066FF] animate-pulse" />
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#0066FF]">
                       IEEE SMC 2027 • CFP Quick Apply
                     </span>
                   </div>
@@ -482,7 +482,7 @@ export function CfpQuickApplyDock() {
                     type="button"
                     onClick={() => setOpen(false)}
                     aria-label="Close CFP drawer"
-                    className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer transition-colors"
+                    className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-[#EBF3FF] text-slate-600 hover:text-[#0066FF] flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -500,21 +500,21 @@ export function CfpQuickApplyDock() {
                 </div>
 
                 {/* Key Milestones for Selected Track */}
-                <div className="mt-3 rounded-xl bg-slate-50 border border-slate-200/80 p-3 space-y-2">
+                <div className="mt-3 rounded-xl bg-[#F5F9FF] border border-[#0066FF]/15 p-3 space-y-2">
                   <div className="grid grid-cols-3 gap-2 text-center">
-                    <div className="rounded-lg bg-white p-2 border border-slate-200/70">
+                    <div className="rounded-lg bg-white p-2 border border-slate-200/80">
                       <div className="text-[10px] font-semibold uppercase text-slate-500">Submission</div>
-                      <div className="mt-0.5 text-xs font-bold font-mono text-[#00629B]">
+                      <div className="mt-0.5 text-xs font-bold font-mono text-[#0066FF]">
                         {activeTrack.deadline}
                       </div>
                     </div>
-                    <div className="rounded-lg bg-white p-2 border border-slate-200/70">
+                    <div className="rounded-lg bg-white p-2 border border-slate-200/80">
                       <div className="text-[10px] font-semibold uppercase text-slate-500">Notification</div>
                       <div className="mt-0.5 text-xs font-bold font-mono text-slate-900">
                         {activeTrack.notification}
                       </div>
                     </div>
-                    <div className="rounded-lg bg-white p-2 border border-slate-200/70">
+                    <div className="rounded-lg bg-white p-2 border border-slate-200/80">
                       <div className="text-[10px] font-semibold uppercase text-slate-500">Next Step</div>
                       <div className="mt-0.5 text-xs font-bold font-mono text-slate-900">
                         {activeTrack.cameraReady}
@@ -531,26 +531,26 @@ export function CfpQuickApplyDock() {
                   <a
                     href="/templates/IEEE-SMC-2027-LaTeX-Template.zip"
                     download
-                    className="flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-slate-800 text-xs font-semibold transition-colors"
+                    className="flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-lg bg-[#F5F9FF] hover:bg-[#EBF3FF] border border-[#0066FF]/15 text-slate-900 text-xs font-semibold transition-colors"
                   >
-                    <FileText className="w-3.5 h-3.5 text-[#00629B]" />
+                    <FileText className="w-3.5 h-3.5 text-[#0066FF]" />
                     <span>LaTeX .zip</span>
                   </a>
                   <a
                     href="/templates/IEEE-SMC-2027-Word-Template.docx"
                     download
-                    className="flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-slate-800 text-xs font-semibold transition-colors"
+                    className="flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-lg bg-[#F5F9FF] hover:bg-[#EBF3FF] border border-[#0066FF]/15 text-slate-900 text-xs font-semibold transition-colors"
                   >
-                    <FileText className="w-3.5 h-3.5 text-[#00629B]" />
+                    <FileText className="w-3.5 h-3.5 text-[#0066FF]" />
                     <span>Word .docx</span>
                   </a>
                   <a
                     href={CONFERENCE_INFO.cfpPdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-slate-800 text-xs font-semibold transition-colors"
+                    className="flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-lg bg-[#F5F9FF] hover:bg-[#EBF3FF] border border-[#0066FF]/15 text-slate-900 text-xs font-semibold transition-colors"
                   >
-                    <FileDown className="w-3.5 h-3.5 text-[#00629B]" />
+                    <FileDown className="w-3.5 h-3.5 text-[#0066FF]" />
                     <span>CFP PDF</span>
                   </a>
                 </div>
@@ -560,18 +560,18 @@ export function CfpQuickApplyDock() {
                   <Link
                     href="/submissions#tracks"
                     onClick={() => setOpen(false)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl border border-slate-200 hover:border-[#0066FF]/35 bg-white hover:bg-[#F5F9FF] text-slate-900 text-xs font-semibold transition-colors"
                   >
-                    <Layers className="w-3.5 h-3.5 text-[#00629B]" />
+                    <Layers className="w-3.5 h-3.5 text-[#0066FF]" />
                     <span>69 CFP Topics</span>
                   </Link>
                   <Link
                     href="/submissions"
                     onClick={() => setOpen(false)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-[#115eff] hover:bg-[#0b4be0] text-white text-xs font-bold shadow-sm shadow-[#115eff]/25 transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-md shadow-[#0066FF]/25 transition-colors"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>CFP &amp; Submit</span>
+                    <span>Submit Paper</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -579,32 +579,37 @@ export function CfpQuickApplyDock() {
             )}
           </AnimatePresence>
 
-          {/* Compact Floating Pill Bar */}
+          {/* Compact Frosted White Glass Floating Pill Bar */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={SPRING_DRAWER}
-            className="pointer-events-auto relative inline-flex items-center gap-2 sm:gap-3 pl-3.5 pr-2 py-1.5 rounded-full bg-[#07192F]/95 text-white border border-white/15 shadow-xl backdrop-blur-md"
+            className="pointer-events-auto relative inline-flex items-center gap-2 sm:gap-3 pl-3.5 pr-2 py-1.5 rounded-full bg-white/95 text-slate-900 border border-[#0066FF]/20 shadow-[0_12px_36px_-8px_rgba(0,102,255,0.24)] backdrop-blur-xl"
           >
-            <BorderBeam size={70} duration={8} colorFrom="#38bdf8" colorTo="#0ea5e9" />
-            <div className="flex items-center gap-2 text-xs">
-              <Calendar className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-              <span className="font-medium text-slate-200 hidden sm:inline">Paper Deadline:</span>
-              <span className="font-bold font-mono text-white">Apr 08, 2027</span>
+            <BorderBeam size={70} duration={8} colorFrom="#38bdf8" colorTo="#0066FF" />
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              className="flex items-center gap-2 text-xs cursor-pointer text-left"
+            >
+              <Calendar className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+              <span className="font-medium text-slate-600 hidden sm:inline">Paper Deadline:</span>
+              <span className="font-bold font-mono text-slate-900">Apr 08, 2027</span>
               {daysLeft !== null && (
-                <span className="hidden md:inline-flex px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/30 text-[11px] font-mono font-semibold">
+                <span className="hidden md:inline-flex px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/20 text-[11px] font-mono font-bold">
                   {daysLeft}d left
                 </span>
               )}
-            </div>
+            </button>
 
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[#115eff] hover:bg-[#0b4be0] text-white text-xs font-bold transition-transform active:scale-95 cursor-pointer shadow-sm shadow-[#115eff]/30"
+              className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-sm shadow-[#0066FF]/30"
             >
-              <span>{open ? "Close" : "CFP Apply"}</span>
+              <span>{open ? "Close" : "Submit Paper"}</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-white" />
             </button>
           </motion.div>

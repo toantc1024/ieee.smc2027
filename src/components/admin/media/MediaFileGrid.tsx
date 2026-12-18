@@ -91,10 +91,10 @@ export function MediaFileGrid({
                   key={cat.value}
                   type="button"
                   onClick={() => onCategoryChange(cat.value)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                     activeCategory === cat.value
-                      ? "bg-[#115eff] text-white"
-                      : "bg-blue-50/70 text-[#004776] hover:bg-blue-100/70"
+                      ? "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/25"
+                      : "bg-slate-100 text-slate-600 border-transparent hover:bg-slate-200/80 hover:text-slate-900"
                   }`}
                 >
                   {cat.label}
@@ -108,10 +108,10 @@ export function MediaFileGrid({
               key={folder.value}
               type="button"
               onClick={() => onFolderChange(folder.value)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                 activeFolder === folder.value
-                  ? "bg-[#115eff] text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/25"
+                  : "bg-slate-100 text-slate-600 border-transparent hover:bg-slate-200/80 hover:text-slate-900"
               }`}
             >
               {folder.label}
@@ -164,7 +164,7 @@ export function MediaFileGrid({
               className="w-16 h-16 object-contain shrink-0 select-none"
             />
             <div className="text-left">
-              <p className="text-sm font-bold text-[#004776]">
+              <p className="text-sm font-bold text-slate-900">
                 No media files found in this view
               </p>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -176,7 +176,7 @@ export function MediaFileGrid({
             type="button"
             size="sm"
             onClick={onUploadClick}
-            className="bg-[#115eff] hover:bg-[#0a4de6] text-white shrink-0"
+            className="bg-[#0066FF] hover:bg-[#0052CC] text-white shrink-0"
           >
             <Upload className="size-3.5" />
             Upload First File
@@ -204,13 +204,13 @@ export function MediaFileGrid({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="flex flex-col items-center gap-1.5 text-[#115eff]">
+                    <div className="flex flex-col items-center gap-1.5 text-[#0066FF]">
                       {isArchive ? (
                         <FileArchive className="size-10" />
                       ) : (
                         <FileText className="size-10" />
                       )}
-                      <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-bold tracking-wide text-[#004776]">
+                      <span className="rounded-md border border-[#0066FF]/25 bg-[#EBF3FF] px-2 py-0.5 text-[10px] font-bold tracking-wide text-[#0066FF]">
                         {badgeLabel}
                       </span>
                     </div>
@@ -226,7 +226,10 @@ export function MediaFileGrid({
                       <span className="text-[10px] text-slate-400">
                         {formatBytes(item.size)}
                       </span>
-                      <Badge variant="secondary" className="text-[9px]">
+                      <Badge
+                        variant="secondary"
+                        className="border border-[#0066FF]/25 bg-[#EBF3FF] text-[#0066FF] text-[9px]"
+                      >
                         {item.folder}
                       </Badge>
                     </div>
@@ -236,7 +239,7 @@ export function MediaFileGrid({
                     <button
                       type="button"
                       onClick={() => onCopyUrl(item.id, displayUrl)}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#115eff] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0066FF] hover:underline cursor-pointer"
                     >
                       {copiedId === item.id ? (
                         <>
@@ -255,7 +258,7 @@ export function MediaFileGrid({
                       <a
                         href={downloadHref}
                         download={item.filename}
-                        className="p-1 text-slate-400 hover:text-[#115eff]"
+                        className="p-1 text-slate-400 hover:text-[#0066FF]"
                         title="Download file"
                       >
                         <Download className="size-3.5" />

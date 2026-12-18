@@ -69,7 +69,7 @@ export function CfpPoliciesBlock({
               href={cfpPdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-10 px-4 bg-[#00629B] hover:bg-[#004B87] text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors shrink-0 self-start md:self-auto"
+              className="inline-flex items-center gap-1.5 h-10 px-4 bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors shrink-0 self-start md:self-auto"
             >
               <FileDown className="w-4 h-4" />
               <span>{downloadButtonLabel}</span>
@@ -90,10 +90,10 @@ export function CfpPoliciesBlock({
               <div
                 key={idx}
                 {...subItemAttr(["policies", idx])}
-                className="rounded-2xl bg-slate-50/80 border border-slate-200/90 p-5 flex flex-col justify-between gap-4"
+                className="rounded-2xl bg-[#F5F9FF] border border-[#0066FF]/15 p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#00629B]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
                     {item.eyebrow}
                   </span>
                   <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
@@ -105,7 +105,7 @@ export function CfpPoliciesBlock({
                 </div>
 
                 <div className="pt-3 border-t border-slate-200/70 flex items-center gap-2 text-xs font-semibold text-slate-800">
-                  <Icon className="w-3.5 h-3.5 text-[#00629B] shrink-0" />
+                  <Icon className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
                   <span>{item.footerText}</span>
                 </div>
               </div>

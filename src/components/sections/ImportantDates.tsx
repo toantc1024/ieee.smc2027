@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import {
@@ -171,6 +171,18 @@ export function ImportantDates({
     setDaysMap(next);
   }, [safeDates]);
 
+  const nextDeadlineIdx = useMemo(() => {
+    const keys = Object.keys(daysMap);
+    if (keys.length === 0) return 0;
+    for (let i = 0; i < safeDates.length; i++) {
+      const d = daysMap[i];
+      if (typeof d === "number" && d >= 0) {
+        return i;
+      }
+    }
+    return -1;
+  }, [daysMap, safeDates.length]);
+
   const handleDownloadAllIcs = () => {
     downloadIcsFile(
       safeDates.map(toCalendarEvent),
@@ -196,30 +208,30 @@ export function ImportantDates({
             <button
               type="button"
               onClick={handleDownloadAllIcs}
-              className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 text-xs font-semibold transition-colors cursor-pointer"
+              className="group inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-[#EBF3FF] hover:bg-[#0066FF] border border-[#0066FF]/25 text-[#0066FF] hover:text-white text-xs font-bold transition-colors cursor-pointer"
             >
-              <CalendarPlus className="w-3.5 h-3.5 text-[#00629B]" />
-              <span>Add All to Calendar</span>
+              <CalendarPlus className="w-3.5 h-3.5 text-[#0066FF] group-hover:text-white transition-colors" />
+              <span>Export All .ics</span>
             </button>
 
             <a
               href={CONFERENCE_INFO.cfpPdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-white hover:bg-[#EBF3FF]/60 border border-slate-200 hover:border-[#0066FF]/35 text-slate-800 hover:text-[#0066FF] text-xs font-semibold shadow-2xs transition-colors"
             >
-              <FileDown className="w-3.5 h-3.5 text-[#00629B]" />
+              <FileDown className="w-3.5 h-3.5 text-[#0066FF]" />
               <span>CFP PDF</span>
             </a>
           </div>
         </div>
 
-        {/* 1-Second Dual Deadline Spotlight (Proposals Feb 15 + Full Papers Apr 08) */}
+        {/* Dual Deadline Spotlight: Proposals Feb 15 + Full Papers Apr 08 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Card 1: Proposals Deadline */}
-          <div className="rounded-2xl bg-amber-50/70 border border-amber-200/90 p-5 flex items-center justify-between gap-4">
+          <div className="rounded-2xl bg-[#EBF3FF]/75 border border-[#0066FF]/25 p-5 flex items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
                 <Clock className="w-3.5 h-3.5" />
                 <span>Next Proposal Deadline</span>
               </span>
@@ -232,7 +244,7 @@ export function ImportantDates({
             </div>
             <Link
               href="/program#workshops"
-              className="inline-flex items-center gap-1 h-9 px-3.5 rounded-xl bg-white hover:bg-amber-100/60 border border-amber-300 text-amber-900 text-xs font-bold shrink-0 transition-colors"
+              className="inline-flex items-center gap-1 h-9 px-3.5 rounded-xl bg-white hover:bg-[#0066FF] border border-[#0066FF]/30 text-[#0066FF] hover:text-white text-xs font-bold shrink-0 shadow-2xs transition-colors"
             >
               <span>Details</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -240,33 +252,33 @@ export function ImportantDates({
           </div>
 
           {/* Card 2: Main Paper Submission Deadline */}
-          <div className="relative rounded-2xl bg-[#115eff] text-white p-5 flex items-center justify-between gap-4 overflow-hidden shadow-lg shadow-[#115eff]/20">
-            <BorderBeam size={80} duration={8} colorFrom="#93c5fd" colorTo="#ffffff" />
+          <div className="relative rounded-2xl bg-[#0066FF] text-white p-5 flex items-center justify-between gap-4 overflow-hidden shadow-lg shadow-[#0066FF]/25">
+            <BorderBeam size={80} duration={8} colorFrom="#93C5FD" colorTo="#FFFFFF" />
             <div className="space-y-1">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-100">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                 <span>Primary CFP Paper Deadline</span>
               </span>
               <div className="text-xl sm:text-2xl font-extrabold font-mono text-white">
                 April 08, 2027
               </div>
               <div className="text-xs font-medium text-blue-100">
-                Full Papers • Regular, Special &amp; Workshops
+                Full Papers · Regular, Special &amp; Workshops
               </div>
             </div>
             <Link
               href="/submissions"
-              className="inline-flex items-center gap-1 h-9.5 px-4 rounded-xl bg-white hover:bg-blue-50 text-[#115eff] text-xs font-bold shrink-0 shadow-xs transition-colors"
+              className="inline-flex items-center gap-1 h-9.5 px-4 rounded-xl bg-white hover:bg-[#EBF3FF] text-[#0066FF] text-xs font-bold shrink-0 shadow-xs transition-colors"
             >
               <span>CFP Apply</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#115eff]" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#0066FF]" />
             </Link>
           </div>
         </div>
 
-        {/* CFP PDF Page 2 Visual Milestone Grid (Date-First Typography, Zero Clutter) */}
-        <div className="relative rounded-2xl bg-slate-50/80 border border-slate-200/90 p-5 sm:p-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        {/* Visual Milestone Grid with Status Badges, Countdown & 1-Click .ics Export */}
+        <div className="relative rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-5 sm:p-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {safeDates.map((item, idx) => {
               const displayDate =
                 item.extendedDeadline || item.date || item.originalDeadline || "";
@@ -278,9 +290,19 @@ export function ImportantDates({
               const cleanTitle = shortenVerboseDateTitle(item.title);
               const daysLeft = daysMap[idx];
               const isPast = typeof daysLeft === "number" && daysLeft < 0;
+              const isNextDeadline = idx === nextDeadlineIdx;
               const isPrimaryPaper = /April 08/i.test(displayDate);
+              const isHighlightedActive = !isPast && (isNextDeadline || isPrimaryPaper);
               const isReg = /Registration/i.test(cleanTitle);
               const targetHref = isReg ? "/registration" : "/submissions";
+
+              const statusLabel = isPast
+                ? "Closed"
+                : isNextDeadline
+                  ? "Next Deadline"
+                  : isPrimaryPaper
+                    ? "Primary Deadline"
+                    : "Upcoming";
 
               return (
                 <motion.div
@@ -289,56 +311,89 @@ export function ImportantDates({
                   whileHover={{ y: -2 }}
                   transition={SPRING_LIFT}
                   className={cn(
-                    "group relative rounded-xl p-4 border bg-white transition-all flex flex-col justify-between gap-2.5",
-                    isPrimaryPaper
-                      ? "border-[#115eff] bg-blue-50/40 ring-2 ring-[#115eff]/15 shadow-xs"
-                      : "border-slate-200/90 hover:border-[#115eff]/40 shadow-2xs",
+                    "group relative rounded-xl p-4 border bg-white transition-all flex flex-col justify-between gap-3",
+                    isHighlightedActive
+                      ? "border-[#0066FF] ring-2 ring-[#0066FF]/20 shadow-sm shadow-[#0066FF]/10"
+                      : "border-slate-200/90 hover:border-[#0066FF]/45 shadow-2xs",
                     isPast && "opacity-60"
                   )}
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <span className="text-[10.5px] font-mono font-bold text-slate-400">
-                        0{idx + 1}
-                      </span>
-                      <div className="text-sm sm:text-base font-extrabold font-mono text-slate-900 tracking-tight">
-                        {hasExtension && (
-                          <span className="line-through text-slate-400 text-xs mr-1.5 font-normal">
-                            {item.originalDeadline}
-                          </span>
-                        )}
-                        <span className={isPrimaryPaper ? "text-[#115eff]" : ""}>
-                          {displayDate}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10.5px] font-mono font-bold text-slate-400">
+                          0{idx + 1}
+                        </span>
+                        <span
+                          className={cn(
+                            "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10.5px] font-bold tracking-wide",
+                            isHighlightedActive
+                              ? "bg-[#0066FF] text-white"
+                              : isPast
+                                ? "bg-slate-100 text-slate-500"
+                                : "bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/20"
+                          )}
+                        >
+                          {!isPast && (
+                            <span
+                              className={cn(
+                                "w-1.5 h-1.5 rounded-full",
+                                isHighlightedActive
+                                  ? "bg-white animate-pulse"
+                                  : "bg-[#0066FF]"
+                              )}
+                            />
+                          )}
+                          <span>{statusLabel}</span>
                         </span>
                       </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadIcsFile(
+                            [toCalendarEvent(item)],
+                            `ieee-smc-2027-${item.id || idx}.ics`
+                          )
+                        }
+                        title={`Export ${cleanTitle} .ics`}
+                        aria-label={`Export ${cleanTitle} to calendar`}
+                        className="inline-flex items-center gap-1 h-7 px-2 rounded-lg bg-[#EBF3FF]/80 hover:bg-[#0066FF] border border-[#0066FF]/20 text-[#0066FF] hover:text-white text-[10.5px] font-mono font-bold transition-colors cursor-pointer shrink-0"
+                      >
+                        <CalendarPlus className="w-3 h-3" />
+                        <span>.ics</span>
+                      </button>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        downloadIcsFile(
-                          [toCalendarEvent(item)],
-                          `ieee-smc-2027-${item.id || idx}.ics`
-                        )
-                      }
-                      title={`Save ${cleanTitle} to calendar`}
-                      aria-label={`Save ${cleanTitle} to calendar`}
-                      className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-[#115eff] text-slate-500 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
-                    >
-                      <CalendarPlus className="w-3.5 h-3.5" />
-                    </button>
+                    <div className="text-sm sm:text-base font-extrabold font-mono text-slate-900 tracking-tight">
+                      {hasExtension && (
+                        <span className="line-through text-slate-400 text-xs mr-1.5 font-normal">
+                          {item.originalDeadline}
+                        </span>
+                      )}
+                      <span className={isHighlightedActive ? "text-[#0066FF]" : ""}>
+                        {displayDate}
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="flex items-end justify-between gap-2">
+                  <div className="flex items-end justify-between gap-2 pt-1 border-t border-slate-100">
                     <Link
                       href={targetHref}
-                      className="text-xs sm:text-[13px] font-semibold text-slate-700 group-hover:text-[#115eff] leading-snug transition-colors"
+                      className="text-xs sm:text-[13px] font-semibold text-slate-700 group-hover:text-[#0066FF] leading-snug transition-colors"
                     >
                       {cleanTitle}
                     </Link>
                     {typeof daysLeft === "number" && daysLeft >= 0 && (
-                      <span className="text-[10.5px] font-mono font-semibold text-slate-400 shrink-0">
-                        {daysLeft}d
+                      <span
+                        className={cn(
+                          "px-2 py-0.5 rounded-md text-[10.5px] font-mono font-bold shrink-0 tabular-nums",
+                          isHighlightedActive
+                            ? "bg-[#EBF3FF] text-[#0066FF]"
+                            : "bg-slate-100 text-slate-600"
+                        )}
+                      >
+                        {daysLeft === 0 ? "Due today" : `${daysLeft}d left`}
                       </span>
                     )}
                   </div>

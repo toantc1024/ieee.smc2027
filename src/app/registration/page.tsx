@@ -15,14 +15,14 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = await cmsService.getPageByIdOrSlug("registration").catch(() => null);
   if (page?.meta_title || page?.meta_description) {
     return {
-      title: page.meta_title || "Registration & Payments | IEEE SMC 2027",
+      title: (page.meta_title || "Registration & Payments").replace(/\s*\|\s*IEEE SMC 2027$/i, ""),
       description:
         page.meta_description ||
         "Online delegate registration, fee schedule, and payment channels for IEEE SMC 2027 in Ho Chi Minh City.",
     };
   }
   return {
-    title: "Registration & Payments | IEEE SMC 2027",
+    title: "Registration & Payments",
     description:
       "Online delegate registration, fee schedule, and payment channels for IEEE SMC 2027 in Ho Chi Minh City, Vietnam.",
   };

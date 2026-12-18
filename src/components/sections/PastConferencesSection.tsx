@@ -84,20 +84,20 @@ export function PastConferencesSection({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
           {/* Active 2027 Destination Anchor */}
-          <div className="rounded-2xl bg-[#07192F] text-white p-3.5 border border-[#115EFF]/40 shadow-md flex flex-col justify-between gap-2.5">
+          <div className="rounded-2xl bg-gradient-to-br from-[#0052CC] via-[#0066FF] to-[#0284C7] text-white p-3.5 border border-[#0066FF]/40 shadow-md shadow-[#0066FF]/15 flex flex-col justify-between gap-2.5">
             <div>
-              <span className="inline-block px-2 py-0.5 rounded bg-[#115EFF] text-white text-[10px] font-mono font-bold mb-1.5">
+              <span className="inline-block px-2 py-0.5 rounded bg-white/20 text-white text-[10px] font-mono font-bold mb-1.5">
                 2027 HOST
               </span>
               <div className="text-2xl font-extrabold font-mono text-white leading-none">
                 2027
               </div>
-              <div className="text-xs font-bold text-[#93C5FD] mt-1.5 flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 shrink-0 text-[#60A5FA]" />
+              <div className="text-xs font-bold text-white/95 mt-1.5 flex items-center gap-1">
+                <MapPin className="w-3.5 h-3.5 shrink-0 text-white" />
                 <span>Ho Chi Minh City</span>
               </div>
             </div>
-            <div className="text-[11px] text-slate-300 font-mono pt-2 border-t border-white/10">
+            <div className="text-[11px] text-white/85 font-mono pt-2 border-t border-white/20">
               Oct 6–10, 2027
             </div>
           </div>
@@ -116,14 +116,14 @@ export function PastConferencesSection({
                 {...subItemAttr(["conferences", idx])}
                 whileHover={{ y: -3 }}
                 transition={SPRING_LIFT}
-                className="group rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#115EFF]/45 p-3.5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-2.5"
+                className="group rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#0066FF]/45 p-3.5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-2.5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-xl font-extrabold font-mono text-slate-900 group-hover:text-[#115EFF] transition-colors leading-none">
+                    <span className="text-xl font-extrabold font-mono text-slate-900 group-hover:text-[#0066FF] transition-colors leading-none">
                       {conf.year}
                     </span>
-                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#115EFF] transition-colors" />
+                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0066FF] transition-colors" />
                   </div>
                   <div className="text-xs font-bold text-slate-800 mt-1.5">
                     {conf.city}
@@ -132,7 +132,7 @@ export function PastConferencesSection({
                     {conf.theme}
                   </p>
                 </div>
-                <div className="text-[11px] font-mono text-slate-400 group-hover:text-[#115EFF] transition-colors pt-2 border-t border-slate-200/70">
+                <div className="text-[11px] font-mono text-slate-400 group-hover:text-[#0066FF] transition-colors pt-2 border-t border-slate-200/70">
                   {conf.proceedingsLabel || conf.dates}
                 </div>
               </motion.a>

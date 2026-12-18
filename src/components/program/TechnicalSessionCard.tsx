@@ -10,7 +10,12 @@ import {
   BookOpen,
   ChevronDown,
 } from "lucide-react";
-import { ACCORDION_TRANSITION, useMotionSafe } from "@/components/motion/motion-primitives";
+import { cn } from "@/lib/utils";
+import {
+  ACCORDION_TRANSITION,
+  SPRING_PILL,
+  useMotionSafe,
+} from "@/components/motion/motion-primitives";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
 
 export interface PaperItem {
@@ -47,9 +52,9 @@ const TRACK_BADGE_STYLES: Record<
   { codeBg: string; pill: string; accentBorder: string }
 > = {
   SSE: {
-    codeBg: "bg-[#004B87] text-white",
-    pill: "bg-[#004B87]/8 text-[#004B87] border-[#004B87]/20",
-    accentBorder: "border-l-[#004B87]",
+    codeBg: "bg-[#0066FF] text-white",
+    pill: "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/25",
+    accentBorder: "border-l-[#0066FF]",
   },
   CYB: {
     codeBg: "bg-[#B45309] text-white",
@@ -62,14 +67,14 @@ const TRACK_BADGE_STYLES: Record<
     accentBorder: "border-l-[#0F766E]",
   },
   SS: {
-    codeBg: "bg-indigo-700 text-white",
-    pill: "bg-indigo-50 text-indigo-800 border-indigo-200",
+    codeBg: "bg-indigo-600 text-white",
+    pill: "bg-indigo-50 text-indigo-700 border-indigo-200",
     accentBorder: "border-l-indigo-600",
   },
   WS: {
-    codeBg: "bg-slate-800 text-white",
-    pill: "bg-slate-100 text-slate-800 border-slate-300",
-    accentBorder: "border-l-slate-700",
+    codeBg: "bg-[#0284C7] text-white",
+    pill: "bg-sky-50 text-sky-800 border-sky-200",
+    accentBorder: "border-l-[#0284C7]",
   },
 };
 
@@ -79,53 +84,65 @@ export function TechnicalSessionCard({
   isExpanded,
   onToggleExpand,
 }: TechnicalSessionCardProps) {
-  const motionSafe = useMotionSafe();
+  const { prefersReduced } = useMotionSafe();
   const style = TRACK_BADGE_STYLES[session.track] || TRACK_BADGE_STYLES.SSE;
   const paperCount = (session.papers || []).length;
 
   return (
     <div
-      className={`rounded-2xl bg-white border border-slate-200 border-l-4 ${style.accentBorder} shadow-xs hover:shadow-md transition-shadow overflow-hidden`}
+      className={cn(
+        "rounded-2xl bg-white border border-l-4 transition-all overflow-hidden",
+        style.accentBorder,
+        isExpanded
+          ? "border-[#0066FF]/35 shadow-sm"
+          : "border-slate-200/90 hover:border-[#0066FF]/35 shadow-xs hover:shadow-md"
+      )}
     >
       <button
         type="button"
         onClick={onToggleExpand}
         aria-expanded={isExpanded}
-        className="w-full text-left p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/80 transition-colors focus:outline-none"
+        className="group w-full text-left p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-[#EBF3FF]/35 transition-colors focus:outline-none"
       >
         <div className="space-y-2 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`px-2.5 py-0.5 rounded-md text-xs font-bold font-mono tracking-tight ${style.codeBg}`}
+              className={cn(
+                "px-2.5 py-0.5 rounded-md text-xs font-bold font-mono tracking-tight",
+                style.codeBg
+              )}
             >
               {session.code}
             </span>
             <span
-              className={`px-2.5 py-0.5 rounded-md border text-xs font-semibold ${style.pill}`}
+              className={cn(
+                "px-2.5 py-0.5 rounded-md border text-xs font-semibold",
+                style.pill
+              )}
             >
               {session.trackName}
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-              <Calendar className="size-3.5 text-slate-400" />
+              <Calendar className="size-3.5 text-[#0066FF]" />
               {session.dayLabel}
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-medium font-mono text-slate-600">
-              <Clock className="size-3.5 text-slate-400" />
+              <Clock className="size-3.5 text-[#0066FF]" />
               {session.timeSlot}
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-              <MapPin className="size-3.5 text-slate-400" />
+              <MapPin className="size-3.5 text-[#0066FF]" />
               {session.room}
             </span>
           </div>
 
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-snug">
+          <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#0066FF] transition-colors tracking-tight leading-snug">
             {session.title}
           </h3>
 
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
             <span className="inline-flex items-center gap-1.5">
-              <Users className="size-3.5 text-[#00629B]" />
+              <Users className="size-3.5 text-[#0066FF]" />
               <strong className="text-slate-800">Chair:</strong> {session.chair}
             </span>
             {session.coChair && (
@@ -138,42 +155,45 @@ export function TechnicalSessionCard({
         </div>
 
         <div className="flex items-center gap-2.5 self-end sm:self-center shrink-0">
-          <span className="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold tabular-nums">
+          <span className="px-2.5 py-1 rounded-lg border border-[#0066FF]/20 bg-[#EBF3FF]/70 text-[#0066FF] text-xs font-bold tabular-nums">
             {paperCount} {paperCount === 1 ? "Slot" : "Slots"}
           </span>
-          <span
-            className={`size-8 rounded-full flex items-center justify-center border transition-all ${
+          <motion.span
+            animate={{ rotate: isExpanded ? 180 : 0 }}
+            transition={SPRING_PILL}
+            className={cn(
+              "size-8 rounded-full flex items-center justify-center border transition-colors",
               isExpanded
-                ? "bg-[#00629B] border-[#00629B] text-white rotate-180"
-                : "bg-white border-slate-200 text-slate-500"
-            }`}
+                ? "bg-[#0066FF] border-[#0066FF] text-white shadow-xs shadow-[#0066FF]/25"
+                : "bg-white border-slate-200 text-slate-500 group-hover:border-[#0066FF]/40 group-hover:bg-[#EBF3FF] group-hover:text-[#0066FF]"
+            )}
           >
             <ChevronDown className="size-4" />
-          </span>
+          </motion.span>
         </div>
       </button>
 
       <AnimatePresence initial={false}>
         {isExpanded && (
           <motion.div
-            initial={motionSafe ? { height: 0, opacity: 0 } : false}
+            initial={prefersReduced ? false : { height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={ACCORDION_TRANSITION}
             className="overflow-hidden"
           >
-            <div className="border-t border-slate-200/80 bg-slate-50/70 divide-y divide-slate-200/70">
+            <div className="border-t border-slate-200/80 bg-[#F8FAFC] divide-y divide-slate-200/70">
               {(session.papers || []).map((paper, pIdx) => (
                 <div
                   key={paper.id || pIdx}
                   {...(typeof sessionIndex === "number"
                     ? subItemAttr(["sessions", sessionIndex, "papers", pIdx])
                     : {})}
-                  className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                  className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:bg-[#EBF3FF]/30 transition-colors"
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-bold font-mono text-[#004B87] bg-white px-2 py-0.5 rounded-md border border-slate-200">
+                      <span className="font-bold font-mono text-[#0066FF] bg-[#EBF3FF]/70 px-2 py-0.5 rounded-md border border-[#0066FF]/20">
                         {paper.id}
                       </span>
                       <span className="font-semibold text-slate-900 text-xs sm:text-sm leading-snug">
@@ -181,7 +201,7 @@ export function TechnicalSessionCard({
                       </span>
                     </div>
                     <p className="text-slate-600 flex items-center gap-1.5">
-                      <BookOpen className="size-3.5 text-slate-400 shrink-0" />
+                      <BookOpen className="size-3.5 text-[#0066FF] shrink-0" />
                       <span>{paper.authors}</span>
                     </p>
                   </div>

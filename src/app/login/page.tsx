@@ -49,7 +49,7 @@ function GoogleLogo({ className }: { className?: string }) {
 }
 
 type PrimaryTab = "signin" | "signup";
-type SignInMethod = "password" | "otp";
+type SignInMethod = "password" | "otp" | "google";
 type ConferenceRole = "SUBMITTER" | "SPEAKER" | "ATTENDEE";
 
 interface ActiveSessionUser {
@@ -277,41 +277,53 @@ function LoginView() {
   };
 
   return (
-    <section className="min-h-[calc(100dvh-120px)] w-full bg-slate-50 flex items-center justify-center px-4 py-6 sm:py-10">
-      <div className="w-full max-w-[920px] rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        {/* Left Column: Deep Obsidian Delegate Brand Panel */}
-        <div className="lg:col-span-5 bg-[#07192F] text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
-          <div className="space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-white">
-              <ShieldCheck className="size-3.5 text-[#115EFF] bg-white rounded-full p-0.5" />
-              <span>IEEE SMC 2027 · HO CHI MINH CITY</span>
+    <section className="min-h-[calc(100dvh-120px)] w-full bg-[#F5F9FF] flex items-center justify-center px-4 py-6 sm:py-10">
+      <div className="w-full max-w-[940px] rounded-2xl border border-[#D6E6FF] bg-white shadow-[0_14px_40px_-18px_rgba(0,102,255,0.16)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        {/* Left Column: Vibrant Active Blue Delegate Brand Panel */}
+        <div className="relative overflow-hidden lg:col-span-5 bg-gradient-to-br from-[#0052CC] via-[#0066FF] to-[#0284C7] text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <img
+            src="/assets/flower-ute-white.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -right-14 -bottom-14 w-64 h-64 object-contain opacity-[0.14]"
+          />
+
+          <div className="relative z-10 space-y-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 px-3 py-1 text-[11px] font-bold tracking-wide text-white">
+                <ShieldCheck className="size-3.5 text-[#0066FF] bg-white rounded-full p-0.5 shrink-0" />
+                <span>IEEE SMC 2027</span>
+              </span>
+              <span className="inline-flex items-center rounded-full bg-white/15 backdrop-blur-xs border border-white/25 px-3 py-1 text-[11px] font-bold tracking-wide text-white">
+                HCM-UTE · HCMC
+              </span>
             </div>
 
             <div className="space-y-2">
               <h1 className="text-2xl sm:text-[26px] font-extrabold tracking-tight text-white leading-tight">
                 Author & Delegate Sign In
               </h1>
-              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-                Manage your conference pass, PaperCept papers, payment receipt, and Vietnam visa invitation letter in one place.
+              <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
+                Manage your conference pass, PaperCept papers, official receipt, and Vietnam visa invitation letter in one workspace.
               </p>
             </div>
 
-            <div className="hidden sm:grid grid-cols-1 gap-3.5 pt-2">
+            <div className="hidden sm:grid grid-cols-1 gap-3 pt-1">
               {PORTAL_HIGHLIGHTS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.title}
-                    className="flex items-start gap-3 rounded-xl bg-white/[0.06] border border-white/10 p-3"
+                    className="flex items-start gap-3 rounded-xl bg-white/12 backdrop-blur-xs border border-white/20 p-3"
                   >
-                    <div className="size-8 rounded-lg bg-[#115EFF] text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="size-8 rounded-lg bg-white text-[#0066FF] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                       <Icon className="size-4" />
                     </div>
                     <div className="min-w-0">
                       <p className="text-xs font-bold text-white leading-snug">
                         {item.title}
                       </p>
-                      <p className="text-[11px] text-white/75 mt-0.5 leading-snug">
+                      <p className="text-[11px] text-white/85 mt-0.5 leading-snug">
                         {item.desc}
                       </p>
                     </div>
@@ -321,11 +333,11 @@ function LoginView() {
             </div>
           </div>
 
-          <div className="pt-3 border-t border-white/15 flex items-center justify-between gap-3 text-xs">
-            <span className="text-white/75">Already have an SMC27 code?</span>
+          <div className="relative z-10 pt-3 border-t border-white/20 flex items-center justify-between gap-3 text-xs">
+            <span className="text-white/85">Already have an SMC27 code?</span>
             <Link
               href="/portal"
-              className="inline-flex items-center gap-1 font-bold text-white hover:underline shrink-0"
+              className="inline-flex items-center gap-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 px-2.5 py-1 font-bold text-white transition-colors shrink-0"
             >
               <span>Look up pass</span>
               <ChevronRight className="size-3.5" />
@@ -335,9 +347,9 @@ function LoginView() {
 
         {/* Right Column: Compact 1-Screen Auth Form */}
         <div className="lg:col-span-7 bg-white p-6 sm:p-8 flex flex-col justify-center">
-          <div className="w-full max-w-[420px] mx-auto space-y-4">
+          <div className="w-full max-w-[430px] mx-auto space-y-4">
             {sessionUser && (
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF] px-3.5 py-2.5 text-xs">
                 <div className="min-w-0 truncate text-slate-600">
                   Signed in as{" "}
                   <strong className="text-slate-900">{sessionUser.name}</strong>
@@ -346,14 +358,14 @@ function LoginView() {
                   {sessionUser.role === "ADMIN" && (
                     <Link
                       href="/admin"
-                      className="font-semibold text-slate-700 hover:text-slate-900 underline-offset-4 hover:underline"
+                      className="font-semibold text-[#0052CC] hover:text-[#0066FF] underline-offset-4 hover:underline"
                     >
                       Admin
                     </Link>
                   )}
                   <Link
                     href="/portal"
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#115EFF] hover:bg-[#0B4BE0] px-2.5 py-1 font-semibold text-white transition-colors"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] px-2.5 py-1 font-semibold text-white transition-colors"
                   >
                     <span>Open Portal</span>
                     <ArrowRight className="size-3" />
@@ -366,7 +378,7 @@ function LoginView() {
             <div
               role="tablist"
               aria-label="Authentication mode"
-              className="grid grid-cols-2 rounded-xl bg-slate-100 p-1 border border-slate-200/80"
+              className="grid grid-cols-2 rounded-xl bg-[#F5F9FF] p-1 border border-[#D6E6FF]"
             >
               {(
                 [
@@ -388,14 +400,14 @@ function LoginView() {
                     className={`relative py-2 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
                       isActive
                         ? "text-white"
-                        : "text-slate-600 hover:text-slate-900"
+                        : "text-slate-600 hover:text-[#0066FF]"
                     }`}
                   >
                     {isActive && (
                       <motion.div
                         layoutId="login-primary-mode-pill"
                         transition={{ type: "spring", stiffness: 450, damping: 34 }}
-                        className="absolute inset-0 rounded-lg bg-[#115EFF] shadow-2xs"
+                        className="absolute inset-0 rounded-lg bg-[#0066FF] shadow-2xs"
                       />
                     )}
                     <span className="relative z-10">{tab.label}</span>
@@ -421,40 +433,20 @@ function LoginView() {
               </div>
             )}
 
-            {/* Google OAuth Button */}
-            <button
-              type="button"
-              onClick={handleGoogleLogin}
-              disabled={googleLoading || loading}
-              className="w-full h-10 flex items-center justify-center gap-2.5 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-900 font-semibold text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50"
-            >
-              <GoogleLogo className="size-4 shrink-0" />
-              <span>
-                {googleLoading ? "Connecting to Google..." : "Continue with Google"}
-              </span>
-            </button>
-
-            <div className="relative flex items-center">
-              <div className="grow border-t border-slate-200" />
-              <span className="mx-3 text-[11px] font-semibold text-slate-400">
-                or use email
-              </span>
-              <div className="grow border-t border-slate-200" />
-            </div>
-
             {/* SIGN IN VIEW */}
             {primaryTab === "signin" && (
               <div className="space-y-3.5">
-                {/* Framer Motion Auth-Method Pill Tabs */}
+                {/* Crisp #0066FF Active Auth Tabs: Password, Email OTP, Google */}
                 <div
                   role="tablist"
                   aria-label="Sign-in method"
-                  className="grid grid-cols-2 rounded-xl bg-slate-100 p-1 border border-slate-200/70"
+                  className="grid grid-cols-3 rounded-xl bg-[#F5F9FF] p-1 border border-[#D6E6FF]"
                 >
                   {(
                     [
                       { id: "password", label: "Password" },
-                      { id: "otp", label: "Email Code" },
+                      { id: "otp", label: "Email OTP" },
+                      { id: "google", label: "Google" },
                     ] as const
                   ).map((method) => {
                     const isActive = signInMethod === method.id;
@@ -468,10 +460,10 @@ function LoginView() {
                           setSignInMethod(method.id);
                           clearMessages();
                         }}
-                        className={`relative py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
+                        className={`relative py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
                           isActive
                             ? "text-white"
-                            : "text-slate-600 hover:text-slate-900"
+                            : "text-slate-600 hover:text-[#0066FF]"
                         }`}
                       >
                         {isActive && (
@@ -482,7 +474,7 @@ function LoginView() {
                               stiffness: 450,
                               damping: 34,
                             }}
-                            className="absolute inset-0 rounded-lg bg-[#115EFF] shadow-2xs"
+                            className="absolute inset-0 rounded-lg bg-[#0066FF] shadow-2xs"
                           />
                         )}
                         <span className="relative z-10">{method.label}</span>
@@ -491,90 +483,114 @@ function LoginView() {
                   })}
                 </div>
 
-                {signInMethod === "password" ? (
-                  <form onSubmit={handlePasswordLogin} className="space-y-3">
-                    <div className="space-y-1">
-                      <Label
-                        htmlFor="signin-email"
-                        className="text-xs font-semibold text-slate-900"
-                      >
-                        Email Address
-                      </Label>
-                      <div className="relative">
-                        <Input
-                          id="signin-email"
-                          type="email"
-                          required
-                          autoComplete="email"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          placeholder="author@university.edu"
-                          className="pl-9 h-10 text-sm border-slate-200 focus:border-[#115EFF] focus:ring-[#115EFF]/15"
-                        />
-                        <Mail className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
-                      </div>
-                    </div>
-
-                    <div className="space-y-1">
-                      <div className="flex items-center justify-between">
+                {signInMethod === "password" && (
+                  <div className="space-y-3">
+                    <form onSubmit={handlePasswordLogin} className="space-y-3">
+                      <div className="space-y-1">
                         <Label
-                          htmlFor="signin-password"
+                          htmlFor="signin-email"
                           className="text-xs font-semibold text-slate-900"
                         >
-                          Password
+                          Email Address
                         </Label>
-                        <button
-                          type="button"
-                          onClick={() => setShowPassword(!showPassword)}
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#115EFF] hover:text-[#0B4BE0] cursor-pointer"
-                        >
-                          {showPassword ? (
-                            <>
-                              <EyeOff className="size-3" />
-                              <span>Hide</span>
-                            </>
-                          ) : (
-                            <>
-                              <Eye className="size-3" />
-                              <span>Show</span>
-                            </>
-                          )}
-                        </button>
+                        <div className="relative">
+                          <Input
+                            id="signin-email"
+                            type="email"
+                            required
+                            autoComplete="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="author@university.edu"
+                            className="pl-9 h-10 text-sm border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                          />
+                          <Mail className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                        </div>
                       </div>
-                      <div className="relative">
-                        <Input
-                          id="signin-password"
-                          type={showPassword ? "text" : "password"}
-                          required
-                          autoComplete="current-password"
-                          value={password}
-                          onChange={(e) => setPassword(e.target.value)}
-                          placeholder="Minimum 6 characters"
-                          className="pl-9 h-10 text-sm border-slate-200 focus:border-[#115EFF] focus:ring-[#115EFF]/15"
-                        />
-                        <KeyRound className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between">
+                          <Label
+                            htmlFor="signin-password"
+                            className="text-xs font-semibold text-slate-900"
+                          >
+                            Password
+                          </Label>
+                          <button
+                            type="button"
+                            onClick={() => setShowPassword(!showPassword)}
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0066FF] hover:text-[#0052CC] cursor-pointer"
+                          >
+                            {showPassword ? (
+                              <>
+                                <EyeOff className="size-3" />
+                                <span>Hide</span>
+                              </>
+                            ) : (
+                              <>
+                                <Eye className="size-3" />
+                                <span>Show</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+                        <div className="relative">
+                          <Input
+                            id="signin-password"
+                            type={showPassword ? "text" : "password"}
+                            required
+                            autoComplete="current-password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder="Minimum 6 characters"
+                            className="pl-9 h-10 text-sm border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                          />
+                          <KeyRound className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                        </div>
                       </div>
+
+                      <Button
+                        type="submit"
+                        disabled={loading}
+                        className="w-full h-10 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-sm shadow-2xs"
+                      >
+                        {loading ? (
+                          <>
+                            <Loader2 className="size-4 animate-spin" />
+                            <span>Signing in...</span>
+                          </>
+                        ) : (
+                          <>
+                            <span>Sign In to Portal</span>
+                            <ArrowRight className="size-4" />
+                          </>
+                        )}
+                      </Button>
+                    </form>
+
+                    <div className="relative flex items-center pt-0.5">
+                      <div className="grow border-t border-slate-200" />
+                      <span className="mx-3 text-[11px] font-semibold text-slate-400">
+                        or quick sign-in
+                      </span>
+                      <div className="grow border-t border-slate-200" />
                     </div>
 
-                    <Button
-                      type="submit"
-                      disabled={loading}
-                      className="w-full h-10 rounded-xl bg-[#115EFF] hover:bg-[#0B4BE0] text-white font-semibold text-sm shadow-2xs"
+                    <button
+                      type="button"
+                      onClick={handleGoogleLogin}
+                      disabled={googleLoading || loading}
+                      className="w-full h-10 flex items-center justify-center gap-2.5 px-4 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF]/60 hover:bg-[#EBF3FF] text-slate-900 font-semibold text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50"
                     >
-                      {loading ? (
-                        <>
-                          <Loader2 className="size-4 animate-spin" />
-                          <span>Signing in...</span>
-                        </>
-                      ) : (
-                        <>
-                          <span>Sign In to Portal</span>
-                          <ArrowRight className="size-4" />
-                        </>
-                      )}
-                    </Button>
-                  </form>
-                ) : (
+                      <GoogleLogo className="size-4 shrink-0" />
+                      <span>
+                        {googleLoading ? "Connecting to Google..." : "Continue with Google"}
+                      </span>
+                    </button>
+                  </div>
+                )}
+
+                {signInMethod === "otp" && (
                   <div className="space-y-3">
                     {!otpSent ? (
                       <form onSubmit={handleSendOtp} className="space-y-3">
@@ -594,7 +610,7 @@ function LoginView() {
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
                               placeholder="author@university.edu"
-                              className="pl-9 h-10 text-sm border-slate-200 focus:border-[#115EFF] focus:ring-[#115EFF]/15"
+                              className="pl-9 h-10 text-sm border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
                             />
                             <Mail className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
                           </div>
@@ -603,7 +619,7 @@ function LoginView() {
                         <Button
                           type="submit"
                           disabled={loading}
-                          className="w-full h-10 rounded-xl bg-[#115EFF] hover:bg-[#0B4BE0] text-white font-semibold text-sm shadow-2xs"
+                          className="w-full h-10 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-sm shadow-2xs"
                         >
                           {loading ? (
                             <>
@@ -620,7 +636,7 @@ function LoginView() {
                       </form>
                     ) : (
                       <div className="space-y-3">
-                        <div className="flex items-center justify-between rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-600">
+                        <div className="flex items-center justify-between rounded-xl bg-[#F5F9FF] border border-[#D6E6FF] px-3 py-2 text-xs text-slate-600">
                           <span className="truncate">
                             Code sent to{" "}
                             <strong className="text-slate-900">{email}</strong>
@@ -632,7 +648,7 @@ function LoginView() {
                               setOtpCode("");
                               clearMessages();
                             }}
-                            className="font-bold text-[#115EFF] hover:underline cursor-pointer ml-2 shrink-0"
+                            className="font-bold text-[#0066FF] hover:underline cursor-pointer ml-2 shrink-0"
                           >
                             Change
                           </button>
@@ -663,7 +679,7 @@ function LoginView() {
                               }
                             }}
                             placeholder="000000"
-                            className="h-11 tracking-[0.35em] text-center font-mono font-bold text-lg border-slate-200 focus:border-[#115EFF] focus:ring-[#115EFF]/15"
+                            className="h-11 tracking-[0.35em] text-center font-mono font-bold text-lg border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
                           />
                         </div>
 
@@ -671,7 +687,7 @@ function LoginView() {
                           type="button"
                           onClick={() => verifyOtpCode(otpCode)}
                           disabled={loading || otpCode.length !== 6}
-                          className="w-full h-10 rounded-xl bg-[#115EFF] hover:bg-[#0B4BE0] text-white font-semibold text-sm shadow-2xs"
+                          className="w-full h-10 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-sm shadow-2xs"
                         >
                           {loading ? (
                             <>
@@ -688,7 +704,7 @@ function LoginView() {
                             type="button"
                             onClick={handleSendOtp}
                             disabled={loading}
-                            className="text-xs font-semibold text-slate-500 hover:text-[#115EFF] cursor-pointer"
+                            className="text-xs font-semibold text-slate-500 hover:text-[#0066FF] cursor-pointer"
                           >
                             Resend verification code
                           </button>
@@ -697,173 +713,227 @@ function LoginView() {
                     )}
                   </div>
                 )}
+
+                {signInMethod === "google" && (
+                  <div className="rounded-xl border border-[#D6E6FF] bg-[#F5F9FF] p-4 space-y-3.5">
+                    <div className="flex items-start gap-3">
+                      <div className="size-9 rounded-xl bg-white border border-[#D6E6FF] flex items-center justify-center shrink-0 shadow-2xs">
+                        <GoogleLogo className="size-4" />
+                      </div>
+                      <div className="space-y-0.5">
+                        <p className="text-xs font-bold text-slate-900">
+                          One-Click Google Workspace & Academic Sign-In
+                        </p>
+                        <p className="text-[11px] text-slate-600 leading-relaxed">
+                          Sign in with the same email used on your IEEE SMC 2027 registration to link your QR badge automatically.
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleGoogleLogin}
+                      disabled={googleLoading || loading}
+                      className="w-full h-10 flex items-center justify-center gap-2.5 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer shadow-2xs disabled:opacity-50"
+                    >
+                      <span className="size-5 rounded-md bg-white flex items-center justify-center shrink-0">
+                        <GoogleLogo className="size-3.5" />
+                      </span>
+                      <span>
+                        {googleLoading ? "Connecting to Google..." : "Continue with Google"}
+                      </span>
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 
             {/* CREATE ACCOUNT VIEW */}
             {primaryTab === "signup" && (
-              <form onSubmit={handleSignUp} className="space-y-3">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="space-y-1">
-                    <Label
-                      htmlFor="signup-name"
-                      className="text-xs font-semibold text-slate-900"
-                    >
-                      Full Name
-                    </Label>
-                    <div className="relative">
-                      <Input
-                        id="signup-name"
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Dr. Minh Nguyen"
-                        className="pl-9 h-10 text-sm border-slate-200 focus:border-[#115EFF] focus:ring-[#115EFF]/15"
-                      />
-                      <User className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
-                    </div>
-                  </div>
+              <div className="space-y-3">
+                <button
+                  type="button"
+                  onClick={handleGoogleLogin}
+                  disabled={googleLoading || loading}
+                  className="w-full h-10 flex items-center justify-center gap-2.5 px-4 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF]/60 hover:bg-[#EBF3FF] text-slate-900 font-semibold text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  <GoogleLogo className="size-4 shrink-0" />
+                  <span>
+                    {googleLoading ? "Connecting to Google..." : "Continue with Google"}
+                  </span>
+                </button>
 
-                  <div className="space-y-1">
-                    <Label
-                      htmlFor="signup-affiliation"
-                      className="text-xs font-semibold text-slate-900"
-                    >
-                      Affiliation
-                    </Label>
-                    <div className="relative">
-                      <Input
-                        id="signup-affiliation"
-                        type="text"
-                        value={affiliation}
-                        onChange={(e) => setAffiliation(e.target.value)}
-                        placeholder="HCM-UTE / IEEE"
-                        className="pl-9 h-10 text-sm border-slate-200 focus:border-[#115EFF] focus:ring-[#115EFF]/15"
-                      />
-                      <Building2 className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
-                    </div>
-                  </div>
+                <div className="relative flex items-center">
+                  <div className="grow border-t border-slate-200" />
+                  <span className="mx-3 text-[11px] font-semibold text-slate-400">
+                    or register with email
+                  </span>
+                  <div className="grow border-t border-slate-200" />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="space-y-1">
-                    <Label
-                      htmlFor="signup-email"
-                      className="text-xs font-semibold text-slate-900"
-                    >
-                      Email Address
-                    </Label>
-                    <div className="relative">
-                      <Input
-                        id="signup-email"
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="author@university.edu"
-                        className="pl-9 h-10 text-sm border-slate-200 focus:border-[#115EFF] focus:ring-[#115EFF]/15"
-                      />
-                      <Mail className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between">
+                <form onSubmit={handleSignUp} className="space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="space-y-1">
                       <Label
-                        htmlFor="signup-password"
+                        htmlFor="signup-name"
                         className="text-xs font-semibold text-slate-900"
                       >
-                        Password
+                        Full Name
                       </Label>
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#115EFF] hover:text-[#0B4BE0] cursor-pointer"
+                      <div className="relative">
+                        <Input
+                          id="signup-name"
+                          type="text"
+                          required
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Dr. Minh Nguyen"
+                          className="pl-9 h-10 text-sm border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                        />
+                        <User className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                      </div>
+                    </div>
+
+                    <div className="space-y-1">
+                      <Label
+                        htmlFor="signup-affiliation"
+                        className="text-xs font-semibold text-slate-900"
                       >
-                        {showPassword ? (
-                          <>
-                            <EyeOff className="size-3" />
-                            <span>Hide</span>
-                          </>
-                        ) : (
-                          <>
-                            <Eye className="size-3" />
-                            <span>Show</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                    <div className="relative">
-                      <Input
-                        id="signup-password"
-                        type={showPassword ? "text" : "password"}
-                        required
-                        minLength={6}
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="6+ characters"
-                        className="pl-9 h-10 text-sm border-slate-200 focus:border-[#115EFF] focus:ring-[#115EFF]/15"
-                      />
-                      <KeyRound className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                        Affiliation
+                      </Label>
+                      <div className="relative">
+                        <Input
+                          id="signup-affiliation"
+                          type="text"
+                          value={affiliation}
+                          onChange={(e) => setAffiliation(e.target.value)}
+                          placeholder="HCM-UTE / IEEE"
+                          className="pl-9 h-10 text-sm border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                        />
+                        <Building2 className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="space-y-1.5">
-                  <Label className="text-xs font-semibold text-slate-900">
-                    Participation Track
-                  </Label>
-                  <div className="grid grid-cols-3 rounded-xl bg-slate-100 p-1 border border-slate-200/70">
-                    {ROLE_OPTIONS.map((role) => {
-                      const isActive = conferenceRole === role.id;
-                      return (
-                        <button
-                          key={role.id}
-                          type="button"
-                          onClick={() => setConferenceRole(role.id)}
-                          className={`relative py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
-                            isActive
-                              ? "text-white"
-                              : "text-slate-600 hover:text-slate-900"
-                          }`}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="space-y-1">
+                      <Label
+                        htmlFor="signup-email"
+                        className="text-xs font-semibold text-slate-900"
+                      >
+                        Email Address
+                      </Label>
+                      <div className="relative">
+                        <Input
+                          id="signup-email"
+                          type="email"
+                          required
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="author@university.edu"
+                          className="pl-9 h-10 text-sm border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                        />
+                        <Mail className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                      </div>
+                    </div>
+
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between">
+                        <Label
+                          htmlFor="signup-password"
+                          className="text-xs font-semibold text-slate-900"
                         >
-                          {isActive && (
-                            <motion.div
-                              layoutId="signup-track-pill"
-                              transition={{
-                                type: "spring",
-                                stiffness: 450,
-                                damping: 34,
-                              }}
-                              className="absolute inset-0 rounded-lg bg-[#115EFF] shadow-2xs"
-                            />
+                          Password
+                        </Label>
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword(!showPassword)}
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0066FF] hover:text-[#0052CC] cursor-pointer"
+                        >
+                          {showPassword ? (
+                            <>
+                              <EyeOff className="size-3" />
+                              <span>Hide</span>
+                            </>
+                          ) : (
+                            <>
+                              <Eye className="size-3" />
+                              <span>Show</span>
+                            </>
                           )}
-                          <span className="relative z-10">{role.label}</span>
                         </button>
-                      );
-                    })}
+                      </div>
+                      <div className="relative">
+                        <Input
+                          id="signup-password"
+                          type={showPassword ? "text" : "password"}
+                          required
+                          minLength={6}
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                          placeholder="6+ characters"
+                          className="pl-9 h-10 text-sm border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                        />
+                        <KeyRound className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
+                      </div>
+                    </div>
                   </div>
-                </div>
 
-                <Button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full h-10 rounded-xl bg-[#115EFF] hover:bg-[#0B4BE0] text-white font-semibold text-sm shadow-2xs"
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="size-4 animate-spin" />
-                      <span>Creating account...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Create Delegate Account</span>
-                      <ArrowRight className="size-4" />
-                    </>
-                  )}
-                </Button>
-              </form>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs font-semibold text-slate-900">
+                      Participation Track
+                    </Label>
+                    <div className="grid grid-cols-3 rounded-xl bg-[#F5F9FF] p-1 border border-[#D6E6FF]">
+                      {ROLE_OPTIONS.map((role) => {
+                        const isActive = conferenceRole === role.id;
+                        return (
+                          <button
+                            key={role.id}
+                            type="button"
+                            onClick={() => setConferenceRole(role.id)}
+                            className={`relative py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
+                              isActive
+                                ? "text-white"
+                                : "text-slate-600 hover:text-[#0066FF]"
+                            }`}
+                          >
+                            {isActive && (
+                              <motion.div
+                                layoutId="signup-track-pill"
+                                transition={{
+                                  type: "spring",
+                                  stiffness: 450,
+                                  damping: 34,
+                                }}
+                                className="absolute inset-0 rounded-lg bg-[#0066FF] shadow-2xs"
+                              />
+                            )}
+                            <span className="relative z-10">{role.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <Button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full h-10 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-sm shadow-2xs"
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="size-4 animate-spin" />
+                        <span>Creating account...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Create Delegate Account</span>
+                        <ArrowRight className="size-4" />
+                      </>
+                    )}
+                  </Button>
+                </form>
+              </div>
             )}
 
             {/* Footer Link */}
@@ -871,7 +941,7 @@ function LoginView() {
               <span>Need a conference ticket?</span>
               <Link
                 href="/registration"
-                className="font-bold text-[#115EFF] hover:text-[#0B4BE0] hover:underline"
+                className="font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline"
               >
                 Register for IEEE SMC 2027
               </Link>
@@ -887,8 +957,8 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-[calc(100dvh-120px)] flex items-center justify-center bg-slate-50 p-4">
-          <Loader2 className="size-7 animate-spin text-[#115EFF]" />
+        <div className="min-h-[calc(100dvh-120px)] flex items-center justify-center bg-[#F5F9FF] p-4">
+          <Loader2 className="size-7 animate-spin text-[#0066FF]" />
         </div>
       }
     >

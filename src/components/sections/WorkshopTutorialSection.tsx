@@ -97,11 +97,11 @@ export function WorkshopTutorialSection({
                 {...subItemAttr(["cards", idx])}
                 whileHover={{ y: -3 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#115EFF]/45 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-3.5"
+                className="rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#0066FF]/45 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-3.5"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#115EFF]/10 text-[#115EFF] flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
                       <Icon className="w-4.5 h-4.5" />
                     </div>
                     <span className="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-mono font-bold">
@@ -124,7 +124,7 @@ export function WorkshopTutorialSection({
                         key={bIdx}
                         className="flex items-start gap-2 text-xs text-slate-700 font-medium"
                       >
-                        <Check className="w-3.5 h-3.5 text-[#115EFF] mt-0.5 shrink-0" />
+                        <Check className="w-3.5 h-3.5 text-[#0066FF] mt-0.5 shrink-0" />
                         <span>{b.text}</span>
                       </li>
                     ))}
@@ -137,7 +137,7 @@ export function WorkshopTutorialSection({
                   </span>
                   <a
                     href={mailHref}
-                    className="inline-flex items-center gap-1 h-8 px-3 rounded-lg bg-[#115EFF] hover:bg-[#0B4EE0] text-white text-xs font-bold shadow-2xs transition-colors shrink-0"
+                    className="inline-flex items-center gap-1 h-8 px-3 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-2xs transition-colors shrink-0"
                   >
                     <span>Submit Proposal</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />

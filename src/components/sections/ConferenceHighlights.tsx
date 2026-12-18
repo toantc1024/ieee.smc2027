@@ -18,7 +18,7 @@ import {
 
 export interface IndexingBadgeItem {
   label: string;
-  iconType: "xplore" | "scopus" | "ei" | "wos";
+  iconType?: "xplore" | "scopus" | "ei" | "wos";
 }
 
 export const DEFAULT_INDEXING_BADGES: IndexingBadgeItem[] = [
@@ -36,17 +36,18 @@ export interface ConferenceHighlightsProps {
   indexingBadges?: IndexingBadgeItem[];
 }
 
-function renderCleanIndexingIcon(iconType: IndexingBadgeItem["iconType"]) {
-  switch (iconType) {
-    case "scopus":
-      return <Globe className="w-3.5 h-3.5 text-amber-600 shrink-0" />;
-    case "ei":
-      return <Layers className="w-3.5 h-3.5 text-teal-600 shrink-0" />;
-    case "wos":
-      return <Award className="w-3.5 h-3.5 text-indigo-600 shrink-0" />;
-    default:
-      return <BookOpen className="w-3.5 h-3.5 text-[#00629B] shrink-0" />;
+function resolveIndexingIcon(badge: IndexingBadgeItem) {
+  const key = (badge.iconType || badge.label || "").toLowerCase();
+  if (key.includes("scopus")) {
+    return <Globe className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />;
   }
+  if (key.includes("ei") || key.includes("compendex")) {
+    return <Layers className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />;
+  }
+  if (key.includes("wos") || key.includes("science")) {
+    return <Award className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />;
+  }
+  return <BookOpen className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />;
 }
 
 function parseLeadingNumber(raw: string): { num: number; suffix: string } | null {
@@ -70,9 +71,9 @@ export function ConferenceHighlights({
 
   return (
     <SectionContainer id="highlights" fullWidthBg="bg-white">
-      <div className="py-7 sm:py-9 space-y-5">
+      <div className="py-6 sm:py-8 space-y-4">
         {statList.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 text-center text-sm text-slate-500">
+          <div className="rounded-xl border border-dashed border-[#0066FF]/30 bg-[#F5F9FF] p-5 text-center text-sm text-slate-600">
             No highlight statistics configured.
           </div>
         ) : (
@@ -85,30 +86,33 @@ export function ConferenceHighlights({
                     {...subItemAttr(["items", i])}
                     whileHover={{ y: -2 }}
                     transition={SPRING_LIFT}
-                    className="h-full rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/90 hover:border-[#115eff]/40 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between"
+                    className="group relative overflow-hidden h-full rounded-2xl bg-gradient-to-b from-white to-[#F5F9FF] hover:from-white hover:to-[#EBF3FF]/75 border border-[#0066FF]/15 hover:border-[#0066FF]/40 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
                   >
                     <div>
-                      <div className="tabular-nums text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-[-0.03em] leading-none">
+                      <div className="h-1 w-8 rounded-full bg-[#0066FF] group-hover:w-12 transition-all mb-3" />
+                      <div className="tabular-nums text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#0066FF] tracking-[-0.03em] leading-none">
                         {parsed ? (
                           <>
                             <NumberTicker
                               value={parsed.num}
                               isEditor={Boolean(builderCtx)}
-                              className="text-slate-900"
+                              className="text-[#0066FF] dark:text-[#0066FF]"
                             />
                             {parsed.suffix && (
-                              <span className="text-[#115eff]">{parsed.suffix}</span>
+                              <span className="text-[#0066FF]">
+                                {parsed.suffix}
+                              </span>
                             )}
                           </>
                         ) : (
                           <span>{stat.value}</span>
                         )}
                       </div>
-                      <div className="text-sm sm:text-[15px] font-bold text-slate-800 mt-2 leading-snug">
+                      <div className="text-sm sm:text-[15px] font-bold text-slate-900 mt-2.5 leading-snug">
                         {stat.label}
                       </div>
                     </div>
-                    <div className="text-xs font-medium text-slate-500 mt-1.5">
+                    <div className="text-xs font-semibold text-slate-500 mt-1.5">
                       {stat.sub}
                     </div>
                   </motion.div>
@@ -119,25 +123,27 @@ export function ConferenceHighlights({
         )}
 
         {showIndexingBanner && badgeList.length > 0 && (
-          <div className="rounded-2xl bg-slate-900 text-white px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-sm">
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span className="text-white font-bold">{indexingTitle}:</span>
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0052CC] via-[#0066FF] to-[#0284C7] text-white px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-sm shadow-[#0066FF]/15">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white/95 min-w-0">
+              <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
+              <span className="text-white font-bold shrink-0">
+                {indexingTitle}:
+              </span>
               {indexingDescription && (
-                <span className="text-slate-300 hidden sm:inline">
+                <span className="text-sky-100 hidden sm:inline truncate">
                   {indexingDescription}
                 </span>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               {badgeList.map((badge, bIdx) => (
                 <div
                   key={bIdx}
                   {...subItemAttr(["indexingBadges", bIdx])}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white text-slate-900 text-xs font-bold shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white text-[#0052CC] text-xs font-bold shadow-2xs"
                 >
-                  {renderCleanIndexingIcon(badge.iconType)}
+                  {resolveIndexingIcon(badge)}
                   <span>{badge.label}</span>
                 </div>
               ))}

@@ -66,10 +66,10 @@ export function VisitorInfoBlock({
               <div
                 key={idx}
                 {...subItemAttr(["items", idx])}
-                className="rounded-2xl bg-slate-50/90 border border-slate-200/90 hover:border-[#115EFF]/35 p-4 flex flex-col justify-between gap-2.5 transition-colors"
+                className="rounded-2xl bg-slate-50/90 border border-slate-200/90 hover:border-[#0066FF]/35 p-4 flex flex-col justify-between gap-2.5 transition-colors"
               >
                 <div className="space-y-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#115EFF]/10 text-[#115EFF] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="text-sm font-extrabold text-slate-900">
@@ -85,7 +85,7 @@ export function VisitorInfoBlock({
                     href={item.linkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#115EFF] hover:text-[#0B4BE0] hover:underline pt-2 border-t border-slate-200/70"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline pt-2 border-t border-slate-200/70"
                   >
                     <span>{item.linkLabel || "Learn More"}</span>
                     <ExternalLink className="w-3 h-3" />

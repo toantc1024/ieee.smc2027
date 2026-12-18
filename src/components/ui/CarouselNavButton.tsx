@@ -31,12 +31,12 @@ export function CarouselNavButton({
   const variantClasses =
     variant === "glass"
       ? "bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 hover:border-white/60 text-white"
-      : "bg-white hover:bg-[#EBF4FB] border border-[#D4E4F2] hover:border-[#00629B] text-[#00629B]";
+      : "bg-white hover:bg-[#EBF3FF] border border-[#E2E8F0] hover:border-[#0066FF] text-[#0066FF] hover:text-[#0052CC]";
 
   const iconColor =
     variant === "glass"
       ? "text-white"
-      : "text-[#00629B]";
+      : "text-[#0066FF] group-hover/nav:text-[#0052CC]";
 
   return (
     <button

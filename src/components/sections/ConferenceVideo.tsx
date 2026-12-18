@@ -135,7 +135,7 @@ export function ConferenceVideo({
                       transition={SPRING_LIFT}
                       className="w-16 h-16 rounded-full bg-white text-slate-900 shadow-2xl flex items-center justify-center"
                     >
-                      <Play className="w-6 h-6 fill-current ml-0.5 text-[#115eff]" />
+                      <Play className="w-6 h-6 fill-current ml-0.5 text-[#0066FF]" />
                     </motion.span>
                   </div>
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs font-semibold">
@@ -166,7 +166,7 @@ export function ConferenceVideo({
 
                 <div className="space-y-2.5">
                   <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <MapPin className="w-4 h-4 text-[#115eff] mt-0.5 shrink-0" />
+                    <MapPin className="w-4 h-4 text-[#0066FF] mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold text-slate-900">
                         {venueName || "Sheraton Saigon Grand Opera Hotel"}
@@ -178,7 +178,7 @@ export function ConferenceVideo({
                   </div>
 
                   <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <Plane className="w-4 h-4 text-[#115eff] mt-0.5 shrink-0" />
+                    <Plane className="w-4 h-4 text-[#0066FF] mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold text-slate-900">
                         Tan Son Nhat International Airport — SGN
@@ -205,7 +205,7 @@ export function ConferenceVideo({
 
               <Link
                 href={safeViewDetailsUrl}
-                className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#115eff] hover:bg-[#0b4be0] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors w-full shadow-xs"
+                className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors w-full shadow-xs"
               >
                 <span>{buttonLabel}</span>
                 <ArrowRight className="size-4" />

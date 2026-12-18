@@ -259,12 +259,12 @@ function AdminLoginForm() {
   return (
     <div
       data-no-page-borders="true"
-      className="admin-page-root no-page-borders min-h-screen lg:h-dvh w-full flex flex-col lg:flex-row bg-[#F8FAFC] text-slate-900 font-sans antialiased p-3 sm:p-4 gap-3 sm:gap-4 lg:overflow-hidden overflow-y-auto box-border select-none"
+      className="admin-page-root no-page-borders min-h-screen lg:h-dvh w-full flex flex-col lg:flex-row bg-[#F5F9FF] text-slate-900 font-sans antialiased p-3 sm:p-4 gap-3 sm:gap-4 lg:overflow-hidden overflow-y-auto box-border select-none"
     >
       {/* Left Card: Executive Conference Visual */}
       <div className="w-full lg:w-[calc(58%-0.5rem)] xl:w-[calc(60%-0.5rem)] flex flex-col h-[260px] sm:h-[320px] lg:h-full min-h-0 min-w-0 shrink-0">
-        <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-md lg:shadow-[0_16px_48px_-12px_rgba(17,94,255,0.20)] border border-[#115EFF]/20 flex flex-col justify-between select-none">
-          <div className="absolute inset-0 bg-[#115EFF] overflow-hidden">
+        <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-md lg:shadow-[0_16px_48px_-12px_rgba(0,102,255,0.18)] border border-[#0066FF]/20 flex flex-col justify-between select-none">
+          <div className="absolute inset-0 bg-[#0066FF] overflow-hidden">
             <AnimatePresence initial={false}>
               <motion.img
                 key={slideIdx}
@@ -309,7 +309,7 @@ function AdminLoginForm() {
 
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950/40 hover:bg-[#115EFF] text-white text-xs font-semibold backdrop-blur-md border border-white/25 transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-[#0066FF] text-white text-xs font-semibold backdrop-blur-md border border-white/25 transition-colors shrink-0"
             >
               <span>View Live Site</span>
               <ExternalLink className="size-3.5" />
@@ -357,7 +357,7 @@ function AdminLoginForm() {
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       filter:
-                        "drop-shadow(0 4px 20px rgba(0, 24, 56, 0.85)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4))",
+                        "drop-shadow(0 4px 20px rgba(15, 23, 42, 0.7)) drop-shadow(0 1px 2px rgba(15, 23, 42, 0.35))",
                     }}
                   >
                     {currentSlide.title}
@@ -378,7 +378,7 @@ function AdminLoginForm() {
                   <span
                     className={`block h-1.5 rounded-full transition-all ${
                       idx === slideIdx
-                        ? "w-6 bg-[#115EFF] ring-1 ring-white/70"
+                        ? "w-6 bg-[#0066FF] ring-1 ring-white/70"
                         : "w-1.5 bg-white/45 hover:bg-white/80"
                     }`}
                   />
@@ -391,12 +391,12 @@ function AdminLoginForm() {
 
       {/* Right Card: Authentication & Account Creation */}
       <div className="w-full lg:w-[calc(42%-0.5rem)] xl:w-[calc(40%-0.5rem)] flex flex-col h-auto lg:h-full min-h-0 min-w-0 shrink-0 relative z-20 pb-3 lg:pb-0">
-        <div className="relative z-10 flex flex-col justify-center items-center flex-1 min-h-0 rounded-2xl border border-slate-200 bg-white shadow-sm lg:shadow-[0_12px_40px_rgba(15,23,42,0.06)] p-5 sm:p-7 lg:px-7 lg:py-6 overflow-y-auto">
+        <div className="relative z-10 flex flex-col justify-center items-center flex-1 min-h-0 rounded-2xl border border-[#0066FF]/15 bg-[#FFFFFF] shadow-sm lg:shadow-[0_12px_40px_rgba(0,102,255,0.06)] p-5 sm:p-7 lg:px-7 lg:py-6 overflow-y-auto">
           <GridPattern
             width={32}
             height={32}
             strokeDasharray="0"
-            className="absolute inset-0 size-full stroke-[#115EFF]/10 fill-none opacity-35 [mask-image:radial-gradient(420px_circle_at_center,white,transparent)] pointer-events-none"
+            className="absolute inset-0 size-full stroke-[#0066FF]/10 fill-none opacity-35 [mask-image:radial-gradient(420px_circle_at_center,white,transparent)] pointer-events-none"
           />
 
           <div className="relative z-20 w-full max-w-[380px] mx-auto my-auto flex flex-col justify-center space-y-3.5">
@@ -407,14 +407,14 @@ function AdminLoginForm() {
               </h1>
               <p className="text-xs font-medium text-slate-600">
                 IEEE SMC 2027 Operations •{" "}
-                <Link href="/login" className="text-[#115EFF] font-semibold hover:underline">
+                <Link href="/login" className="text-[#0066FF] font-semibold hover:underline">
                   Delegate Portal →
                 </Link>
               </p>
             </div>
 
-            {/* Unified #115EFF Active Tab Toggle */}
-            <div className="grid grid-cols-2 p-1 bg-slate-100 border border-slate-200/80 rounded-xl text-xs font-semibold">
+            {/* Unified #0066FF Active Tab Toggle */}
+            <div className="grid grid-cols-2 p-1 bg-[#F5F9FF] border border-[#0066FF]/15 rounded-xl text-xs font-semibold">
               {(["signin", "signup"] as const).map((tab) => {
                 const active = primaryTab === tab;
                 return (
@@ -435,7 +435,7 @@ function AdminLoginForm() {
                       <motion.span
                         layoutId="login-primary-tab-pill"
                         transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-lg bg-[#115EFF] shadow-xs"
+                        className="absolute inset-0 rounded-lg bg-[#0066FF] shadow-xs"
                       />
                     )}
                     <span className="relative z-10">
@@ -469,7 +469,7 @@ function AdminLoginForm() {
               type="button"
               onClick={handleGoogleLogin}
               disabled={googleLoading || loading}
-              className="w-full h-9.5 flex items-center justify-center gap-2.5 px-4 bg-white hover:bg-slate-50 text-slate-900 font-semibold text-xs sm:text-sm rounded-lg border border-slate-200 hover:border-slate-300 shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
+              className="w-full h-9.5 flex items-center justify-center gap-2.5 px-4 bg-[#FFFFFF] hover:bg-[#F5F9FF] text-slate-900 font-semibold text-xs sm:text-sm rounded-lg border border-slate-200 hover:border-[#0066FF]/30 shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
             >
               <GoogleLogo className="size-4 shrink-0" />
               <span>{googleLoading ? "Connecting to Google..." : "Continue with Google"}</span>
@@ -488,7 +488,7 @@ function AdminLoginForm() {
             {primaryTab === "signin" && (
               <div className="space-y-3">
                 {/* Method Switcher: Password vs Email Code */}
-                <div className="grid grid-cols-2 gap-1.5 p-0.5 bg-slate-100/80 rounded-lg border border-slate-200/70 text-xs">
+                <div className="grid grid-cols-2 gap-1.5 p-0.5 bg-[#F5F9FF] rounded-lg border border-[#0066FF]/15 text-xs">
                   <button
                     type="button"
                     onClick={() => {
@@ -497,7 +497,7 @@ function AdminLoginForm() {
                     }}
                     className={`py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
                       signInMethod === "password"
-                        ? "bg-[#115EFF] text-white shadow-2xs"
+                        ? "bg-[#0066FF] text-white shadow-2xs"
                         : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
@@ -511,7 +511,7 @@ function AdminLoginForm() {
                     }}
                     className={`py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
                       signInMethod === "otp"
-                        ? "bg-[#115EFF] text-white shadow-2xs"
+                        ? "bg-[#0066FF] text-white shadow-2xs"
                         : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
@@ -534,7 +534,7 @@ function AdminLoginForm() {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="name@university.edu"
-                          className="pl-9 h-9.5 text-xs sm:text-sm bg-white border-slate-200 focus-visible:ring-[#115EFF]"
+                          className="pl-9 h-9.5 text-xs sm:text-sm bg-[#FFFFFF] border-slate-200 focus-visible:ring-[#0066FF]"
                         />
                         <Mail className="absolute left-3 top-2.75 size-4 text-slate-400 pointer-events-none" />
                       </div>
@@ -548,7 +548,7 @@ function AdminLoginForm() {
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="text-[11px] font-semibold text-[#115EFF] hover:text-[#0B4BE0] hover:underline cursor-pointer flex items-center gap-1"
+                          className="text-[11px] font-semibold text-[#0066FF] hover:text-[#0052CC] hover:underline cursor-pointer flex items-center gap-1"
                         >
                           {showPassword ? (
                             <>
@@ -572,7 +572,7 @@ function AdminLoginForm() {
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                           placeholder="••••••••"
-                          className="pl-9 h-9.5 text-xs sm:text-sm bg-white border-slate-200 focus-visible:ring-[#115EFF]"
+                          className="pl-9 h-9.5 text-xs sm:text-sm bg-[#FFFFFF] border-slate-200 focus-visible:ring-[#0066FF]"
                         />
                         <KeyRound className="absolute left-3 top-2.75 size-4 text-slate-400 pointer-events-none" />
                       </div>
@@ -581,7 +581,7 @@ function AdminLoginForm() {
                     <Button
                       type="submit"
                       disabled={loading}
-                      className="w-full h-10 bg-[#115EFF] hover:bg-[#0B4BE0] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs cursor-pointer"
+                      className="w-full h-10 bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs cursor-pointer"
                     >
                       {loading ? "Signing in..." : "Sign In"}
                       <ArrowRight className="size-4 ml-1" />
@@ -606,7 +606,7 @@ function AdminLoginForm() {
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
                               placeholder="name@university.edu"
-                              className="pl-9 h-9.5 text-xs sm:text-sm bg-white border-slate-200 focus-visible:ring-[#115EFF]"
+                              className="pl-9 h-9.5 text-xs sm:text-sm bg-[#FFFFFF] border-slate-200 focus-visible:ring-[#0066FF]"
                             />
                             <Mail className="absolute left-3 top-2.75 size-4 text-slate-400 pointer-events-none" />
                           </div>
@@ -615,7 +615,7 @@ function AdminLoginForm() {
                         <Button
                           type="submit"
                           disabled={loading}
-                          className="w-full h-10 bg-[#115EFF] hover:bg-[#0B4BE0] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs cursor-pointer"
+                          className="w-full h-10 bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs cursor-pointer"
                         >
                           {loading ? "Sending code..." : "Send Verification Code"}
                           <ArrowRight className="size-4 ml-1" />
@@ -633,7 +633,7 @@ function AdminLoginForm() {
                               setOtpSent(false);
                               clearMessages();
                             }}
-                            className="text-[#115EFF] hover:text-[#0B4BE0] hover:underline cursor-pointer font-bold shrink-0"
+                            className="text-[#0066FF] hover:text-[#0052CC] hover:underline cursor-pointer font-bold shrink-0"
                           >
                             Change
                           </button>
@@ -659,7 +659,7 @@ function AdminLoginForm() {
                               }
                             }}
                             placeholder="123456"
-                            className="h-10 tracking-widest text-center font-bold text-base bg-white border-slate-200 focus-visible:ring-[#115EFF]"
+                            className="h-10 tracking-widest text-center font-bold text-base bg-[#FFFFFF] border-slate-200 focus-visible:ring-[#0066FF]"
                           />
                         </div>
 
@@ -667,7 +667,7 @@ function AdminLoginForm() {
                           type="button"
                           onClick={() => verifyOtpCode(otpCode)}
                           disabled={loading || otpCode.length !== 6}
-                          className="w-full h-10 bg-[#115EFF] hover:bg-[#0B4BE0] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs cursor-pointer"
+                          className="w-full h-10 bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs cursor-pointer"
                         >
                           {loading ? "Verifying..." : "Verify & Sign In"}
                         </Button>
@@ -677,7 +677,7 @@ function AdminLoginForm() {
                             type="button"
                             onClick={handleSendOtp}
                             disabled={loading}
-                            className="text-xs text-slate-600 hover:text-[#115EFF] font-semibold cursor-pointer"
+                            className="text-xs text-slate-600 hover:text-[#0066FF] font-semibold cursor-pointer"
                           >
                             Resend code
                           </button>
@@ -704,7 +704,7 @@ function AdminLoginForm() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Nguyen Van A"
-                      className="pl-9 h-9 text-xs sm:text-sm bg-white border-slate-200 focus-visible:ring-[#115EFF]"
+                      className="pl-9 h-9 text-xs sm:text-sm bg-[#FFFFFF] border-slate-200 focus-visible:ring-[#0066FF]"
                     />
                     <UserIcon className="absolute left-3 top-2.5 size-4 text-slate-400 pointer-events-none" />
                   </div>
@@ -722,7 +722,7 @@ function AdminLoginForm() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@university.edu"
-                      className="pl-9 h-9 text-xs sm:text-sm bg-white border-slate-200 focus-visible:ring-[#115EFF]"
+                      className="pl-9 h-9 text-xs sm:text-sm bg-[#FFFFFF] border-slate-200 focus-visible:ring-[#0066FF]"
                     />
                     <Mail className="absolute left-3 top-2.5 size-4 text-slate-400 pointer-events-none" />
                   </div>
@@ -736,7 +736,7 @@ function AdminLoginForm() {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="text-[11px] font-semibold text-[#115EFF] hover:text-[#0B4BE0] hover:underline cursor-pointer flex items-center gap-1"
+                      className="text-[11px] font-semibold text-[#0066FF] hover:text-[#0052CC] hover:underline cursor-pointer flex items-center gap-1"
                     >
                       {showPassword ? (
                         <>
@@ -760,7 +760,7 @@ function AdminLoginForm() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="pl-9 h-9 text-xs sm:text-sm bg-white border-slate-200 focus-visible:ring-[#115EFF]"
+                      className="pl-9 h-9 text-xs sm:text-sm bg-[#FFFFFF] border-slate-200 focus-visible:ring-[#0066FF]"
                     />
                     <KeyRound className="absolute left-3 top-2.5 size-4 text-slate-400 pointer-events-none" />
                   </div>
@@ -786,8 +786,8 @@ function AdminLoginForm() {
                           onClick={() => setConferenceRole(roleOption.id)}
                           className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold text-center border transition-colors cursor-pointer ${
                             active
-                              ? "border-[#115EFF] bg-[#115EFF] hover:bg-[#0B4BE0] text-white shadow-2xs"
-                              : "border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 bg-white"
+                              ? "border-[#0066FF] bg-[#0066FF] hover:bg-[#0052CC] text-white shadow-2xs"
+                              : "border-slate-200 text-slate-600 hover:text-slate-900 hover:border-[#0066FF]/30 hover:bg-[#F5F9FF] bg-[#FFFFFF]"
                           }`}
                         >
                           {roleOption.label}
@@ -808,7 +808,7 @@ function AdminLoginForm() {
                       value={affiliation}
                       onChange={(e) => setAffiliation(e.target.value)}
                       placeholder="HCMUTE, IEEE Member, University"
-                      className="pl-9 h-9 text-xs sm:text-sm bg-white border-slate-200 focus-visible:ring-[#115EFF]"
+                      className="pl-9 h-9 text-xs sm:text-sm bg-[#FFFFFF] border-slate-200 focus-visible:ring-[#0066FF]"
                     />
                     <Building2 className="absolute left-3 top-2.5 size-4 text-slate-400 pointer-events-none" />
                   </div>
@@ -817,7 +817,7 @@ function AdminLoginForm() {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-10 bg-[#115EFF] hover:bg-[#0B4BE0] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs mt-1 cursor-pointer"
+                  className="w-full h-10 bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs sm:text-sm rounded-lg shadow-xs mt-1 cursor-pointer"
                 >
                   <UserPlus className="size-4 mr-1.5" />
                   {loading ? "Creating account..." : "Create Account"}
@@ -836,7 +836,7 @@ function AdminLoginForm() {
                       setPrimaryTab("signup");
                       clearMessages();
                     }}
-                    className="font-bold text-[#115EFF] hover:text-[#0B4BE0] hover:underline cursor-pointer"
+                    className="font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline cursor-pointer"
                   >
                     Create account
                   </button>
@@ -850,7 +850,7 @@ function AdminLoginForm() {
                       setPrimaryTab("signin");
                       clearMessages();
                     }}
-                    className="font-bold text-[#115EFF] hover:text-[#0B4BE0] hover:underline cursor-pointer"
+                    className="font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline cursor-pointer"
                   >
                     Sign in
                   </button>
@@ -868,7 +868,7 @@ export default function AdminLoginPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="admin-page-root min-h-screen flex items-center justify-center bg-[#F8FAFC] p-4 font-sans">
+        <div className="admin-page-root min-h-screen flex items-center justify-center bg-[#F5F9FF] p-4 font-sans">
           <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 p-8 space-y-6">
             <div className="flex flex-col items-center gap-2">
               <Skeleton className="size-12 rounded-xl" />

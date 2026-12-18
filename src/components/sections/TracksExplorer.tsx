@@ -42,6 +42,7 @@ export interface TracksExplorerProps {
   title?: string;
   subtitle?: string;
   searchPlaceholder?: string;
+  compactPreview?: boolean;
 }
 
 interface PillarTheme {
@@ -56,7 +57,7 @@ function getPillarTheme(idOrCode?: string): PillarTheme {
   const key = (idOrCode || "").toLowerCase();
   if (key.includes("cyb")) {
     return {
-      tabBg: "bg-[#B45309]",
+      tabBg: "bg-[#B45309] shadow-md shadow-[#B45309]/25",
       badgeBg: "bg-amber-50 text-amber-800 border-amber-200",
       borderHover: "hover:border-amber-400/80",
       dot: "bg-[#B45309]",
@@ -65,7 +66,7 @@ function getPillarTheme(idOrCode?: string): PillarTheme {
   }
   if (key.includes("hum") || key.includes("hms")) {
     return {
-      tabBg: "bg-[#0F766E]",
+      tabBg: "bg-[#0F766E] shadow-md shadow-[#0F766E]/25",
       badgeBg: "bg-teal-50 text-teal-800 border-teal-200",
       borderHover: "hover:border-teal-400/80",
       dot: "bg-[#0F766E]",
@@ -73,19 +74,20 @@ function getPillarTheme(idOrCode?: string): PillarTheme {
     };
   }
   return {
-    tabBg: "bg-[#115EFF]",
-    badgeBg: "bg-[#115EFF]/10 text-[#115EFF] border-[#115EFF]/25",
-    borderHover: "hover:border-[#115EFF]/60",
-    dot: "bg-[#115EFF]",
-    accentText: "text-[#115EFF]",
+    tabBg: "bg-[#0066FF] shadow-md shadow-[#0066FF]/25",
+    badgeBg: "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/25",
+    borderHover: "hover:border-[#0066FF]/55",
+    dot: "bg-[#0066FF]",
+    accentText: "text-[#0066FF]",
   };
 }
 
 export function TracksExplorer({
   pillars = TECHNICAL_TRACKS,
   title = "Technical Tracks & 69 CFP Topics",
-  subtitle = "Filter 69 topics across 3 IEEE SMC pillars or select a topic to copy and start your submission.",
+  subtitle = "Filter 69 topics across 3 IEEE SMC pillars or select any topic to copy its code and start your submission.",
   searchPlaceholder = "Search all 69 topics across SSE, CYB & HMS...",
+  compactPreview,
 }: TracksExplorerProps) {
   const pathname = usePathname();
   const builderCtx = useContext(BuilderBlockContext);
@@ -103,7 +105,7 @@ export function TracksExplorer({
     pillarTitle: string;
     topic: TrackTopic;
   } | null>(null);
-  const [copiedTopic, setCopiedTopic] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const activeSubIndex = useActiveBuilderSubIndex("pillars", safePillars.length);
 
@@ -134,11 +136,7 @@ export function TracksExplorer({
   }, [safePillars]);
 
   const effectiveTab =
-    activeSubIndex !== null
-      ? String(activeSubIndex)
-      : searchQuery.trim() && selectedTab !== "all"
-        ? selectedTab
-        : selectedTab;
+    activeSubIndex !== null ? String(activeSubIndex) : selectedTab;
 
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
@@ -186,8 +184,10 @@ export function TracksExplorer({
     return perPillarMatches[idx] || [];
   }, [resolvedTab, perPillarMatches, safePillars.length]);
 
+  const isCompactMode = compactPreview ?? pathname === "/";
+
   const canCollapseHomepage =
-    pathname === "/" &&
+    isCompactMode &&
     !trimmedQuery &&
     !builderCtx &&
     visibleItems.length > HOMEPAGE_TOPIC_LIMIT;
@@ -206,15 +206,20 @@ export function TracksExplorer({
     return Layers;
   };
 
+  const triggerCopyCode = (codeText: string, keyId: string) => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(codeText).catch(() => {});
+    }
+    setCopiedKey(keyId);
+    setTimeout(() => {
+      setCopiedKey((prev) => (prev === keyId ? null : prev));
+    }, 1800);
+  };
+
   const handleCopySelectedTopic = () => {
     if (!selectedTopic) return;
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard
-        .writeText(`${selectedTopic.pillarCode}: ${selectedTopic.topic.name}`)
-        .catch(() => {});
-    }
-    setCopiedTopic(true);
-    setTimeout(() => setCopiedTopic(false), 1800);
+    const code = selectedTopic.topic.code || selectedTopic.pillarCode;
+    triggerCopyCode(`${code}: ${selectedTopic.topic.name}`, "selected-bar");
   };
 
   return (
@@ -246,7 +251,7 @@ export function TracksExplorer({
                   setSelectedTab("all");
                 }
               }}
-              className="w-full pl-9.5 pr-8.5 h-9.5 text-xs sm:text-sm bg-white border border-slate-200/90 rounded-xl shadow-2xs focus:outline-none focus:border-[#115EFF] focus:ring-2 focus:ring-[#115EFF]/15 transition-all text-slate-900 placeholder:text-slate-400"
+              className="w-full pl-9.5 pr-8.5 h-10 text-xs sm:text-sm bg-white border border-slate-200/90 rounded-xl shadow-2xs focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15 transition-all text-slate-900 placeholder:text-slate-400"
             />
             {searchQuery && (
               <button
@@ -286,14 +291,14 @@ export function TracksExplorer({
                     "relative z-10 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer select-none",
                     isActive
                       ? "text-white"
-                      : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
+                      : "text-slate-700 hover:text-[#0066FF] hover:bg-[#EBF3FF]/60"
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="tracks-active-pillar-pill"
                       transition={SPRING_PILL}
-                      className={cn("absolute inset-0 -z-10 rounded-xl shadow-sm", theme.tabBg)}
+                      className={cn("absolute inset-0 -z-10 rounded-xl", theme.tabBg)}
                     />
                   )}
                   <span
@@ -329,14 +334,14 @@ export function TracksExplorer({
                 "relative z-10 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer select-none ml-auto",
                 resolvedTab === "all"
                   ? "text-white"
-                  : "text-slate-600 hover:text-slate-950 hover:bg-slate-50"
+                  : "text-slate-600 hover:text-[#0066FF] hover:bg-[#EBF3FF]/60"
               )}
             >
               {resolvedTab === "all" && (
                 <motion.span
                   layoutId="tracks-active-pillar-pill"
                   transition={SPRING_PILL}
-                  className="absolute inset-0 -z-10 rounded-xl bg-slate-900 shadow-sm"
+                  className="absolute inset-0 -z-10 rounded-xl bg-[#0066FF] shadow-md shadow-[#0066FF]/25"
                 />
               )}
               <span>All Pillars</span>
@@ -354,7 +359,7 @@ export function TracksExplorer({
           </div>
         </LayoutGroup>
 
-        {/* Quick-Apply Selected Topic Tray */}
+        {/* Crisp Active Blue Selected-Topic Apply Card */}
         <AnimatePresence initial={false}>
           {selectedTopic && (
             <motion.div
@@ -363,50 +368,55 @@ export function TracksExplorer({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
-              className="rounded-2xl bg-[#07192F] border border-[#115EFF]/35 text-white px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-md"
+              className="rounded-2xl bg-[#EBF3FF] border border-[#0066FF]/30 text-slate-900 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="px-2 py-0.5 rounded-md bg-[#115EFF] text-white text-xs font-mono font-bold shrink-0">
-                  {selectedTopic.pillarCode}
+                <span className="px-2.5 py-0.5 rounded-md bg-[#0066FF] text-white text-xs font-mono font-bold shrink-0 shadow-2xs">
+                  {selectedTopic.topic.code || selectedTopic.pillarCode}
                 </span>
-                <span className="text-xs sm:text-sm font-bold text-white truncate">
-                  {selectedTopic.topic.name}
-                </span>
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                    {selectedTopic.topic.name}
+                  </div>
+                  <div className="text-[11px] font-medium text-[#0066FF] truncate">
+                    {selectedTopic.pillarCode} · {selectedTopic.pillarTitle}
+                  </div>
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={handleCopySelectedTopic}
-                  className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-white/10 hover:bg-white/18 text-xs font-semibold text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-lg bg-white hover:bg-white/80 border border-[#0066FF]/25 text-xs font-semibold text-[#0066FF] shadow-2xs transition-colors cursor-pointer"
                 >
-                  {copiedTopic ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  {copiedKey === "selected-bar" ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5 text-[#60A5FA]" />
+                    <Copy className="w-3.5 h-3.5 text-[#0066FF]" />
                   )}
-                  <span>{copiedTopic ? "Copied" : "Copy Topic"}</span>
+                  <span>{copiedKey === "selected-bar" ? "Copied" : "Copy Code"}</span>
                 </button>
                 <a
                   href="/templates/IEEE-SMC-2027-LaTeX-Template.zip"
                   download
-                  className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg bg-white/10 hover:bg-white/18 text-xs font-semibold text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-lg bg-white hover:bg-white/80 border border-[#0066FF]/20 text-xs font-semibold text-slate-700 hover:text-[#0066FF] shadow-2xs transition-colors"
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#60A5FA]" />
+                  <FileText className="w-3.5 h-3.5 text-[#0066FF]" />
                   <span>LaTeX</span>
                 </a>
                 <Link
                   href="/submissions#cfp"
-                  className="inline-flex items-center gap-1 h-8 px-3.5 rounded-lg bg-[#115EFF] hover:bg-[#0B4EE0] text-white text-xs font-bold shadow-xs transition-colors"
+                  className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-sm shadow-[#0066FF]/20 transition-colors"
                 >
-                  <span>Apply in This Track</span>
+                  <span>Apply to This Topic</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setSelectedTopic(null)}
                   aria-label="Clear selected topic"
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer"
+                  className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-[#0066FF]/10 transition-colors cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -427,7 +437,7 @@ export function TracksExplorer({
                 setSearchQuery("");
                 setSelectedTab("0");
               }}
-              className="text-xs font-bold text-[#115EFF] hover:text-[#0B4EE0] hover:underline cursor-pointer"
+              className="text-xs font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline cursor-pointer"
             >
               Reset filter &amp; show all topics
             </button>
@@ -445,86 +455,117 @@ export function TracksExplorer({
               >
                 {displayedItems.map(({ topic, origIndex, pillar, pIdx }) => {
                   const theme = getPillarTheme(pillar.code || pillar.id);
+                  const topicCode = topic.code || pillar.code;
+                  const cardKey = `${pillar.code}-${topic.code || origIndex}`;
                   const isSelected =
                     selectedTopic?.pillarCode === pillar.code &&
                     selectedTopic?.topic.name === topic.name;
+                  const isCodeCopied = copiedKey === cardKey;
 
                   return (
-                    <button
-                      key={`${pillar.code}-${topic.code || origIndex}`}
-                      type="button"
+                    <div
+                      key={cardKey}
                       {...subItemAttr(["pillars", pIdx, "topics", origIndex])}
-                      onClick={() =>
-                        setSelectedTopic(
-                          isSelected
-                            ? null
-                            : {
-                                pillarCode: pillar.code,
-                                pillarTitle: pillar.title,
-                                topic,
-                              }
-                        )
-                      }
                       className={cn(
-                        "group text-left px-3 py-2 rounded-xl border bg-white transition-all duration-150 flex items-center justify-between gap-2 cursor-pointer",
+                        "group rounded-xl border bg-white transition-all duration-150 flex items-center justify-between gap-1.5 px-2.5 py-2",
                         isSelected
-                          ? "border-[#115EFF] ring-2 ring-[#115EFF]/15 bg-[#115EFF]/[0.05]"
+                          ? "border-[#0066FF] ring-2 ring-[#0066FF]/15 bg-[#EBF3FF]/55"
                           : cn("border-slate-200/85 shadow-2xs hover:shadow-xs", theme.borderHover)
                       )}
                     >
-                      <div className="flex items-center gap-2 min-w-0">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedTopic(
+                            isSelected
+                              ? null
+                              : {
+                                  pillarCode: pillar.code,
+                                  pillarTitle: pillar.title,
+                                  topic,
+                                }
+                          )
+                        }
+                        className="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer focus:outline-none"
+                      >
                         <span
                           className={cn(
                             "w-1.5 h-4.5 rounded-full shrink-0 transition-transform group-hover:scale-y-110",
-                            theme.dot
+                            isSelected ? "bg-[#0066FF]" : theme.dot
                           )}
                         />
                         <span className="text-xs sm:text-[13px] font-semibold text-slate-800 group-hover:text-slate-950 leading-snug">
                           {topic.name}
                         </span>
-                      </div>
+                      </button>
 
-                      {resolvedTab === "all" ? (
-                        <span
-                          className={cn(
-                            "px-1.5 py-0.5 rounded text-[10px] font-mono font-bold border shrink-0",
-                            theme.badgeBg
-                          )}
-                        >
-                          {pillar.code}
-                        </span>
-                      ) : isSelected ? (
-                        <Check className="w-3.5 h-3.5 text-[#115EFF] shrink-0" />
-                      ) : null}
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          triggerCopyCode(`${topicCode}: ${topic.name}`, cardKey)
+                        }
+                        title={`Copy ${topicCode}`}
+                        aria-label={`Copy topic code ${topicCode}`}
+                        className={cn(
+                          "inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10.5px] font-mono font-bold border shrink-0 transition-colors cursor-pointer",
+                          isCodeCopied
+                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                            : isSelected
+                              ? "bg-[#0066FF] text-white border-[#0066FF]"
+                              : cn(theme.badgeBg, "hover:border-[#0066FF]/50")
+                        )}
+                      >
+                        <span>{topicCode}</span>
+                        {isCodeCopied ? (
+                          <Check className="w-2.5 h-2.5" />
+                        ) : (
+                          <Copy className="w-2.5 h-2.5 opacity-60 group-hover:opacity-100" />
+                        )}
+                      </button>
+                    </div>
                   );
                 })}
               </motion.div>
             </AnimatePresence>
 
             {canCollapseHomepage && (
-              <div className="flex items-center justify-between gap-3 pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <span className="text-xs font-medium text-slate-500">
                   {isHomepageExpanded
                     ? `Showing all ${visibleItems.length} topics`
-                    : `Showing ${displayedItems.length} of ${visibleItems.length} topics`}
+                    : `Previewing ${displayedItems.length} of ${totalMatches} official CFP topics`}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setIsHomepageExpanded((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-xl bg-white hover:bg-[#115EFF]/[0.06] border border-[#115EFF]/30 text-[#115EFF] text-xs font-bold shadow-2xs transition-colors cursor-pointer"
-                >
-                  <span>
-                    {isHomepageExpanded
-                      ? "Collapse topics"
-                      : `Show all ${visibleItems.length} topics`}
-                  </span>
-                  {isHomepageExpanded ? (
-                    <ChevronUp className="w-3.5 h-3.5" />
-                  ) : (
-                    <ChevronDown className="w-3.5 h-3.5" />
+                <div className="flex flex-wrap items-center gap-2">
+                  {!isHomepageExpanded && resolvedTab !== "all" && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedTab("all");
+                        setIsHomepageExpanded(true);
+                      }}
+                      className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs shadow-[#0066FF]/20 transition-colors cursor-pointer"
+                    >
+                      <span>View all {totalMatches} CFP topics</span>
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    </button>
                   )}
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsHomepageExpanded((prev) => !prev)}
+                    className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-xl bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/30 text-[#0066FF] text-xs font-bold shadow-2xs transition-colors cursor-pointer"
+                  >
+                    <span>
+                      {isHomepageExpanded
+                        ? "Collapse preview"
+                        : `Show all ${visibleItems.length} in view`}
+                    </span>
+                    {isHomepageExpanded ? (
+                      <ChevronUp className="w-3.5 h-3.5" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
               </div>
             )}
           </div>

@@ -206,14 +206,14 @@ export function ContactCards({
     <SectionContainer id="contact" fullWidthBg="bg-white">
       <div className="py-10 sm:py-14 space-y-6">
         <ViewportReveal className="space-y-2 max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#004B87]/8 text-[#004B87] text-[11px] font-bold uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] text-[11px] font-bold uppercase tracking-wider">
             <Headset className="size-3.5" />
             Direct Secretariat Support
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             <span>{cleanedTitle}</span>
             {showAccent && (
-              <span className="text-[#00629B]"> {trimmedAccent}</span>
+              <span className="text-[#0066FF]"> {trimmedAccent}</span>
             )}
           </h2>
           {subtitle && (
@@ -237,12 +237,12 @@ export function ContactCards({
                 <StaggerItem
                   key={idx}
                   {...subItemAttr(["cards", idx])}
-                  className="bg-white border border-slate-200 hover:border-[#00629B]/40 hover:shadow-md rounded-2xl transition-all flex flex-col justify-between group overflow-hidden"
+                  className="bg-white border border-slate-200 hover:border-[#0066FF]/40 hover:shadow-md rounded-2xl transition-all flex flex-col justify-between group overflow-hidden"
                 >
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                     <div>
                       <div className="flex items-center justify-between mb-3.5">
-                        <div className="size-10 rounded-xl bg-[#00629B]/10 text-[#00629B] group-hover:bg-[#00629B] group-hover:text-white flex items-center justify-center transition-colors">
+                        <div className="size-10 rounded-xl bg-[#0066FF]/10 text-[#0066FF] group-hover:bg-[#0066FF] group-hover:text-white flex items-center justify-center transition-colors">
                           {showCustomImage ? (
                             <Image
                               src={card.iconImage!}
@@ -307,7 +307,7 @@ export function ContactCards({
                           ? "noopener noreferrer"
                           : undefined
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-semibold bg-[#115eff] hover:bg-[#0b4be0] text-white transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-semibold bg-[#0066FF] hover:bg-[#0052CC] text-white transition-colors"
                     >
                       <span>{card.actionLabel || "Open"}</span>
                       <ExternalLink className="size-3" />
@@ -321,7 +321,7 @@ export function ContactCards({
                           card.copyValue || card.primaryValue
                         )
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-semibold bg-white text-slate-800 border border-slate-200 hover:border-[#00629B] hover:text-[#00629B] transition-colors cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-semibold bg-white text-slate-800 border border-slate-200 hover:border-[#0066FF] hover:text-[#0066FF] transition-colors cursor-pointer"
                     >
                       {copiedKey === copyKey ? (
                         <>

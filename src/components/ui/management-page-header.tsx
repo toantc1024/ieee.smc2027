@@ -51,12 +51,12 @@ export function ManagementPageHeader({
                 />
               </div>
             ) : icon ? (
-              <div className="grid size-11 shrink-0 place-items-center rounded-sm bg-[#115eff] text-white">
+              <div className="grid size-11 shrink-0 place-items-center rounded-sm bg-[#0066FF] text-white">
                 {icon}
               </div>
             ) : null}
             <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#004776] tracking-tight truncate">
+              <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight truncate">
                 {title}
               </h1>
               {description && (
@@ -79,12 +79,12 @@ export function ManagementPageHeader({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-sm bg-[#03142e] text-white border border-slate-800 py-4.5 px-5 sm:px-6 lg:px-7 min-h-[108px] sm:min-h-[114px] flex items-center justify-between gap-4",
+        "relative overflow-hidden rounded-sm bg-slate-900 text-white border border-slate-800 py-4.5 px-5 sm:px-6 lg:px-7 min-h-[108px] sm:min-h-[114px] flex items-center justify-between gap-4",
         className
       )}
     >
       {/* Background Graphic Pattern */}
-      <div className="absolute inset-0 pointer-events-none select-none bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-900/40 via-transparent to-transparent" />
+      <div className="absolute inset-0 pointer-events-none select-none bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#0066FF]/30 via-transparent to-transparent" />
       {effectiveBg && (
         <div
           className="absolute inset-0 select-none pointer-events-none opacity-30 bg-cover bg-right"

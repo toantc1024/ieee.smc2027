@@ -79,10 +79,10 @@ export function TransitLogisticsBlock({
                 {...subItemAttr(["cards", idx])}
                 whileHover={{ y: -2 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#115EFF]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-3.5"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-3.5"
               >
                 <div className="space-y-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-[#115EFF]/10 text-[#115EFF] flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
                     <Icon className="w-4.5 h-4.5" />
                   </div>
                   <h3 className="text-base font-extrabold text-slate-900">
@@ -98,7 +98,7 @@ export function TransitLogisticsBlock({
                     href={card.linkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#115EFF] hover:text-[#0B4BE0] hover:underline pt-3 border-t border-slate-100"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline pt-3 border-t border-slate-100"
                   >
                     <span>{card.linkLabel || card.linkUrl}</span>
                     <ExternalLink className="w-3.5 h-3.5" />

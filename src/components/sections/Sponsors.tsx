@@ -82,7 +82,7 @@ function SponsorLogoBadge({ type }: { type: SponsorItem["logoType"] }) {
 
   if (type === "ieee" || type === "ieee-smc") {
     return (
-      <div className="size-12 rounded-xl bg-[#00629B]/10 border border-[#00629B]/20 flex items-center justify-center text-[#00629B] group-hover:bg-[#00629B] group-hover:text-white transition-colors">
+      <div className="size-12 rounded-xl bg-[#0066FF]/10 border border-[#0066FF]/20 flex items-center justify-center text-[#0066FF] group-hover:bg-[#0066FF] group-hover:text-white transition-colors">
         <IeeeIcon className="w-6 h-6" />
       </div>
     );
@@ -133,7 +133,7 @@ export function Sponsors({
       <div className="py-10 sm:py-14 space-y-6">
         <ViewportReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#004B87]/8 text-[#004B87] text-[11px] font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] text-[11px] font-bold uppercase tracking-wider">
               <ShieldCheck className="size-3.5" />
               Institutional Backing
             </span>
@@ -150,7 +150,7 @@ export function Sponsors({
           {prospectusLabel && (
             <a
               href={prospectusUrl || `mailto:${CONFERENCE_INFO.contactEmail}`}
-              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 bg-[#115eff] hover:bg-[#0b4be0] text-white font-semibold text-xs sm:text-sm rounded-xl shadow-xs transition-colors self-start md:self-auto shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs sm:text-sm rounded-xl shadow-xs transition-colors self-start md:self-auto shrink-0"
             >
               <span>{prospectusLabel}</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -196,7 +196,7 @@ export function Sponsors({
                 </div>
 
                 <div className="w-full pt-3 border-t border-slate-100">
-                  <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#00629B] transition-colors leading-snug">
+                  <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#0066FF] transition-colors leading-snug">
                     {normalizedShortName}
                   </div>
                   <div className="mt-0.5 text-[11px] text-slate-500 leading-snug">
@@ -214,7 +214,7 @@ export function Sponsors({
                     target="_blank"
                     rel="noopener noreferrer"
                     title={s.name || normalizedShortName}
-                    className="h-full p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#00629B]/40 hover:shadow-md text-center flex flex-col items-center justify-between min-h-[152px] transition-all group"
+                    className="h-full p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#0066FF]/40 hover:shadow-md text-center flex flex-col items-center justify-between min-h-[152px] transition-all group"
                   >
                     {cardInner}
                   </a>

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { QrCode, CreditCard, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
+import { QrCode, CreditCard, ArrowRight, ArrowLeft, Loader2, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -34,65 +34,75 @@ export function RegistrationFeeSummaryCard({
   onBack,
 }: RegistrationFeeSummaryCardProps) {
   return (
-    <Card className="sticky top-24 border-[#D4E4F2]">
-      <h3 className="text-base font-bold text-[#004B87] border-b border-[#E6F0FA] pb-3">
-        Registration Fee Summary
-      </h3>
+    <Card className="sticky top-24 rounded-2xl border-2 border-[#0066FF]/25 bg-white shadow-sm">
+      <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 pb-3">
+        <h3 className="text-base font-bold text-[#0F172A]">
+          Registration Fee Summary
+        </h3>
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-[11px] font-bold">
+          <ShieldCheck className="size-3" />
+          Early Bird
+        </span>
+      </div>
 
       <div className="space-y-2.5 text-sm">
-        <div className="flex justify-between">
-          <span className="text-[#52739C]">Category</span>
-          <span className="font-bold text-[#004B87]">{categoryLabel}</span>
+        <div className="flex justify-between gap-2">
+          <span className="text-slate-600">Category</span>
+          <span className="font-bold text-[#0F172A] text-right">{categoryLabel}</span>
         </div>
-        <div className="flex justify-between">
-          <span className="text-[#52739C]">Base Registration</span>
-          <span className="font-semibold text-[#2A4D77]">{baseFeeFormatted}</span>
+        <div className="flex justify-between gap-2">
+          <span className="text-slate-600">Base Registration</span>
+          <span className="font-mono font-semibold text-[#0F172A] tabular-nums">
+            {baseFeeFormatted}
+          </span>
         </div>
         {extraPageTotalFormatted && (
-          <div className="flex justify-between">
-            <span className="text-[#52739C]">Extra Pages × {extraPagesCount}</span>
-            <span className="font-semibold text-[#2A4D77]">
+          <div className="flex justify-between gap-2">
+            <span className="text-slate-600">Extra Pages × {extraPagesCount}</span>
+            <span className="font-mono font-semibold text-[#0F172A] tabular-nums">
               {extraPageTotalFormatted}
             </span>
           </div>
         )}
         {extraBanquetTotalFormatted && (
-          <div className="flex justify-between">
-            <span className="text-[#52739C]">
+          <div className="flex justify-between gap-2">
+            <span className="text-slate-600">
               Extra Banquet × {extraBanquetTickets}
             </span>
-            <span className="font-semibold text-[#2A4D77]">
+            <span className="font-mono font-semibold text-[#0F172A] tabular-nums">
               {extraBanquetTotalFormatted}
             </span>
           </div>
         )}
 
-        <div className="pt-3 border-t border-[#D4E4F2] flex justify-between items-baseline">
-          <span className="font-bold text-[#004B87]">Total Payable</span>
-          <span className="text-xl font-extrabold text-[#00629B] tabular-nums">
+        <div className="mt-1 p-3.5 rounded-xl bg-[#F5F9FF] border border-[#0066FF]/20 flex justify-between items-baseline">
+          <span className="font-bold text-[#0F172A]">Total Payable</span>
+          <span className="text-xl font-extrabold font-mono text-[#0066FF] tabular-nums">
             {computedTotalFormatted}
           </span>
         </div>
       </div>
 
-      <div className="space-y-2 pt-2">
-        <Label>Select Payoo Payment Channel</Label>
+      <div className="space-y-2 pt-1">
+        <Label className="text-[#0F172A]">Select Payoo Payment Channel</Label>
         <div className="grid grid-cols-1 gap-2">
           <button
             type="button"
             onClick={() => onChangePaymentMethod("PAYOO_VIETQR")}
-            className={`flex items-center gap-3 p-3 rounded-lg border text-left transition-colors cursor-pointer ${
+            className={`flex items-center gap-3 p-3 rounded-xl text-left transition-all cursor-pointer ${
               paymentMethod === "PAYOO_VIETQR"
-                ? "border-[#00629B] bg-[#EBF4FB]"
-                : "border-[#D4E4F2] bg-white"
+                ? "border-2 border-[#0066FF] bg-[#EBF3FF]/70 shadow-2xs"
+                : "border border-slate-200 bg-white hover:border-[#0066FF]/40"
             }`}
           >
-            <QrCode className="size-5 text-[#00629B] shrink-0" />
+            <div className="size-8 rounded-lg bg-[#EBF3FF] border border-[#0066FF]/25 text-[#0066FF] flex items-center justify-center shrink-0">
+              <QrCode className="size-4" />
+            </div>
             <div>
-              <p className="text-xs font-bold text-[#004B87]">
+              <p className="text-xs font-bold text-[#0F172A]">
                 Payoo Dynamic VietQR
               </p>
-              <p className="text-[11px] text-[#52739C]">
+              <p className="text-[11px] text-slate-600">
                 Instant NAPAS 24/7 bank transfer
               </p>
             </div>
@@ -101,18 +111,20 @@ export function RegistrationFeeSummaryCard({
           <button
             type="button"
             onClick={() => onChangePaymentMethod("PAYOO_CARD")}
-            className={`flex items-center gap-3 p-3 rounded-lg border text-left transition-colors cursor-pointer ${
+            className={`flex items-center gap-3 p-3 rounded-xl text-left transition-all cursor-pointer ${
               paymentMethod === "PAYOO_CARD"
-                ? "border-[#00629B] bg-[#EBF4FB]"
-                : "border-[#D4E4F2] bg-white"
+                ? "border-2 border-[#0066FF] bg-[#EBF3FF]/70 shadow-2xs"
+                : "border border-slate-200 bg-white hover:border-[#0066FF]/40"
             }`}
           >
-            <CreditCard className="size-5 text-[#00629B] shrink-0" />
+            <div className="size-8 rounded-lg bg-[#EBF3FF] border border-[#0066FF]/25 text-[#0066FF] flex items-center justify-center shrink-0">
+              <CreditCard className="size-4" />
+            </div>
             <div>
-              <p className="text-xs font-bold text-[#004B87]">
+              <p className="text-xs font-bold text-[#0F172A]">
                 Payoo International Card
               </p>
-              <p className="text-[11px] text-[#52739C]">
+              <p className="text-[11px] text-slate-600">
                 Visa, Mastercard, JCB, UnionPay
               </p>
             </div>
@@ -120,13 +132,13 @@ export function RegistrationFeeSummaryCard({
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 pt-2">
+      <div className="flex flex-col gap-2 pt-1">
         <Button
           type="submit"
           variant="default"
           size="lg"
           disabled={loading}
-          className="w-full"
+          className="w-full rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold shadow-xs"
         >
           {loading ? (
             <>
@@ -145,7 +157,7 @@ export function RegistrationFeeSummaryCard({
           type="button"
           variant="outline"
           onClick={onBack}
-          className="w-full"
+          className="w-full rounded-xl border-slate-200 text-[#0F172A] hover:bg-[#F5F9FF] hover:border-[#0066FF]/35"
         >
           <ArrowLeft className="size-4" />
           Back to Categories

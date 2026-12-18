@@ -24,7 +24,10 @@ import {
   ChevronRight,
   User,
 } from "lucide-react";
-import { CONFERENCE_INFO, TECHNICAL_TRACKS } from "@/data/conference";
+import {
+  CONFERENCE_INFO,
+  TECHNICAL_TRACKS as CFP_TRACKS,
+} from "@/data/conference";
 import {
   HeaderConfig,
   NavLinkItem,
@@ -32,6 +35,7 @@ import {
   NavColumnItem,
   NavPromoCard,
   DEFAULT_HEADER_DATA,
+  DEFAULT_NAV_PROMO_CARDS,
   normalizeHeaderConfig,
   triggerHasMegaMenu,
   splitCenteredNavLinks,
@@ -84,117 +88,106 @@ const stripeContentVariants: Variants = {
   }),
 };
 
-function isCompactDropdownItem(item: NavLinkItem): boolean {
-  if (!triggerHasMegaMenu(item)) return false;
-  if (item.promoCard) return false;
-  const cols =
-    item.columns && item.columns.length > 0
-      ? item.columns
-      : item.children && item.children.length > 0
-        ? [{ id: `${item.id}-col`, title: item.name, links: item.children }]
-        : [];
-  if (cols.some((c) => Boolean(c.promoCard))) return false;
-  if (item.type === "dropdown") return true;
-  return cols.length <= 1;
+interface OmniboxItem {
+  title: string;
+  subtitle?: string;
+  tag: string;
+  href: string;
+  keywords: string;
+  isDownload?: boolean;
 }
 
-/* ─── Crisp Solid Anchored Dropdown Menu (Zero Pastel, Zero Clutter) ─── */
-function CompactSolidDropdown({
-  item,
-  pathname,
-  activeHash,
-  closeMenu,
-  alignRight = false,
-}: {
-  item: NavLinkItem;
-  pathname: string | null;
-  activeHash?: string;
-  closeMenu: () => void;
-  alignRight?: boolean;
-}) {
-  const flatLinks: NavSubItem[] =
-    item.columns && item.columns.length > 0
-      ? item.columns.flatMap((c) => c.links || [])
-      : item.children || [];
+const OMNIBOX_QUICK_ITEMS: OmniboxItem[] = [
+  {
+    title: "Call for Papers & Manuscript Submission",
+    subtitle: "Full 6-page IEEE double-column PDF guidelines",
+    tag: "CFP",
+    href: "/submissions",
+    keywords: "cfp paper submit deadline page limit overlength papercept",
+  },
+  {
+    title: "Technical Tracks — All 69 Topics",
+    subtitle: "Systems Science, Cybernetics, and Human-Machine Systems",
+    tag: "69 Topics",
+    href: "/submissions#tracks",
+    keywords: "tracks topics sse cyb hms systems cybernetics human machine",
+  },
+  {
+    title: "IEEE LaTeX Conference Template (.zip)",
+    subtitle: "Official IEEEtran LaTeX archive for IEEE SMC 2027",
+    tag: ".ZIP",
+    href: "/templates/IEEE-SMC-2027-LaTeX-Template.zip",
+    keywords: "template latex zip tex ieeetran format manuscript download",
+    isDownload: true,
+  },
+  {
+    title: "IEEE Microsoft Word Template (.docx)",
+    subtitle: "Official US Letter double-column Word template",
+    tag: ".DOCX",
+    href: "/templates/IEEE-SMC-2027-Word-Template.docx",
+    keywords: "template word docx doc microsoft format manuscript download",
+    isDownload: true,
+  },
+  {
+    title: "Official Call for Papers Brochure (.pdf)",
+    subtitle: "Printable IEEE SMC 2027 CFP overview & deadlines",
+    tag: ".PDF",
+    href: "/cfp-ieee-smc-2027.pdf",
+    keywords: "brochure pdf flyer cfp download official",
+    isDownload: true,
+  },
+  {
+    title: "Important Dates & Deadlines",
+    subtitle: "Paper deadline Apr 08, 2027 • Conference Oct 6–10, 2027",
+    tag: "Timeline",
+    href: "/submissions#dates",
+    keywords: "dates deadline april february may july october camera ready",
+  },
+  {
+    title: "Registration & Early Bird Fees",
+    subtitle: "IEEE Member, Non-Member, Student & Life Member tiers",
+    tag: "Registration",
+    href: "/registration",
+    keywords: "registration fee price early bird usd vnd payoo wire invoice",
+  },
+  {
+    title: "Delegate Portal, QR Badge & Visa Support",
+    subtitle: "Manage papers, payment receipts, and invitation letters",
+    tag: "Portal",
+    href: "/portal",
+    keywords: "portal login pass badge qr receipt visa letter delegate",
+  },
+  {
+    title: "5-Day Program & Technical Sessions",
+    subtitle: "Keynote speakers, tutorials, workshops & parallel tracks",
+    tag: "Program",
+    href: "/program/sessions",
+    keywords: "program schedule sessions keynote workshop tutorial plenary",
+  },
+  {
+    title: "Sheraton Saigon Hotel & Vietnam 90-Day e-Visa",
+    subtitle: "88 Dong Khoi Street, District 1, Ho Chi Minh City",
+    tag: "Travel",
+    href: "/travel",
+    keywords: "visa evisa hotel sheraton airport sgn metro travel hcmc saigon",
+  },
+  {
+    title: "Organizing & Advisory Committees",
+    subtitle: "General Chairs, Program Chairs & Steering Board",
+    tag: "Committees",
+    href: "/committees",
+    keywords: "committee chair general steering program hcmute ieee",
+  },
+  {
+    title: "News & Official Announcements",
+    subtitle: "Updates from IEEE SMC Society & HCM-UTE Host Committee",
+    tag: "News",
+    href: "/news",
+    keywords: "news announcements updates press release",
+  },
+];
 
-  if (flatLinks.length === 0) return null;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 6, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-      className={cn(
-        "absolute top-full z-[80] pt-1.5 min-w-[256px] max-w-[320px]",
-        alignRight ? "right-0" : "left-0"
-      )}
-    >
-      <div className="bg-white border border-slate-200/90 border-t-2 border-t-[#115eff] rounded-b-xl rounded-t-sm shadow-xl py-1.5 divide-y divide-slate-100 overflow-hidden">
-        {flatLinks.map((link) => {
-          const href = link.href || "/";
-          const isExt = isExternalOrFileHref(href, link.isExternal);
-          const [linkPath, linkHashRaw] = href.split("#");
-          const linkHash = linkHashRaw ? `#${linkHashRaw}` : "";
-          const isSubActive = Boolean(
-            !isExt &&
-              pathname &&
-              pathname === (linkPath || "/") &&
-              (linkHash ? activeHash === linkHash : !activeHash)
-          );
-
-          const row = (
-            <div
-              className={cn(
-                "group/ddrow w-full px-4 py-2.5 flex items-center justify-between gap-3 text-[13.5px] font-semibold transition-colors duration-150 select-none",
-                isSubActive
-                  ? "bg-blue-50/90 text-[#115eff]"
-                  : "text-slate-800 hover:bg-blue-50/60 hover:text-[#115eff]"
-              )}
-            >
-              <span className="inline-flex items-center gap-2 leading-snug">
-                {isSubActive && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#115eff] shrink-0" />
-                )}
-                <span>{link.title}</span>
-              </span>
-              {isExt ? (
-                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-slate-400 group-hover/ddrow:text-[#115eff] transition-colors" />
-              ) : null}
-            </div>
-          );
-
-          if (isExt) {
-            return (
-              <a
-                key={link.id}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={closeMenu}
-                className="block no-underline focus:outline-none"
-              >
-                {row}
-              </a>
-            );
-          }
-
-          return (
-            <Link
-              key={link.id}
-              href={link.href || "/"}
-              onClick={closeMenu}
-              className="block no-underline focus:outline-none"
-            >
-              {row}
-            </Link>
-          );
-        })}
-      </div>
-    </motion.div>
-  );
-}
-
-/* ─── Reusable Conference Promo Card Block (IEEE Blue & White) ─── */
+/* ─── Reusable HCM-UTE Promo Card Block (Dot Pattern Default, Vibrant #0066FF Gradient + White UTE Flower on Hover) ─── */
 export const PromoCardBlock = React.memo(function PromoCardBlock({
   promoCard,
   closeMenu,
@@ -204,25 +197,44 @@ export const PromoCardBlock = React.memo(function PromoCardBlock({
   closeMenu: () => void;
   className?: string;
 }) {
-  const resolvedHref = promoCard.href || "/#cfp";
+  const resolvedHref = promoCard.href || "/submissions";
   const isHttp = isExternalOrFileHref(resolvedHref);
 
-  return (
-    <a
-      href={resolvedHref}
-      target={isHttp ? "_blank" : undefined}
-      rel={isHttp ? "noopener noreferrer" : undefined}
-      onClick={closeMenu}
-      className={cn(
-        "group/promo relative flex flex-col overflow-hidden rounded-md border border-[#D4E4F2]",
-        "bg-[#F4F8FD] hover:bg-[#00629B] hover:border-[#00629B]",
-        "transition-colors duration-200 cursor-pointer",
-        className
-      )}
-    >
-      {/* Top Image Banner */}
+  const cardInner = (
+    <>
+      {/* 1. Dot Pattern at bottom-right fading out to edges (Default state) */}
+      <div
+        className="absolute inset-0 bg-[radial-gradient(#94a3b8_1.3px,transparent_1.3px)] [background-size:12px_12px] opacity-60 group-hover/promo:opacity-0 transition-opacity duration-300 pointer-events-none z-[1] [mask-image:radial-gradient(ellipse_55%_48%_at_bottom_right,white_10%,transparent_58%)]"
+        aria-hidden="true"
+      />
+
+      {/* 2. White Grid Pattern on hover */}
+      <div
+        className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:16px_16px] opacity-0 group-hover/promo:opacity-100 transition-opacity duration-300 pointer-events-none z-[1] [mask-image:radial-gradient(ellipse_55%_48%_at_bottom_right,white_15%,transparent_65%)]"
+        aria-hidden="true"
+      />
+
+      {/* 3. UTE Flower in bottom right — Default subtle watermark */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/assets/flower-ute.png"
+        alt=""
+        className="pointer-events-none absolute -bottom-10 -right-10 w-52 h-52 object-contain select-none opacity-[0.06] group-hover/promo:opacity-0 transition-opacity duration-300 z-[1]"
+        aria-hidden="true"
+      />
+
+      {/* 4. UTE Flower in bottom right — Crisp White Watermark on Hover */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/assets/flower-ute-white.png"
+        alt=""
+        className="pointer-events-none absolute -bottom-10 -right-10 w-52 h-52 object-contain select-none opacity-0 group-hover/promo:opacity-35 transition-opacity duration-300 z-[1]"
+        aria-hidden="true"
+      />
+
+      {/* 5. Top Image Banner */}
       {promoCard.image && (
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#E6F1FB] z-[2]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100 z-[2]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={promoCard.image}
@@ -230,33 +242,60 @@ export const PromoCardBlock = React.memo(function PromoCardBlock({
             className="w-full h-full object-cover transition-transform duration-300 group-hover/promo:scale-105"
           />
           {promoCard.badge && (
-            <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#00629B] shadow-xs group-hover/promo:bg-white group-hover/promo:text-[#00629B] transition-colors">
+            <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#0066FF] backdrop-blur-sm shadow-sm group-hover/promo:bg-white group-hover/promo:text-[#0066FF] transition-colors">
               {promoCard.badge}
             </div>
           )}
         </div>
       )}
 
-      {/* Bottom Content Area */}
+      {/* 6. Bottom Content Area */}
       <div className="relative z-[2] p-3.5 flex flex-col gap-1">
-        <h4 className="text-[13.5px] font-bold text-[#004B87] group-hover/promo:text-white transition-colors duration-200 leading-snug">
+        <h4 className="text-[13.5px] font-bold text-slate-900 group-hover/promo:text-white transition-colors duration-200 leading-snug">
           {promoCard.title}
         </h4>
         {promoCard.description && (
-          <p className="text-[11.5px] text-[#3B5F8A] group-hover/promo:text-white/90 transition-colors duration-200 font-normal leading-relaxed line-clamp-3 whitespace-pre-line break-words text-left">
+          <p className="text-[11.5px] text-slate-600 group-hover/promo:text-white/90 transition-colors duration-200 font-normal leading-relaxed line-clamp-3 whitespace-pre-line break-words text-left">
             {promoCard.description}
           </p>
         )}
-        <span className="text-[12px] font-semibold text-[#00629B] group-hover/promo:text-white transition-colors duration-200 inline-flex items-center gap-1 mt-1 group-hover/promo:gap-1.5">
+        <span className="text-[12px] font-bold text-[#0066FF] group-hover/promo:text-white transition-colors duration-200 inline-flex items-center gap-1 mt-1 group-hover/promo:gap-1.5">
           {promoCard.ctaText || "Explore now"}
           <span aria-hidden="true">›</span>
         </span>
       </div>
-    </a>
+    </>
+  );
+
+  const sharedClasses = cn(
+    "group/promo relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90",
+    "bg-white hover:bg-gradient-to-br hover:from-[#0066FF] hover:to-[#0052CC] hover:border-[#0066FF]",
+    "shadow-sm hover:shadow-xl hover:shadow-[#0066FF]/25 transition-all duration-300 transform-gpu cursor-pointer no-underline",
+    className
+  );
+
+  if (isHttp) {
+    return (
+      <a
+        href={resolvedHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={closeMenu}
+        className={sharedClasses}
+      >
+        {cardInner}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={resolvedHref} onClick={closeMenu} className={sharedClasses}>
+      {cardInner}
+    </Link>
   );
 });
 
-/* ─── Featured Promo Column ─── */
+/* ─── Featured Promo Column (Exact Vertical Stripe Card + UTE Flower Watermark) ─── */
 const FeaturedPromoColumn = React.memo(function FeaturedPromoColumn({
   promoCard,
   closeMenu,
@@ -274,11 +313,11 @@ const FeaturedPromoColumn = React.memo(function FeaturedPromoColumn({
       )}
     >
       <div className="group/col relative pb-2 mb-3">
-        <h3 className="text-[13px] font-bold text-[#004B87] tracking-normal whitespace-nowrap">
+        <h3 className="text-[13px] font-bold text-slate-900 tracking-normal whitespace-nowrap">
           {promoCard.badge || "Spotlight"}
         </h3>
-        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#D4E4F2]" />
-        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#00629B] scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-200" />
+        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-slate-200/80 rounded-full" />
+        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#0066FF] via-indigo-500 to-red-500 rounded-full scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)]" />
       </div>
 
       <PromoCardBlock promoCard={promoCard} closeMenu={closeMenu} />
@@ -316,8 +355,10 @@ function MegaMenuColumnScroll({
     <div className={cn("relative flex-1 min-h-0 flex flex-col", className)}>
       <div
         className={cn(
-          "absolute inset-x-0 top-0 z-20 h-8 transition-opacity duration-200 bg-gradient-to-b from-white via-white/85 to-transparent dark:from-card dark:via-card/85 flex items-start justify-center pt-0.5",
-          canScrollUp ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          "absolute inset-x-0 top-0 z-20 h-8 transition-opacity duration-200 bg-gradient-to-b from-white via-white/85 to-transparent flex items-start justify-center pt-0.5",
+          canScrollUp
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
         )}
       >
         <button
@@ -326,7 +367,7 @@ function MegaMenuColumnScroll({
             e.stopPropagation();
             scrollRef.current?.scrollBy({ top: -140, behavior: "smooth" });
           }}
-          className="group/chevron flex items-center justify-center size-5 rounded-full bg-white dark:bg-zinc-800 shadow-xs border border-border/80 text-primary hover:bg-primary hover:text-white transition-all duration-150 cursor-pointer"
+          className="group/chevron flex items-center justify-center size-5 rounded-full bg-white shadow-xs border border-slate-200 text-[#0066FF] hover:bg-[#0066FF] hover:text-white transition-all duration-150 cursor-pointer"
           aria-label="Scroll up"
         >
           <ChevronUp className="size-3 transition-transform group-hover/chevron:-translate-y-0.5" />
@@ -344,8 +385,10 @@ function MegaMenuColumnScroll({
 
       <div
         className={cn(
-          "absolute inset-x-0 bottom-0 z-20 h-10 transition-opacity duration-200 bg-gradient-to-t from-white via-white/85 to-transparent dark:from-card dark:via-card/85 flex items-end justify-center pb-1",
-          canScrollDown ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          "absolute inset-x-0 bottom-0 z-20 h-10 transition-opacity duration-200 bg-gradient-to-t from-white via-white/85 to-transparent flex items-end justify-center pb-1",
+          canScrollDown
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
         )}
       >
         <button
@@ -354,7 +397,7 @@ function MegaMenuColumnScroll({
             e.stopPropagation();
             scrollRef.current?.scrollBy({ top: 140, behavior: "smooth" });
           }}
-          className="group/chevron flex items-center justify-center size-6 rounded-full bg-white dark:bg-zinc-800 shadow-xs border border-border/80 text-primary hover:bg-primary hover:text-white transition-all duration-150 cursor-pointer animate-bounce"
+          className="group/chevron flex items-center justify-center size-6 rounded-full bg-white shadow-xs border border-slate-200 text-[#0066FF] hover:bg-[#0066FF] hover:text-white transition-all duration-150 cursor-pointer animate-bounce"
           aria-label="Scroll down"
         >
           <ChevronDown className="size-3.5 transition-transform group-hover/chevron:translate-y-0.5" />
@@ -364,7 +407,7 @@ function MegaMenuColumnScroll({
   );
 }
 
-/* ─── Mega Menu Item (Full-width row, solid blue background & white text on hover) ─── */
+/* ─── Mega Menu Item (Full-width row, solid Active Blue #0066FF background & white text on hover) ─── */
 const StripeMenuItem = React.memo(function StripeMenuItem({
   link,
   closeMenu,
@@ -392,27 +435,27 @@ const StripeMenuItem = React.memo(function StripeMenuItem({
   const content = (
     <div
       className={cn(
-        "group/item w-full flex items-start gap-2.5 py-3 rounded-none transition-colors duration-150 cursor-pointer min-w-0 select-none",
+        "group/item w-full flex items-start gap-2.5 py-2.5 rounded-xl transition-colors duration-150 cursor-pointer min-w-0 select-none",
         colPadding,
-        "hover:bg-primary hover:text-white dark:hover:bg-primary dark:hover:text-white",
-        link.featured && "bg-primary/[0.04] border-l-2 border-primary"
+        "hover:bg-[#0066FF] hover:text-white",
+        link.featured && "bg-[#0066FF]/[0.05] border-l-2 border-[#0066FF]"
       )}
     >
       {hasIcon ? (
-        <div className="size-5 text-[#003359]/75 group-hover/item:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+        <div className="size-6 rounded-lg bg-[#0066FF]/10 text-[#0066FF] group-hover/item:bg-white/20 group-hover/item:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors">
           {React.createElement(getNavIcon(link.icon), {
             className: "w-3.5 h-3.5",
           })}
         </div>
       ) : hasAnyIconInCol ? (
-        <div className="size-5 shrink-0" aria-hidden="true" />
+        <div className="size-6 shrink-0" aria-hidden="true" />
       ) : null}
 
       <div className="flex-1 flex flex-col min-w-0 text-left">
         <div
           title={labelText}
           className={cn(
-            "text-[14.5px] xl:text-[15px] font-bold text-foreground dark:text-zinc-100 group-hover/item:text-white transition-colors leading-snug min-w-0 flex flex-col text-left",
+            "text-[14px] xl:text-[14.5px] font-bold text-slate-900 group-hover/item:text-white transition-colors leading-snug min-w-0 flex flex-col text-left",
             !isWordWrap && "truncate"
           )}
         >
@@ -434,16 +477,21 @@ const StripeMenuItem = React.memo(function StripeMenuItem({
             <span className="block leading-snug text-left">{labelText}</span>
           )}
         </div>
+        {link.description && (
+          <span className="text-[11.5px] text-slate-500 group-hover/item:text-white/85 transition-colors leading-snug mt-0.5 line-clamp-2">
+            {link.description}
+          </span>
+        )}
       </div>
 
       {(link.badge || link.featured) && (
-        <span className="shrink-0 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#EBF4FB] text-[#00629B] border border-[#BFD5EA] group-hover/item:bg-white group-hover/item:text-[#00629B] transition-colors mt-0.5">
-          {link.badge || "Featured"}
+        <span className="shrink-0 text-[9.5px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-[#0066FF]/10 text-[#0066FF] group-hover/item:bg-white group-hover/item:text-[#0066FF] transition-colors mt-0.5">
+          {link.badge || "Open"}
         </span>
       )}
 
       {isExternal && (
-        <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-muted-foreground/60 group-hover/item:text-white transition-colors ml-auto mt-0.5" />
+        <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-slate-400 group-hover/item:text-white transition-colors ml-auto mt-0.5" />
       )}
     </div>
   );
@@ -464,7 +512,7 @@ const StripeMenuItem = React.memo(function StripeMenuItem({
 
   return (
     <Link
-      href={link.href}
+      href={link.href || "/"}
       onClick={closeMenu}
       className="w-full block no-underline focus:outline-none"
     >
@@ -476,11 +524,13 @@ const StripeMenuItem = React.memo(function StripeMenuItem({
 /* ─── Dynamic Height Animated Mega Menu Container ─── */
 const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
   activeItem,
+  resolvedPromoCard,
   direction,
   closeMenu,
   columns,
 }: {
   activeItem: NavLinkItem;
+  resolvedPromoCard?: NavPromoCard;
   direction: number;
   closeMenu: () => void;
   columns: NavColumnItem[];
@@ -517,9 +567,12 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
         ro.disconnect();
       } catch {}
     };
-  }, [activeItem?.id, columns]);
+  }, [activeItem?.id, columns, resolvedPromoCard]);
 
-  const showFeaturedPromo = Boolean(activeItem.promoCard);
+  const columnsHavePromo = columns.some(
+    (c) => Boolean(c.promoCard) || c.type === "promo-card"
+  );
+  const showFeaturedPromo = Boolean(resolvedPromoCard && !columnsHavePromo);
   const promoOnLeft = activeItem.promoCardPosition === "left";
 
   return (
@@ -546,10 +599,10 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
               exit="exit"
               className="w-full transform-gpu will-change-[transform,opacity]"
             >
-              <div className="flex flex-col lg:flex-row items-stretch w-full divide-y lg:divide-y-0 lg:divide-x divide-slate-200/80 dark:divide-zinc-800">
-                {showFeaturedPromo && promoOnLeft && activeItem.promoCard && (
+              <div className="flex flex-col lg:flex-row items-stretch w-full divide-y lg:divide-y-0 lg:divide-x divide-slate-200/80">
+                {showFeaturedPromo && promoOnLeft && resolvedPromoCard && (
                   <FeaturedPromoColumn
-                    promoCard={activeItem.promoCard}
+                    promoCard={resolvedPromoCard}
                     closeMenu={closeMenu}
                     side="left"
                   />
@@ -579,12 +632,12 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
                     >
                       {/* Fixed Title Header */}
                       <div className={cn("relative pb-2 mb-2 shrink-0", colPadding)}>
-                        <h3 className="text-[13.5px] font-extrabold text-foreground dark:text-zinc-100 tracking-normal whitespace-pre-line transition-colors">
+                        <h3 className="text-[13.5px] font-extrabold text-slate-900 tracking-normal whitespace-pre-line transition-colors">
                           {col.title}
                         </h3>
                         <div
                           className={cn(
-                            "absolute bottom-0 h-[1.5px] bg-slate-200/80 dark:bg-zinc-800 rounded-full",
+                            "absolute bottom-0 h-[1.5px] bg-slate-200/80 rounded-full",
                             isFirst
                               ? "left-3.5 xl:left-5 right-4 xl:right-6"
                               : isLast
@@ -594,7 +647,7 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
                         />
                         <div
                           className={cn(
-                            "absolute bottom-0 h-[1.5px] bg-[#00629B] scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-200",
+                            "absolute bottom-0 h-[1.5px] bg-gradient-to-r from-[#0066FF] via-indigo-500 to-red-500 rounded-full scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)]",
                             isFirst
                               ? "left-3.5 xl:left-5 right-4 xl:right-6"
                               : isLast
@@ -615,7 +668,7 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
                         )}
 
                         {col.type !== "promo-card" && (
-                          <div className="flex flex-col flex-1 w-full">
+                          <div className="flex flex-col flex-1 w-full gap-0.5 px-1">
                             {col.links.map((link) => (
                               <StripeMenuItem
                                 key={link.id}
@@ -642,9 +695,9 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
                   );
                 })}
 
-                {showFeaturedPromo && !promoOnLeft && activeItem.promoCard && (
+                {showFeaturedPromo && !promoOnLeft && resolvedPromoCard && (
                   <FeaturedPromoColumn
-                    promoCard={activeItem.promoCard}
+                    promoCard={resolvedPromoCard}
                     closeMenu={closeMenu}
                     side="right"
                   />
@@ -658,7 +711,7 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
   );
 });
 
-/* ─── Top Nav Items (Exact HCM-UTE Solid Blue Hover Trigger Buttons) ─── */
+/* ─── Top Nav Items (Exact HCM-UTE Solid Vibrant Active Blue #0066FF Trigger Pills) ─── */
 function NavItems({
   items,
   allItems,
@@ -683,56 +736,70 @@ function NavItems({
   closeMenu: () => void;
 }) {
   const router = useRouter();
-  const [scrollSectionHref, setScrollSectionHref] = useState<string | null>(null);
-  const [activeHash, setActiveHash] = useState<string>("");
+  const [scrollSpyTarget, setScrollSpyTarget] = useState<{
+    href: string;
+    navId: string;
+  } | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const syncHash = () => setActiveHash(window.location.hash || "");
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
 
     if (pathname !== "/") {
-      setScrollSectionHref(null);
-      return () => window.removeEventListener("hashchange", syncHash);
+      setScrollSpyTarget(null);
+      return;
     }
 
-    const sectionMap: Array<{ id: string; navHref: string }> = [
-      { id: "cfp", navHref: "/submissions" },
-      { id: "tracks", navHref: "/submissions" },
-      { id: "dates", navHref: "/submissions" },
-      { id: "committees", navHref: "/committees" },
-      { id: "venue", navHref: "/travel" },
-      { id: "video", navHref: "/travel" },
-      { id: "news", navHref: "/news" },
+    const sectionMap: Array<{ id: string; navHref: string; navId: string }> = [
+      { id: "cfp", navHref: "/submissions", navId: "nav-submissions" },
+      { id: "tracks", navHref: "/submissions", navId: "nav-submissions" },
+      { id: "dates", navHref: "/submissions", navId: "nav-submissions" },
+      { id: "templates", navHref: "/submissions", navId: "nav-submissions" },
+      { id: "cfp-policies", navHref: "/submissions", navId: "nav-submissions" },
+      { id: "submission-categories", navHref: "/submissions", navId: "nav-submissions" },
+      { id: "submission-portals", navHref: "/submissions", navId: "nav-submissions" },
+      { id: "cfp-brochure", navHref: "/submissions", navId: "nav-submissions" },
+      { id: "keynotes", navHref: "/program", navId: "nav-program" },
+      { id: "schedule", navHref: "/program", navId: "nav-program" },
+      { id: "workshops", navHref: "/program", navId: "nav-program" },
+      { id: "awards", navHref: "/program", navId: "nav-program" },
+      { id: "committees", navHref: "/committees", navId: "nav-committees" },
+      { id: "committee", navHref: "/committees", navId: "nav-committees" },
+      { id: "registration-fees", navHref: "/registration", navId: "nav-registration" },
+      { id: "reg-content", navHref: "/registration", navId: "nav-registration" },
+      { id: "venue", navHref: "/travel", navId: "nav-travel" },
+      { id: "video", navHref: "/travel", navId: "nav-travel" },
+      { id: "travel-guide", navHref: "/travel", navId: "nav-travel" },
+      { id: "travel-attractions", navHref: "/travel", navId: "nav-travel" },
+      { id: "visa", navHref: "/travel", navId: "nav-travel" },
+      { id: "transit-logistics", navHref: "/travel", navId: "nav-travel" },
+      { id: "news", navHref: "/news", navId: "nav-news" },
     ];
 
     const handleScrollSpy = () => {
-      if (window.scrollY < 420) {
-        setScrollSectionHref("/");
+      if (window.scrollY < 380) {
+        setScrollSpyTarget({ href: "/", navId: "nav-home" });
         return;
       }
-      const probeY = window.scrollY + 180;
-      let matched = "/";
+      const probeY = window.scrollY + 200;
+      let matched = { href: "/", navId: "nav-home" };
       for (const s of sectionMap) {
         const el = document.getElementById(s.id);
         if (el) {
           const top = el.getBoundingClientRect().top + window.scrollY;
           const bottom = top + el.offsetHeight;
           if (probeY >= top && probeY < bottom) {
-            matched = s.navHref;
+            matched = { href: s.navHref, navId: s.navId };
             break;
           }
         }
       }
-      setScrollSectionHref(matched);
+      setScrollSpyTarget(matched);
     };
 
     handleScrollSpy();
     window.addEventListener("scroll", handleScrollSpy, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScrollSpy);
-      window.removeEventListener("hashchange", syncHash);
     };
   }, [pathname]);
 
@@ -741,12 +808,12 @@ function NavItems({
       className={cn(
         "flex items-center flex-nowrap h-full",
         align === "center" &&
-          "justify-center w-full gap-0.5 sm:gap-1 lg:gap-1 xl:gap-2 2xl:gap-3",
+          "justify-center w-full gap-0.5 sm:gap-1 lg:gap-1 xl:gap-1.5 2xl:gap-2",
         align === "between" && "justify-between w-full gap-0.5 xl:gap-1.5",
         align === "start" &&
-          "justify-start w-full gap-0.5 sm:gap-1 lg:gap-1 xl:gap-2 2xl:gap-3",
+          "justify-start w-full gap-0.5 sm:gap-1 lg:gap-1 xl:gap-1.5 2xl:gap-2",
         align === "end" &&
-          "justify-end w-full gap-0.5 sm:gap-1 lg:gap-1 xl:gap-2 2xl:gap-3"
+          "justify-end w-full gap-0.5 sm:gap-1 lg:gap-1 xl:gap-1.5 2xl:gap-2"
       )}
     >
       {items.map((item, index) => {
@@ -756,14 +823,16 @@ function NavItems({
         const itemHref = item.href || "/";
 
         const isRouteActive = Boolean(
-          pathname === "/" && scrollSectionHref
-            ? itemHref === scrollSectionHref
+          pathname === "/" && scrollSpyTarget
+            ? item.id === scrollSpyTarget.navId ||
+                itemHref === scrollSpyTarget.href
             : pathname &&
                 itemHref &&
                 !itemHref.startsWith("/#") &&
                 (itemHref === "/"
                   ? pathname === "/"
-                  : pathname === itemHref || pathname.startsWith(`${itemHref}/`))
+                  : pathname === itemHref ||
+                    pathname.startsWith(`${itemHref}/`))
         );
         const isActive =
           activeMenuId === item.id || (!activeMenuId && isRouteActive);
@@ -778,15 +847,11 @@ function NavItems({
               : "";
 
         const triggerClasses = cn(
-          "group/btn inline-flex items-center justify-center gap-0.5 lg:gap-1 font-semibold text-[12.5px] xl:text-[13.5px] px-2.5 xl:px-3 h-9 rounded-lg transition-all duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
+          "group/btn inline-flex items-center justify-center gap-0.5 lg:gap-1 font-bold text-[12px] lg:text-[12.5px] xl:text-[13.5px] px-2.5 xl:px-3 h-9 rounded-lg transition-all duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
           isActive
-            ? "bg-[#115eff] text-white hover:bg-[#0b4be0] hover:text-white shadow-sm shadow-[#115eff]/25"
-            : "text-slate-700 hover:bg-blue-50 hover:text-[#115eff]"
+            ? "bg-[#0066FF] text-white shadow-sm shadow-[#0066FF]/20 hover:bg-[#0052CC] hover:text-white"
+            : "text-slate-800 hover:bg-[#0066FF] hover:text-white hover:shadow-sm hover:shadow-[#0066FF]/20"
         );
-
-        const isCompactDropdown = isCompactDropdownItem(item);
-        const alignDropdownRight =
-          globalIdx >= Math.max(4, allItems.length - 2);
 
         return (
           <div
@@ -835,7 +900,11 @@ function NavItems({
               <button
                 type="button"
                 onClick={() => {
-                  if (activeMenuId === item.id && itemHref && itemHref !== "#") {
+                  if (
+                    activeMenuId === item.id &&
+                    itemHref &&
+                    itemHref !== "#"
+                  ) {
                     closeMenu();
                     router.push(itemHref);
                   } else if (hasMegaMenu) {
@@ -850,25 +919,15 @@ function NavItems({
                 <span>{item.name}</span>
                 <ChevronDown
                   className={cn(
-                    "w-3 h-3 xl:w-3.5 xl:h-3.5 transition-transform duration-150",
+                    "w-3 h-3 xl:w-3.5 xl:h-3.5 transition-transform duration-200",
                     activeMenuId === item.id
                       ? "rotate-180 text-white"
                       : isActive
                         ? "text-white"
-                        : "text-slate-400 group-hover/btn:text-[#115eff]"
+                        : "text-slate-500 group-hover/btn:text-white"
                   )}
                 />
               </button>
-            )}
-
-            {isCompactDropdown && activeMenuId === item.id && (
-              <CompactSolidDropdown
-                item={item}
-                pathname={pathname}
-                activeHash={activeHash}
-                closeMenu={closeMenu}
-                alignRight={alignDropdownRight}
-              />
             )}
           </div>
         );
@@ -885,11 +944,11 @@ function MobilePromoCard({
   promo: NavPromoCard;
   onClose: () => void;
 }) {
-  const resolvedHref = promo.href || "/#cfp";
+  const resolvedHref = promo.href || "/submissions";
   const isExt = isExternalOrFileHref(resolvedHref);
 
   const cardContent = (
-    <div className="group/promo relative flex flex-col overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/[0.04] to-primary/[0.09] shadow-sm hover:shadow-md transition-all my-1.5">
+    <div className="group/promo relative flex flex-col overflow-hidden rounded-2xl border border-[#0066FF]/20 bg-gradient-to-br from-[#0066FF]/[0.04] to-[#0066FF]/[0.1] shadow-sm hover:shadow-md transition-all my-1.5">
       {promo.image && (
         <div className="relative w-full h-32 sm:h-36 overflow-hidden bg-slate-100">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -899,17 +958,17 @@ function MobilePromoCard({
             className="w-full h-full object-cover group-hover/promo:scale-105 transition-transform duration-500"
           />
           {promo.badge && (
-            <span className="absolute top-2 left-2 z-10 px-2 py-0.5 text-[10px] font-bold rounded-md bg-primary text-primary-foreground shadow-xs">
+            <span className="absolute top-2 left-2 z-10 px-2 py-0.5 text-[10px] font-bold rounded-md bg-[#0066FF] text-white shadow-xs">
               {promo.badge}
             </span>
           )}
-          <div className="absolute bottom-2 right-2 p-1.5 rounded-full bg-white/90 text-primary shadow-xs">
+          <div className="absolute bottom-2 right-2 p-1.5 rounded-full bg-white/95 text-[#0066FF] shadow-xs">
             <ArrowUpRight className="size-3.5" />
           </div>
         </div>
       )}
       <div className="p-3 flex flex-col gap-1">
-        <h4 className="text-sm font-bold text-foreground group-hover/promo:text-primary transition-colors line-clamp-1">
+        <h4 className="text-sm font-bold text-slate-900 group-hover/promo:text-[#0066FF] transition-colors line-clamp-1">
           {promo.title}
         </h4>
         {promo.description && (
@@ -942,7 +1001,7 @@ function MobilePromoCard({
   );
 }
 
-/* ─── Mobile Tree Node Link Item (Solid Blue Hover) ─── */
+/* ─── Mobile Tree Node Link Item (Solid Active Blue Hover) ─── */
 function MobileLinkItem({
   link,
   onClose,
@@ -957,26 +1016,26 @@ function MobileLinkItem({
     <div
       className={cn(
         "w-full flex items-start gap-2.5 p-2 rounded-xl text-left transition-colors group/item select-none",
-        "hover:bg-primary hover:text-white dark:hover:bg-primary dark:hover:text-white",
-        link.featured && "ring-1 ring-primary/30 bg-primary/[0.04]"
+        "hover:bg-[#0066FF] hover:text-white",
+        link.featured && "ring-1 ring-[#0066FF]/30 bg-[#0066FF]/[0.05]"
       )}
     >
       {hasIcon ? (
-        <div className="size-7 rounded-lg bg-primary/10 text-primary group-hover/item:bg-white/20 group-hover/item:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+        <div className="size-7 rounded-lg bg-[#0066FF]/10 text-[#0066FF] group-hover/item:bg-white/20 group-hover/item:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors">
           {React.createElement(getNavIcon(link.icon), {
             className: "size-3.5",
           })}
         </div>
       ) : (
-        <div className="size-1.5 rounded-full bg-primary/40 group-hover/item:bg-white mt-2 shrink-0 ml-1 transition-colors" />
+        <div className="size-1.5 rounded-full bg-[#0066FF]/50 group-hover/item:bg-white mt-2 shrink-0 ml-1 transition-colors" />
       )}
       <div className="flex items-center gap-1.5 min-w-0 flex-1">
-        <span className="text-[14.5px] sm:text-[15px] font-bold text-foreground group-hover/item:text-white transition-colors leading-snug flex-1 min-w-0">
+        <span className="text-[14.5px] sm:text-[15px] font-bold text-slate-900 group-hover/item:text-white transition-colors leading-snug flex-1 min-w-0">
           {link.title}
         </span>
         {(link.badge || link.featured) && (
-          <span className="shrink-0 text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-700 group-hover/item:bg-white/20 group-hover/item:text-white transition-colors">
-            {link.badge || "Hot"}
+          <span className="shrink-0 text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-[#0066FF]/10 text-[#0066FF] group-hover/item:bg-white group-hover/item:text-[#0066FF] transition-colors">
+            {link.badge || "Open"}
           </span>
         )}
         {isExt && (
@@ -1001,7 +1060,7 @@ function MobileLinkItem({
   }
 
   return (
-    <Link href={link.href} onClick={onClose} className="block">
+    <Link href={link.href || "/"} onClick={onClose} className="block">
       {inner}
     </Link>
   );
@@ -1022,11 +1081,19 @@ function MobileCategoryBranch({
       {showParentTitle && (
         <div className="flex items-center justify-between px-2 pt-1 pb-0.5">
           <div className="flex items-center gap-1.5 min-w-0 flex-1 pr-2">
-            <div className="w-1.5 h-3.5 rounded-full bg-primary shrink-0" />
-            <span className="text-xs font-bold tracking-wide text-slate-800 truncate">
+            <div className="w-1.5 h-3.5 rounded-full bg-[#0066FF] shrink-0" />
+            <span className="text-xs font-extrabold uppercase tracking-wide text-slate-800 truncate">
               {column.title}
             </span>
           </div>
+          {column.links.length > 0 && (
+            <Badge
+              variant="secondary"
+              className="text-[10px] font-bold px-1.5 py-0 rounded-md"
+            >
+              {column.links.length}
+            </Badge>
+          )}
         </div>
       )}
 
@@ -1035,7 +1102,7 @@ function MobileCategoryBranch({
       )}
 
       {column.links.length > 0 && (
-        <div className="flex flex-col gap-0.5 pl-1.5 border-l-2 border-primary/20 ml-2 my-1">
+        <div className="flex flex-col gap-0.5 pl-1.5 border-l-2 border-[#0066FF]/20 ml-2 my-1">
           {column.links.map((link) => (
             <MobileLinkItem key={link.id} link={link} onClose={onClose} />
           ))}
@@ -1052,7 +1119,9 @@ function MobileCategoryBranch({
 
 const HEADER_SYNC_STORAGE_KEY = "smc_header_sync_payload";
 
-function extractStoredHeaderPayload(raw: unknown): Partial<HeaderConfig> | null {
+function extractStoredHeaderPayload(
+  raw: unknown
+): Partial<HeaderConfig> | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const obj = raw as Record<string, unknown>;
   if ("header" in obj && obj.header && typeof obj.header === "object") {
@@ -1105,7 +1174,9 @@ export function Header({
   const switchTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const [headerConfig, setHeaderConfig] = useState<HeaderConfig>(() =>
-    normalizeHeaderConfig(configOverride || initialConfig || DEFAULT_HEADER_DATA)
+    normalizeHeaderConfig(
+      configOverride || initialConfig || DEFAULT_HEADER_DATA
+    )
   );
   const [prevInitialJson, setPrevInitialJson] = useState<string>(() =>
     initialConfig ? JSON.stringify(initialConfig) : ""
@@ -1143,10 +1214,7 @@ export function Header({
     if (configOverride || typeof window === "undefined") return;
     let cancelled = false;
 
-    const applyRemoteHeader = (
-      raw: unknown,
-      persistToStorage = false
-    ) => {
+    const applyRemoteHeader = (raw: unknown, persistToStorage = false) => {
       const extracted = extractStoredHeaderPayload(raw);
       if (cancelled || !extracted) return;
       const normalized = normalizeHeaderConfig(extracted);
@@ -1248,14 +1316,29 @@ export function Header({
     [configOverride, headerConfig]
   );
 
-  const navLinks = useMemo(
-    () =>
+  const navLinks = useMemo(() => {
+    const rawLinks =
       Array.isArray(effectiveConfig.navLinks) &&
       effectiveConfig.navLinks.length > 0
         ? effectiveConfig.navLinks
-        : DEFAULT_HEADER_DATA.navLinks,
-    [effectiveConfig.navLinks]
-  );
+        : DEFAULT_HEADER_DATA.navLinks;
+    const hasHome = rawLinks.some(
+      (l) => l.href === "/" || l.id === "nav-home"
+    );
+    if (!hasHome && !configOverride) {
+      return [
+        {
+          id: "nav-home",
+          name: "Home",
+          href: "/",
+          type: "link" as const,
+          position: "left" as const,
+        },
+        ...rawLinks,
+      ];
+    }
+    return rawLinks;
+  }, [effectiveConfig.navLinks, configOverride]);
 
   const mobileNavItems = useMemo(
     () => buildMobileNavItems(effectiveConfig),
@@ -1290,7 +1373,7 @@ export function Header({
   const showTopbar = effectiveConfig.topbar?.enabled !== false;
   const showTopbarSearch = effectiveConfig.topbar?.showSearch !== false;
   const searchPlaceholder =
-    effectiveConfig.topbar?.searchPlaceholder || "Search conference, tracks...";
+    effectiveConfig.topbar?.searchPlaceholder || "Search 69 topics, CFP...";
   const topbarQuickLinks = Array.isArray(effectiveConfig.topbar?.quickLinks)
     ? effectiveConfig.topbar.quickLinks
     : DEFAULT_HEADER_DATA.topbar?.quickLinks || [];
@@ -1308,7 +1391,11 @@ export function Header({
   const logoHref = effectiveConfig.logoHref || "/";
   const brandTitle = effectiveConfig.brand?.conferenceTitle || "IEEE SMC 2027";
   const ctaLabel = effectiveConfig.ctaButton?.label || "Submit Paper";
-  const ctaHref = effectiveConfig.ctaButton?.href || "/#cfp";
+  const rawCtaHref = effectiveConfig.ctaButton?.href || "/submissions";
+  const ctaHref =
+    rawCtaHref === "/#cfp" || rawCtaHref === "#cfp"
+      ? "/submissions"
+      : rawCtaHref;
   const showCta = effectiveConfig.ctaButton?.enabled !== false;
   const showMobileSearch = effectiveConfig.mobileHeader?.showSearch !== false;
   const mobileSearchPlaceholder =
@@ -1319,16 +1406,17 @@ export function Header({
     [navLinks]
   );
 
+  // Route public guests strictly to /login ("Sign In")
   const portalHref = !isLoggedIn
     ? "/login"
     : currentUser?.role === "ADMIN"
       ? "/admin"
       : "/portal";
   const portalLabel = !isLoggedIn
-    ? "Delegate Portal"
+    ? "Sign In"
     : currentUser?.role === "ADMIN"
       ? "Admin Studio"
-      : "My Portal";
+      : "Delegate Portal";
 
   const toggleMobileAccordion = useCallback((id: string) => {
     setMobileExpandedIds((prev) => {
@@ -1486,9 +1574,41 @@ export function Header({
     );
   }, [activeMenuId, navLinks]);
 
+  const resolvedActivePromoCard = useMemo(() => {
+    if (!activeItem) return undefined;
+    if (activeItem.promoCard) return activeItem.promoCard;
+    if (previewInBuilder || builderCtx || configOverride) return undefined;
+    return DEFAULT_NAV_PROMO_CARDS[activeItem.id];
+  }, [activeItem, previewInBuilder, builderCtx, configOverride]);
+
   const activeColumns: NavColumnItem[] = useMemo(() => {
     if (!activeItem) return [];
     if (activeItem.columns && activeItem.columns.length > 0) {
+      // Split single oversized legacy dropdown column (>= 4 links) into 2 balanced mega-menu columns on public view
+      if (
+        activeItem.columns.length === 1 &&
+        !previewInBuilder &&
+        !builderCtx &&
+        !configOverride &&
+        (activeItem.columns[0].links?.length || 0) >= 4
+      ) {
+        const single = activeItem.columns[0];
+        const mid = Math.ceil(single.links.length / 2);
+        return [
+          {
+            ...single,
+            id: `${single.id}-a`,
+            title: single.title || activeItem.name,
+            links: single.links.slice(0, mid),
+          },
+          {
+            id: `${single.id}-b`,
+            title: "Key Resources & Guides",
+            type: "category-links",
+            links: single.links.slice(mid),
+          },
+        ];
+      }
       return activeItem.columns;
     }
     if (activeItem.children && activeItem.children.length > 0) {
@@ -1506,18 +1626,58 @@ export function Header({
       return [
         {
           id: `${activeItem.id}-col-1`,
-          title: "General Information",
+          title: activeItem.name,
           links: all.slice(0, mid),
         },
         {
           id: `${activeItem.id}-col-2`,
-          title: "Key Portals & Resources",
+          title: "Key Resources & Portals",
           links: all.slice(mid),
         },
       ];
     }
     return [];
-  }, [activeItem]);
+  }, [activeItem, previewInBuilder, builderCtx, configOverride]);
+
+  // Live Omnibox Search Results (CFP_TRACKS 69 topics + templates .zip/.docx/.pdf + sections)
+  const omniboxResults = useMemo<OmniboxItem[]>(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) {
+      return OMNIBOX_QUICK_ITEMS.slice(0, 6);
+    }
+
+    const matchedQuick = OMNIBOX_QUICK_ITEMS.filter(
+      (r) =>
+        r.title.toLowerCase().includes(q) ||
+        (r.subtitle && r.subtitle.toLowerCase().includes(q)) ||
+        r.keywords.includes(q) ||
+        r.tag.toLowerCase().includes(q)
+    );
+
+    const matchedTopics: OmniboxItem[] = CFP_TRACKS.flatMap((pillar) =>
+      pillar.topics
+        .filter(
+          (t) =>
+            t.name.toLowerCase().includes(q) ||
+            t.code.toLowerCase().includes(q) ||
+            t.category.toLowerCase().includes(q) ||
+            pillar.code.toLowerCase().includes(q) ||
+            pillar.title.toLowerCase().includes(q)
+        )
+        .map((t) => ({
+          title: `${t.code} — ${t.name}`,
+          subtitle: `${pillar.title} • ${t.category}`,
+          tag: pillar.code,
+          href: `/submissions?q=${encodeURIComponent(t.name)}#tracks`,
+          keywords: t.name.toLowerCase(),
+        }))
+    );
+
+    return [...matchedQuick.slice(0, 4), ...matchedTopics.slice(0, 6)].slice(
+      0,
+      8
+    );
+  }, [searchQuery]);
 
   if (isHiddenOnAdmin) {
     return null;
@@ -1527,35 +1687,36 @@ export function Header({
 
   return (
     <>
-      {/* ── TopBar — Sleek Obsidian Midnight utility bar ── */}
+      {/* ── Signature HCM-UTE Vibrant Active Blue TopBar ── */}
       {showTopbar && (
-        <div className="navbar-topbar hidden lg:block bg-[#07192F] py-1 text-white relative z-50 border-b border-white/10">
+        <div className="navbar-topbar page-border-x-light hidden lg:block bg-[#0066FF] py-1.5 text-white relative z-50">
           <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] flex h-8 items-center justify-between text-xs gap-3">
-            {/* Left Side: Dates/City + Hotline & Email */}
-            <div className="flex items-center gap-4 min-w-0 flex-1 overflow-hidden">
-              <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-sky-300 shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                <span>
-                  {(effectiveConfig.topbar?.hostBadgeText || "Oct 6–10, 2027 • Ho Chi Minh City").replace(
-                    "October",
-                    "Oct"
-                  )}
-                </span>
-              </span>
+            {/* Left Side: Hotline, Email & Quick Links */}
+            <div className="flex items-center gap-3.5 min-w-0 flex-1 overflow-hidden">
+              {hotline && (
+                <a
+                  href={`tel:${hotlineRaw}`}
+                  className="flex items-center gap-1.5 text-[11.5px] text-white/95 font-semibold hover:text-white transition-colors shrink-0"
+                  title="Call Conference Secretariat"
+                >
+                  <Phone className="w-3 h-3 text-white/85 shrink-0" />
+                  <span className="truncate">{hotline}</span>
+                </a>
+              )}
 
               {email && (
                 <a
                   href={`mailto:${email}`}
-                  className="hidden md:flex items-center gap-1.5 text-[11.5px] text-slate-200 font-medium hover:text-white transition-colors shrink-0"
+                  className="hidden md:flex items-center gap-1.5 text-[11.5px] text-white/90 font-medium hover:text-white transition-colors shrink-0"
                   title="Send Email"
                 >
-                  <Mail className="w-3 h-3 text-sky-300 shrink-0" />
+                  <Mail className="w-3 h-3 text-white/80 shrink-0" />
                   <span>{email}</span>
                 </a>
               )}
 
               {topbarQuickLinks.length > 0 && (
-                <div className="hidden xl:flex items-center shrink-0 pl-2 border-l border-white/15">
+                <div className="hidden xl:flex items-center shrink-0 pl-2.5 border-l border-white/25">
                   {topbarQuickLinks
                     .filter(
                       (ql) =>
@@ -1565,14 +1726,18 @@ export function Header({
                         ql.label !== "Important Dates"
                     )
                     .map((ql, idx, arr) => {
-                      const isExtOrPdf = isExternalOrFileHref(ql.href, ql.isExternal);
+                      const isExtOrPdf = isExternalOrFileHref(
+                        ql.href,
+                        ql.isExternal
+                      );
                       const isFileDownload =
-                        /\.(?:pdf|zip|docx?|pptx?|xlsx?|tex)(?:[?#]|$)/i.test(ql.href) ||
-                        ql.href.startsWith("/api/images/");
+                        /\.(?:pdf|zip|docx?|pptx?|xlsx?|tex)(?:[?#]|$)/i.test(
+                          ql.href
+                        ) || ql.href.startsWith("/api/images/");
                       const chip = (
-                        <span className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[11.5px] font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap">
+                        <span className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[11.5px] font-semibold text-white/95 hover:text-white hover:bg-white/15 transition-colors whitespace-nowrap">
                           {isFileDownload && (
-                            <FileDown className="w-3 h-3 text-sky-300 shrink-0" />
+                            <FileDown className="w-3 h-3 text-white/90 shrink-0" />
                           )}
                           <span>{ql.label}</span>
                         </span>
@@ -1593,7 +1758,7 @@ export function Header({
                           )}
                           {idx < arr.length - 1 && (
                             <span
-                              className="h-3 w-px bg-white/15 mx-0.5 shrink-0"
+                              className="h-3 w-px bg-white/25 mx-0.5 shrink-0"
                               aria-hidden="true"
                             />
                           )}
@@ -1604,26 +1769,21 @@ export function Header({
               )}
             </div>
 
-            {/* Right Side: Search Trigger + Paper Deadline + Delegate Portal */}
-            <div className="flex items-center gap-2.5 shrink-0">
-              <span className="hidden 2xl:inline-flex items-center gap-1.5 text-[11.5px] text-slate-300">
-                <span>Paper Deadline:</span>
-                <strong className="font-mono font-bold text-white">Apr 08, 2027</strong>
-              </span>
-
+            {/* Right Side: Rounded-Full Search Trigger (⌘K) & Sign In / Delegate Portal */}
+            <div className="flex items-center gap-2 shrink-0">
               {showTopbarSearch && (
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
-                  className="text-slate-200 hover:text-white bg-white/10 hover:bg-white/15 border border-white/15 hover:border-white/30 transition-colors h-7 min-w-[140px] px-2.5 rounded-lg hidden sm:flex items-center justify-between gap-2 text-xs font-medium shrink-0 cursor-pointer select-none"
+                  className="text-white/95 hover:text-white bg-white/15 hover:bg-white/25 focus-visible:bg-white/25 border border-white/25 hover:border-white/40 transition-all h-8 min-w-[175px] xl:min-w-[215px] px-3.5 rounded-full hidden sm:flex items-center justify-between gap-2 text-xs font-medium shrink-0 cursor-pointer select-none"
                   title={searchPlaceholder}
                   aria-label={searchPlaceholder}
                 >
                   <span className="flex items-center gap-1.5 min-w-0">
-                    <Search className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+                    <Search className="w-3.5 h-3.5 text-white shrink-0" />
                     <span className="truncate">{searchPlaceholder}</span>
                   </span>
-                  <kbd className="hidden lg:inline-flex items-center text-[10px] font-semibold text-white bg-white/15 rounded px-1.5 py-0.5 ml-1 shrink-0">
+                  <kbd className="hidden lg:inline-flex items-center text-[10px] font-bold text-white bg-[#0052CC]/80 border border-white/20 rounded px-1.5 py-0.5 ml-1 shrink-0">
                     ⌘K
                   </kbd>
                 </button>
@@ -1632,9 +1792,10 @@ export function Header({
               <Link
                 href={portalHref}
                 onClick={closeMenu}
-                className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg bg-white/10 hover:bg-[#115eff] border border-white/15 hover:border-[#115eff] text-white text-[11.5px] font-semibold transition-colors shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 h-8 px-3.5 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#0066FF] border border-white/25 hover:border-white text-xs font-bold transition-all shrink-0 select-none whitespace-nowrap"
+                title={portalLabel}
               >
-                <User className="w-3 h-3 text-sky-300" />
+                <User className="w-3.5 h-3.5 shrink-0" />
                 <span>{portalLabel}</span>
               </Link>
             </div>
@@ -1642,17 +1803,15 @@ export function Header({
         </div>
       )}
 
-      {/* ── Genuinely Sticky White Glass Header ── */}
+      {/* ── Signature HCM-UTE White Sticky Header + Stripe Animated Mega-Menu ── */}
       <div
         className={cn(
-          isSticky
-            ? "sticky top-0 z-50 w-full"
-            : "relative z-50 w-full"
+          isSticky ? "sticky top-0 z-50 w-full" : "relative z-50 w-full"
         )}
       >
         <header
           ref={headerRef}
-          className="navbar-header w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 transition-shadow duration-200 ease-out relative"
+          className="navbar-header page-border-x-dark w-full bg-white shadow-[-8px_0_25px_-10px_rgba(0,0,0,0.05),8px_0_25px_-10px_rgba(0,0,0,0.05)] border-b border-slate-200/80 transition-shadow duration-200 ease-out relative"
         >
           <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] relative">
             {/* Mobile Header */}
@@ -1687,7 +1846,7 @@ export function Header({
                   <button
                     type="button"
                     onClick={() => setSearchOpen(true)}
-                    className="flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 cursor-pointer transition-colors"
+                    className="flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-[#0066FF] hover:text-white hover:border-[#0066FF] cursor-pointer transition-colors"
                     aria-label="Search conference"
                   >
                     <Search className="size-4" />
@@ -1697,7 +1856,7 @@ export function Header({
                 <Link
                   href={portalHref}
                   onClick={closeMenu}
-                  className="flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-[#115eff] hover:border-[#115eff]/30 transition-colors"
+                  className="flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-[#0066FF] hover:text-white hover:border-[#0066FF] transition-colors"
                   aria-label={portalLabel}
                   title={portalLabel}
                 >
@@ -1706,9 +1865,9 @@ export function Header({
 
                 {showCta && (
                   <Link
-                    href={ctaHref === "/#cfp" || ctaHref === "#cfp" ? "/submissions" : ctaHref}
+                    href={ctaHref}
                     onClick={closeMenu}
-                    className="inline-flex items-center gap-1 h-9 px-3 rounded-xl bg-[#115eff] hover:bg-[#0b4be0] text-white text-xs font-bold shadow-sm shadow-[#115eff]/25 transition-colors"
+                    className="inline-flex items-center gap-1 h-9 px-3 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-sm shadow-[#0066FF]/25 transition-colors"
                   >
                     <span>{ctaLabel}</span>
                   </Link>
@@ -1721,7 +1880,7 @@ export function Header({
                   className={cn(
                     "relative flex items-center justify-center w-10 h-9 rounded-xl transition-all duration-200 focus:outline-none cursor-pointer border active:scale-95 shrink-0",
                     mobileMenuOpen
-                      ? "bg-[#115eff]/10 text-[#115eff] border-[#115eff]/30"
+                      ? "bg-[#0066FF] text-white border-[#0066FF]"
                       : "bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100"
                   )}
                   aria-label={
@@ -1800,7 +1959,9 @@ export function Header({
                       onLoad={(e) => {
                         const img = e.currentTarget;
                         if (img.naturalHeight > 0) {
-                          setCenterLogoRatio(img.naturalWidth / img.naturalHeight);
+                          setCenterLogoRatio(
+                            img.naturalWidth / img.naturalHeight
+                          );
                         }
                       }}
                       className={cn(
@@ -1815,7 +1976,7 @@ export function Header({
                   <Link
                     href={logoHref}
                     onClick={closeMenu}
-                    className="font-extrabold text-base xl:text-lg text-foreground tracking-tight whitespace-nowrap px-2 shrink-0"
+                    className="font-extrabold text-base xl:text-lg text-slate-900 tracking-tight whitespace-nowrap px-2 shrink-0"
                   >
                     {brandTitle}
                   </Link>
@@ -1837,34 +1998,30 @@ export function Header({
                     />
                   </nav>
                   {!showTopbar && (
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <Link
-                        href={portalHref}
-                        onClick={closeMenu}
-                        className="inline-flex items-center justify-center gap-1 h-8 px-2 text-xs font-bold uppercase text-foreground hover:bg-primary hover:text-primary-foreground rounded-lg transition-all whitespace-nowrap"
-                      >
-                        <User className="size-3.5 shrink-0" />
-                        <span>{portalLabel}</span>
-                      </Link>
-                      {showCta && (
-                        <a
-                          href={ctaHref}
-                          target={isExternalOrFileHref(ctaHref) ? "_blank" : undefined}
-                          rel={isExternalOrFileHref(ctaHref) ? "noopener noreferrer" : undefined}
-                          onClick={closeMenu}
-                          className="inline-flex items-center justify-center gap-1 h-8 px-3 text-xs font-bold uppercase text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg shadow-xs transition-all shrink-0 whitespace-nowrap"
-                        >
-                          <span>{ctaLabel}</span>
-                          <ArrowUpRight className="size-3.5 shrink-0" />
-                        </a>
-                      )}
-                    </div>
+                    <Link
+                      href={portalHref}
+                      onClick={closeMenu}
+                      className="inline-flex items-center justify-center gap-1 h-9 px-2.5 text-xs font-bold text-slate-800 hover:bg-[#0066FF] hover:text-white rounded-lg transition-all whitespace-nowrap"
+                    >
+                      <User className="size-3.5 shrink-0" />
+                      <span>{portalLabel}</span>
+                    </Link>
+                  )}
+                  {showCta && (
+                    <Link
+                      href={ctaHref}
+                      onClick={closeMenu}
+                      className="inline-flex items-center justify-center gap-1 h-9 px-3.5 text-xs font-bold text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-xl shadow-sm shadow-[#0066FF]/25 transition-all shrink-0 whitespace-nowrap"
+                    >
+                      <span>{ctaLabel}</span>
+                      <ArrowUpRight className="size-3.5 shrink-0" />
+                    </Link>
                   )}
                 </div>
               </div>
             ) : variant === "stacked" ? (
               <div className="hidden lg:flex flex-col w-full">
-                <div className="py-2.5 border-b border-border/60 flex items-center justify-between gap-4">
+                <div className="py-2.5 border-b border-slate-200/70 flex items-center justify-between gap-4">
                   <Link
                     href={logoHref}
                     onClick={() => {
@@ -1884,35 +2041,33 @@ export function Header({
                         className="navbar-logo h-12 xl:h-14 w-auto object-contain"
                       />
                     ) : (
-                      <span className="font-extrabold text-lg text-foreground tracking-tight">
+                      <span className="font-extrabold text-lg text-slate-900 tracking-tight">
                         {brandTitle}
                       </span>
                     )}
                   </Link>
-                  {!showTopbar && (
-                    <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
+                    {!showTopbar && (
                       <Link
                         href={portalHref}
                         onClick={closeMenu}
-                        className="inline-flex items-center justify-center gap-1.5 h-8 xl:h-9 px-2.5 xl:px-3 text-xs font-bold uppercase text-foreground hover:bg-primary hover:text-primary-foreground rounded-lg transition-all duration-150 select-none whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold text-slate-800 hover:bg-[#0066FF] hover:text-white rounded-lg transition-all duration-150 select-none whitespace-nowrap"
                       >
                         <User className="size-3.5 shrink-0" />
                         <span>{portalLabel}</span>
                       </Link>
-                      {showCta && (
-                        <a
-                          href={ctaHref}
-                          target={isExternalOrFileHref(ctaHref) ? "_blank" : undefined}
-                          rel={isExternalOrFileHref(ctaHref) ? "noopener noreferrer" : undefined}
-                          onClick={closeMenu}
-                          className="inline-flex items-center justify-center gap-1.5 h-8 xl:h-9 px-3.5 text-xs font-bold uppercase text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg shadow-xs transition-all"
-                        >
-                          <span>{ctaLabel}</span>
-                          <ArrowUpRight className="size-3.5" />
-                        </a>
-                      )}
-                    </div>
-                  )}
+                    )}
+                    {showCta && (
+                      <Link
+                        href={ctaHref}
+                        onClick={closeMenu}
+                        className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-bold text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-xl shadow-sm shadow-[#0066FF]/25 transition-all"
+                      >
+                        <span>{ctaLabel}</span>
+                        <ArrowUpRight className="size-3.5" />
+                      </Link>
+                    )}
+                  </div>
                 </div>
                 <nav className="h-12 flex items-center justify-between w-full relative z-[60]">
                   <NavItems
@@ -1931,7 +2086,7 @@ export function Header({
               </div>
             ) : (
               /* Left-Aligned (default HCM-UTE variant) & Minimal */
-              <div className="hidden lg:flex items-center justify-start w-full h-[4.5rem] gap-4 xl:gap-6">
+              <div className="hidden lg:flex items-center justify-start w-full h-[4.5rem] gap-3 xl:gap-5">
                 <Link
                   href={logoHref}
                   onClick={() => {
@@ -1950,18 +2105,16 @@ export function Header({
                     <img
                       src={desktopLogoUrl}
                       alt={brandTitle}
-                      className="navbar-logo h-11 xl:h-12 w-auto max-w-[235px] xl:max-w-[265px] object-contain"
+                      className="navbar-logo h-11 xl:h-12 w-auto max-w-[230px] xl:max-w-[260px] object-contain"
                     />
                   ) : (
-                    <span className="font-extrabold text-base xl:text-lg text-foreground tracking-tight whitespace-nowrap">
+                    <span className="font-extrabold text-base xl:text-lg text-slate-900 tracking-tight whitespace-nowrap">
                       {brandTitle}
                     </span>
                   )}
                 </Link>
 
-                <nav
-                  className="flex items-center justify-end flex-1 h-full min-w-0 relative z-[60]"
-                >
+                <nav className="flex items-center justify-end flex-1 h-full min-w-0 relative z-[60]">
                   <NavItems
                     items={navLinks}
                     allItems={navLinks}
@@ -1976,7 +2129,17 @@ export function Header({
                   />
                 </nav>
 
-                {/* Always show Primary Submit Paper CTA in Sticky Desktop Navbar */}
+                {!showTopbar && variant !== "minimal" && (
+                  <Link
+                    href={portalHref}
+                    onClick={closeMenu}
+                    className="inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold text-slate-800 hover:bg-[#0066FF] hover:text-white rounded-lg transition-all duration-150 select-none whitespace-nowrap shrink-0"
+                  >
+                    <User className="size-3.5 shrink-0" />
+                    <span>{portalLabel}</span>
+                  </Link>
+                )}
+
                 {showCta && variant !== "minimal" && (
                   <div className="flex items-center gap-2 shrink-0 pl-1">
                     {isExternalOrFileHref(ctaHref) ? (
@@ -1985,16 +2148,16 @@ export function Header({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={closeMenu}
-                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#115eff] hover:bg-[#0b4be0] rounded-xl shadow-sm shadow-[#115eff]/25 transition-all duration-150 select-none whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-xl shadow-sm shadow-[#0066FF]/25 transition-all duration-150 select-none whitespace-nowrap"
                       >
                         <span>{ctaLabel}</span>
                         <ArrowUpRight className="size-3.5 shrink-0" />
                       </a>
                     ) : (
                       <Link
-                        href={ctaHref === "/#cfp" || ctaHref === "#cfp" ? "/submissions" : ctaHref}
+                        href={ctaHref}
                         onClick={closeMenu}
-                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#115eff] hover:bg-[#0b4be0] rounded-xl shadow-sm shadow-[#115eff]/25 transition-all duration-150 select-none whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-xl shadow-sm shadow-[#0066FF]/25 transition-all duration-150 select-none whitespace-nowrap"
                       >
                         <span>{ctaLabel}</span>
                         <ArrowUpRight className="size-3.5 shrink-0" />
@@ -2005,12 +2168,12 @@ export function Header({
               </div>
             )}
           </div>
-          <div className="navbar-bottom-line absolute bottom-0 left-0 right-0 h-px bg-border/50" />
+          <div className="navbar-bottom-line absolute bottom-0 left-0 right-0 h-px bg-slate-200/70" />
         </header>
 
-        {/* ── Full-Width Mega Menu Dropdown (ONLY for multi-column / promo-card mega items) ── */}
+        {/* ── Stripe Direction-Aware Animated Mega-Menu (Aligned to --site-width boundaries) ── */}
         <AnimatePresence>
-          {Boolean(activeItem) && activeItem && !isCompactDropdownItem(activeItem) && (
+          {Boolean(activeItem) && activeItem && (
             <div
               className="absolute left-0 right-0 top-full z-50 pointer-events-none"
               onMouseEnter={handleContentMouseEnter}
@@ -2030,10 +2193,11 @@ export function Header({
                     y: -4,
                     transition: { duration: 0.08, ease: "easeOut" },
                   }}
-                  className="w-full bg-white border border-[#D4E4F2] border-t-2 border-t-[#00629B] rounded-b-xl shadow-xl overflow-hidden will-change-[transform,opacity] max-h-[calc(100vh-5.5rem)] flex flex-col"
+                  className="w-full bg-white border-x border-b border-slate-200/90 border-t-2 border-t-[#0066FF] rounded-b-2xl shadow-[0_20px_40px_-10px_rgba(0,102,255,0.12),-8px_15px_25px_-10px_rgba(0,0,0,0.05),8px_15px_25px_-10px_rgba(0,0,0,0.05)] overflow-hidden will-change-[transform,opacity] max-h-[calc(100vh-5.5rem)] flex flex-col"
                 >
                   <DynamicHeightMenu
                     activeItem={activeItem}
+                    resolvedPromoCard={resolvedActivePromoCard}
                     direction={direction}
                     closeMenu={closeMenu}
                     columns={activeColumns}
@@ -2045,9 +2209,9 @@ export function Header({
         </AnimatePresence>
       </div>
 
-      {/* ── Background Overlay for Desktop Mega Menu (ONLY for full-width mega menus) ── */}
+      {/* ── Background Overlay for Desktop Mega Menu ── */}
       <AnimatePresence>
-        {Boolean(activeItem) && activeItem && !isCompactDropdownItem(activeItem) && (
+        {Boolean(activeItem) && activeItem && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{
@@ -2059,7 +2223,7 @@ export function Header({
               transition: { duration: 0.08, ease: "easeOut" },
             }}
             onClick={closeMenu}
-            className="fixed inset-0 z-40 bg-slate-900/15 pointer-events-auto"
+            className="fixed inset-0 z-40 bg-slate-900/10 pointer-events-auto"
             aria-hidden="true"
           />
         )}
@@ -2076,6 +2240,20 @@ export function Header({
             transition={{ duration: 0.22, ease: "easeOut" }}
             className="lg:hidden fixed top-[60px] sm:top-[68px] left-0 right-0 bottom-0 bg-white z-[60] flex flex-col overflow-hidden shadow-xl border-t border-slate-200"
           >
+            {/* Quick Filter inside Mobile Navigation */}
+            <div className="px-4 pt-3 pb-2 border-b border-slate-100">
+              <div className="relative flex items-center">
+                <Search className="absolute left-3 size-4 text-slate-400" />
+                <input
+                  type="text"
+                  value={mobileSearchFilter}
+                  onChange={(e) => setMobileSearchFilter(e.target.value)}
+                  placeholder={mobileSearchPlaceholder}
+                  className="w-full h-9.5 pl-9 pr-4 text-sm rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15"
+                />
+              </div>
+            </div>
+
             {/* Scrollable Tree Navigation Body */}
             <div className="flex-1 overflow-y-auto px-3.5 py-3 flex flex-col gap-1.5">
               <div className="flex flex-col gap-1">
@@ -2095,11 +2273,17 @@ export function Header({
                             ]
                           : [];
                   const hasCols = cols.length > 0;
-                  const hasDirectPromo = Boolean(item.promoCard);
+                  const resolvedMobPromo =
+                    item.promoCard || DEFAULT_NAV_PROMO_CARDS[item.id];
+                  const hasDirectPromo =
+                    item.type !== "link" && Boolean(resolvedMobPromo);
                   const isDirectLink =
                     item.type === "link" || (!hasCols && !hasDirectPromo);
                   const isExpanded = mobileExpandedIds.has(item.id);
-                  const totalSubLinks = cols.reduce((acc, c) => acc + (c.links?.length || 0), 0);
+                  const totalSubLinks = cols.reduce(
+                    (acc, c) => acc + (c.links?.length || 0),
+                    0
+                  );
 
                   if (isDirectLink) {
                     const isExt = isExternalOrFileHref(
@@ -2114,10 +2298,10 @@ export function Header({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => setMobileMenuOpen(false)}
-                          className="group/btn relative flex items-center justify-between px-4 py-3 rounded-xl text-[14px] font-semibold text-slate-800 hover:text-[#00629B] hover:bg-slate-50 transition-all border-b border-slate-100"
+                          className="group/btn relative flex items-center justify-between px-4 py-3 rounded-xl text-[14px] font-bold text-slate-800 hover:bg-[#0066FF] hover:text-white transition-all border-b border-slate-100"
                         >
                           <span>{item.name}</span>
-                          <ArrowUpRight className="size-3.5 text-slate-400 shrink-0" />
+                          <ArrowUpRight className="size-3.5 text-slate-400 group-hover/btn:text-white shrink-0" />
                         </a>
                       );
                     }
@@ -2126,10 +2310,22 @@ export function Header({
                         key={item.id}
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="group/btn relative flex items-center justify-between px-4 py-3 rounded-xl text-[14px] font-semibold text-slate-800 hover:text-[#00629B] hover:bg-slate-50 transition-all border-b border-slate-100"
+                        className={cn(
+                          "group/btn relative flex items-center justify-between px-4 py-3 rounded-xl text-[14px] font-bold transition-all border-b border-slate-100",
+                          pathname === item.href
+                            ? "bg-[#0066FF] text-white"
+                            : "text-slate-800 hover:bg-[#0066FF] hover:text-white"
+                        )}
                       >
                         <span>{item.name}</span>
-                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                        <ChevronRight
+                          className={cn(
+                            "w-4 h-4 shrink-0",
+                            pathname === item.href
+                              ? "text-white"
+                              : "text-slate-400 group-hover/btn:text-white"
+                          )}
+                        />
                       </Link>
                     );
                   }
@@ -2143,23 +2339,32 @@ export function Header({
                         type="button"
                         onClick={() => toggleMobileAccordion(item.id)}
                         className={cn(
-                          "group/btn relative flex items-center justify-between px-4 py-3 rounded-xl text-[14px] font-semibold text-left transition-all cursor-pointer",
+                          "group/btn relative flex items-center justify-between px-4 py-3 rounded-xl text-[14px] font-bold text-left transition-all cursor-pointer",
                           isExpanded
-                            ? "text-[#00629B] bg-slate-50"
-                            : "text-slate-800 hover:text-[#00629B] hover:bg-slate-50"
+                            ? "bg-[#0066FF] text-white"
+                            : "text-slate-800 hover:bg-[#0066FF] hover:text-white"
                         )}
                       >
                         <span className="truncate">{item.name}</span>
                         <div className="flex items-center gap-2 shrink-0">
                           {totalSubLinks > 0 && (
-                            <span className="text-[11px] font-mono text-slate-400">
+                            <span
+                              className={cn(
+                                "text-[11px] font-mono",
+                                isExpanded
+                                  ? "text-white/90"
+                                  : "text-slate-400 group-hover/btn:text-white/90"
+                              )}
+                            >
                               {totalSubLinks}
                             </span>
                           )}
                           <ChevronDown
                             className={cn(
-                              "w-4 h-4 text-slate-400 transition-transform duration-200",
-                              isExpanded && "rotate-180 text-[#00629B]"
+                              "w-4 h-4 transition-transform duration-200",
+                              isExpanded
+                                ? "rotate-180 text-white"
+                                : "text-slate-400 group-hover/btn:text-white"
                             )}
                           />
                         </div>
@@ -2177,9 +2382,9 @@ export function Header({
                             }}
                             className="overflow-hidden bg-slate-50/80 rounded-xl my-1.5 p-2 flex flex-col gap-2 border border-slate-200/60"
                           >
-                            {hasDirectPromo && item.promoCard && (
+                            {hasDirectPromo && resolvedMobPromo && (
                               <MobilePromoCard
-                                promo={item.promoCard}
+                                promo={resolvedMobPromo}
                                 onClose={() => setMobileMenuOpen(false)}
                               />
                             )}
@@ -2207,9 +2412,9 @@ export function Header({
                 <Link
                   href={portalHref}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="h-10 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-semibold text-xs rounded-xl transition-colors"
+                  className="h-10 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-[#0066FF] text-slate-800 hover:text-white border border-slate-200 hover:border-[#0066FF] font-bold text-xs rounded-xl transition-colors"
                 >
-                  <User className="w-3.5 h-3.5 text-[#115eff] shrink-0" />
+                  <User className="w-3.5 h-3.5 shrink-0" />
                   <span>{portalLabel}</span>
                 </Link>
 
@@ -2218,18 +2423,18 @@ export function Header({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="h-10 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-semibold text-xs rounded-xl transition-colors"
+                  className="h-10 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-[#0066FF] text-slate-800 hover:text-white border border-slate-200 hover:border-[#0066FF] font-bold text-xs rounded-xl transition-colors"
                 >
-                  <FileDown className="w-3.5 h-3.5 text-[#115eff] shrink-0" />
+                  <FileDown className="w-3.5 h-3.5 shrink-0" />
                   <span>CFP PDF</span>
                 </a>
               </div>
 
               {showCta && (
                 <Link
-                  href={ctaHref === "/#cfp" || ctaHref === "#cfp" ? "/submissions" : ctaHref}
+                  href={ctaHref}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full h-11 inline-flex items-center justify-center gap-2 bg-[#115eff] hover:bg-[#0b4be0] text-white font-bold text-sm rounded-xl shadow-sm shadow-[#115eff]/25 transition-colors cursor-pointer"
+                  className="w-full h-11 inline-flex items-center justify-center gap-2 bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-sm rounded-xl shadow-sm shadow-[#0066FF]/25 transition-colors cursor-pointer"
                 >
                   <FileText className="w-4 h-4 shrink-0" />
                   <span>{ctaLabel}</span>
@@ -2241,34 +2446,34 @@ export function Header({
         )}
       </AnimatePresence>
 
-      {/* ── Universal Search Modal ── */}
+      {/* ── Live ⌘K Omnibox Search Modal (Crisp White + #0066FF Active Blue) ── */}
       {searchOpen && (
         <div
-          className="fixed inset-0 z-[100] bg-slate-900/40 backdrop-blur-[2px] flex items-start justify-center pt-20 sm:pt-24 px-4"
+          className="fixed inset-0 z-[100] bg-slate-900/45 backdrop-blur-[2px] flex items-start justify-center pt-16 sm:pt-20 px-4"
           onClick={() => setSearchOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-border animate-in fade-in zoom-in-95 duration-150 space-y-4"
+            className="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 border-t-4 border-t-[#0066FF] animate-in fade-in zoom-in-95 duration-150 space-y-4"
           >
-            <div className="flex items-center justify-between pb-3 border-b border-border/70">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200/80">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                  <Search className="w-4 h-4 text-primary" />
+                <div className="w-8 h-8 rounded-full bg-[#0066FF]/10 flex items-center justify-center shrink-0">
+                  <Search className="w-4 h-4 text-[#0066FF]" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-foreground text-base">
+                  <h3 className="font-bold text-slate-900 text-base">
                     Search IEEE SMC 2027
                   </h3>
-                  <p className="text-xs text-muted-foreground font-normal">
-                    Topics, papers, authors, committees, sessions, and guidelines
+                  <p className="text-xs text-slate-500 font-normal">
+                    69 technical topics, LaTeX & Word templates, registration, and travel
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#0066FF] transition-colors cursor-pointer"
                 aria-label="Close search"
               >
                 <X className="w-4 h-4" />
@@ -2276,137 +2481,158 @@ export function Header({
             </div>
 
             <div className="relative">
-              <Search className="w-4.5 h-4.5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4.5 h-4.5 text-[#0066FF] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
-                placeholder="Search 69 CFP topics, templates, dates, visa, registration..."
+                placeholder="Search 69 CFP topics, .zip LaTeX, .docx Word, registration, e-Visa..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
-                    const q = searchQuery.trim().toLowerCase();
+                    const first = omniboxResults[0];
                     setSearchOpen(false);
-                    if (q.includes("visa") || q.includes("hotel") || q.includes("sheraton") || q.includes("airport")) {
-                      router.push("/travel");
-                    } else if (q.includes("fee") || q.includes("register") || q.includes("price")) {
-                      router.push("/registration");
-                    } else if (q.includes("committee") || q.includes("chair")) {
-                      router.push("/committees");
-                    } else if (q.includes("template") || q.includes("latex") || q.includes("word")) {
-                      router.push("/submissions#templates");
-                    } else if (q.includes("date") || q.includes("deadline")) {
-                      router.push("/submissions#dates");
-                    } else if (q) {
-                      router.push(`/submissions?q=${encodeURIComponent(searchQuery.trim())}#tracks`);
-                    } else {
-                      router.push("/submissions#tracks");
+                    if (first && searchQuery.trim()) {
+                      if (first.isDownload || isExternalOrFileHref(first.href)) {
+                        window.open(first.href, "_blank", "noopener,noreferrer");
+                      } else {
+                        router.push(first.href);
+                      }
+                      return;
                     }
+                    const q = searchQuery.trim();
+                    router.push(
+                      q
+                        ? `/submissions?q=${encodeURIComponent(q)}#tracks`
+                        : "/submissions#tracks"
+                    );
                   }
                 }}
-                className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl text-base focus:outline-none focus:border-[#115eff] focus:ring-2 focus:ring-[#115eff]/15 transition-all text-slate-900 placeholder:text-slate-400"
+                className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl text-sm sm:text-base focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition-all text-slate-900 placeholder:text-slate-400"
                 autoFocus
               />
             </div>
 
-            {/* Live Omnibox Filter Results */}
-            {searchQuery.trim() && (() => {
-              const q = searchQuery.trim().toLowerCase();
-              const quickRoutes = [
-                { title: "Call for Papers & Quick Apply", tag: "Page", href: "/submissions", keywords: "cfp paper submit deadline page limit overlength" },
-                { title: "LaTeX & Microsoft Word Templates", tag: "Download", href: "/submissions#templates", keywords: "template latex word docx zip format pdf" },
-                { title: "Important Dates & Deadlines", tag: "Timeline", href: "/submissions#dates", keywords: "dates deadline april february may july october" },
-                { title: "Registration & Early Bird Fees ($580)", tag: "Registration", href: "/registration", keywords: "registration fee price early bird usd vnd payoo wire invoice" },
-                { title: "Delegate Pass, QR Badge & Visa Portal", tag: "Portal", href: "/portal", keywords: "portal login pass badge qr receipt visa code smc27" },
-                { title: "Vietnam 90-Day e-Visa & Sheraton Saigon Hotel", tag: "Travel", href: "/travel", keywords: "visa evisa hotel sheraton airport sgn travel hcmc" },
-                { title: "5-Day Program & Technical Sessions", tag: "Program", href: "/program/sessions", keywords: "program schedule sessions keynote workshop tutorial" },
-                { title: "Organizing & Technical Committees", tag: "Leadership", href: "/committees", keywords: "committee chair general steering program" },
-              ].filter(
-                (r) =>
-                  r.title.toLowerCase().includes(q) ||
-                  r.keywords.includes(q) ||
-                  r.tag.toLowerCase().includes(q)
-              );
-
-              const matchingTopics = TECHNICAL_TRACKS.flatMap((pillar) =>
-                pillar.topics
-                  .filter(
-                    (t) =>
-                      t.name.toLowerCase().includes(q) ||
-                      pillar.code.toLowerCase().includes(q) ||
-                      pillar.title.toLowerCase().includes(q)
-                  )
-                  .map((t) => ({
-                    title: t.name,
-                    tag: pillar.code,
-                    href: `/submissions?q=${encodeURIComponent(t.name)}#tracks`,
-                  }))
-              ).slice(0, 5);
-
-              const combined = [...quickRoutes.slice(0, 4), ...matchingTopics].slice(0, 6);
-
-              return (
-                <div className="rounded-xl border border-slate-200 bg-slate-50/70 divide-y divide-slate-200/70 max-h-60 overflow-y-auto">
-                  {combined.length === 0 ? (
-                    <div className="px-4 py-3 text-xs text-slate-500">
-                      No instant matches for &ldquo;{searchQuery.trim()}&rdquo; — press Enter to search all 69 CFP topics.
-                    </div>
-                  ) : (
-                    combined.map((item) => (
-                      <button
-                        key={`${item.tag}-${item.title}`}
-                        type="button"
-                        onClick={() => {
-                          setSearchOpen(false);
-                          router.push(item.href);
-                        }}
-                        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-blue-50/80 transition-colors cursor-pointer group"
-                      >
-                        <span className="text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-[#115eff] truncate">
-                          {item.title}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10.5px] font-bold text-[#115eff] shrink-0">
-                          {item.tag}
-                        </span>
-                      </button>
-                    ))
-                  )}
+            {/* Instant Results List */}
+            <div className="rounded-xl border border-slate-200 bg-white divide-y divide-slate-100 max-h-64 overflow-y-auto">
+              {omniboxResults.length === 0 ? (
+                <div className="px-4 py-4 text-xs text-slate-500">
+                  No direct matches for &ldquo;{searchQuery.trim()}&rdquo; — press Enter to search all 69 CFP topics.
                 </div>
-              );
-            })()}
+              ) : (
+                omniboxResults.map((item) => {
+                  const isFile =
+                    item.isDownload || isExternalOrFileHref(item.href);
+                  const rowInner = (
+                    <>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover/omni:text-white truncate flex items-center gap-1.5">
+                          {isFile && (
+                            <FileDown className="w-3.5 h-3.5 text-[#0066FF] group-hover/omni:text-white shrink-0" />
+                          )}
+                          <span className="truncate">{item.title}</span>
+                        </div>
+                        {item.subtitle && (
+                          <div className="text-[11px] text-slate-500 group-hover/omni:text-white/85 truncate mt-0.5">
+                            {item.subtitle}
+                          </div>
+                        )}
+                      </div>
+                      <span className="px-2 py-0.5 rounded-md bg-[#0066FF]/10 text-[#0066FF] group-hover/omni:bg-white group-hover/omni:text-[#0066FF] text-[10.5px] font-bold shrink-0 transition-colors">
+                        {item.tag}
+                      </span>
+                    </>
+                  );
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-500 pt-1">
+                  if (isFile) {
+                    return (
+                      <a
+                        key={`${item.tag}-${item.title}`}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setSearchOpen(false)}
+                        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#0066FF] transition-colors cursor-pointer group/omni no-underline"
+                      >
+                        {rowInner}
+                      </a>
+                    );
+                  }
+
+                  return (
+                    <button
+                      key={`${item.tag}-${item.title}`}
+                      type="button"
+                      onClick={() => {
+                        setSearchOpen(false);
+                        router.push(item.href);
+                      }}
+                      className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#0066FF] transition-colors cursor-pointer group/omni"
+                    >
+                      {rowInner}
+                    </button>
+                  );
+                })
+              )}
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500 pt-1">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="font-semibold text-slate-700">Jump to:</span>
+                <span className="font-bold text-slate-700">Quick:</span>
                 {[
-                  { label: "CFP & Apply", href: "/submissions" },
                   { label: "69 Topics", href: "/submissions#tracks" },
-                  { label: "Templates", href: "/submissions#templates" },
-                  { label: "Delegate Portal", href: "/portal" },
+                  {
+                    label: "LaTeX .zip",
+                    href: "/templates/IEEE-SMC-2027-LaTeX-Template.zip",
+                    external: true,
+                  },
+                  {
+                    label: "Word .docx",
+                    href: "/templates/IEEE-SMC-2027-Word-Template.docx",
+                    external: true,
+                  },
+                  { label: "Registration", href: "/registration" },
                   { label: "e-Visa & Hotel", href: "/travel" },
-                ].map((tag) => (
-                  <button
-                    key={tag.label}
-                    type="button"
-                    onClick={() => {
-                      setSearchOpen(false);
-                      router.push(tag.href);
-                    }}
-                    className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#115eff] hover:text-white text-slate-700 font-medium transition-colors cursor-pointer"
-                  >
-                    {tag.label}
-                  </button>
-                ))}
+                ].map((tag) =>
+                  tag.external ? (
+                    <a
+                      key={tag.label}
+                      href={tag.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setSearchOpen(false)}
+                      className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#0066FF] hover:text-white text-slate-700 font-semibold transition-colors cursor-pointer no-underline"
+                    >
+                      {tag.label}
+                    </a>
+                  ) : (
+                    <button
+                      key={tag.label}
+                      type="button"
+                      onClick={() => {
+                        setSearchOpen(false);
+                        router.push(tag.href);
+                      }}
+                      className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#0066FF] hover:text-white text-slate-700 font-semibold transition-colors cursor-pointer"
+                    >
+                      {tag.label}
+                    </button>
+                  )
+                )}
               </div>
               <button
                 type="button"
                 onClick={() => {
                   const q = searchQuery.trim();
                   setSearchOpen(false);
-                  router.push(q ? `/submissions?q=${encodeURIComponent(q)}#tracks` : "/submissions#tracks");
+                  router.push(
+                    q
+                      ? `/submissions?q=${encodeURIComponent(q)}#tracks`
+                      : "/submissions#tracks"
+                  );
                 }}
-                className="px-5 py-2 bg-[#115eff] text-white font-bold text-sm rounded-xl hover:bg-[#0b4be0] shadow-xs cursor-pointer shrink-0 transition-colors self-end sm:self-auto"
+                className="px-4 py-2 bg-[#0066FF] text-white font-bold text-xs sm:text-sm rounded-xl hover:bg-[#0052CC] shadow-sm shadow-[#0066FF]/25 cursor-pointer shrink-0 transition-colors self-end sm:self-auto"
               >
-                Search Topics
+                Explore 69 Topics
               </button>
             </div>
           </div>
