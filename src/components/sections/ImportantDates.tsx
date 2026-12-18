@@ -4,10 +4,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import {
-  ArrowUpRight,
   CalendarPlus,
   FileDown,
-  Clock,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SectionContainer } from "@/components/layout/SectionContainer";
@@ -20,7 +18,6 @@ import {
 } from "@/lib/calendar-export";
 import {
   ViewportReveal,
-  BorderBeam,
   SPRING_LIFT,
 } from "@/components/motion/motion-primitives";
 
@@ -139,16 +136,16 @@ function toCalendarEvent(item: ImportantDateItem): CalendarMilestoneEvent {
   };
 }
 
-function computeDaysUntil(dateStr?: string): number | null {
+function computeDaysUntil(dateStr?: string, nowMs = Date.now()): number | null {
   if (!dateStr) return null;
   const parsed = parseDateRangeToYmd(dateStr);
   if (!parsed) return null;
   const y = Number(parsed.startYmd.slice(0, 4));
   const m = Number(parsed.startYmd.slice(4, 6));
   const d = Number(parsed.startYmd.slice(6, 8));
+  // 23:59:59 AoE (UTC-12) corresponds to next calendar day 11:59:59 UTC
   const targetUtc = Date.UTC(y, m - 1, d + 1, 11, 59, 59);
-  const diff = Math.ceil((targetUtc - Date.now()) / (1000 * 60 * 60 * 24));
-  return diff;
+  return Math.floor((targetUtc - nowMs) / 86_400_000);
 }
 
 export function ImportantDates({
@@ -162,13 +159,20 @@ export function ImportantDates({
   const [daysMap, setDaysMap] = useState<Record<number, number | null>>({});
 
   useEffect(() => {
-    const next: Record<number, number | null> = {};
-    safeDates.forEach((d, idx) => {
-      next[idx] = computeDaysUntil(
-        d.extendedDeadline || d.date || d.originalDeadline
-      );
-    });
-    setDaysMap(next);
+    const update = () => {
+      const nowMs = Date.now();
+      const next: Record<number, number | null> = {};
+      safeDates.forEach((d, idx) => {
+        next[idx] = computeDaysUntil(
+          d.extendedDeadline || d.date || d.originalDeadline,
+          nowMs
+        );
+      });
+      setDaysMap(next);
+    };
+    update();
+    const timerId = window.setInterval(update, 30_000);
+    return () => window.clearInterval(timerId);
   }, [safeDates]);
 
   const nextDeadlineIdx = useMemo(() => {
@@ -223,56 +227,6 @@ export function ImportantDates({
               <FileDown className="w-3.5 h-3.5 text-[#0066FF]" />
               <span>CFP PDF</span>
             </a>
-          </div>
-        </div>
-
-        {/* Dual Deadline Spotlight: Proposals Feb 15 + Full Papers Apr 08 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Card 1: Proposals Deadline */}
-          <div className="rounded-2xl bg-[#EBF3FF]/75 border border-[#0066FF]/25 p-5 flex items-center justify-between gap-4">
-            <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
-                <Clock className="w-3.5 h-3.5" />
-                <span>Next Proposal Deadline</span>
-              </span>
-              <div className="text-xl sm:text-2xl font-extrabold font-mono text-slate-900">
-                February 15, 2027
-              </div>
-              <div className="text-xs font-medium text-slate-700">
-                Special Sessions, Tutorials &amp; Workshops
-              </div>
-            </div>
-            <Link
-              href="/program#workshops"
-              className="inline-flex items-center gap-1 h-9 px-3.5 rounded-xl bg-white hover:bg-[#0066FF] border border-[#0066FF]/30 text-[#0066FF] hover:text-white text-xs font-bold shrink-0 shadow-2xs transition-colors"
-            >
-              <span>Details</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          {/* Card 2: Main Paper Submission Deadline */}
-          <div className="relative rounded-2xl bg-[#0066FF] text-white p-5 flex items-center justify-between gap-4 overflow-hidden shadow-lg shadow-[#0066FF]/25">
-            <BorderBeam size={80} duration={8} colorFrom="#93C5FD" colorTo="#FFFFFF" />
-            <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-100">
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                <span>Primary CFP Paper Deadline</span>
-              </span>
-              <div className="text-xl sm:text-2xl font-extrabold font-mono text-white">
-                April 08, 2027
-              </div>
-              <div className="text-xs font-medium text-blue-100">
-                Full Papers · Regular, Special &amp; Workshops
-              </div>
-            </div>
-            <Link
-              href="/submissions"
-              className="inline-flex items-center gap-1 h-9.5 px-4 rounded-xl bg-white hover:bg-[#EBF3FF] text-[#0066FF] text-xs font-bold shrink-0 shadow-xs transition-colors"
-            >
-              <span>CFP Apply</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#0066FF]" />
-            </Link>
           </div>
         </div>
 

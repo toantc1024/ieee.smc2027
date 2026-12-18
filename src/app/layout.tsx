@@ -4,7 +4,6 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
-import { CfpQuickApplyDock } from "@/components/motion/motion-primitives";
 import { Toaster } from "@/components/ui/sonner";
 import { UmamiTracker } from "@/modules/analytics";
 import { cmsService } from "@/services";
@@ -194,8 +193,7 @@ export default async function RootLayout({
         {/* Main Content */}
         <main className="grow w-full flex flex-col">{children}</main>
 
-        {/* Floating CFP Quick Apply Dock + Move to Top */}
-        <CfpQuickApplyDock />
+        {/* Move to Top */}
         <ScrollToTop />
 
         <Footer initialConfig={layoutSettings.footer} />

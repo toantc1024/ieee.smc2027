@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useContext } from "react";
+import React, { useState, useEffect, useMemo, useContext, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, Loader2, Download, CalendarClock, FileCheck2 } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
@@ -19,6 +19,26 @@ import {
 import { subscribeCmsUpdates } from "@/lib/cms-live-sync";
 
 export const DEFAULT_TECHNICAL_SESSIONS: SessionItem[] = [
+  {
+    id: "s4",
+    code: "WeW01",
+    title: "Pre-Conference Workshops, Tutorials & Special Session Symposia",
+    track: "WS",
+    trackName: "Workshops & Tutorials",
+    day: "2027-10-06",
+    dayLabel: "Day 1 · Oct 6, 2027",
+    timeSlot: "09:00 – 12:30",
+    room: "Lotus Hall 1–2",
+    chair: "Workshops & Tutorials Chairs",
+    papers: [
+      {
+        id: "WS-PREVIEW-01",
+        title: "Proposal Submission Open Until February 15, 2027",
+        authors: "Accepted Special Sessions, Tutorials & Workshops notified March 04, 2027",
+        time: "09:00 – 12:30",
+      },
+    ],
+  },
   {
     id: "s1",
     code: "ThA01",
@@ -41,7 +61,7 @@ export const DEFAULT_TECHNICAL_SESSIONS: SessionItem[] = [
       {
         id: "SSE-PREVIEW-02",
         title: "Indicative Oral Slot — Smart Grids, Digital Twins & Industrial Automation",
-        authors: "Submit 4–6 page IEEE manuscript by April 08, 2027",
+        authors: "Submit 6-page IEEE manuscript by April 08, 2027",
         time: "11:05 – 11:25",
       },
     ],
@@ -68,7 +88,7 @@ export const DEFAULT_TECHNICAL_SESSIONS: SessionItem[] = [
       {
         id: "CYB-PREVIEW-02",
         title: "Indicative Oral Slot — Neuro-Symbolic Learning & Trustworthy Cybernetics",
-        authors: "Submit 4–6 page IEEE manuscript by April 08, 2027",
+        authors: "Submit 6-page IEEE manuscript by April 08, 2027",
         time: "13:50 – 14:10",
       },
     ],
@@ -116,28 +136,75 @@ export const DEFAULT_TECHNICAL_SESSIONS: SessionItem[] = [
     ],
   },
   {
-    id: "s4",
-    code: "WeW01",
-    title: "Pre-Conference Workshops, Tutorials & Special Session Symposia",
-    track: "WS",
-    trackName: "Workshops & Tutorials",
-    day: "2027-10-06",
-    dayLabel: "Day 1 · Oct 6, 2027",
-    timeSlot: "09:00 – 12:30",
-    room: "Lotus Hall 1–2",
-    chair: "Workshops & Tutorials Chairs",
+    id: "s5",
+    code: "SuP01",
+    title: "Closing Plenary, IEEE SMC Society Awards & Future Symbiosis Panel",
+    track: "SS",
+    trackName: "Closing Plenary & Panels",
+    day: "2027-10-10",
+    dayLabel: "Day 5 · Oct 10, 2027",
+    timeSlot: "09:30 – 12:30",
+    room: "Grand Opera Ballroom",
+    chair: "IEEE SMC 2027 General & Program Chairs",
+    coChair: "IEEE SMC Society Awards Committee",
     papers: [
       {
-        id: "WS-PREVIEW-01",
-        title: "Proposal Submission Open Until February 15, 2027",
-        authors: "Accepted Special Sessions, Tutorials & Workshops notified March 04, 2027",
-        time: "09:00 – 12:30",
+        id: "SMC-PLENARY-05",
+        title: "Closing Keynote & Industry-Academia Symbiosis Panel",
+        authors: "Distinguished Plenary Speakers & Technical Track Chairs",
+        time: "09:30 – 11:15",
+      },
+      {
+        id: "SMC-AWARDS-05",
+        title: "Best Paper, Best Student Paper & IEEE SMC 2028 Handover Ceremony",
+        authors: "Submit 6-page IEEE manuscript by April 08, 2027",
+        time: "11:15 – 12:30",
       },
     ],
   },
 ];
 
-function sanitizeLegacyPlaceholderSessions(list: SessionItem[]): SessionItem[] {
+const OFFICIAL_CONFERENCE_DAYS: Array<[string, string]> = [
+  ["2027-10-06", "Day 1 · Oct 6, 2027"],
+  ["2027-10-07", "Day 2 · Oct 7, 2027"],
+  ["2027-10-08", "Day 3 · Oct 8, 2027"],
+  ["2027-10-09", "Day 4 · Oct 9, 2027"],
+  ["2027-10-10", "Day 5 · Oct 10, 2027"],
+];
+
+function fixManuscriptCopy(text: string | undefined): string {
+  if (!text) return "";
+  return text
+    .replace(
+      /Submit\s+4[–—-]6[- ]page\s+IEEE\s+manuscript(?:\s+by\s+April\s+0?8,\s*2027)?/gi,
+      "Submit 6-page IEEE manuscript by April 08, 2027"
+    )
+    .replace(/\b4[–—-]6[- ]page\s+IEEE\s+manuscript\b/gi, "6-page IEEE manuscript");
+}
+
+function resolveCanonicalDay(day?: string, dayLabel?: string): string {
+  if (day && /^\d{4}-\d{2}-\d{2}$/.test(day.trim())) {
+    return day.trim();
+  }
+  const label = String(dayLabel || "");
+  if (/Day\s*1|Oct\s*0?6/i.test(label)) return "2027-10-06";
+  if (/Day\s*2|Oct\s*0?7/i.test(label)) return "2027-10-07";
+  if (/Day\s*3|Oct\s*0?8/i.test(label)) return "2027-10-08";
+  if (/Day\s*4|Oct\s*0?9/i.test(label)) return "2027-10-09";
+  if (/Day\s*5|Oct\s*10/i.test(label)) return "2027-10-10";
+  return day || "2027-10-99";
+}
+
+function parseStartMinutes(timeSlot?: string): number {
+  const match = String(timeSlot || "").match(/(\d{1,2}):(\d{2})/);
+  if (!match) return 9999;
+  return Number(match[1]) * 60 + Number(match[2]);
+}
+
+function normalizeTechnicalSessions(
+  list: SessionItem[],
+  isInsideBuilder: boolean
+): SessionItem[] {
   const hasPlaceholderData = list.some(
     (s) =>
       /Nguyen Van B|Pham Thi C|Le Hoang D/i.test(`${s.chair || ""} ${s.coChair || ""}`) ||
@@ -146,7 +213,60 @@ function sanitizeLegacyPlaceholderSessions(list: SessionItem[]): SessionItem[] {
   if (hasPlaceholderData) {
     return DEFAULT_TECHNICAL_SESSIONS;
   }
-  return list;
+
+  const cleaned = list.map((s) => ({
+    ...s,
+    day: resolveCanonicalDay(s.day, s.dayLabel),
+    title: fixManuscriptCopy(s.title),
+    papers: (s.papers || []).map((p) => ({
+      ...p,
+      title: fixManuscriptCopy(p.title),
+      authors: fixManuscriptCopy(p.authors),
+    })),
+  }));
+
+  if (isInsideBuilder) {
+    return cleaned;
+  }
+
+  const presentDays = new Set(cleaned.map((s) => s.day));
+  for (const [confDay] of OFFICIAL_CONFERENCE_DAYS) {
+    if (!presentDays.has(confDay)) {
+      cleaned.push(
+        ...DEFAULT_TECHNICAL_SESSIONS.filter((s) => s.day === confDay)
+      );
+    }
+  }
+
+  return [...cleaned].sort((a, b) => {
+    const dayCmp = resolveCanonicalDay(a.day, a.dayLabel).localeCompare(
+      resolveCanonicalDay(b.day, b.dayLabel)
+    );
+    if (dayCmp !== 0) return dayCmp;
+    const timeCmp = parseStartMinutes(a.timeSlot) - parseStartMinutes(b.timeSlot);
+    if (timeCmp !== 0) return timeCmp;
+    return String(a.code || "").localeCompare(String(b.code || ""));
+  });
+}
+
+let inflightSessionsFetch: Promise<SessionItem[] | null> | null = null;
+
+function fetchSessionsDeduplicated(): Promise<SessionItem[] | null> {
+  if (inflightSessionsFetch) {
+    return inflightSessionsFetch;
+  }
+  inflightSessionsFetch = fetch("/api/program/sessions", { cache: "no-store" })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((json) =>
+      json?.success && Array.isArray(json.data?.sessions)
+        ? (json.data.sessions as SessionItem[])
+        : null
+    )
+    .catch(() => null)
+    .finally(() => {
+      inflightSessionsFetch = null;
+    });
+  return inflightSessionsFetch;
 }
 
 export interface TechnicalSessionsBlockProps {
@@ -178,6 +298,7 @@ export function TechnicalSessionsBlock({
   const [isFetching, setIsFetching] = useState(
     Boolean(!isInsideBuilder && syncFromDatabase && !hasExplicitSessions)
   );
+  const didMountFetchRef = useRef(false);
 
   const rawSessions = isInsideBuilder
     ? hasExplicitSessions
@@ -190,8 +311,8 @@ export function TechnicalSessionsBlock({
         : DEFAULT_TECHNICAL_SESSIONS;
 
   const sessions = useMemo(
-    () => sanitizeLegacyPlaceholderSessions(rawSessions),
-    [rawSessions]
+    () => normalizeTechnicalSessions(rawSessions, isInsideBuilder),
+    [rawSessions, isInsideBuilder]
   );
 
   const loading =
@@ -213,20 +334,19 @@ export function TechnicalSessionsBlock({
     }
     let mounted = true;
     const loadSessions = (trackSpinner: boolean) => {
-      fetch("/api/program/sessions", { cache: "no-store" })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((json) => {
-          if (mounted && json?.success && Array.isArray(json.data?.sessions)) {
-            setFetchedSessions(json.data.sessions);
+      fetchSessionsDeduplicated()
+        .then((nextSessions) => {
+          if (mounted && nextSessions) {
+            setFetchedSessions(nextSessions);
           }
         })
-        .catch(() => null)
         .finally(() => {
           if (mounted && trackSpinner) setIsFetching(false);
         });
     };
 
-    if (!hasExplicitSessions) {
+    if (!hasExplicitSessions && !didMountFetchRef.current) {
+      didMountFetchRef.current = true;
       loadSessions(true);
     }
     const unsubscribe = subscribeCmsUpdates((msg) => {
@@ -242,7 +362,7 @@ export function TechnicalSessionsBlock({
   }, [isInsideBuilder, syncFromDatabase, hasExplicitSessions]);
 
   const days = useMemo(() => {
-    const map = new Map<string, string>();
+    const map = new Map<string, string>(OFFICIAL_CONFERENCE_DAYS);
     sessions.forEach((s) => {
       if (s.day) map.set(s.day, s.dayLabel || s.day);
     });

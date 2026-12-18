@@ -19,18 +19,15 @@ export async function generateMetadata({
 }: {
   searchParams: Promise<{ preview?: string }>;
 }): Promise<Metadata> {
+  void searchParams;
   const page = await cmsService.getPageByIdOrSlug("news").catch(() => null);
-  if (page?.meta_title || page?.meta_description) {
-    return {
-      title: page.meta_title || "News & Announcements | IEEE SMC 2027",
-      description:
-        page.meta_description ||
-        "Official announcements, call for papers, important deadlines, and conference milestones for IEEE SMC 2027.",
-    };
-  }
+  const cleanedMetaTitle = page?.meta_title
+    ?.replace(/\s*\|\s*IEEE SMC 2027\s*$/i, "")
+    .trim();
   return {
-    title: "News & Announcements | IEEE SMC 2027",
+    title: cleanedMetaTitle || "News & Announcements",
     description:
+      page?.meta_description ||
       "Official announcements, call for papers, important deadlines, and conference milestones for IEEE SMC 2027.",
   };
 }

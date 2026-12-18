@@ -346,8 +346,25 @@ export function SmoothAccordionItem({
         aria-expanded={isOpen}
         className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer group"
       >
-        <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-          {badge}
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 min-w-0">
+          {badge !== undefined &&
+            badge !== null &&
+            badge !== false &&
+            badge !== "" &&
+            (React.isValidElement(badge) ? (
+              badge
+            ) : (
+              <span
+                className={cn(
+                  "inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold shrink-0 transition-colors",
+                  isOpen
+                    ? "bg-[#0066FF] text-white"
+                    : "bg-slate-100 text-slate-700 border border-slate-200"
+                )}
+              >
+                {badge}
+              </span>
+            ))}
           <span className="text-sm sm:text-[15px] font-semibold text-slate-900 group-hover:text-[#0066FF] transition-colors leading-snug">
             {title}
           </span>
@@ -376,8 +393,10 @@ export function SmoothAccordionItem({
             transition={ACCORDION_TRANSITION}
             className="overflow-hidden"
           >
-            <div className="px-5 pb-4 pt-0.5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 max-w-3xl">
-              {children}
+            <div className="w-full border-t border-slate-100 px-5 pb-4 pt-3.5">
+              <div className="max-w-3xl text-sm text-slate-600 leading-relaxed">
+                {children}
+              </div>
             </div>
           </motion.div>
         )}
@@ -435,7 +454,10 @@ export function CfpQuickApplyDock() {
   useEffect(() => {
     const target = new Date("2027-04-09T11:59:59Z").getTime();
     const diff = Math.max(0, Math.floor((target - Date.now()) / (1000 * 60 * 60 * 24)));
-    setDaysLeft(diff);
+    const frameId = window.requestAnimationFrame(() => {
+      setDaysLeft(diff);
+    });
+    return () => window.cancelAnimationFrame(frameId);
   }, []);
 
   useEffect(() => {

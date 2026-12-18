@@ -10,7 +10,11 @@ import {
   formatVND,
   formatUSD,
 } from "@/lib/conference-registration";
-import { SPRING_PILL, SPRING_LIFT, useMotionSafe } from "@/components/motion/motion-primitives";
+import {
+  SPRING_PILL,
+  SPRING_LIFT,
+  useMotionSafe,
+} from "@/components/motion/motion-primitives";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
 
 interface CategorySelectionStepProps {
@@ -20,9 +24,20 @@ interface CategorySelectionStepProps {
   heading?: string;
   subheading?: string;
   continueLabel?: string;
+  hideHeader?: boolean;
   onSelectTier: (tier: FeeTier["id"]) => void;
   onChangeCurrency: (currency: "VND" | "USD") => void;
   onNext: () => void;
+}
+
+function resolveTierLabel(tier: FeeTier): string {
+  if (
+    tier.id === "STUDENT" &&
+    /^Student Delegate(\s+or\s+IEEE\s+Life\s+Member)?$/i.test(tier.label.trim())
+  ) {
+    return "Student or IEEE Life Member";
+  }
+  return tier.label;
 }
 
 export function CategorySelectionStep({
@@ -30,8 +45,9 @@ export function CategorySelectionStep({
   currency,
   tiers,
   heading = "1. Select Delegate Category",
-  subheading = "Early Bird fees cover technical sessions, IEEE Xplore proceedings, delegate kit, and Gala Banquet.",
+  subheading,
   continueLabel = "Continue to Delegate Details",
+  hideHeader = false,
   onSelectTier,
   onChangeCurrency,
   onNext,
@@ -43,52 +59,55 @@ export function CategorySelectionStep({
       : (Object.values(REGISTRATION_FEES) as FeeTier[]);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-lg sm:text-xl font-extrabold text-[#0F172A] tracking-tight">
-              {heading}
-            </h2>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-[11px] font-bold">
-              Early Bird • Closes Jul 05
-            </span>
+    <div className="space-y-5">
+      {!hideHeader && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A] tracking-tight">
+                {heading}
+              </h3>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-[11px] font-bold">
+                Early Bird • Closes Jul 05
+              </span>
+            </div>
+            {subheading && (
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">{subheading}</p>
+            )}
           </div>
-          {subheading && (
-            <p className="text-xs sm:text-sm text-slate-600 mt-1">{subheading}</p>
-          )}
-        </div>
 
-        <div className="inline-flex items-center bg-white border border-[#0066FF]/25 rounded-xl p-1 text-xs font-bold self-start sm:self-auto shadow-2xs">
-          {(["USD", "VND"] as const).map((curr) => {
-            const active = currency === curr;
-            return (
-              <button
-                key={curr}
-                type="button"
-                onClick={() => onChangeCurrency(curr)}
-                className={`relative px-3.5 py-1.5 rounded-lg cursor-pointer transition-colors ${
-                  active ? "text-white" : "text-slate-600 hover:text-[#0F172A]"
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId={motionSafe ? "reg-currency-pill" : undefined}
-                    transition={SPRING_PILL}
-                    className="absolute inset-0 rounded-lg bg-[#0066FF] shadow-2xs"
-                  />
-                )}
-                <span className="relative z-10">{curr}</span>
-              </button>
-            );
-          })}
+          <div className="inline-flex items-center bg-white border border-[#0066FF]/25 rounded-xl p-1 text-xs font-bold self-start sm:self-auto shadow-2xs">
+            {(["USD", "VND"] as const).map((curr) => {
+              const active = currency === curr;
+              return (
+                <button
+                  key={curr}
+                  type="button"
+                  onClick={() => onChangeCurrency(curr)}
+                  className={`relative px-3.5 py-1.5 rounded-lg cursor-pointer transition-colors ${
+                    active ? "text-white" : "text-slate-600 hover:text-[#0F172A]"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId={motionSafe ? "reg-currency-pill" : undefined}
+                      transition={SPRING_PILL}
+                      className="absolute inset-0 rounded-lg bg-[#0066FF] shadow-2xs"
+                    />
+                  )}
+                  <span className="relative z-10">{curr}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {tierList.map((tier, idx) => {
           const isSelected = selectedTier === tier.id;
           const isSmcsMember = tier.id === "IEEE_MEMBER" || tier.id === "AUTHOR";
+          const displayLabel = resolveTierLabel(tier);
 
           return (
             <motion.div
@@ -97,14 +116,15 @@ export function CategorySelectionStep({
               whileHover={motionSafe ? { y: -3 } : undefined}
               transition={SPRING_LIFT}
               onClick={() => onSelectTier(tier.id)}
-              className={`relative rounded-2xl p-5 cursor-pointer transition-all flex flex-col justify-between bg-white ${
+              className={`relative rounded-2xl p-5 cursor-pointer transition-all flex flex-col bg-white border-2 ${
                 isSelected
-                  ? "border-2 border-[#0066FF] ring-4 ring-[#0066FF]/10 shadow-md"
-                  : "border border-slate-200 hover:border-[#0066FF]/50 shadow-2xs"
+                  ? "border-[#0066FF] ring-4 ring-[#0066FF]/10 shadow-md"
+                  : "border-slate-200/90 hover:border-[#0066FF]/50 shadow-2xs"
               }`}
             >
+              {/* Fixed-height header + description so price dividers align pixel-for-pixel across all 4 cards */}
               <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="h-6 flex items-center justify-between gap-2 mb-3">
                   <span
                     className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                       isSelected
@@ -121,54 +141,58 @@ export function CategorySelectionStep({
                   )}
                 </div>
 
-                <h3 className="text-base font-bold text-[#0F172A] mb-1">
-                  {tier.label}
+                <h3 className="text-[15px] leading-5 font-bold text-[#0F172A] min-h-[40px] mb-1.5">
+                  {displayLabel}
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                <p className="text-xs text-slate-600 leading-[18px] min-h-[54px] mb-4">
                   {tier.description}
                 </p>
               </div>
 
-              <div>
-                <div className="pt-3.5 border-t border-slate-100 mb-3.5">
-                  <div
-                    className={`text-2xl font-extrabold tabular-nums tracking-tight ${
-                      isSelected ? "text-[#0066FF]" : "text-[#0F172A]"
-                    }`}
-                  >
-                    {currency === "VND"
-                      ? formatVND(Number(tier.vnd) || 0)
-                      : formatUSD(Number(tier.usd) || 0)}
-                  </div>
-                  <div className="text-xs text-slate-500 font-medium tabular-nums mt-0.5">
-                    Approx.{" "}
-                    {currency === "VND"
-                      ? formatUSD(Number(tier.usd) || 0)
-                      : formatVND(Number(tier.vnd) || 0)}
-                  </div>
+              {/* Horizontally aligned price divider & rate */}
+              <div className="pt-3.5 border-t border-slate-200/80 mb-3.5">
+                <div
+                  className={`text-2xl font-extrabold tabular-nums tracking-tight ${
+                    isSelected ? "text-[#0066FF]" : "text-[#0F172A]"
+                  }`}
+                >
+                  {currency === "VND"
+                    ? formatVND(Number(tier.vnd) || 0)
+                    : formatUSD(Number(tier.usd) || 0)}
                 </div>
-
-                <ul className="space-y-1.5 text-xs text-slate-700">
-                  {(tier.features || []).map((perk: string, i: number) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <Check className="size-3.5 text-[#0066FF] shrink-0 mt-0.5" />
-                      <span>{perk}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="text-xs text-slate-500 font-medium tabular-nums mt-0.5">
+                  Approx.{" "}
+                  {currency === "VND"
+                    ? formatUSD(Number(tier.usd) || 0)
+                    : formatVND(Number(tier.vnd) || 0)}
+                </div>
               </div>
+
+              <ul className="space-y-1.5 text-xs text-slate-700 flex-1">
+                {(tier.features || []).map((perk: string, i: number) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <Check className="size-3.5 text-[#0066FF] shrink-0 mt-0.5" />
+                    <span>{perk}</span>
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           );
         })}
       </div>
 
-      <div className="flex justify-end pt-1">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+        <p className="text-xs font-medium text-slate-600">
+          Early Bird rates active through{" "}
+          <strong className="font-bold text-[#0F172A]">July 05, 2027</strong> •
+          Includes IEEE Xplore® proceedings, kit &amp; official receipt
+        </p>
         <Button
           type="button"
           variant="default"
           size="lg"
           onClick={onNext}
-          className="rounded-xl px-6 bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold shadow-sm"
+          className="rounded-xl px-6 bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold shadow-sm self-end sm:self-auto"
         >
           {continueLabel}
           <ArrowRight className="size-4" />

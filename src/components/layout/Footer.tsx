@@ -356,19 +356,18 @@ export function Footer(props: FooterProps = {}) {
                   />
                 </a>
 
-                <Link
-                  href="/"
-                  className="inline-flex items-center bg-white rounded-xl px-3 py-1.5 shadow-sm transition-opacity hover:opacity-95 max-w-full"
-                  title="IEEE SMC 2027 • Ho Chi Minh City, Vietnam"
+                <a
+                  href="https://www.ieeesmc.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white/15 hover:bg-white/20 border border-white/25 px-3.5 py-2 text-xs font-semibold text-white leading-snug transition-colors max-w-full"
+                  title="IEEE Systems, Man, and Cybernetics Society"
                 >
-                  <Image
-                    src="/logo/ieee-smc-2027-logo-group-transparent.png"
-                    alt="IEEE SMC 2027 • IEEE Systems, Man, and Cybernetics Society"
-                    width={250}
-                    height={56}
-                    className="h-7 sm:h-8 w-auto object-contain"
-                  />
-                </Link>
+                  <span className="w-2 h-2 rounded-full bg-white shrink-0" />
+                  <span>
+                    IEEE Systems, Man, and Cybernetics Society • Technical Sponsor
+                  </span>
+                </a>
               </div>
 
               {universityNote && (

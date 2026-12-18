@@ -1,8 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
-import Link from "next/link";
-import { ShieldCheck, CalendarPlus, ArrowRight, CheckCircle2 } from "lucide-react";
+import React from "react";
+import {
+  ShieldCheck,
+  CalendarPlus,
+  ArrowDown,
+  CheckCircle2,
+  FileText,
+  Utensils,
+  Award,
+} from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { REGISTRATION_RATES } from "@/components/sections/PaymentMethods";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
@@ -33,10 +40,38 @@ export interface RegistrationFeeTableBlockProps {
   rates?: RegistrationRateRow[];
 }
 
+const DEFAULT_INCLUDED_BADGE =
+  "IEEE Xplore® Proceedings • Early Bird Until Jul 05, 2027";
+
+const SURCHARGE_POLICY_ITEMS = [
+  {
+    icon: FileText,
+    label: "Overlength Pages",
+    value: "$150/page, max +2 pages beyond 6 pages",
+  },
+  {
+    icon: Utensils,
+    label: "Extra Gala Banquet Ticket",
+    value: "$80/guest",
+  },
+  {
+    icon: Award,
+    label: "Author Policy",
+    value: "1 full author registration covers 1 accepted paper",
+  },
+] as const;
+
+function normalizeCategoryLabel(category: string): string {
+  if (/^Student Delegate(\s+or\s+IEEE\s+Life\s+Member)?$/i.test(category.trim())) {
+    return "Student or IEEE Life Member";
+  }
+  return category;
+}
+
 export function RegistrationFeeTableBlock({
   title = "Official Registration Fee Schedule",
   subtitle = "USD rates • Early Bird closes July 05, 2027 • Author cutoff August 05, 2027",
-  includedBadge = "IEEE Xplore®, Kit, Lunches & Banquet Included",
+  includedBadge = DEFAULT_INCLUDED_BADGE,
   colCategory = "Category",
   colEarlyBird = "Early Bird • Jul 05",
   colStandard = "Regular • Aug 05",
@@ -44,7 +79,13 @@ export function RegistrationFeeTableBlock({
   rates = REGISTRATION_RATES,
 }: RegistrationFeeTableBlockProps) {
   const rows = Array.isArray(rates) && rates.length > 0 ? rates : REGISTRATION_RATES;
-  const [rateView, setRateView] = useState<"EARLY_BIRD" | "REGULAR">("EARLY_BIRD");
+
+  const resolvedBadge =
+    !includedBadge ||
+    /scopus/i.test(includedBadge) ||
+    includedBadge === "IEEE Xplore®, Kit, Lunches & Banquet Included"
+      ? DEFAULT_INCLUDED_BADGE
+      : includedBadge;
 
   const handleSaveEarlyBirdIcs = () => {
     downloadIcsFile(
@@ -61,17 +102,31 @@ export function RegistrationFeeTableBlock({
     );
   };
 
+  const handleScrollToWizard = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (typeof document === "undefined") return;
+    const target =
+      document.getElementById("registration-wizard") ||
+      document.getElementById("reg-header");
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (typeof window !== "undefined" && window.history?.replaceState) {
+        window.history.replaceState(null, "", "#registration-wizard");
+      }
+    }
+  };
+
   const isRecommendedRow = (row: RegistrationRateRow) =>
     Boolean(row.popular) || /SMCS|IEEE Member Author/i.test(row.category);
 
   return (
     <SectionContainer id="registration-fees" fullWidthBg="bg-[#F5F9FF]">
-      <ViewportReveal className="py-8 sm:py-10 space-y-5">
+      <ViewportReveal className="py-8 sm:py-10 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs font-bold">
               <ShieldCheck className="w-3.5 h-3.5 text-[#0066FF]" />
-              <span>{includedBadge}</span>
+              <span>{resolvedBadge}</span>
             </div>
             <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#0F172A]">
               {title}
@@ -82,31 +137,6 @@ export function RegistrationFeeTableBlock({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <div className="inline-flex items-center rounded-xl bg-white border border-[#0066FF]/25 p-1 text-xs font-bold shadow-2xs">
-              <button
-                type="button"
-                onClick={() => setRateView("EARLY_BIRD")}
-                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                  rateView === "EARLY_BIRD"
-                    ? "bg-[#0066FF] text-white shadow-2xs"
-                    : "text-slate-600 hover:text-[#0F172A]"
-                }`}
-              >
-                Early Bird • Jul 05
-              </button>
-              <button
-                type="button"
-                onClick={() => setRateView("REGULAR")}
-                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                  rateView === "REGULAR"
-                    ? "bg-[#0066FF] text-white shadow-2xs"
-                    : "text-slate-600 hover:text-[#0F172A]"
-                }`}
-              >
-                Regular • Aug 05
-              </button>
-            </div>
-
             <button
               type="button"
               onClick={handleSaveEarlyBirdIcs}
@@ -116,38 +146,27 @@ export function RegistrationFeeTableBlock({
               <span>Save Jul 05 .ics</span>
             </button>
 
-            <Link
-              href="#reg-header"
+            <a
+              href="#registration-wizard"
+              onClick={handleScrollToWizard}
               className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-2xs transition-colors"
             >
-              <span>Register Now</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+              <span>Start Online Registration</span>
+              <ArrowDown className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
 
-        {/* Desktop Clean Table */}
+        {/* Desktop 3-Rate Side-by-Side Table */}
         <div className="hidden sm:block rounded-2xl bg-white border border-slate-200/90 shadow-2xs overflow-hidden">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-[#F5F9FF] border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
                 <th className="py-3.5 px-5 text-[#0F172A]">{colCategory}</th>
-                <th
-                  className={`py-3.5 px-4 font-mono transition-colors ${
-                    rateView === "EARLY_BIRD"
-                      ? "text-[#0066FF] bg-[#EBF3FF]/80"
-                      : "text-slate-600"
-                  }`}
-                >
+                <th className="py-3.5 px-4 font-mono text-[#0066FF] bg-[#EBF3FF]/80">
                   {colEarlyBird}
                 </th>
-                <th
-                  className={`py-3.5 px-4 font-mono transition-colors ${
-                    rateView === "REGULAR"
-                      ? "text-[#0066FF] bg-[#EBF3FF]/80"
-                      : "text-slate-600"
-                  }`}
-                >
+                <th className="py-3.5 px-4 font-mono text-slate-600">
                   {colStandard}
                 </th>
                 <th className="py-3.5 px-4 font-mono text-slate-600">{colLate}</th>
@@ -156,6 +175,7 @@ export function RegistrationFeeTableBlock({
             <tbody className="divide-y divide-slate-100 text-sm">
               {rows.map((row, idx) => {
                 const highlighted = isRecommendedRow(row);
+                const displayCategory = normalizeCategoryLabel(row.category);
                 return (
                   <tr
                     key={idx}
@@ -172,7 +192,9 @@ export function RegistrationFeeTableBlock({
                       }`}
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-bold text-[#0F172A]">{row.category}</span>
+                        <span className="font-bold text-[#0F172A]">
+                          {displayCategory}
+                        </span>
                         {row.popular ? (
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-[11px] font-bold tracking-tight">
                             <CheckCircle2 className="w-3 h-3" />
@@ -188,22 +210,10 @@ export function RegistrationFeeTableBlock({
                         <div className="text-xs text-slate-600 mt-0.5">{row.note}</div>
                       )}
                     </td>
-                    <td
-                      className={`py-3.5 px-4 font-mono tabular-nums transition-colors ${
-                        rateView === "EARLY_BIRD"
-                          ? "font-extrabold text-base text-[#0066FF] bg-[#EBF3FF]/45"
-                          : "font-semibold text-[#0F172A]"
-                      }`}
-                    >
+                    <td className="py-3.5 px-4 font-mono font-extrabold text-base tabular-nums text-[#0066FF] bg-[#EBF3FF]/45">
                       {row.earlyBird.replace(/\s*USD$/i, "")}
                     </td>
-                    <td
-                      className={`py-3.5 px-4 font-mono tabular-nums transition-colors ${
-                        rateView === "REGULAR"
-                          ? "font-extrabold text-base text-[#0066FF] bg-[#EBF3FF]/45"
-                          : "font-semibold text-[#0F172A]"
-                      }`}
-                    >
+                    <td className="py-3.5 px-4 font-mono font-semibold tabular-nums text-[#0F172A]">
                       {row.standard.replace(/\s*USD$/i, "")}
                     </td>
                     <td className="py-3.5 px-4 font-mono font-medium tabular-nums text-slate-500">
@@ -220,6 +230,7 @@ export function RegistrationFeeTableBlock({
         <div className="sm:hidden space-y-3">
           {rows.map((row, idx) => {
             const highlighted = isRecommendedRow(row);
+            const displayCategory = normalizeCategoryLabel(row.category);
             return (
               <div
                 key={idx}
@@ -233,7 +244,7 @@ export function RegistrationFeeTableBlock({
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm font-extrabold text-[#0F172A]">
-                      {row.category}
+                      {displayCategory}
                     </span>
                     {highlighted && (
                       <span className="px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-[10.5px] font-bold">
@@ -246,25 +257,13 @@ export function RegistrationFeeTableBlock({
                   )}
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-center">
-                  <div
-                    className={`rounded-xl p-2 border ${
-                      rateView === "EARLY_BIRD"
-                        ? "bg-[#EBF3FF] border-[#0066FF]/30"
-                        : "bg-[#F5F9FF] border-slate-200/80"
-                    }`}
-                  >
+                  <div className="rounded-xl p-2 border bg-[#EBF3FF] border-[#0066FF]/30">
                     <div className="text-[10px] font-bold text-[#0066FF]">Early Bird</div>
                     <div className="text-sm font-extrabold font-mono tabular-nums text-[#0066FF] mt-0.5">
                       {row.earlyBird.replace(/\s*USD$/i, "")}
                     </div>
                   </div>
-                  <div
-                    className={`rounded-xl p-2 border ${
-                      rateView === "REGULAR"
-                        ? "bg-[#EBF3FF] border-[#0066FF]/30"
-                        : "bg-[#F5F9FF] border-slate-200/80"
-                    }`}
-                  >
+                  <div className="rounded-xl p-2 border bg-[#F5F9FF] border-slate-200/80">
                     <div className="text-[10px] font-semibold text-slate-600">Regular</div>
                     <div className="text-xs font-bold font-mono tabular-nums text-[#0F172A] mt-1">
                       {row.standard.replace(/\s*USD$/i, "")}
@@ -275,6 +274,31 @@ export function RegistrationFeeTableBlock({
                     <div className="text-xs font-semibold font-mono tabular-nums text-slate-600 mt-1">
                       {row.late.replace(/\s*USD$/i, "")}
                     </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Surcharges & Author Policy Summary Strip */}
+        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
+          {SURCHARGE_POLICY_ITEMS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.label}
+                className="px-4 py-3 flex items-start gap-3"
+              >
+                <div className="w-7 h-7 rounded-lg bg-[#EBF3FF] text-[#0066FF] flex items-center justify-center shrink-0 mt-0.5">
+                  <Icon className="w-3.5 h-3.5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-extrabold text-[#0F172A]">
+                    {item.label}
+                  </div>
+                  <div className="text-xs font-medium text-slate-600 mt-0.5">
+                    {item.value}
                   </div>
                 </div>
               </div>

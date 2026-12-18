@@ -2,13 +2,23 @@
 
 import React from "react";
 import { motion } from "motion/react";
-import { Compass, Plane, Hotel, Navigation, ExternalLink } from "lucide-react";
+import {
+  Building2,
+  Compass,
+  Plane,
+  Hotel,
+  Wifi,
+  ExternalLink,
+} from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
 import { ViewportReveal, SPRING_LIFT } from "@/components/motion/motion-primitives";
 
+const STANDARD_AIRPORT_TEXT =
+  "7 km • ~25 min from Tan Son Nhat International Airport";
+
 export interface TravelAccommodationCard {
-  iconType?: "hotel" | "plane" | "compass" | "navigation";
+  iconType?: "hotel" | "building" | "wifi" | "plane" | "compass" | "navigation";
   title: string;
   subtitle: string;
   description: string;
@@ -17,10 +27,60 @@ export interface TravelAccommodationCard {
   buttonUrl?: string;
 }
 
+function sanitizeTravelText(text?: string): string {
+  if (!text) return "";
+  return text
+    .replace(/(\d)[–—]star/gi, "$1-star")
+    .replace(/4[–-]5★/g, "4-5 Star")
+    .replace(
+      /7\s*km\s*(?:\/|•|-|–)?\s*\(?~?(?:20[–-]30\s*mins?|20\s*mins?|25\s*mins?)\s*from\s*(?:Tan Son Nhat(?: International)? Airport|SGN(?: Airport)?)\)?\.?/gi,
+      STANDARD_AIRPORT_TEXT
+    )
+    .replace(
+      /7\s*km\s*\/\s*25\s*min\s*from\s*SGN(?:\s*Airport)?\.?/gi,
+      STANDARD_AIRPORT_TEXT
+    )
+    .replace(/\s*\(([^)]+)\)/g, " • $1");
+}
+
+function normalizeTravelCard(card: TravelAccommodationCard): TravelAccommodationCard {
+  const cleanTitle = sanitizeTravelText(card.title);
+  const isNearbyHotels =
+    /nearby|4[–-]5/i.test(cleanTitle) && !/headquarters/i.test(cleanTitle);
+  const isConnectivity = /esim|5g|wifi|power/i.test(cleanTitle);
+
+  let iconType = card.iconType;
+  if (isNearbyHotels) {
+    iconType = "building";
+  } else if (isConnectivity || iconType === "navigation") {
+    iconType = "wifi";
+  }
+
+  let footerNote = card.footerNote;
+  if (
+    isNearbyHotels &&
+    (!footerNote || /7\s*km|airport|sgn|20[–-]30/i.test(footerNote))
+  ) {
+    footerNote = "5-10 min walk to Dong Khoi plenary halls";
+  } else if (footerNote) {
+    footerNote = sanitizeTravelText(footerNote);
+  }
+
+  return {
+    ...card,
+    iconType,
+    title: cleanTitle,
+    subtitle: sanitizeTravelText(card.subtitle).replace(/5[–—]10/g, "5-10"),
+    description: sanitizeTravelText(card.description),
+    footerNote,
+  };
+}
+
 export function buildDefaultTravelCards(
   hotelBookingUrl = "https://www.marriott.com/en-us/hotels/sgnsi-sheraton-saigon-grand-opera-hotel/overview/",
-  airportDistance = "7 km / 25 min from SGN Airport"
+  airportDistance = STANDARD_AIRPORT_TEXT
 ): TravelAccommodationCard[] {
+  void airportDistance;
   return [
     {
       iconType: "hotel",
@@ -32,15 +92,15 @@ export function buildDefaultTravelCards(
       buttonUrl: hotelBookingUrl,
     },
     {
-      iconType: "plane",
-      title: "15+ Nearby 4–5★ Hotels",
-      subtitle: "5–10 Min Walk Radius",
+      iconType: "building",
+      title: "15+ Nearby 4-5 Star Hotels",
+      subtitle: "5-10 Min Walk Radius",
       description:
         "International hotels line Dong Khoi, Nguyen Hue, and Lam Son Square right around the conference halls.",
-      footerNote: airportDistance.replace(/[()~]/g, "").trim(),
+      footerNote: "5-10 min walk to Dong Khoi plenary halls",
     },
     {
-      iconType: "navigation",
+      iconType: "wifi",
       title: "5G eSIM & Power Specs",
       subtitle: "UTC+7 • 220V / 50Hz",
       description:
@@ -60,20 +120,25 @@ interface TravelAccommodationProps {
 
 export function TravelAccommodationSection({
   title = "Accommodation & Stay Options",
-  subtitle = "5-star headquarters hotel and walkable District 1 lodging • 7 km / 25 min from SGN.",
+  subtitle = `5-star headquarters hotel and walkable District 1 lodging • ${STANDARD_AIRPORT_TEXT}`,
   hotelBookingUrl = "https://www.marriott.com/en-us/hotels/sgnsi-sheraton-saigon-grand-opera-hotel/overview/",
-  airportDistance = "7 km / 25 min from SGN Airport",
+  airportDistance = STANDARD_AIRPORT_TEXT,
   cards,
 }: TravelAccommodationProps) {
-  const safeCards =
+  const safeCards = (
     Array.isArray(cards) && cards.length > 0
       ? cards
-      : buildDefaultTravelCards(hotelBookingUrl, airportDistance);
+      : buildDefaultTravelCards(hotelBookingUrl, airportDistance)
+  ).map(normalizeTravelCard);
 
-  const getIcon = (t?: TravelAccommodationCard["iconType"]) => {
+  const cleanSubtitle = sanitizeTravelText(subtitle);
+
+  const getIcon = (card: TravelAccommodationCard) => {
+    const t = card.iconType;
+    if (t === "building") return Building2;
+    if (t === "wifi" || t === "navigation") return Wifi;
     if (t === "plane") return Plane;
     if (t === "compass") return Compass;
-    if (t === "navigation") return Navigation;
     return Hotel;
   };
 
@@ -84,14 +149,14 @@ export function TravelAccommodationSection({
           <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900">
             {title}
           </h2>
-          {subtitle && (
-            <p className="text-xs sm:text-sm font-medium text-slate-600">{subtitle}</p>
+          {cleanSubtitle && (
+            <p className="text-xs sm:text-sm font-medium text-slate-600">{cleanSubtitle}</p>
           )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {safeCards.map((card, idx) => {
-            const Icon = getIcon(card.iconType);
+            const Icon = getIcon(card);
             return (
               <motion.div
                 key={idx}
@@ -131,7 +196,7 @@ export function TravelAccommodationSection({
                   </div>
                 ) : card.footerNote ? (
                   <div className="text-xs font-mono font-bold text-slate-700 pt-3 border-t border-slate-200/70">
-                    {card.footerNote.replace(/[()~]/g, "")}
+                    {card.footerNote.replace(/[()]/g, "")}
                   </div>
                 ) : null}
               </motion.div>

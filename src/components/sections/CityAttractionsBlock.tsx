@@ -35,13 +35,17 @@ const LEGACY_WALK_IDS = new Set([
   "notre-dame",
   "ben-thanh",
   "independence-palace",
+  "fine-arts",
 ]);
 
 const LEGACY_CULTURE_IDS = new Set([
   "fine-arts",
   "war-museum",
   "notre-dame",
+  "independence-palace",
 ]);
+
+const DEFAULT_SEVEN_ATTRACTION_IDS = MUST_VISIT_ATTRACTIONS.map((a) => a.id);
 
 export function inferAttractionFilterCategory(
   item: EditableAttraction
@@ -56,7 +60,7 @@ export function inferAttractionFilterCategory(
 }
 
 export const DEFAULT_EDITABLE_ATTRACTIONS: EditableAttraction[] =
-  MUST_VISIT_ATTRACTIONS.map((item) => ({
+  MUST_VISIT_ATTRACTIONS.slice(0, 6).map((item) => ({
     ...item,
     filterCategory: inferAttractionFilterCategory(item),
   }));
@@ -88,7 +92,19 @@ export function CityAttractionsBlock({
     Array.isArray(attractions) && attractions.length > 0
       ? attractions
       : DEFAULT_EDITABLE_ATTRACTIONS;
-  const list = rawList.filter((a) => a.id !== "cu-chi" && !a.image?.includes("cu-chi.jpg"));
+  const cleanedList = rawList.filter(
+    (a) => a.id !== "cu-chi" && !a.image?.includes("cu-chi.jpg")
+  );
+
+  // Display 6 balanced landmarks in the 3-column grid when using the unmodified default 7-item list
+  const isUnmodifiedDefaultSeven =
+    cleanedList.length === 7 &&
+    cleanedList.every(
+      (item, idx) =>
+        item.id === DEFAULT_SEVEN_ATTRACTION_IDS[idx] &&
+        item.name === MUST_VISIT_ATTRACTIONS[idx]?.name
+    );
+  const list = isUnmodifiedDefaultSeven ? cleanedList.slice(0, 6) : cleanedList;
 
   const filteredAttractions = list.filter((item) => {
     if (selectedFilter === "all") return true;

@@ -1,13 +1,62 @@
 import { Prisma } from "@prisma/client";
 import { cmsService } from "@/services";
-import { prisma, requireAdminRequest, apiSuccess, apiError, revalidatePagePaths } from "@/lib";
+import {
+  prisma,
+  withTimeout,
+  requireAdminRequest,
+  apiSuccess,
+  apiError,
+  revalidatePagePaths,
+} from "@/lib";
 import { extractPageBlocks } from "@/lib/page-blocks";
 
 export const dynamic = "force-dynamic";
 
 const PROGRAM_SESSIONS_KEY = "program_sessions";
 
-const INITIAL_DB_SESSIONS = [
+interface StoredPaperItem {
+  id: string;
+  title: string;
+  authors: string;
+  time: string;
+}
+
+interface StoredSessionItem {
+  id: string;
+  code: string;
+  title: string;
+  track: string;
+  trackName: string;
+  day: string;
+  dayLabel: string;
+  timeSlot: string;
+  room: string;
+  chair: string;
+  coChair?: string;
+  papers: StoredPaperItem[];
+}
+
+const INITIAL_DB_SESSIONS: StoredSessionItem[] = [
+  {
+    id: "s4",
+    code: "WeW01",
+    title: "Pre-Conference Workshops, Tutorials & Special Session Symposia",
+    track: "WS",
+    trackName: "Workshops & Tutorials",
+    day: "2027-10-06",
+    dayLabel: "Day 1 · Oct 6, 2027",
+    timeSlot: "09:00 – 12:30",
+    room: "Lotus Hall 1–2",
+    chair: "Workshops & Tutorials Chairs",
+    papers: [
+      {
+        id: "WS-PREVIEW-01",
+        title: "Proposal Submission Open Until February 15, 2027",
+        authors: "Accepted Special Sessions, Tutorials & Workshops notified March 04, 2027",
+        time: "09:00 – 12:30",
+      },
+    ],
+  },
   {
     id: "s1",
     code: "ThA01",
@@ -30,7 +79,7 @@ const INITIAL_DB_SESSIONS = [
       {
         id: "SSE-PREVIEW-02",
         title: "Indicative Oral Slot — Smart Grids, Digital Twins & Industrial Automation",
-        authors: "Submit 4–6 page IEEE manuscript by April 08, 2027",
+        authors: "Submit 6-page IEEE manuscript by April 08, 2027",
         time: "11:05 – 11:25",
       },
     ],
@@ -57,7 +106,7 @@ const INITIAL_DB_SESSIONS = [
       {
         id: "CYB-PREVIEW-02",
         title: "Indicative Oral Slot — Neuro-Symbolic Learning & Trustworthy Cybernetics",
-        authors: "Submit 4–6 page IEEE manuscript by April 08, 2027",
+        authors: "Submit 6-page IEEE manuscript by April 08, 2027",
         time: "13:50 – 14:10",
       },
     ],
@@ -105,55 +154,212 @@ const INITIAL_DB_SESSIONS = [
     ],
   },
   {
-    id: "s4",
-    code: "WeW01",
-    title: "Pre-Conference Workshops, Tutorials & Special Session Symposia",
-    track: "WS",
-    trackName: "Workshops & Tutorials",
-    day: "2027-10-06",
-    dayLabel: "Day 1 · Oct 6, 2027",
-    timeSlot: "09:00 – 12:30",
-    room: "Lotus Hall 1–2",
-    chair: "Workshops & Tutorials Chairs",
+    id: "s5",
+    code: "SuP01",
+    title: "Closing Plenary, IEEE SMC Society Awards & Future Symbiosis Panel",
+    track: "SS",
+    trackName: "Closing Plenary & Panels",
+    day: "2027-10-10",
+    dayLabel: "Day 5 · Oct 10, 2027",
+    timeSlot: "09:30 – 12:30",
+    room: "Grand Opera Ballroom",
+    chair: "IEEE SMC 2027 General & Program Chairs",
+    coChair: "IEEE SMC Society Awards Committee",
     papers: [
       {
-        id: "WS-PREVIEW-01",
-        title: "Proposal Submission Open Until February 15, 2027",
-        authors: "Accepted Special Sessions, Tutorials & Workshops notified March 04, 2027",
-        time: "09:00 – 12:30",
+        id: "SMC-PLENARY-05",
+        title: "Closing Keynote & Industry-Academia Symbiosis Panel",
+        authors: "Distinguished Plenary Speakers & Technical Track Chairs",
+        time: "09:30 – 11:15",
+      },
+      {
+        id: "SMC-AWARDS-05",
+        title: "Best Paper, Best Student Paper & IEEE SMC 2028 Handover Ceremony",
+        authors: "Submit 6-page IEEE manuscript by April 08, 2027",
+        time: "11:15 – 12:30",
       },
     ],
   },
 ];
 
+const CONFERENCE_DAYS = [
+  "2027-10-06",
+  "2027-10-07",
+  "2027-10-08",
+  "2027-10-09",
+  "2027-10-10",
+];
+
+function fixManuscriptPageCopy(text: string | undefined): string {
+  if (!text) return "";
+  return text
+    .replace(
+      /Submit\s+4[–—-]6[- ]page\s+IEEE\s+manuscript(?:\s+by\s+April\s+0?8,\s*2027)?/gi,
+      "Submit 6-page IEEE manuscript by April 08, 2027"
+    )
+    .replace(/\b4[–—-]6[- ]page\s+IEEE\s+manuscript\b/gi, "6-page IEEE manuscript");
+}
+
+function resolveCanonicalDay(day?: string, dayLabel?: string): string {
+  if (day && /^\d{4}-\d{2}-\d{2}$/.test(day.trim())) {
+    return day.trim();
+  }
+  const label = String(dayLabel || "");
+  if (/Day\s*1|Oct\s*0?6/i.test(label)) return "2027-10-06";
+  if (/Day\s*2|Oct\s*0?7/i.test(label)) return "2027-10-07";
+  if (/Day\s*3|Oct\s*0?8/i.test(label)) return "2027-10-08";
+  if (/Day\s*4|Oct\s*0?9/i.test(label)) return "2027-10-09";
+  if (/Day\s*5|Oct\s*10/i.test(label)) return "2027-10-10";
+  return day || "2027-10-99";
+}
+
+function parseStartMinutes(timeSlot?: string): number {
+  const match = String(timeSlot || "").match(/(\d{1,2}):(\d{2})/);
+  if (!match) return 9999;
+  return Number(match[1]) * 60 + Number(match[2]);
+}
+
+function normalizeDbSessions(raw: unknown): StoredSessionItem[] {
+  if (!Array.isArray(raw) || raw.length === 0) {
+    return INITIAL_DB_SESSIONS;
+  }
+
+  const typed = raw.filter(
+    (item): item is StoredSessionItem => Boolean(item && typeof item === "object")
+  );
+  if (typed.length === 0) {
+    return INITIAL_DB_SESSIONS;
+  }
+
+  const hasLegacyFakeNames = typed.some(
+    (s) =>
+      /Nguyen Van B|Pham Thi C|Le Hoang D/i.test(`${s.chair || ""} ${s.coChair || ""}`) ||
+      (s.papers || []).some((p) => /Sarah Connor/i.test(p?.authors || ""))
+  );
+  if (hasLegacyFakeNames) {
+    return INITIAL_DB_SESSIONS;
+  }
+
+  const cleaned: StoredSessionItem[] = typed.map((s) => {
+    const canonicalDay = resolveCanonicalDay(s.day, s.dayLabel);
+    return {
+      ...s,
+      day: canonicalDay,
+      title: fixManuscriptPageCopy(s.title),
+      papers: Array.isArray(s.papers)
+        ? s.papers.map((p) => ({
+            ...p,
+            title: fixManuscriptPageCopy(p?.title),
+            authors: fixManuscriptPageCopy(p?.authors),
+          }))
+        : [],
+    };
+  });
+
+  const presentDays = new Set(cleaned.map((s) => s.day));
+  for (const confDay of CONFERENCE_DAYS) {
+    if (!presentDays.has(confDay)) {
+      const defaultsForDay = INITIAL_DB_SESSIONS.filter((s) => s.day === confDay);
+      cleaned.push(...defaultsForDay);
+    }
+  }
+
+  return cleaned.sort((a, b) => {
+    const dayCmp = resolveCanonicalDay(a.day, a.dayLabel).localeCompare(
+      resolveCanonicalDay(b.day, b.dayLabel)
+    );
+    if (dayCmp !== 0) return dayCmp;
+    const timeCmp = parseStartMinutes(a.timeSlot) - parseStartMinutes(b.timeSlot);
+    if (timeCmp !== 0) return timeCmp;
+    return String(a.code || "").localeCompare(String(b.code || ""));
+  });
+}
+
+function withNoStoreHeaders<T extends Record<string, unknown>>(payload: T) {
+  const res = apiSuccess(payload);
+  res.headers.set(
+    "Cache-Control",
+    "private, no-cache, no-store, max-age=0, must-revalidate"
+  );
+  return res;
+}
+
 export async function GET() {
   try {
-    let record = await prisma.setting.findUnique({
-      where: { key: PROGRAM_SESSIONS_KEY },
-    });
+    const record = await withTimeout(
+      prisma.setting.findUnique({
+        where: { key: PROGRAM_SESSIONS_KEY },
+      }),
+      4500,
+      null
+    );
 
     if (!record) {
-      record = await prisma.setting.create({
-        data: {
-          key: PROGRAM_SESSIONS_KEY,
-          data: INITIAL_DB_SESSIONS as unknown as Prisma.InputJsonValue,
-        },
+      let seededUpdatedAt: Date | string = new Date().toISOString();
+      try {
+        const upserted = await withTimeout(
+          prisma.setting.upsert({
+            where: { key: PROGRAM_SESSIONS_KEY },
+            update: {},
+            create: {
+              key: PROGRAM_SESSIONS_KEY,
+              data: INITIAL_DB_SESSIONS as unknown as Prisma.InputJsonValue,
+            },
+          }),
+          4500,
+          null
+        );
+        if (upserted) {
+          seededUpdatedAt = upserted.updatedAt;
+          return withNoStoreHeaders({
+            sessions: normalizeDbSessions(upserted.data),
+            updatedAt: seededUpdatedAt,
+          });
+        }
+      } catch {
+        // Non-fatal: concurrent seed or unreachable DB falls back cleanly
+      }
+      return withNoStoreHeaders({
+        sessions: INITIAL_DB_SESSIONS,
+        updatedAt: seededUpdatedAt,
       });
     }
 
-    const sessions = Array.isArray(record.data) ? record.data : INITIAL_DB_SESSIONS;
+    const normalized = normalizeDbSessions(record.data);
+    if (JSON.stringify(record.data) !== JSON.stringify(normalized)) {
+      try {
+        await withTimeout(
+          prisma.setting.upsert({
+            where: { key: PROGRAM_SESSIONS_KEY },
+            update: {
+              data: normalized as unknown as Prisma.InputJsonValue,
+            },
+            create: {
+              key: PROGRAM_SESSIONS_KEY,
+              data: normalized as unknown as Prisma.InputJsonValue,
+            },
+          }),
+          3500,
+          null
+        );
+      } catch {
+        // Non-fatal best-effort heal
+      }
+    }
 
-    const res = apiSuccess({
-      sessions,
+    return withNoStoreHeaders({
+      sessions: normalized,
       updatedAt: record.updatedAt,
     });
-    res.headers.set(
-      "Cache-Control",
-      "private, no-cache, no-store, max-age=0, must-revalidate"
-    );
-    return res;
   } catch (error: unknown) {
-    return apiError(error, 500, "Failed to load technical sessions from database");
+    console.warn(
+      "[GET /api/program/sessions] Database unavailable, serving static 5-day schedule:",
+      error instanceof Error ? error.message : error
+    );
+    return withNoStoreHeaders({
+      sessions: INITIAL_DB_SESSIONS,
+      updatedAt: new Date().toISOString(),
+    });
   }
 }
 

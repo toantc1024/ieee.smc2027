@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, LayoutGroup } from "motion/react";
 import {
   FileDown,
   FileArchive,
@@ -35,7 +35,6 @@ import { type SubmissionCategoryItem } from "@/components/sections/SubmissionCat
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
 import { downloadIcsFile } from "@/lib/calendar-export";
 import {
-  MotionPillTabs,
   ViewportReveal,
   BorderBeam,
   SPRING_LIFT,
@@ -86,7 +85,7 @@ const CFP_WORKFLOW_STEPS = [
   },
   {
     step: "03",
-    title: "Submit via Papercept",
+    title: "Submit via PaperCept",
     summary: "Full PDF due Apr 08, 2027",
     detail: "Upload your complete English manuscript PDF electronically for peer review.",
     href: "#submission-portals",
@@ -202,7 +201,7 @@ export function CallForPapers({
       ? policyCards
       : DEFAULT_CFP_POLICIES;
 
-  const isLiveExternalPapercept = Boolean(
+  const isLiveExternalPaperCept = Boolean(
     submissionUrl &&
       submissionUrl.startsWith("http") &&
       !submissionUrl.includes("ras.papercept.net")
@@ -294,7 +293,7 @@ export function CallForPapers({
               whileTap={{ scale: 0.98 }}
               transition={SPRING_LIFT}
             >
-              {isLiveExternalPapercept ? (
+              {isLiveExternalPaperCept ? (
                 <a
                   href={submissionUrl}
                   target="_blank"
@@ -302,7 +301,7 @@ export function CallForPapers({
                   className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-sm shadow-[#0066FF]/25 transition-colors"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>Submit via Papercept</span>
+                  <span>Submit via PaperCept</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               ) : (
@@ -313,7 +312,7 @@ export function CallForPapers({
                   className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-sm shadow-[#0066FF]/25 transition-colors cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>Submit via Papercept</span>
+                  <span>Submit via PaperCept</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform ${
                       showPortalDrawer ? "rotate-180" : ""
@@ -325,7 +324,7 @@ export function CallForPapers({
           </div>
         </div>
 
-        {/* Papercept Portal Status Drawer — Crisp Active Blue & Soft Ice Surface */}
+        {/* PaperCept Portal Status Drawer — Crisp Active Blue & Soft Ice Surface */}
         <AnimatePresence initial={false}>
           {showPortalDrawer && (
             <motion.div
@@ -346,10 +345,10 @@ export function CallForPapers({
                 <div className="space-y-1 max-w-2xl">
                   <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#0066FF] uppercase tracking-wider">
                     <Bell className="w-3.5 h-3.5" />
-                    <span>Papercept Submission Workspace</span>
+                    <span>PaperCept Submission Workspace</span>
                   </div>
                   <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-                    Official IEEE SMC 2027 Papercept portal opens shortly
+                    Official IEEE SMC 2027 PaperCept portal opens shortly
                   </h3>
                   <p className="text-xs text-slate-600 leading-relaxed">
                     Prepare your 6-page IEEE two-column PDF with our LaTeX or Word
@@ -444,16 +443,20 @@ export function CallForPapers({
               transition={{ duration: 0.15 }}
               className="rounded-xl bg-white border border-[#0066FF]/15 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
             >
-              <div className="flex items-center gap-2 text-xs text-slate-700">
-                <span className="w-2 h-2 rounded-full bg-[#0066FF] shrink-0" />
-                <span className="font-bold text-slate-900">
-                  {activeStepIdx + 1}. {CFP_WORKFLOW_STEPS[activeStepIdx].title}:
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-xs text-slate-700 min-w-0">
+                <div className="inline-flex items-center gap-2 shrink-0 whitespace-nowrap">
+                  <span className="w-2 h-2 rounded-full bg-[#0066FF] shrink-0" />
+                  <span className="font-bold text-slate-900 shrink-0 whitespace-nowrap">
+                    {activeStepIdx + 1}. {CFP_WORKFLOW_STEPS[activeStepIdx].title}:
+                  </span>
+                </div>
+                <span className="leading-relaxed">
+                  {CFP_WORKFLOW_STEPS[activeStepIdx].detail}
                 </span>
-                <span>{CFP_WORKFLOW_STEPS[activeStepIdx].detail}</span>
               </div>
               <Link
                 href={CFP_WORKFLOW_STEPS[activeStepIdx].href}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#0066FF] hover:text-[#0052CC] shrink-0 transition-colors"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0066FF] hover:text-[#0052CC] shrink-0 whitespace-nowrap transition-colors"
               >
                 <span>{CFP_WORKFLOW_STEPS[activeStepIdx].cta}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -475,21 +478,46 @@ export function CallForPapers({
                 }
               >
                 <div className="space-y-3.5">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
-                      Submission Categories
-                    </span>
-                    <MotionPillTabs
-                      groupId="cfp-category-tabs"
-                      tabs={resolvedTracks.map((cat, idx) => ({
-                        id: String(idx),
-                        label: cat.badge || cat.title,
-                        accentBgClass: "bg-[#0066FF] shadow-[#0066FF]/25",
-                      }))}
-                      activeId={activeCatIdx}
-                      onChange={setActiveCatIdx}
-                      className="bg-[#F4F8FF] border-[#0066FF]/15"
-                    />
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
+                        Submission Categories
+                      </span>
+                    </div>
+                    <LayoutGroup id="cfp-category-tabs">
+                      <div
+                        role="tablist"
+                        className="grid grid-cols-2 sm:flex sm:flex-nowrap sm:items-center gap-1 p-1 rounded-xl bg-[#F4F8FF] border border-[#0066FF]/15"
+                      >
+                        {resolvedTracks.map((cat, idx) => {
+                          const tabId = String(idx);
+                          const isActive = tabId === activeCatIdx;
+                          return (
+                            <button
+                              key={tabId}
+                              type="button"
+                              role="tab"
+                              aria-selected={isActive}
+                              onClick={() => setActiveCatIdx(tabId)}
+                              className={`relative z-10 inline-flex items-center justify-center sm:flex-1 px-2.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer select-none ${
+                                isActive
+                                  ? "text-white"
+                                  : "text-slate-600 hover:text-slate-900"
+                              }`}
+                            >
+                              {isActive && (
+                                <motion.span
+                                  layoutId="cfp-category-tabs-active-pill"
+                                  transition={SPRING_PILL}
+                                  className="absolute inset-0 -z-10 rounded-lg bg-[#0066FF] shadow-md shadow-[#0066FF]/25"
+                                />
+                              )}
+                              <span>{cat.badge || cat.title}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </LayoutGroup>
                   </div>
 
                   <AnimatePresence mode="wait">
@@ -508,14 +536,9 @@ export function CallForPapers({
                             <div className="w-9 h-9 rounded-xl bg-[#0066FF] text-white flex items-center justify-center shrink-0 shadow-xs shadow-[#0066FF]/25">
                               <ActiveIcon className="w-4.5 h-4.5" />
                             </div>
-                            <div>
-                              <h3 className="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">
-                                {selectedTrack.title}
-                              </h3>
-                              <span className="text-[11.5px] text-slate-500 font-medium">
-                                {selectedTrack.badge}
-                              </span>
-                            </div>
+                            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">
+                              {selectedTrack.title}
+                            </h3>
                           </div>
                           <span className="px-2.5 py-1 rounded-lg bg-white text-[#0066FF] border border-[#0066FF]/25 text-xs font-mono font-bold">
                             Due {selectedTrack.deadline}
@@ -658,13 +681,21 @@ export function CallForPapers({
                       <button
                         type="button"
                         onClick={() => setShowPdfViewer((v) => !v)}
-                        className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/30 text-xs font-bold text-[#0066FF] transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/30 text-xs font-bold text-[#0066FF] whitespace-nowrap transition-colors cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>
                           {showPdfViewer
-                            ? brochureBanner?.hidePreviewButtonLabel || "Hide PDF"
-                            : brochureBanner?.previewButtonLabel || "Preview PDF"}
+                            ? brochureBanner?.hidePreviewButtonLabel &&
+                              brochureBanner.hidePreviewButtonLabel !==
+                                "Hide PDF Preview"
+                              ? brochureBanner.hidePreviewButtonLabel
+                              : "Hide PDF"
+                            : brochureBanner?.previewButtonLabel &&
+                                brochureBanner.previewButtonLabel !==
+                                  "Preview PDF Specification"
+                              ? brochureBanner.previewButtonLabel
+                              : "Preview PDF"}
                         </span>
                       </button>
 
@@ -672,19 +703,24 @@ export function CallForPapers({
                         href={resolvedPdfUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg bg-white hover:bg-[#EBF3FF] border border-slate-200 hover:border-[#0066FF]/30 text-xs font-semibold text-slate-800 transition-colors"
+                        className="inline-flex items-center justify-center gap-1 h-8 px-3 rounded-lg bg-white hover:bg-[#EBF3FF] border border-slate-200 hover:border-[#0066FF]/30 text-xs font-semibold text-slate-800 whitespace-nowrap transition-colors"
                       >
-                        <span>{brochureBanner?.openButtonLabel || "Download PDF"}</span>
-                        <ExternalLink className="w-3 h-3 text-[#0066FF]" />
+                        <span>
+                          {brochureBanner?.openButtonLabel &&
+                          brochureBanner.openButtonLabel !== "Open PDF Document"
+                            ? brochureBanner.openButtonLabel
+                            : "Open PDF"}
+                        </span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#0066FF]" />
                       </a>
 
                       <Link
                         href={
                           onSubmissionsPage ? "#submission-portals" : "/submissions"
                         }
-                        className="ml-auto inline-flex items-center justify-center gap-1 h-8 px-3.5 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs shadow-[#0066FF]/20 transition-colors"
+                        className="inline-flex items-center justify-center gap-1 h-8 px-3.5 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs shadow-[#0066FF]/20 whitespace-nowrap transition-colors"
                       >
-                        <span>Direct Apply</span>
+                        <span>Submit Paper</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>

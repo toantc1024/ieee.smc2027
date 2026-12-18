@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight, Play, MapPin, Plane, ShieldCheck } from "lucide-react";
+import { ArrowRight, Play, Cpu, Compass, Plane } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import {
   MotionPillTabs,
@@ -47,16 +47,21 @@ function formatYouTubeEmbedUrl(url?: string): string {
 export function ConferenceVideo({
   title = "Host City: Ho Chi Minh City, Vietnam",
   subtitle = "Dynamic innovation hub in Southeast Asia welcoming global researchers in October 2027.",
-  cardTitle = "At-a-Glance Delegate Logistics",
+  cardTitle = "Ho Chi Minh City • Innovation & Culture",
   cardDescription,
-  venueName = "Sheraton Saigon Grand Opera Hotel",
+  venueName,
   viewDetailsUrl = "/travel",
   videoUrl = "https://www.youtube.com/embed/vTwRHpRNtls",
   qqVideoVid = "x3508h1k2m9",
-  buttonLabel = "Venue & e-Visa Guide",
+  buttonLabel = "Explore Host City & Travel Guide",
   youtubeTabLabel = "YouTube",
   qqTabLabel = "QQ Video",
 }: ConferenceVideoProps) {
+  void venueName;
+  const resolvedCardTitle =
+    !cardTitle || /At-a-Glance Delegate Logistics/i.test(cardTitle)
+      ? "Ho Chi Minh City • Innovation & Culture"
+      : cardTitle.replace(/\s*\(([^)]+)\)/g, " • $1");
   const [playerSource, setPlayerSource] = useState<"YOUTUBE" | "QQ_VIDEO">("YOUTUBE");
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -149,54 +154,54 @@ export function ConferenceVideo({
             </div>
           </div>
 
-          {/* 3-Fact Scannable Destination Bento */}
+          {/* Complementary Innovation & Cultural Experience Card */}
           <div className="lg:col-span-5 flex flex-col">
             <div className="p-5 sm:p-6 bg-white border border-slate-200/90 rounded-2xl shadow-sm flex flex-col justify-between h-full gap-4">
               <div className="space-y-3">
                 <div>
                   <h3 className="text-lg font-extrabold text-slate-900 tracking-tight">
-                    {cardTitle || "At-a-Glance Delegate Logistics"}
+                    {resolvedCardTitle}
                   </h3>
-                  {cardDescription && (
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                      {cardDescription}
-                    </p>
-                  )}
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                    {cardDescription
+                      ? cardDescription.replace(/\s*\(([^)]+)\)/g, " • $1")
+                      : "Vietnam's economic and engineering capital pairs rapid AI and robotics growth with centuries of vibrant Saigon heritage."}
+                  </p>
                 </div>
 
                 <div className="space-y-2.5">
                   <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <MapPin className="w-4 h-4 text-[#0066FF] mt-0.5 shrink-0" />
+                    <Cpu className="w-4 h-4 text-[#0066FF] mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold text-slate-900">
-                        {venueName || "Sheraton Saigon Grand Opera Hotel"}
+                        Southeast Asia&apos;s Engineering &amp; AI Ecosystem
                       </div>
                       <div className="text-xs text-slate-500">
-                        No. 88 Dong Khoi, District 1 • Central Saigon
+                        Hosted by HCM-UTE alongside leading R&amp;D labs and universities
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <Plane className="w-4 h-4 text-[#0066FF] mt-0.5 shrink-0" />
+                    <Compass className="w-4 h-4 text-[#0066FF] mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold text-slate-900">
-                        Tan Son Nhat International Airport — SGN
+                        Heritage Boulevards &amp; Culinary Culture
                       </div>
                       <div className="text-xs text-slate-500">
-                        7 km to venue • 20 min via Grab or metered taxi
+                        Historic landmarks, Saigon Riverfront, and iconic street cuisine
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                    <Plane className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
                     <div>
                       <div className="text-xs font-bold text-slate-900">
-                        90-Day Vietnam Electronic Visa
+                        Seamless International Gateway
                       </div>
                       <div className="text-xs text-slate-500">
-                        Online portal evisa.gov.vn • 3–5 business days
+                        7 km • ~25 min from Tan Son Nhat International Airport
                       </div>
                     </div>
                   </div>

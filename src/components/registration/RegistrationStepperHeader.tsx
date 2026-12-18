@@ -1,14 +1,21 @@
 "use client";
 
 import React from "react";
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { motion } from "motion/react";
+import { ArrowRight, Check } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
+import { SPRING_PILL, useMotionSafe } from "@/components/motion/motion-primitives";
 import { cn } from "@/lib/utils";
 
 export type RegistrationStep = "TIER" | "INFO" | "PAYMENT";
 
 interface RegistrationStepperHeaderProps {
   currentStep: RegistrationStep;
+  title?: string;
+  currency?: "VND" | "USD";
+  onChangeCurrency?: (currency: "VND" | "USD") => void;
+  onStepSelect?: (step: RegistrationStep) => void;
 }
 
 const STEPS: Array<{ id: RegistrationStep; num: number; label: string }> = [
@@ -17,10 +24,24 @@ const STEPS: Array<{ id: RegistrationStep; num: number; label: string }> = [
   { id: "PAYMENT", num: 3, label: "Checkout" },
 ];
 
+const LEGACY_PORTAL_TITLES = new Set([
+  "Conference Registration Portal",
+  "1. Select Delegate Category",
+]);
+
 export function RegistrationStepperHeader({
   currentStep,
+  title,
+  currency,
+  onChangeCurrency,
+  onStepSelect,
 }: RegistrationStepperHeaderProps) {
+  const motionSafe = useMotionSafe();
   const activeIdx = STEPS.findIndex((s) => s.id === currentStep);
+  const displayTitle =
+    title && !LEGACY_PORTAL_TITLES.has(title.trim())
+      ? title
+      : "Online Registration Checkout";
 
   return (
     <div className="bg-white border-b border-slate-200/80">
@@ -28,35 +49,35 @@ export function RegistrationStepperHeader({
         id="reg-header"
         fullWidthBg="bg-white"
         borderBottom={false}
-        className="py-7 sm:py-9"
+        className="py-3.5"
       >
-        <div className="max-w-3xl space-y-3">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Conference Registration <span className="text-[#0066FF]">IEEE SMC 2027</span>
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-600">
-            October 6–10, 2027 • Sheraton Saigon Grand Opera Hotel, Ho Chi Minh City
-          </p>
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          {/* Left: Clean Portal Heading */}
+          <div className="flex items-center justify-between lg:justify-start gap-3">
+            <h2 className="text-base sm:text-lg font-extrabold text-[#0F172A] tracking-tight whitespace-nowrap">
+              {displayTitle}
+            </h2>
+            <Link
+              href="/portal"
+              className="lg:hidden inline-flex items-center gap-1 text-xs font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline transition-colors whitespace-nowrap"
+            >
+              <span>View Delegate Portal</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
 
-          <div className="pt-2 grid grid-cols-3 gap-2.5 max-w-xl text-xs sm:text-sm font-bold">
+          {/* Center: 3-Step Interactive Stepper Pills */}
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-bold">
             {STEPS.map((step, idx) => {
               const isActive = step.id === currentStep;
               const isCompleted = idx < activeIdx;
-              return (
-                <div
-                  key={step.id}
-                  className={cn(
-                    "flex items-center gap-2 p-2.5 rounded-xl border transition-colors",
-                    isActive
-                      ? "bg-[#0066FF] border-[#0066FF] text-white shadow-sm shadow-[#0066FF]/20"
-                      : isCompleted
-                        ? "bg-emerald-50/80 border-emerald-200 text-emerald-800"
-                        : "bg-slate-50 border-slate-200 text-slate-500"
-                  )}
-                >
+              const isClickable = Boolean(isCompleted && onStepSelect);
+
+              const pillContent = (
+                <>
                   <span
                     className={cn(
-                      "size-5.5 rounded-full flex items-center justify-center text-[11px] font-mono font-extrabold shrink-0",
+                      "size-5 rounded-full flex items-center justify-center text-[11px] font-mono font-extrabold shrink-0",
                       isActive
                         ? "bg-white text-[#0066FF]"
                         : isCompleted
@@ -66,10 +87,77 @@ export function RegistrationStepperHeader({
                   >
                     {isCompleted ? <Check className="w-3 h-3" /> : step.num}
                   </span>
-                  <span className="truncate">{step.label}</span>
-                </div>
+                  <span className="whitespace-nowrap">{step.label}</span>
+                </>
+              );
+
+              const pillClasses = cn(
+                "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border transition-colors",
+                isActive
+                  ? "bg-[#0066FF] border-[#0066FF] text-white shadow-2xs"
+                  : isCompleted
+                    ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                    : "bg-slate-50 border-slate-200 text-slate-500",
+                isClickable && "cursor-pointer hover:bg-emerald-100/80"
+              );
+
+              return (
+                <React.Fragment key={step.id}>
+                  {isClickable ? (
+                    <button
+                      type="button"
+                      onClick={() => onStepSelect?.(step.id)}
+                      className={pillClasses}
+                    >
+                      {pillContent}
+                    </button>
+                  ) : (
+                    <div className={pillClasses}>{pillContent}</div>
+                  )}
+                  {idx < STEPS.length - 1 && (
+                    <ArrowRight className="w-3.5 h-3.5 text-slate-300 shrink-0" />
+                  )}
+                </React.Fragment>
               );
             })}
+          </div>
+
+          {/* Right: Currency Toggle & View Delegate Portal Link */}
+          <div className="flex items-center justify-between lg:justify-end gap-3 shrink-0">
+            {currency && onChangeCurrency && (
+              <div className="inline-flex items-center bg-[#F5F9FF] border border-[#0066FF]/25 rounded-xl p-0.5 text-xs font-bold">
+                {(["USD", "VND"] as const).map((curr) => {
+                  const active = currency === curr;
+                  return (
+                    <button
+                      key={curr}
+                      type="button"
+                      onClick={() => onChangeCurrency(curr)}
+                      className={`relative px-3 py-1 rounded-lg cursor-pointer transition-colors ${
+                        active ? "text-white" : "text-slate-600 hover:text-[#0F172A]"
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId={motionSafe ? "reg-header-currency-pill" : undefined}
+                          transition={SPRING_PILL}
+                          className="absolute inset-0 rounded-lg bg-[#0066FF] shadow-2xs"
+                        />
+                      )}
+                      <span className="relative z-10">{curr}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <Link
+              href="/portal"
+              className="hidden lg:inline-flex items-center gap-1 text-xs font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline transition-colors whitespace-nowrap"
+            >
+              <span>View Delegate Portal</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </SectionContainer>

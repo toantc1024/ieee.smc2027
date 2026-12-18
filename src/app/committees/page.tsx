@@ -16,28 +16,23 @@ export async function generateMetadata({
 }: {
   searchParams: Promise<{ preview?: string }>;
 }): Promise<Metadata> {
+  void searchParams;
   const page = await cmsService.getPageByIdOrSlug("committees").catch(() => null);
-  if (page?.meta_title || page?.meta_description) {
-    return {
-      title: page.meta_title || "Committees & Leadership | IEEE SMC 2027",
-      description:
-        page.meta_description ||
-        "Organizing Committee, Steering Committee, General Chairs, and Program Chairs of the 2027 IEEE International Conference on Systems, Man, and Cybernetics (IEEE SMC 2027), hosted by HCM-UTE.",
-      openGraph: {
-        title: page.meta_title || "Committees & Leadership | IEEE SMC 2027",
-        description:
-          page.meta_description ||
-          "Meet the international steering and local organizing committees leading IEEE SMC 2027 in Ho Chi Minh City, Vietnam.",
-      },
-    };
-  }
+  const cleanedMetaTitle = page?.meta_title
+    ?.replace(/\s*\|\s*IEEE SMC 2027\s*$/i, "")
+    .trim();
+  const resolvedTitle = cleanedMetaTitle || "Committees & Leadership";
+  const resolvedDescription =
+    page?.meta_description ||
+    "Organizing Committee, Steering Committee, General Chairs, and Program Chairs of the 2027 IEEE International Conference on Systems, Man, and Cybernetics • IEEE SMC 2027, hosted by HCM-UTE.";
+
   return {
-    title: "Committees & Leadership | IEEE SMC 2027",
-    description:
-      "Organizing Committee, Steering Committee, General Chairs, and Program Chairs of the 2027 IEEE International Conference on Systems, Man, and Cybernetics (IEEE SMC 2027), hosted by HCM-UTE.",
+    title: resolvedTitle,
+    description: resolvedDescription,
     openGraph: {
-      title: "Committees & Leadership | IEEE SMC 2027",
+      title: `${resolvedTitle} | IEEE SMC 2027`,
       description:
+        page?.meta_description ||
         "Meet the international steering and local organizing committees leading IEEE SMC 2027 in Ho Chi Minh City, Vietnam.",
     },
   };

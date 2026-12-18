@@ -50,6 +50,14 @@ function resolveIndexingIcon(badge: IndexingBadgeItem) {
   return <BookOpen className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />;
 }
 
+const CONCISE_INDEXING_DESCRIPTION =
+  "Accepted and presented papers are submitted for inclusion in IEEE Xplore.";
+
+const LEGACY_VERBOSE_INDEXING_DESCRIPTIONS = new Set([
+  "All accepted and presented conference papers are submitted to IEEE Xplore and indexed in major global scientific databases.",
+  "Eligible upon IEEE quality review",
+]);
+
 function parseLeadingNumber(raw: string): { num: number; suffix: string } | null {
   const match = String(raw || "")
     .trim()
@@ -58,16 +66,34 @@ function parseLeadingNumber(raw: string): { num: number; suffix: string } | null
   return { num: Number(match[1]), suffix: match[2] || "" };
 }
 
+function formatStatTextValue(raw: string): string {
+  return String(raw || "")
+    .trim()
+    .replace(/^([A-Za-z]+)\s*(\d)/, "$1 $2");
+}
+
+function normalizeIndexingDescription(raw?: string): string {
+  if (raw === undefined) return CONCISE_INDEXING_DESCRIPTION;
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  if (LEGACY_VERBOSE_INDEXING_DESCRIPTIONS.has(trimmed)) {
+    return CONCISE_INDEXING_DESCRIPTION;
+  }
+  return trimmed;
+}
+
 export function ConferenceHighlights({
   items = CONFERENCE_STATS,
   showIndexingBanner = true,
-  indexingTitle = "Proceedings & Global Indexing",
-  indexingDescription = "Eligible upon IEEE quality review",
+  indexingTitle = "Global Indexing & Publication",
+  indexingDescription = CONCISE_INDEXING_DESCRIPTION,
   indexingBadges = DEFAULT_INDEXING_BADGES,
 }: ConferenceHighlightsProps) {
   const builderCtx = useContext(BuilderBlockContext);
   const statList = Array.isArray(items) ? items : [];
   const badgeList = Array.isArray(indexingBadges) ? indexingBadges : [];
+  const resolvedIndexingDescription =
+    normalizeIndexingDescription(indexingDescription);
 
   return (
     <SectionContainer id="highlights" fullWidthBg="bg-white">
@@ -90,7 +116,7 @@ export function ConferenceHighlights({
                   >
                     <div>
                       <div className="h-1 w-8 rounded-full bg-[#0066FF] group-hover:w-12 transition-all mb-3" />
-                      <div className="tabular-nums text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#0066FF] tracking-[-0.03em] leading-none">
+                      <div className="tabular-nums text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#0066FF] tracking-tight leading-none">
                         {parsed ? (
                           <>
                             <NumberTicker
@@ -105,7 +131,9 @@ export function ConferenceHighlights({
                             )}
                           </>
                         ) : (
-                          <span>{stat.value}</span>
+                          <span className="tracking-tight [word-spacing:0.12em]">
+                            {formatStatTextValue(stat.value)}
+                          </span>
                         )}
                       </div>
                       <div className="text-sm sm:text-[15px] font-bold text-slate-900 mt-2.5 leading-snug">
@@ -123,17 +151,20 @@ export function ConferenceHighlights({
         )}
 
         {showIndexingBanner && badgeList.length > 0 && (
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0052CC] via-[#0066FF] to-[#0284C7] text-white px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-sm shadow-[#0066FF]/15">
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white/95 min-w-0">
-              <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
-              <span className="text-white font-bold shrink-0">
-                {indexingTitle}:
-              </span>
-              {indexingDescription && (
-                <span className="text-sky-100 hidden sm:inline truncate">
-                  {indexingDescription}
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0052CC] via-[#0066FF] to-[#0284C7] text-white px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-sm shadow-[#0066FF]/15">
+            <div className="flex items-start sm:items-center gap-2 text-xs sm:text-sm font-semibold text-white/95">
+              <CheckCircle2 className="w-4 h-4 text-white shrink-0 mt-0.5 sm:mt-0" />
+              <p className="leading-snug">
+                <span className="text-white font-bold">
+                  {indexingTitle}
+                  {resolvedIndexingDescription ? ":" : ""}
                 </span>
-              )}
+                {resolvedIndexingDescription && (
+                  <span className="text-sky-100 font-medium ml-1.5">
+                    {resolvedIndexingDescription}
+                  </span>
+                )}
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">

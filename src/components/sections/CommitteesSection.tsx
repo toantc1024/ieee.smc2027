@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import {
   Carousel,
@@ -213,7 +214,7 @@ function AbstractGlassSquareFallback({
         className="absolute inset-0 opacity-100 group-hover/card:opacity-0 transition-opacity duration-300"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(0, 98, 155, 0.36) 1.5px, transparent 1.5px)",
+            "radial-gradient(rgba(0, 102, 255, 0.30) 1.5px, transparent 1.5px)",
           backgroundSize: "18px 18px",
           maskImage:
             "linear-gradient(to bottom, transparent 18%, rgba(0,0,0,0.45) 52%, black 92%)",
@@ -336,12 +337,12 @@ function CommitteeCard({
       className="group/card relative flex flex-col w-full h-full select-none cursor-grab active:cursor-grabbing"
     >
       {/* The Card Box */}
-      <div className="relative rounded-lg bg-white border border-[#D4E4F2] group-hover/card:border-[#00629B] transition-colors duration-200 flex flex-col flex-1 overflow-hidden h-full">
+      <div className="relative rounded-lg bg-white border border-slate-200 group-hover/card:border-[#0066FF] transition-colors duration-200 flex flex-col flex-1 overflow-hidden h-full">
         {/* Top: Portrait Canvas */}
         <div
           className={cn(
             "relative w-full aspect-[3/4] transition-colors duration-300 overflow-hidden flex items-end justify-center shrink-0 p-0 pointer-events-none select-none",
-            hasPhoto ? "bg-[#F4F8FD]" : "bg-transparent"
+            hasPhoto ? "bg-slate-50" : "bg-transparent"
           )}
         >
           {/* Photo cutout or layered frosted-glass square abstract fallback */}
@@ -364,25 +365,25 @@ function CommitteeCard({
         </div>
 
         {/* Bottom Details Section */}
-        <div className="relative z-20 w-full p-3 bg-white border-t border-[#E6F0FA] flex flex-col justify-between flex-1 min-h-[104px] sm:min-h-[112px]">
+        <div className="relative z-20 w-full p-3 bg-white border-t border-slate-100 flex flex-col justify-between flex-1 min-h-[104px] sm:min-h-[112px]">
           <div className="relative z-10">
-            <span className="inline-block text-[10.5px] font-bold uppercase tracking-wider text-[#00629B] mb-0.5 line-clamp-1">
+            <span className="inline-block text-[10.5px] font-bold uppercase tracking-wider text-[#0066FF] mb-0.5 line-clamp-1">
               {member.role || "Committee Member"}
             </span>
-            <h4 className="text-sm font-bold text-[#004B87] group-hover/card:text-[#00629B] tracking-tight leading-snug transition-colors duration-200 line-clamp-1">
+            <h4 className="text-sm font-bold text-slate-900 group-hover/card:text-[#0066FF] tracking-tight leading-snug transition-colors duration-200 line-clamp-1">
               {name}
             </h4>
-            <p className="text-[11.5px] text-[#3B5F8A] mt-0.5 font-normal leading-snug line-clamp-1">
+            <p className="text-[11.5px] text-slate-600 mt-0.5 font-normal leading-snug line-clamp-2 min-h-[32px]">
               {member.affiliation || "\u00A0"}
             </p>
           </div>
 
-          <div className="mt-2 pt-1.5 border-t border-[#EBF4FB] flex items-center justify-between text-xs text-[#3B5F8A] gap-1">
-            <span className="font-semibold text-[#004B87] truncate">
+          <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 gap-1">
+            <span className="font-semibold text-slate-900 truncate">
               {member.country || "Vietnam"}
             </span>
             {resolvedBadge && (
-              <span className="text-[10.5px] text-[#52739C] font-medium shrink-0">
+              <span className="text-[10.5px] text-slate-500 font-medium shrink-0">
                 {resolvedBadge}
               </span>
             )}
@@ -395,8 +396,8 @@ function CommitteeCard({
 
 /**
  * Chevron Navigation & Natural Fade Blur Controls
- * - Fade blur is visible ONLY on hover when overflow exists
- * - Chevrons slide in on hover and sit over the fade zone
+ * - Prev/Next chevrons remain visible whenever canScrollPrev / canScrollNext is true
+ * - Subtle edge fade softens clipped overflow cards
  */
 function CommitteeCarouselControls({
   isHovered,
@@ -409,30 +410,32 @@ function CommitteeCarouselControls({
 }) {
   const { api, scrollPrev, scrollNext, canScrollPrev, canScrollNext } = useCarousel();
 
-  // If no items overflow the viewport (only 1 scroll snap or API not ready), NEVER show chevrons or blur fades
+  // If no items overflow the viewport (only 1 scroll snap or API not ready), do not show chevrons
   const hasOverflow = (api?.scrollSnapList().length ?? 0) > 1;
   if (!hasOverflow) return null;
 
-  const showLeft = isHovered && canScrollPrev && (hoveredSide === "left" || hoveredSide === null);
-  const showRight = isHovered && canScrollNext && (hoveredSide === "right" || hoveredSide === null);
+  const showLeft = canScrollPrev;
+  const showRight = canScrollNext;
 
   return (
     <>
-      {/* Left Gradient Fade — ONLY ON HOVER OF LEFT SIDE */}
+      {/* Left Gradient Fade — only on left-side hover so Card 1 is never washed out at rest */}
       <div
         className={cn(
-          "pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-20 lg:w-24 transition-opacity duration-300 select-none bg-gradient-to-r from-white via-white/80 to-transparent",
-          showLeft && hoveredSide === "left" ? "opacity-100" : "opacity-0"
+          "pointer-events-none absolute inset-y-0 left-0 z-10 w-8 sm:w-12 lg:w-14 transition-opacity duration-300 select-none bg-gradient-to-r from-white via-white/70 to-transparent",
+          showLeft && isHovered && hoveredSide === "left"
+            ? "opacity-95"
+            : "opacity-0"
         )}
       />
 
-      {/* Left Chevron Button: Slides in on hover of left side, floats cleanly above the fade */}
+      {/* Left Chevron Button: Always visible when canScrollPrev is true */}
       <div
         className={cn(
-          "pointer-events-none absolute left-2 sm:left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 transition-all duration-300",
+          "absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-20 transition-all duration-200",
           showLeft
             ? "pointer-events-auto translate-x-0 opacity-100"
-            : "-translate-x-4 opacity-0"
+            : "pointer-events-none -translate-x-2 opacity-0"
         )}
       >
         <CarouselNavButton
@@ -440,26 +443,30 @@ function CommitteeCarouselControls({
           onClick={scrollPrev}
           variant="light"
           size="md"
-          className="shadow-md hover:shadow-xl"
+          className="shadow-md hover:shadow-lg border-slate-200"
           aria-label={`Scroll ${groupName} left`}
         />
       </div>
 
-      {/* Right Gradient Fade — ONLY ON HOVER OF RIGHT SIDE */}
+      {/* Right Gradient Fade */}
       <div
         className={cn(
-          "pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-20 lg:w-24 transition-opacity duration-300 select-none bg-gradient-to-l from-white via-white/80 to-transparent",
-          showRight && hoveredSide === "right" ? "opacity-100" : "opacity-0"
+          "pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-10 lg:w-12 transition-opacity duration-300 select-none bg-gradient-to-l from-white via-white/70 to-transparent",
+          showRight
+            ? isHovered && hoveredSide === "right"
+              ? "opacity-95"
+              : "opacity-75"
+            : "opacity-0"
         )}
       />
 
-      {/* Right Chevron Button: Slides in on hover of right side, floats cleanly above the fade */}
+      {/* Right Chevron Button: Always visible when canScrollNext is true */}
       <div
         className={cn(
-          "pointer-events-none absolute right-2 sm:right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 transition-all duration-300",
+          "absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-20 transition-all duration-200",
           showRight
             ? "pointer-events-auto translate-x-0 opacity-100"
-            : "translate-x-4 opacity-0"
+            : "pointer-events-none translate-x-2 opacity-0"
         )}
       >
         <CarouselNavButton
@@ -467,7 +474,7 @@ function CommitteeCarouselControls({
           onClick={scrollNext}
           variant="light"
           size="md"
-          className="shadow-md hover:shadow-xl"
+          className="shadow-md hover:shadow-lg border-slate-200"
           aria-label={`Scroll ${groupName} right`}
         />
       </div>
@@ -485,10 +492,12 @@ function CommitteeGroupCarousel({
   group,
   groupIndex,
   cardBadgeLabel,
+  groupHeadingTag: GroupHeadingTag = "h3",
 }: {
   group: CommitteeGroupInput;
   groupIndex?: number;
   cardBadgeLabel?: string;
+  groupHeadingTag?: "h2" | "h3";
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -571,14 +580,14 @@ function CommitteeGroupCarousel({
       className="space-y-3.5 sm:space-y-4"
     >
       {/* Group Header */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-2 border-b border-[#D4E4F2] gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-2 border-b border-slate-200 gap-2">
         <div className="flex items-center gap-2.5">
-          <span className="w-4 h-[2px] bg-[#00629B] shrink-0" />
-          <h2 className="text-base sm:text-lg font-bold text-[#004B87] tracking-tight">
+          <span className="w-4 h-[2px] bg-[#0066FF] shrink-0" />
+          <GroupHeadingTag className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
             {groupName}
-          </h2>
+          </GroupHeadingTag>
         </div>
-        <span className="font-mono tabular-nums text-xs font-medium text-[#52739C] pl-6.5 sm:pl-0">
+        <span className="font-mono tabular-nums text-xs font-medium text-slate-500 pl-6.5 sm:pl-0">
           {memberCount} {memberCount === 1 ? "Member" : "Members"}
         </span>
       </div>
@@ -586,11 +595,11 @@ function CommitteeGroupCarousel({
       {/* Row Container */}
       <div ref={containerRef} className="relative w-full">
         {memberCount === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-[#F4F8FD] p-5 text-center">
-            <p className="text-sm font-semibold text-[#3B5F8A]">
+          <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 p-5 text-center">
+            <p className="text-sm font-semibold text-slate-600">
               No committee members in &ldquo;{groupName}&rdquo; yet.
             </p>
-            <p className="text-xs text-[#52739C] mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               Add members using the right-side inspector panel.
             </p>
           </div>
@@ -670,6 +679,11 @@ export function CommitteesSection({
   cardBadgeLabel = "IEEE SMC 2027",
   groups,
 }: CommitteesSectionProps) {
+  const pathname = usePathname();
+  const isStandaloneCommitteesPage = pathname === "/committees";
+  const SectionHeadingTag = isStandaloneCommitteesPage ? "h1" : "h2";
+  const groupHeadingTag = isStandaloneCommitteesPage ? "h2" : "h3";
+
   const safeGroups =
     groups === undefined
       ? COMMITTEE_GROUPS
@@ -688,20 +702,20 @@ export function CommitteesSection({
   return (
     <SectionContainer id="committees" fullWidthBg="bg-white">
       {/* 1. Page / Section Header */}
-      <div className="pt-7 sm:pt-9 pb-4 w-full border-b border-[#D4E4F2]">
+      <div className="pt-7 sm:pt-9 pb-4 w-full border-b border-slate-200">
         <div className="space-y-1 max-w-3xl">
-          <h1 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004B87]">
+          <SectionHeadingTag className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-slate-900">
             {hasCustomAccent ? (
               <>
                 <span>{title} </span>
-                <span className="text-[#00629B]">{trimmedAccent}</span>
+                <span className="text-[#0066FF]">{trimmedAccent}</span>
               </>
             ) : title.includes("&") ? (
               <>
                 <span>
                   {title.split("&")[0].trim()}{" "}
                 </span>
-                <span className="text-[#00629B]">
+                <span className="text-[#0066FF]">
                   &amp; {title.split("&").slice(1).join("&").trim()}
                 </span>
               </>
@@ -709,14 +723,14 @@ export function CommitteesSection({
               <>
                 <span>{title}</span>
                 {resolvedAccent && (
-                  <span className="text-[#00629B]"> {resolvedAccent}</span>
+                  <span className="text-[#0066FF]"> {resolvedAccent}</span>
                 )}
               </>
             )}
-          </h1>
+          </SectionHeadingTag>
 
           {subtitle && (
-            <p className="text-xs sm:text-sm text-[#3B5F8A] leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               {subtitle}
             </p>
           )}
@@ -726,8 +740,8 @@ export function CommitteesSection({
       {/* 2. All Groups Displayed */}
       <div className="py-7 sm:py-9 space-y-8 sm:space-y-10">
         {safeGroups.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#BFD5EA] bg-[#F4F8FD] p-6 text-center">
-            <p className="text-sm font-semibold text-[#3B5F8A]">
+          <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 p-6 text-center">
+            <p className="text-sm font-semibold text-slate-600">
               No committee groups added yet.
             </p>
           </div>
@@ -738,6 +752,7 @@ export function CommitteesSection({
               group={group}
               groupIndex={idx}
               cardBadgeLabel={cardBadgeLabel}
+              groupHeadingTag={groupHeadingTag}
             />
           ))
         )}

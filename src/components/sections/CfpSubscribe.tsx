@@ -22,7 +22,7 @@ export interface CfpSubscribeProps {
 export function CfpSubscribe({
   title = "Get Papercept Portal & Deadline Alerts",
   subtitle = "Receive instant alerts when the Papercept submission link goes live and reminders ahead of the Feb 15 and Apr 08, 2027 CFP deadlines.",
-  buttonLabel = "Notify Me",
+  buttonLabel = "Subscribe",
   successMessage = "Milestone alerts will be sent to",
 }: CfpSubscribeProps) {
   const [email, setEmail] = useState("");
@@ -57,33 +57,20 @@ export function CfpSubscribe({
   };
 
   return (
-    <SectionContainer id="subscribe" fullWidthBg="bg-[#F4F8FF]" borderBottom={false}>
-      <div className="py-7 sm:py-10">
-        <ViewportReveal className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0052CC] via-[#0066FF] to-[#0284C7] text-white border border-[#0066FF]/30 p-6 sm:p-8 lg:p-10 shadow-xl shadow-[#0066FF]/15">
-          {/* Subtle HCM-UTE Flower Watermark */}
-          <img
-            src="/assets/flower-ute-white.png"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none select-none absolute -right-14 -bottom-16 w-64 sm:w-80 opacity-[0.12] object-contain"
-          />
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-16 -top-20 size-64 rounded-full bg-white/15 blur-3xl"
-          />
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-7 space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-[11px] font-bold uppercase tracking-wider">
+    <SectionContainer id="subscribe" fullWidthBg="bg-slate-50" borderBottom={false}>
+      <div className="py-8 sm:py-11">
+        <ViewportReveal className="bg-white border border-slate-200 shadow-sm rounded-2xl p-6 sm:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7 space-y-2.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0066FF] text-white text-[11px] font-bold uppercase tracking-wider">
                 <BellRing className="size-3.5" />
                 Author Alert Service
               </span>
-              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
                 {title}
               </h3>
               {subtitle && (
-                <p className="text-xs sm:text-sm text-white/90 max-w-xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
                   {subtitle}
                 </p>
               )}
@@ -98,7 +85,7 @@ export function CfpSubscribe({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.22 }}
-                    className="p-4 bg-white text-slate-900 border border-white rounded-2xl shadow-md flex items-start justify-between gap-3"
+                    className="p-4 bg-slate-50 text-slate-900 border border-slate-200 rounded-xl flex items-start justify-between gap-3"
                   >
                     <div className="flex items-start gap-3">
                       <CheckCircle2 className="w-5 h-5 text-[#0066FF] shrink-0 mt-0.5" />
@@ -133,7 +120,10 @@ export function CfpSubscribe({
                   >
                     <div className="flex flex-col sm:flex-row gap-2.5">
                       <input
+                        id="cfp-subscribe-email"
+                        name="email"
                         type="email"
+                        autoComplete="email"
                         required
                         aria-label="Email address for conference updates"
                         disabled={submitting}
@@ -143,12 +133,12 @@ export function CfpSubscribe({
                           setEmail(e.target.value);
                           if (errorMsg) setErrorMsg(null);
                         }}
-                        className="grow px-4 h-11 bg-white text-slate-900 text-xs sm:text-sm rounded-xl border border-white/90 shadow-xs focus:outline-none focus:ring-2 focus:ring-white placeholder:text-slate-400 disabled:opacity-60"
+                        className="grow px-4 h-11 bg-white text-slate-900 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0066FF] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/15 placeholder:text-slate-400 disabled:opacity-60 transition-colors"
                       />
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="h-11 px-5 bg-white hover:bg-[#F4F8FF] text-[#0066FF] font-extrabold text-xs sm:text-sm rounded-xl transition-colors shrink-0 flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer shadow-md"
+                        className="h-11 px-5 bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shrink-0 flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer shadow-xs whitespace-nowrap"
                       >
                         {submitting ? (
                           <Loader2 className="w-4 h-4 animate-spin" />
@@ -158,7 +148,7 @@ export function CfpSubscribe({
                       </button>
                     </div>
                     {errorMsg && (
-                      <p className="flex items-center gap-1.5 text-xs text-white font-semibold bg-white/15 px-3 py-1.5 rounded-lg border border-white/25">
+                      <p className="flex items-center gap-1.5 text-xs text-red-700 font-semibold bg-red-50 px-3 py-1.5 rounded-lg border border-red-200">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                         <span>{errorMsg}</span>
                       </p>

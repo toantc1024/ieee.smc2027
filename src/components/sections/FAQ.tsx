@@ -37,8 +37,13 @@ export function FAQ({
   footerPrompt = "Need assistance with paper submissions, invitation letters, or registration?",
   contactButtonLabel = "Email Secretariat",
   contactEmail = CONFERENCE_INFO.contactEmail,
-  showFooterPrompt = true,
+  showFooterPrompt = false,
 }: FAQProps) {
+  const isLegacyRedundantPrompt =
+    typeof footerPrompt === "string" &&
+    /Have an inquiry not answered above/i.test(footerPrompt);
+  const shouldShowFooterPrompt =
+    Boolean(showFooterPrompt) && !isLegacyRedundantPrompt;
   // Defensive sanitizer for legacy test-polluted DB entries
   const isPollutedTitle =
     typeof title === "string" && /Studio Live Synced Heading/i.test(title);
@@ -91,11 +96,11 @@ export function FAQ({
     );
     if (uniqueCats.length <= 1) return [];
     return [
-      { id: "All", label: "All", badge: safeItems.length },
+      { id: "All", label: "All", count: safeItems.length },
       ...uniqueCats.map((cat) => ({
         id: cat,
         label: cat,
-        badge: indexedFaqs.filter((f) => f.category === cat).length,
+        count: indexedFaqs.filter((f) => f.category === cat).length,
       })),
     ];
   }, [safeItems, indexedFaqs]);
@@ -172,7 +177,7 @@ export function FAQ({
           </div>
         )}
 
-        {showFooterPrompt && (
+        {shouldShowFooterPrompt && (
           <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 font-medium">
               <div className="size-8 rounded-lg bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center shrink-0">

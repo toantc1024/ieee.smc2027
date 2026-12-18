@@ -34,6 +34,99 @@ export interface ContactCardItem {
   copyButtonLabel?: string;
 }
 
+function extractCleanHotline(raw?: string): string {
+  const source = (raw || CONFERENCE_INFO.hotline || "").trim();
+  const phoneOnly = source.split(/[·•]/)[0]?.trim();
+  return phoneOnly || "+84 981 479 507";
+}
+
+function normalizeContactCard(
+  card: ContactCardItem,
+  fallbackHotline: string
+): ContactCardItem {
+  const cleanPhone = extractCleanHotline(fallbackHotline);
+  const cleanPhoneHref = `tel:${cleanPhone.replace(/[^+\d]/g, "")}`;
+
+  if (
+    card.actionLabel === "Open Website" ||
+    card.eyebrow === "Portal & Hotline"
+  ) {
+    return {
+      eyebrow: "Direct Hotline",
+      title: "Organizing Secretariat",
+      description:
+        "Immediate coordination via Assoc. Prof. Van-Phong Vu and the HCM-UTE local committee.",
+      primaryValue: cleanPhone,
+      secondaryValue: "Assoc. Prof. Van-Phong Vu • General Secretariat",
+      copyValue: cleanPhone,
+      actionLabel: "Call Now",
+      actionUrl: cleanPhoneHref,
+      copyButtonLabel: "Copy",
+    };
+  }
+
+  const label = `${card.eyebrow} ${card.title} ${card.actionLabel}`.toLowerCase();
+  const isPdfCard =
+    label.includes("pdf") || label.includes("cfp") || label.includes("brochure");
+  const isMailCard = label.includes("mail");
+  const isVenueCard =
+    label.includes("venue") || label.includes("map") || label.includes("district");
+  const isPhoneCard =
+    !isPdfCard &&
+    (label.includes("phone") ||
+      label.includes("hotline") ||
+      label.includes("call") ||
+      card.title === "Organizing Secretariat");
+
+  let primaryValue = card.primaryValue || "";
+  let secondaryValue = card.secondaryValue;
+  let copyValue = card.copyValue;
+  let actionLabel = card.actionLabel;
+  const copyButtonLabel =
+    !card.copyButtonLabel || /^copy\s+/i.test(card.copyButtonLabel)
+      ? "Copy"
+      : card.copyButtonLabel;
+
+  if (isPdfCard) {
+    primaryValue = primaryValue
+      .replace(/CFP\s*-\s*IEEE\s*SMC\s*2027\s*\(PDF\)/i, "CFP - IEEE SMC 2027 • Official PDF")
+      .replace(/\s*\(([^)]+)\)/g, " • $1");
+    if (secondaryValue) {
+      secondaryValue = secondaryValue.replace(/\s*·\s*/g, " • ");
+    }
+    if (!actionLabel || /download\s+pdf/i.test(actionLabel)) {
+      actionLabel = "Open PDF";
+    }
+  } else if (isPhoneCard) {
+    const strippedPrimary = extractCleanHotline(primaryValue || fallbackHotline);
+    primaryValue = strippedPrimary;
+    copyValue = extractCleanHotline(copyValue || strippedPrimary);
+    if (!secondaryValue || /Van-Phong Vu/i.test(secondaryValue)) {
+      secondaryValue = "Assoc. Prof. Van-Phong Vu • General Secretariat";
+    }
+    if (!actionLabel || /call\s+hotline/i.test(actionLabel)) {
+      actionLabel = "Call Now";
+    }
+  } else if (isVenueCard) {
+    if (!actionLabel || /google\s+maps/i.test(actionLabel)) {
+      actionLabel = "Open Map";
+    }
+  } else if (isMailCard) {
+    if (!actionLabel) {
+      actionLabel = "Send Email";
+    }
+  }
+
+  return {
+    ...card,
+    primaryValue: primaryValue.replace(/\s*\(([^)]+)\)/g, " • $1"),
+    secondaryValue: secondaryValue?.replace(/\s*\(([^)]+)\)/g, " • $1"),
+    copyValue,
+    actionLabel,
+    copyButtonLabel,
+  };
+}
+
 export function buildDefaultContactCards({
   email = CONFERENCE_INFO.contactEmail,
   venue = CONFERENCE_INFO.venue,
@@ -49,7 +142,8 @@ export function buildDefaultContactCards({
   hotline?: string;
   googleMapsUrl?: string;
 }): ContactCardItem[] {
-  const cleanPhoneHref = `tel:${hotline.replace(/[^+\d]/g, "")}`;
+  const cleanPhone = extractCleanHotline(hotline);
+  const cleanPhoneHref = `tel:${cleanPhone.replace(/[^+\d]/g, "")}`;
 
   return [
     {
@@ -61,19 +155,19 @@ export function buildDefaultContactCards({
       copyValue: email,
       actionLabel: "Send Email",
       actionUrl: `mailto:${email}`,
-      copyButtonLabel: "Copy Email",
+      copyButtonLabel: "Copy",
     },
     {
       eyebrow: "Direct Hotline",
       title: "Organizing Secretariat",
       description:
         "Immediate coordination via Assoc. Prof. Van-Phong Vu and the HCM-UTE local committee.",
-      primaryValue: hotline,
-      secondaryValue: "Assoc. Prof. Van-Phong Vu · Local Organizing Chair",
-      copyValue: hotline,
-      actionLabel: "Call Hotline",
+      primaryValue: cleanPhone,
+      secondaryValue: "Assoc. Prof. Van-Phong Vu • General Secretariat",
+      copyValue: cleanPhone,
+      actionLabel: "Call Now",
       actionUrl: cleanPhoneHref,
-      copyButtonLabel: "Copy Phone",
+      copyButtonLabel: "Copy",
     },
     {
       eyebrow: "Conference Venue",
@@ -83,21 +177,21 @@ export function buildDefaultContactCards({
       primaryValue: venue,
       secondaryValue: address,
       copyValue: `${venue}, ${address}`,
-      actionLabel: "Google Maps",
+      actionLabel: "Open Map",
       actionUrl: googleMapsUrl,
-      copyButtonLabel: "Copy Address",
+      copyButtonLabel: "Copy",
     },
     {
       eyebrow: "Official CFP PDF",
       title: "Call for Papers Brochure",
       description:
         "Download the official 2-page IEEE SMC 2027 Call for Papers PDF with all 69 topics and dates.",
-      primaryValue: "CFP - IEEE SMC 2027 (PDF)",
-      secondaryValue: "SSE · Cybernetics · Human-Machine Systems",
+      primaryValue: "CFP - IEEE SMC 2027 • Official PDF",
+      secondaryValue: "SSE • Cybernetics • Human-Machine Systems",
       copyValue: "https://ieeesmc2027.org/cfp-ieee-smc-2027.pdf",
-      actionLabel: "Download PDF",
+      actionLabel: "Open PDF",
       actionUrl: CONFERENCE_INFO.cfpPdfUrl,
-      copyButtonLabel: "Copy Link",
+      copyButtonLabel: "Copy",
     },
   ];
 }
@@ -133,27 +227,9 @@ export function ContactCards({
 
   const resolvedCards: ContactCardItem[] =
     Array.isArray(cards) && cards.length > 0
-      ? cards.map((card): ContactCardItem => {
-          // Replace circular self-link "Open Website" card if saved in DB
-          if (
-            card.actionLabel === "Open Website" ||
-            card.eyebrow === "Portal & Hotline"
-          ) {
-            return {
-              eyebrow: "Direct Hotline",
-              title: "Organizing Secretariat",
-              description:
-                "Phone coordination with Assoc. Prof. Van-Phong Vu and the HCM-UTE organizing desk.",
-              primaryValue: hotline || CONFERENCE_INFO.hotline,
-              secondaryValue: "Assoc. Prof. Van-Phong Vu · Local Organizing Chair",
-              copyValue: hotline || CONFERENCE_INFO.hotline,
-              actionLabel: "Call Hotline",
-              actionUrl: `tel:${(hotline || CONFERENCE_INFO.hotline).replace(/[^+\d]/g, "")}`,
-              copyButtonLabel: "Copy Phone",
-            };
-          }
-          return card;
-        })
+      ? cards.map((card) =>
+          normalizeContactCard(card, hotline || CONFERENCE_INFO.hotline)
+        )
       : buildDefaultContactCards({
           email: email || CONFERENCE_INFO.contactEmail,
           location,
@@ -187,12 +263,13 @@ export function ContactCards({
 
   const getIconForCard = (card: ContactCardItem, idx: number) => {
     const label = `${card.eyebrow} ${card.title} ${card.actionLabel}`.toLowerCase();
+    if (label.includes("pdf") || label.includes("cfp") || label.includes("brochure"))
+      return FileDown;
     if (label.includes("mail")) return Mail;
-    if (label.includes("phone") || label.includes("hotline") || label.includes("call"))
-      return Phone;
     if (label.includes("venue") || label.includes("map") || label.includes("district"))
       return MapPin;
-    if (label.includes("pdf") || label.includes("cfp")) return FileDown;
+    if (label.includes("phone") || label.includes("hotline") || label.includes("call"))
+      return Phone;
     const fallbacks = [Mail, Phone, MapPin, FileDown];
     return fallbacks[idx % fallbacks.length];
   };
@@ -272,7 +349,7 @@ export function ContactCards({
                     </div>
 
                     {card.primaryValue && (
-                      <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl text-xs">
+                      <div className="min-h-[64px] flex flex-col justify-center p-3 bg-slate-50 border border-slate-200/80 rounded-xl text-xs">
                         <span
                           className={`block font-mono font-bold text-slate-900 ${
                             card.primaryValue.includes("@") ||
@@ -307,10 +384,10 @@ export function ContactCards({
                           ? "noopener noreferrer"
                           : undefined
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-semibold bg-[#0066FF] hover:bg-[#0052CC] text-white transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#0066FF] hover:bg-[#0052CC] text-white transition-colors"
                     >
-                      <span>{card.actionLabel || "Open"}</span>
-                      <ExternalLink className="size-3" />
+                      <span className="whitespace-nowrap">{card.actionLabel || "Open"}</span>
+                      <ExternalLink className="size-3 shrink-0" />
                     </a>
 
                     <button
@@ -321,17 +398,17 @@ export function ContactCards({
                           card.copyValue || card.primaryValue
                         )
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-semibold bg-white text-slate-800 border border-slate-200 hover:border-[#0066FF] hover:text-[#0066FF] transition-colors cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-slate-800 border border-slate-200 hover:border-[#0066FF] hover:text-[#0066FF] transition-colors cursor-pointer"
                     >
                       {copiedKey === copyKey ? (
                         <>
-                          <Check className="size-3.5 text-emerald-600" />
-                          <span className="text-emerald-700">Copied</span>
+                          <Check className="size-3.5 text-emerald-600 shrink-0" />
+                          <span className="text-emerald-700 whitespace-nowrap">Copied</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="size-3.5" />
-                          <span>{card.copyButtonLabel || "Copy"}</span>
+                          <Copy className="size-3.5 shrink-0" />
+                          <span className="whitespace-nowrap">{card.copyButtonLabel || "Copy"}</span>
                         </>
                       )}
                     </button>

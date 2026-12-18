@@ -11,7 +11,6 @@ import {
   ArrowUpRight,
   CalendarDays,
   Newspaper,
-  ArrowRight,
 } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import {
@@ -25,21 +24,24 @@ import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
 import {
   DEFAULT_NEWS_ITEMS,
   getNewsDetailUrl,
+  sanitizeNewsItems,
   type NewsItem,
 } from "@/data/news-data";
 
-export { DEFAULT_NEWS_ITEMS, getNewsDetailUrl, type NewsItem };
+export { DEFAULT_NEWS_ITEMS, getNewsDetailUrl, sanitizeNewsItems, type NewsItem };
 
 export interface NewsListProps {
   title?: string;
   subtitle?: string;
   items?: NewsItem[];
+  limit?: number;
 }
 
 export function NewsList({
   title = "Official Announcements & Updates",
   subtitle = "CFP milestones, proposal deadlines, and venue updates from the IEEE SMC 2027 Organizing Committee.",
   items: itemsProp,
+  limit,
 }: NewsListProps) {
   const pathname = usePathname();
   const isNewsPage = pathname === "/news";
@@ -143,9 +145,12 @@ export function NewsList({
   }, [hasExplicitItems]);
 
   const items = useMemo(
-    () => (hasExplicitItems ? itemsProp! : fetchedItems),
+    () => sanitizeNewsItems(hasExplicitItems ? itemsProp! : fetchedItems),
     [hasExplicitItems, itemsProp, fetchedItems]
   );
+
+  const effectiveLimit = isNewsPage ? (limit ?? Infinity) : (limit ?? 3);
+  const isPreviewMode = effectiveLimit <= 3 || items.length < 4;
 
   // Only show categories that actually have items
   const categoryTabs = useMemo(() => {
@@ -157,20 +162,22 @@ export function NewsList({
       }
     });
     return [
-      { id: "All", label: "All", badge: items.length },
+      { id: "All", label: "All", count: items.length },
       ...Array.from(counts.entries()).map(([cat, count]) => ({
         id: cat,
         label: cat,
-        badge: count,
+        count,
       })),
     ];
   }, [items]);
+
+  const effectiveCategory = isPreviewMode ? "All" : activeCategory;
 
   const filteredAndSortedItems = useMemo(() => {
     const indexed = items.map((item, origIdx) => ({ item, origIdx }));
     const filtered = indexed.filter(({ item }) => {
       const matchesCat =
-        activeCategory === "All" || item.category === activeCategory;
+        effectiveCategory === "All" || item.category === effectiveCategory;
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
         !q ||
@@ -189,15 +196,15 @@ export function NewsList({
       ).getTime();
       return (Number.isNaN(timeB) ? 0 : timeB) - (Number.isNaN(timeA) ? 0 : timeA);
     });
-  }, [items, activeCategory, searchQuery]);
+  }, [items, effectiveCategory, searchQuery]);
 
   // On homepage, keep scannable 3 cards; on /news or active search show all
   const visibleItems = useMemo(() => {
-    if (isNewsPage || searchQuery.trim()) {
+    if ((isNewsPage && limit === undefined) || searchQuery.trim()) {
       return filteredAndSortedItems;
     }
-    return filteredAndSortedItems.slice(0, 3);
-  }, [filteredAndSortedItems, isNewsPage, searchQuery]);
+    return filteredAndSortedItems.slice(0, effectiveLimit);
+  }, [filteredAndSortedItems, isNewsPage, limit, searchQuery, effectiveLimit]);
 
   return (
     <SectionContainer id="news" fullWidthBg="bg-white">
@@ -221,48 +228,54 @@ export function NewsList({
           {!isNewsPage && (
             <Link
               href="/news"
-              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-900 text-xs sm:text-sm font-semibold transition-colors self-start md:self-auto shrink-0"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-slate-100 hover:bg-[#0066FF] border border-slate-200 hover:border-[#0066FF] text-slate-900 hover:text-white text-xs sm:text-sm font-semibold transition-colors self-start md:self-auto shrink-0 whitespace-nowrap group/all"
             >
-              <span>All Announcements</span>
-              <ArrowRight className="size-4 text-[#0066FF]" />
+              <span>View All Bulletins</span>
+              <ArrowUpRight className="size-4 text-[#0066FF] group-hover/all:text-white transition-colors" />
             </Link>
           )}
         </ViewportReveal>
 
-        {/* Filter & Search Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <MotionPillTabs
-            tabs={categoryTabs}
-            activeId={activeCategory}
-            onChange={setActiveCategory}
-            groupId="news-category-pill"
-            variant="light"
-          />
-
-          {isNewsPage && (
-            <div className="relative w-full lg:w-72 shrink-0">
-              <Search className="size-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="search"
-                aria-label="Search conference announcements"
-                placeholder="Search announcements..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9.5 pr-8 h-10 bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#0066FF] rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-colors"
+        {/* Filter & Search Bar — only shown on full archive (>= 4 items & not 3-card preview) */}
+        {(!isPreviewMode || isNewsPage) && (
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            {!isPreviewMode ? (
+              <MotionPillTabs
+                tabs={categoryTabs}
+                activeId={activeCategory}
+                onChange={setActiveCategory}
+                groupId="news-category-pill"
+                variant="light"
               />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
-                  aria-label="Clear search"
-                >
-                  <X className="size-3.5" />
-                </button>
-              )}
-            </div>
-          )}
-        </div>
+            ) : (
+              <div />
+            )}
+
+            {isNewsPage && (
+              <div className="relative w-full lg:w-72 shrink-0">
+                <Search className="size-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  aria-label="Search conference announcements"
+                  placeholder="Search announcements..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-9.5 pr-8 h-10 bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#0066FF] rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                    aria-label="Clear search"
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Responsive Card Grid */}
         {visibleItems.length === 0 ? (

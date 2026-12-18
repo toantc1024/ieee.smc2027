@@ -37,6 +37,8 @@ export interface PaymentChannelItem {
   ctaUrl?: string;
 }
 
+const OFFICIAL_TREASURY_FOOTER = "HCM-UTE Official Treasury • Vietcombank";
+
 export const DEFAULT_PAYMENT_CHANNELS: PaymentChannelItem[] = [
   {
     iconType: "bank",
@@ -57,7 +59,7 @@ export const DEFAULT_PAYMENT_CHANNELS: PaymentChannelItem[] = [
       },
       { label: "Bank", value: "Vietcombank • Thu Duc Branch" },
     ],
-    footerLeft: "VAT e-Invoice Supported",
+    footerLeft: OFFICIAL_TREASURY_FOOTER,
     footerRight: "Currency: VND",
   },
   {
@@ -83,7 +85,7 @@ export const DEFAULT_PAYMENT_CHANNELS: PaymentChannelItem[] = [
         copyValue: CONFERENCE_BANK_INFO.swiftBic,
       },
     ],
-    footerLeft: "Vietcombank Ho Chi Minh City",
+    footerLeft: OFFICIAL_TREASURY_FOOTER,
     footerRight: "Currency: USD",
   },
   {
@@ -101,10 +103,99 @@ export const DEFAULT_PAYMENT_CHANNELS: PaymentChannelItem[] = [
         label: "Early Bird Cutoff",
         value: "July 05, 2027 • From $580 Author",
       },
+      {
+        label: "Accepted Cards",
+        value: "Visa, MasterCard & JCB International",
+      },
     ],
-    tags: [{ label: "VISA" }, { label: "MasterCard" }, { label: "JCB" }],
+    footerLeft: "PCI-DSS 3D-Secure Gateway",
+    footerRight: "Currency: USD / VND",
   },
 ];
+
+const LEGACY_WIRE_FOOTERS = new Set([
+  "VAT e-Invoice Supported",
+  "VAT e-Invoice Available",
+  "Vietcombank Ho Chi Minh City",
+  "Currency: USD",
+]);
+
+function normalizeChannelItem(ch: PaymentChannelItem): PaymentChannelItem {
+  const titleTrimmed = (ch.title || "").trim();
+
+  // Normalize legacy stored Payoo card channel so all 3 cards have 3 matching detail rows & identical height
+  if (
+    ch.iconType === "card" &&
+    /^Payoo\s+(Credit Card Gateway|&\s*International Cards)$/i.test(titleTrimmed)
+  ) {
+    const rawDetails = Array.isArray(ch.details) ? ch.details : [];
+    let nextDetails = rawDetails;
+    if (rawDetails.length === 0) {
+      nextDetails = DEFAULT_PAYMENT_CHANNELS[2].details;
+    } else if (
+      rawDetails.length === 2 &&
+      !rawDetails.some((d) => /Accepted Cards/i.test(d.label))
+    ) {
+      nextDetails = [
+        ...rawDetails,
+        {
+          label: "Accepted Cards",
+          value: "Visa, MasterCard & JCB International",
+        },
+      ];
+    }
+
+    return {
+      ...ch,
+      details: nextDetails,
+      tags: [],
+      ctaUrl: ch.ctaUrl === "/registration" ? undefined : ch.ctaUrl,
+      footerLeft: ch.footerLeft || "PCI-DSS 3D-Secure Gateway",
+      footerRight: ch.footerRight || "Currency: USD / VND",
+    };
+  }
+
+  // Normalize legacy stored domestic/international wire channels to clarify HCM-UTE Official Treasury • Vietcombank without () clutter
+  if (
+    (ch.iconType === "bank" || ch.iconType === "globe") &&
+    /^(VietQR & NAPAS 24\/7|Domestic Bank Transfer|USD SWIFT Bank Transfer|International Wire Transfer)$/i.test(
+      titleTrimmed
+    )
+  ) {
+    const fallbackChannel =
+      ch.iconType === "bank"
+        ? DEFAULT_PAYMENT_CHANNELS[0]
+        : DEFAULT_PAYMENT_CHANNELS[1];
+    const rawDetails = Array.isArray(ch.details) ? ch.details : [];
+    const cleanedDetails = (
+      rawDetails.length === 3 ? rawDetails : fallbackChannel.details
+    ).map((d) => ({
+      ...d,
+      value: d.value.replace(/\s*\([^)]*\)/g, "").trim(),
+    }));
+
+    const useTreasuryFooter =
+      !ch.footerLeft ||
+      LEGACY_WIRE_FOOTERS.has(ch.footerLeft.trim()) ||
+      /\(/.test(ch.footerLeft);
+
+    return {
+      ...ch,
+      details: cleanedDetails,
+      footerLeft: useTreasuryFooter ? OFFICIAL_TREASURY_FOOTER : ch.footerLeft,
+      footerRight:
+        ch.iconType === "bank"
+          ? ch.footerRight === "Automated Reconciliation" || !ch.footerRight
+            ? "Currency: VND"
+            : ch.footerRight
+          : ch.footerRight === "SWIFT Verified" || !ch.footerRight
+            ? "Currency: USD"
+            : ch.footerRight,
+    };
+  }
+
+  return ch;
+}
 
 export interface PaymentChannelsBlockProps {
   title?: string;
@@ -118,10 +209,11 @@ export function PaymentChannelsBlock({
   channels = DEFAULT_PAYMENT_CHANNELS,
 }: PaymentChannelsBlockProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const list =
+  const rawList =
     Array.isArray(channels) && channels.length > 0
       ? channels
       : DEFAULT_PAYMENT_CHANNELS;
+  const list = rawList.map(normalizeChannelItem);
 
   const handleCopy = (key: string, value: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -172,7 +264,7 @@ export function PaymentChannelsBlock({
                     <h3 className="text-base font-extrabold text-slate-900">
                       {ch.title}
                     </h3>
-                    <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                    <p className="mt-1 text-xs text-slate-600 leading-relaxed min-h-[38px]">
                       {ch.description}
                     </p>
                   </div>
@@ -184,7 +276,7 @@ export function PaymentChannelsBlock({
                       return (
                         <div
                           key={dIdx}
-                          className="rounded-xl bg-white border border-slate-200/80 px-3 py-2 flex items-center justify-between gap-2"
+                          className="rounded-xl bg-white border border-slate-200/80 px-3 py-2 min-h-[52px] flex items-center justify-between gap-2"
                         >
                           <div className="min-w-0">
                             <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">

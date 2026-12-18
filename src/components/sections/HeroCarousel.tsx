@@ -14,8 +14,6 @@ import {
   FileText,
   CalendarClock,
   Layers,
-  Cpu,
-  Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -23,7 +21,6 @@ import {
   useActiveBuilderSubIndex,
 } from "@/modules/website-builder/utils/sub-item-path";
 import {
-  SPRING_LIFT,
   SPRING_PILL,
   useMotionSafe,
 } from "@/components/motion/motion-primitives";
@@ -61,8 +58,8 @@ export const DEFAULT_CAROUSEL_SLIDES: CarouselSlide[] = [
       href: "/submissions",
     },
     secondaryAction: {
-      label: "CFP PDF",
-      href: "/CFP - IEEE SMC 2027.pdf",
+      label: "Official CFP PDF",
+      href: "/cfp-ieee-smc-2027.pdf",
     },
   },
 ];
@@ -75,16 +72,6 @@ export interface HeroCarouselProps {
   showOverlayText?: boolean;
   showIndicators?: boolean;
   className?: string;
-}
-
-const QUICK_PILLARS = [
-  { label: "Systems", pillarId: "systems", icon: Layers },
-  { label: "Cybernetics", pillarId: "cybernetics", icon: Cpu },
-  { label: "Human-Machine", pillarId: "humans", icon: Users },
-] as const;
-
-function pad2(n: number): string {
-  return String(n).padStart(2, "0");
 }
 
 function isOfficialBannerImage(src: string): boolean {
@@ -123,22 +110,17 @@ export function HeroCarousel({
 
   const activeSlide = slides[activeIdx] || DEFAULT_CAROUSEL_SLIDES[0];
 
-  // Live countdown to Full Paper Deadline: April 08, 2027 23:59 AoE (UTC-12 -> Apr 09 11:59:59 UTC)
-  const [countdown, setCountdown] = useState<{
-    days: number;
-    hours: number;
-  } | null>(null);
+  // Live countdown (days left) to Full Paper Deadline: April 08, 2027 23:59 AoE (UTC-12 -> Apr 09 11:59:59 UTC)
+  const [daysLeft, setDaysLeft] = useState<number | null>(null);
 
   useEffect(() => {
     const targetUtc = Date.UTC(2027, 3, 9, 11, 59, 59);
     const update = () => {
-      const diff = Math.max(0, targetUtc - Date.now());
-      const days = Math.floor(diff / 86_400_000);
-      const hours = Math.floor((diff % 86_400_000) / 3_600_000);
-      setCountdown({ days, hours });
+      const days = Math.max(0, Math.floor((targetUtc - Date.now()) / 86_400_000));
+      setDaysLeft(days);
     };
     update();
-    const timerId = window.setInterval(update, 30_000);
+    const timerId = window.setInterval(update, 60_000);
     return () => window.clearInterval(timerId);
   }, []);
 
@@ -181,32 +163,31 @@ export function HeroCarousel({
     [nextSlide, prevSlide]
   );
 
-  const handlePillarJump = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    pillarId?: string
-  ) => {
+  const handleTracksJump = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (typeof document === "undefined") return;
     const tracksEl = document.getElementById("tracks");
     if (tracksEl) {
       e.preventDefault();
-      if (pillarId && typeof window !== "undefined") {
-        window.history.replaceState(null, "", `?pillar=${pillarId}#tracks`);
-        window.dispatchEvent(new PopStateEvent("popstate"));
+      if (typeof window !== "undefined") {
+        window.history.replaceState(null, "", "#tracks");
       }
       tracksEl.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
     } else {
       e.preventDefault();
-      const target = pillarId
-        ? `/submissions?pillar=${pillarId}#tracks`
-        : "/submissions#tracks";
-      router.push(target);
+      router.push("/submissions#tracks");
     }
   };
 
   const handleTemplatesJump = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (typeof document === "undefined") return;
     const templatesEl = document.getElementById("templates");
-    if (!templatesEl) {
+    if (templatesEl) {
+      e.preventDefault();
+      if (typeof window !== "undefined") {
+        window.history.replaceState(null, "", "#templates");
+      }
+      templatesEl.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
+    } else {
       e.preventDefault();
       router.push("/submissions#templates");
     }
@@ -217,20 +198,16 @@ export function HeroCarousel({
   const shouldShowOverlay =
     Boolean(showOverlayText) && !isOfficialBannerImage(activeDesktopSrc);
 
-  const rawPrimaryHref = activeSlide.primaryAction?.href?.trim() || "/submissions";
-  const primaryCtaHref =
-    rawPrimaryHref === "/#cfp" ? "#cfp" : rawPrimaryHref;
-  const rawPrimaryLabel = activeSlide.primaryAction?.label?.trim();
-  const primaryCtaLabel =
-    !rawPrimaryLabel || rawPrimaryLabel === "Call for Papers"
-      ? "Submit Paper"
-      : rawPrimaryLabel;
-
   const rawSecondaryHref = activeSlide.secondaryAction?.href?.trim();
   const cfpPdfHref =
-    rawSecondaryHref && rawSecondaryHref.toLowerCase().endsWith(".pdf")
+    rawSecondaryHref &&
+    rawSecondaryHref.toLowerCase().endsWith(".pdf") &&
+    rawSecondaryHref !== "/CFP - IEEE SMC 2027.pdf"
       ? rawSecondaryHref
-      : "/CFP - IEEE SMC 2027.pdf";
+      : "/cfp-ieee-smc-2027.pdf";
+
+  const countdownBadgeLabel =
+    daysLeft !== null ? `${daysLeft}d left` : "Apr 08";
 
   return (
     <div
@@ -278,7 +255,7 @@ export function HeroCarousel({
                 zIndex: isCurrent ? 2 : 1,
                 pointerEvents: isCurrent ? "auto" : "none",
               }}
-              className="absolute inset-0"
+              className="absolute inset-0 overflow-hidden"
             >
               <Image
                 src={desktopSrc}
@@ -310,7 +287,7 @@ export function HeroCarousel({
                   quality={90}
                   unoptimized={isUnoptimizedMobile}
                   sizes="(max-width: 767px) 100vw, 1px"
-                  className="object-cover object-center block md:hidden"
+                  className="object-cover object-bottom scale-[1.018] origin-bottom block md:hidden"
                 />
               )}
 
@@ -356,12 +333,12 @@ export function HeroCarousel({
                   )}
                   {activeSlide.secondaryAction && (
                     <a
-                      href={activeSlide.secondaryAction.href || "/CFP - IEEE SMC 2027.pdf"}
+                      href={cfpPdfHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white/95 hover:bg-white text-[#0066FF] font-bold text-sm rounded-xl shadow-sm transition-colors"
                     >
-                      <span>{activeSlide.secondaryAction.label || "CFP PDF"}</span>
+                      <span>{activeSlide.secondaryAction.label || "Official CFP PDF"}</span>
                     </a>
                   )}
                 </div>
@@ -436,87 +413,102 @@ export function HeroCarousel({
         )}
       </section>
 
-      {/* 2. Crisp White + Vibrant Active Blue (#0066FF) CFP Quick-Apply Bar */}
-      <div className="w-full bg-white border-b border-slate-200/90 shadow-xs">
-        <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 xl:gap-4">
-          {/* Left: Vibrant Active-Blue Live Deadline Badge + Countdown Pill */}
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-[#EBF3FF] border border-[#0066FF]/20 text-[#0066FF]">
-              <CalendarClock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
-              <span className="text-xs font-bold tracking-tight">
-                Full Paper: Apr 08, 2027
+      {/* 2. Clean Quick-Apply Strip (1 single row on md+ desktop, structured 2-row grid on <md mobile) */}
+      <div className="w-full bg-white border-b border-slate-200/90 shadow-2xs">
+        <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)]">
+          {/* Desktop (md+): Single clean horizontal row */}
+          <div className="hidden md:flex md:items-center md:justify-between gap-4 py-2.5">
+            <div className="inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 text-xs lg:text-[13px] font-semibold text-slate-800">
+                <CalendarClock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                <span>Paper Submission: Apr 08, 2027</span>
               </span>
               <span
                 aria-live="off"
-                className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#0066FF] text-white font-mono tabular-nums text-[11px] font-bold leading-none"
+                className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0066FF] text-white font-mono tabular-nums text-[11px] font-bold leading-tight shadow-2xs"
               >
-                {countdown
-                  ? `${countdown.days}d : ${pad2(countdown.hours)}h`
-                  : "—d : —h"}
+                {countdownBadgeLabel}
               </span>
+            </div>
+
+            <div className="flex items-center gap-2 lg:gap-2.5 shrink-0">
+              <a
+                href="#tracks"
+                onClick={handleTracksJump}
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#F5F9FF] hover:bg-[#EBF3FF] border border-[#0066FF]/20 hover:border-[#0066FF]/40 text-slate-800 hover:text-[#0066FF] text-xs font-semibold whitespace-nowrap transition-colors"
+              >
+                <Layers className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                <span>69 CFP Topics</span>
+                <ArrowUpRight className="w-3 h-3 text-[#0066FF]/80 shrink-0" />
+              </a>
+
+              <a
+                href="#templates"
+                onClick={handleTemplatesJump}
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-slate-50 hover:bg-[#EBF3FF]/70 border border-slate-200 hover:border-[#0066FF]/35 text-slate-800 hover:text-[#0066FF] text-xs font-semibold whitespace-nowrap transition-colors"
+              >
+                <FileText className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                <span>LaTeX &amp; Word Templates</span>
+              </a>
+
+              <a
+                href={cfpPdfHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#EBF3FF]/75 hover:bg-[#EBF3FF] border border-[#0066FF]/25 text-[#0066FF] text-xs font-bold whitespace-nowrap transition-colors"
+              >
+                <FileDown className="w-3.5 h-3.5 shrink-0" />
+                <span>Official CFP PDF</span>
+              </a>
             </div>
           </div>
 
-          {/* Middle: 3 Clickable Pillar Chips + 69 CFP Topics */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {QUICK_PILLARS.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <a
-                  key={pillar.pillarId}
-                  href="#tracks"
-                  onClick={(e) => handlePillarJump(e, pillar.pillarId)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F5F9FF] hover:bg-[#EBF3FF] border border-[#0066FF]/15 hover:border-[#0066FF]/35 text-xs font-semibold text-slate-700 hover:text-[#0066FF] transition-colors"
-                >
-                  <Icon className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
-                  <span>{pillar.label}</span>
-                </a>
-              );
-            })}
-            <a
-              href="#tracks"
-              onClick={(e) => handlePillarJump(e)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EBF3FF]/75 hover:bg-[#EBF3FF] text-[#0066FF] text-xs font-bold transition-colors"
-            >
-              <span>69 CFP Topics</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
-          {/* Right: Submit Paper Primary CTA + CFP PDF + Templates */}
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <motion.div
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.98 }}
-              transition={SPRING_LIFT}
-            >
-              <Link
-                href={primaryCtaHref}
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs shadow-[#0066FF]/25 transition-colors"
+          {/* Mobile (< md): Clean structured 2-row layout (~76px total height) */}
+          <div className="md:hidden py-2.5 space-y-2">
+            {/* Row 1: Full-width flex-between deadline & countdown */}
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 tracking-tight whitespace-nowrap">
+                <CalendarClock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                <span>Full Paper: Apr 08, 2027</span>
+              </span>
+              <span
+                aria-live="off"
+                className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0066FF] text-white font-mono tabular-nums text-[11px] font-bold leading-tight shrink-0"
               >
-                <span>{primaryCtaLabel}</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
-            </motion.div>
+                {countdownBadgeLabel}
+              </span>
+            </div>
 
-            <a
-              href={cfpPdfHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#EBF3FF]/70 hover:bg-[#EBF3FF] border border-[#0066FF]/20 text-[#0066FF] text-xs font-bold transition-colors"
-            >
-              <FileDown className="w-3.5 h-3.5" />
-              <span>CFP PDF</span>
-            </a>
+            {/* Row 2: Symmetrical 3-column equal-width quick links */}
+            <div className="grid grid-cols-3 gap-1.5">
+              <a
+                href="#tracks"
+                onClick={handleTracksJump}
+                className="inline-flex items-center justify-center gap-1 h-7 px-2 rounded-md bg-[#F5F9FF] active:bg-[#EBF3FF] border border-[#0066FF]/20 text-slate-800 text-[11.5px] font-semibold whitespace-nowrap transition-colors"
+              >
+                <Layers className="w-3 h-3 text-[#0066FF] shrink-0" />
+                <span>69 Topics</span>
+              </a>
 
-            <a
-              href="#templates"
-              onClick={handleTemplatesJump}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-slate-50 hover:bg-[#EBF3FF]/60 border border-slate-200 hover:border-[#0066FF]/25 text-slate-700 hover:text-[#0066FF] text-xs font-semibold transition-colors"
-            >
-              <FileText className="w-3.5 h-3.5 text-[#0066FF]" />
-              <span>Templates</span>
-            </a>
+              <a
+                href="#templates"
+                onClick={handleTemplatesJump}
+                className="inline-flex items-center justify-center gap-1 h-7 px-2 rounded-md bg-slate-50 active:bg-[#EBF3FF] border border-slate-200 text-slate-800 text-[11.5px] font-semibold whitespace-nowrap transition-colors"
+              >
+                <FileText className="w-3 h-3 text-[#0066FF] shrink-0" />
+                <span>Templates</span>
+              </a>
+
+              <a
+                href={cfpPdfHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1 h-7 px-2 rounded-md bg-[#EBF3FF]/80 active:bg-[#EBF3FF] border border-[#0066FF]/25 text-[#0066FF] text-[11.5px] font-bold whitespace-nowrap transition-colors"
+              >
+                <FileDown className="w-3 h-3 shrink-0" />
+                <span>CFP PDF</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

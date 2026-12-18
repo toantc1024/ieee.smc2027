@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, LayoutGroup } from "motion/react";
 import {
   Search,
+  LayoutGrid,
   Layers,
   Cpu,
   Users,
@@ -43,43 +44,6 @@ export interface TracksExplorerProps {
   subtitle?: string;
   searchPlaceholder?: string;
   compactPreview?: boolean;
-}
-
-interface PillarTheme {
-  tabBg: string;
-  badgeBg: string;
-  borderHover: string;
-  dot: string;
-  accentText: string;
-}
-
-function getPillarTheme(idOrCode?: string): PillarTheme {
-  const key = (idOrCode || "").toLowerCase();
-  if (key.includes("cyb")) {
-    return {
-      tabBg: "bg-[#B45309] shadow-md shadow-[#B45309]/25",
-      badgeBg: "bg-amber-50 text-amber-800 border-amber-200",
-      borderHover: "hover:border-amber-400/80",
-      dot: "bg-[#B45309]",
-      accentText: "text-[#B45309]",
-    };
-  }
-  if (key.includes("hum") || key.includes("hms")) {
-    return {
-      tabBg: "bg-[#0F766E] shadow-md shadow-[#0F766E]/25",
-      badgeBg: "bg-teal-50 text-teal-800 border-teal-200",
-      borderHover: "hover:border-teal-400/80",
-      dot: "bg-[#0F766E]",
-      accentText: "text-[#0F766E]",
-    };
-  }
-  return {
-    tabBg: "bg-[#0066FF] shadow-md shadow-[#0066FF]/25",
-    badgeBg: "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/25",
-    borderHover: "hover:border-[#0066FF]/55",
-    dot: "bg-[#0066FF]",
-    accentText: "text-[#0066FF]",
-  };
 }
 
 export function TracksExplorer({
@@ -176,6 +140,12 @@ export function TracksExplorer({
     return effectiveTab;
   }, [effectiveTab, trimmedQuery, perPillarMatches, totalMatches]);
 
+  const activePillar = useMemo(() => {
+    if (resolvedTab === "all") return null;
+    const idx = Math.max(0, Math.min(Number(resolvedTab) || 0, safePillars.length - 1));
+    return safePillars[idx] || null;
+  }, [resolvedTab, safePillars]);
+
   const visibleItems = useMemo(() => {
     if (resolvedTab === "all") {
       return perPillarMatches.flat();
@@ -241,6 +211,8 @@ export function TracksExplorer({
           <div className="relative w-full lg:w-80 shrink-0">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
             <input
+              id="cfp-topic-search"
+              name="topicSearch"
               type="text"
               aria-label="Search all CFP topics"
               placeholder={searchPlaceholder}
@@ -266,16 +238,53 @@ export function TracksExplorer({
           </div>
         </div>
 
-        {/* Color-Coded CFP Pillar Tabs */}
+        {/* Clean Editorial CFP Pillar Tabs — All Pillars First */}
         <LayoutGroup id="cfp-pillar-tabs">
           <div
             role="tablist"
             className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs"
           >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={resolvedTab === "all"}
+              onClick={() => setSelectedTab("all")}
+              className={cn(
+                "relative z-10 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer select-none",
+                resolvedTab === "all"
+                  ? "text-white"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/80"
+              )}
+            >
+              {resolvedTab === "all" && (
+                <motion.span
+                  layoutId="tracks-active-pillar-pill"
+                  transition={SPRING_PILL}
+                  className="absolute inset-0 -z-10 rounded-xl bg-[#0066FF] shadow-md shadow-[#0066FF]/25"
+                />
+              )}
+              <LayoutGrid
+                className={cn(
+                  "w-3.5 h-3.5 shrink-0",
+                  resolvedTab === "all" ? "text-white" : "text-slate-500"
+                )}
+              />
+              <span>All Pillars</span>
+              <span
+                className={cn(
+                  "px-1.5 py-0.5 rounded-md text-[11px] font-mono tabular-nums",
+                  resolvedTab === "all"
+                    ? "bg-white/20 text-white"
+                    : "bg-slate-100 text-slate-600"
+                )}
+              >
+                {totalMatches}
+              </span>
+            </button>
+
             {safePillars.map((pillar, idx) => {
               const tabId = String(idx);
               const isActive = resolvedTab === tabId;
-              const theme = getPillarTheme(pillar.code || pillar.id);
               const Icon = getPillarIcon(pillar);
               const count = perPillarMatches[idx]?.length || 0;
 
@@ -291,23 +300,22 @@ export function TracksExplorer({
                     "relative z-10 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer select-none",
                     isActive
                       ? "text-white"
-                      : "text-slate-700 hover:text-[#0066FF] hover:bg-[#EBF3FF]/60"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/80"
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="tracks-active-pillar-pill"
                       transition={SPRING_PILL}
-                      className={cn("absolute inset-0 -z-10 rounded-xl", theme.tabBg)}
+                      className="absolute inset-0 -z-10 rounded-xl bg-[#0066FF] shadow-md shadow-[#0066FF]/25"
                     />
                   )}
-                  <span
+                  <Icon
                     className={cn(
-                      "w-2 h-2 rounded-full shrink-0",
-                      isActive ? "bg-white" : theme.dot
+                      "w-3.5 h-3.5 shrink-0",
+                      isActive ? "text-white" : "text-slate-500"
                     )}
                   />
-                  <Icon className="w-3.5 h-3.5 shrink-0 hidden sm:block" />
                   <span>
                     {pillar.code} · {pillar.title}
                   </span>
@@ -324,38 +332,6 @@ export function TracksExplorer({
                 </button>
               );
             })}
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={resolvedTab === "all"}
-              onClick={() => setSelectedTab("all")}
-              className={cn(
-                "relative z-10 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer select-none ml-auto",
-                resolvedTab === "all"
-                  ? "text-white"
-                  : "text-slate-600 hover:text-[#0066FF] hover:bg-[#EBF3FF]/60"
-              )}
-            >
-              {resolvedTab === "all" && (
-                <motion.span
-                  layoutId="tracks-active-pillar-pill"
-                  transition={SPRING_PILL}
-                  className="absolute inset-0 -z-10 rounded-xl bg-[#0066FF] shadow-md shadow-[#0066FF]/25"
-                />
-              )}
-              <span>All Pillars</span>
-              <span
-                className={cn(
-                  "px-1.5 py-0.5 rounded-md text-[11px] font-mono tabular-nums",
-                  resolvedTab === "all"
-                    ? "bg-white/20 text-white"
-                    : "bg-slate-100 text-slate-600"
-                )}
-              >
-                {totalMatches}
-              </span>
-            </button>
           </div>
         </LayoutGroup>
 
@@ -454,7 +430,6 @@ export function TracksExplorer({
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"
               >
                 {displayedItems.map(({ topic, origIndex, pillar, pIdx }) => {
-                  const theme = getPillarTheme(pillar.code || pillar.id);
                   const topicCode = topic.code || pillar.code;
                   const cardKey = `${pillar.code}-${topic.code || origIndex}`;
                   const isSelected =
@@ -470,7 +445,7 @@ export function TracksExplorer({
                         "group rounded-xl border bg-white transition-all duration-150 flex items-center justify-between gap-1.5 px-2.5 py-2",
                         isSelected
                           ? "border-[#0066FF] ring-2 ring-[#0066FF]/15 bg-[#EBF3FF]/55"
-                          : cn("border-slate-200/85 shadow-2xs hover:shadow-xs", theme.borderHover)
+                          : "border-slate-200/85 shadow-2xs hover:shadow-xs hover:border-[#0066FF]/45"
                       )}
                     >
                       <button
@@ -490,8 +465,10 @@ export function TracksExplorer({
                       >
                         <span
                           className={cn(
-                            "w-1.5 h-4.5 rounded-full shrink-0 transition-transform group-hover:scale-y-110",
-                            isSelected ? "bg-[#0066FF]" : theme.dot
+                            "w-1.5 h-4.5 rounded-full shrink-0 transition-all group-hover:scale-y-110",
+                            isSelected
+                              ? "bg-[#0066FF]"
+                              : "bg-slate-300 group-hover:bg-[#0066FF]"
                           )}
                         />
                         <span className="text-xs sm:text-[13px] font-semibold text-slate-800 group-hover:text-slate-950 leading-snug">
@@ -512,7 +489,7 @@ export function TracksExplorer({
                             ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                             : isSelected
                               ? "bg-[#0066FF] text-white border-[#0066FF]"
-                              : cn(theme.badgeBg, "hover:border-[#0066FF]/50")
+                              : "bg-slate-50 text-slate-600 border-slate-200/85 group-hover:bg-[#EBF3FF] group-hover:text-[#0066FF] group-hover:border-[#0066FF]/30"
                         )}
                       >
                         <span>{topicCode}</span>
@@ -531,41 +508,32 @@ export function TracksExplorer({
             {canCollapseHomepage && (
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <span className="text-xs font-medium text-slate-500">
-                  {isHomepageExpanded
-                    ? `Showing all ${visibleItems.length} topics`
-                    : `Previewing ${displayedItems.length} of ${totalMatches} official CFP topics`}
+                  {activePillar
+                    ? isHomepageExpanded
+                      ? `Showing all ${visibleItems.length} topics in ${activePillar.title}`
+                      : `Showing ${displayedItems.length} of ${visibleItems.length} topics in ${activePillar.title}`
+                    : isHomepageExpanded
+                      ? `Showing all ${visibleItems.length} official CFP topics`
+                      : `Showing ${displayedItems.length} of ${totalMatches} official CFP topics`}
                 </span>
-                <div className="flex flex-wrap items-center gap-2">
-                  {!isHomepageExpanded && resolvedTab !== "all" && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedTab("all");
-                        setIsHomepageExpanded(true);
-                      }}
-                      className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs shadow-[#0066FF]/20 transition-colors cursor-pointer"
-                    >
-                      <span>View all {totalMatches} CFP topics</span>
-                      <ChevronDown className="w-3.5 h-3.5" />
-                    </button>
+                <button
+                  type="button"
+                  onClick={() => setIsHomepageExpanded((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs shadow-[#0066FF]/20 transition-colors cursor-pointer"
+                >
+                  <span>
+                    {isHomepageExpanded
+                      ? "Show Compact Preview"
+                      : activePillar
+                        ? `Show All ${visibleItems.length} Topics`
+                        : `Show All ${totalMatches} CFP Topics`}
+                  </span>
+                  {isHomepageExpanded ? (
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" />
                   )}
-                  <button
-                    type="button"
-                    onClick={() => setIsHomepageExpanded((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-xl bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/30 text-[#0066FF] text-xs font-bold shadow-2xs transition-colors cursor-pointer"
-                  >
-                    <span>
-                      {isHomepageExpanded
-                        ? "Collapse preview"
-                        : `Show all ${visibleItems.length} in view`}
-                    </span>
-                    {isHomepageExpanded ? (
-                      <ChevronUp className="w-3.5 h-3.5" />
-                    ) : (
-                      <ChevronDown className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                </div>
+                </button>
               </div>
             )}
           </div>

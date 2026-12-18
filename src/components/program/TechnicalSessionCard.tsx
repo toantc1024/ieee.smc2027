@@ -47,37 +47,6 @@ interface TechnicalSessionCardProps {
   onToggleExpand: () => void;
 }
 
-const TRACK_BADGE_STYLES: Record<
-  string,
-  { codeBg: string; pill: string; accentBorder: string }
-> = {
-  SSE: {
-    codeBg: "bg-[#0066FF] text-white",
-    pill: "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/25",
-    accentBorder: "border-l-[#0066FF]",
-  },
-  CYB: {
-    codeBg: "bg-[#B45309] text-white",
-    pill: "bg-amber-50 text-amber-800 border-amber-200",
-    accentBorder: "border-l-[#B45309]",
-  },
-  HMS: {
-    codeBg: "bg-[#0F766E] text-white",
-    pill: "bg-teal-50 text-teal-800 border-teal-200",
-    accentBorder: "border-l-[#0F766E]",
-  },
-  SS: {
-    codeBg: "bg-indigo-600 text-white",
-    pill: "bg-indigo-50 text-indigo-700 border-indigo-200",
-    accentBorder: "border-l-indigo-600",
-  },
-  WS: {
-    codeBg: "bg-[#0284C7] text-white",
-    pill: "bg-sky-50 text-sky-800 border-sky-200",
-    accentBorder: "border-l-[#0284C7]",
-  },
-};
-
 export function TechnicalSessionCard({
   session,
   sessionIndex,
@@ -85,14 +54,12 @@ export function TechnicalSessionCard({
   onToggleExpand,
 }: TechnicalSessionCardProps) {
   const { prefersReduced } = useMotionSafe();
-  const style = TRACK_BADGE_STYLES[session.track] || TRACK_BADGE_STYLES.SSE;
   const paperCount = (session.papers || []).length;
 
   return (
     <div
       className={cn(
-        "rounded-2xl bg-white border border-l-4 transition-all overflow-hidden",
-        style.accentBorder,
+        "rounded-2xl bg-white border border-l-4 border-l-[#0066FF] transition-all overflow-hidden",
         isExpanded
           ? "border-[#0066FF]/35 shadow-sm"
           : "border-slate-200/90 hover:border-[#0066FF]/35 shadow-xs hover:shadow-md"
@@ -102,24 +69,14 @@ export function TechnicalSessionCard({
         type="button"
         onClick={onToggleExpand}
         aria-expanded={isExpanded}
-        className="group w-full text-left p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-[#EBF3FF]/35 transition-colors focus:outline-none"
+        className="group w-full text-left p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/80 transition-colors focus:outline-none"
       >
         <div className="space-y-2 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={cn(
-                "px-2.5 py-0.5 rounded-md text-xs font-bold font-mono tracking-tight",
-                style.codeBg
-              )}
-            >
+            <span className="px-2.5 py-0.5 rounded-md bg-[#0066FF] text-white text-xs font-bold font-mono tracking-tight">
               {session.code}
             </span>
-            <span
-              className={cn(
-                "px-2.5 py-0.5 rounded-md border text-xs font-semibold",
-                style.pill
-              )}
-            >
+            <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold">
               {session.trackName}
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
@@ -155,7 +112,7 @@ export function TechnicalSessionCard({
         </div>
 
         <div className="flex items-center gap-2.5 self-end sm:self-center shrink-0">
-          <span className="px-2.5 py-1 rounded-lg border border-[#0066FF]/20 bg-[#EBF3FF]/70 text-[#0066FF] text-xs font-bold tabular-nums">
+          <span className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-bold tabular-nums">
             {paperCount} {paperCount === 1 ? "Slot" : "Slots"}
           </span>
           <motion.span
@@ -189,11 +146,11 @@ export function TechnicalSessionCard({
                   {...(typeof sessionIndex === "number"
                     ? subItemAttr(["sessions", sessionIndex, "papers", pIdx])
                     : {})}
-                  className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:bg-[#EBF3FF]/30 transition-colors"
+                  className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:bg-slate-100/60 transition-colors"
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-bold font-mono text-[#0066FF] bg-[#EBF3FF]/70 px-2 py-0.5 rounded-md border border-[#0066FF]/20">
+                      <span className="font-bold font-mono text-[#0066FF] bg-white px-2 py-0.5 rounded-md border border-slate-200">
                         {paper.id}
                       </span>
                       <span className="font-semibold text-slate-900 text-xs sm:text-sm leading-snug">

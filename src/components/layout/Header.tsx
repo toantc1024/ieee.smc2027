@@ -736,72 +736,6 @@ function NavItems({
   closeMenu: () => void;
 }) {
   const router = useRouter();
-  const [scrollSpyTarget, setScrollSpyTarget] = useState<{
-    href: string;
-    navId: string;
-  } | null>(null);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    if (pathname !== "/") {
-      setScrollSpyTarget(null);
-      return;
-    }
-
-    const sectionMap: Array<{ id: string; navHref: string; navId: string }> = [
-      { id: "cfp", navHref: "/submissions", navId: "nav-submissions" },
-      { id: "tracks", navHref: "/submissions", navId: "nav-submissions" },
-      { id: "dates", navHref: "/submissions", navId: "nav-submissions" },
-      { id: "templates", navHref: "/submissions", navId: "nav-submissions" },
-      { id: "cfp-policies", navHref: "/submissions", navId: "nav-submissions" },
-      { id: "submission-categories", navHref: "/submissions", navId: "nav-submissions" },
-      { id: "submission-portals", navHref: "/submissions", navId: "nav-submissions" },
-      { id: "cfp-brochure", navHref: "/submissions", navId: "nav-submissions" },
-      { id: "keynotes", navHref: "/program", navId: "nav-program" },
-      { id: "schedule", navHref: "/program", navId: "nav-program" },
-      { id: "workshops", navHref: "/program", navId: "nav-program" },
-      { id: "awards", navHref: "/program", navId: "nav-program" },
-      { id: "committees", navHref: "/committees", navId: "nav-committees" },
-      { id: "committee", navHref: "/committees", navId: "nav-committees" },
-      { id: "registration-fees", navHref: "/registration", navId: "nav-registration" },
-      { id: "reg-content", navHref: "/registration", navId: "nav-registration" },
-      { id: "venue", navHref: "/travel", navId: "nav-travel" },
-      { id: "video", navHref: "/travel", navId: "nav-travel" },
-      { id: "travel-guide", navHref: "/travel", navId: "nav-travel" },
-      { id: "travel-attractions", navHref: "/travel", navId: "nav-travel" },
-      { id: "visa", navHref: "/travel", navId: "nav-travel" },
-      { id: "transit-logistics", navHref: "/travel", navId: "nav-travel" },
-      { id: "news", navHref: "/news", navId: "nav-news" },
-    ];
-
-    const handleScrollSpy = () => {
-      if (window.scrollY < 380) {
-        setScrollSpyTarget({ href: "/", navId: "nav-home" });
-        return;
-      }
-      const probeY = window.scrollY + 200;
-      let matched = { href: "/", navId: "nav-home" };
-      for (const s of sectionMap) {
-        const el = document.getElementById(s.id);
-        if (el) {
-          const top = el.getBoundingClientRect().top + window.scrollY;
-          const bottom = top + el.offsetHeight;
-          if (probeY >= top && probeY < bottom) {
-            matched = { href: s.navHref, navId: s.navId };
-            break;
-          }
-        }
-      }
-      setScrollSpyTarget(matched);
-    };
-
-    handleScrollSpy();
-    window.addEventListener("scroll", handleScrollSpy, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScrollSpy);
-    };
-  }, [pathname]);
 
   return (
     <div
@@ -823,16 +757,13 @@ function NavItems({
         const itemHref = item.href || "/";
 
         const isRouteActive = Boolean(
-          pathname === "/" && scrollSpyTarget
-            ? item.id === scrollSpyTarget.navId ||
-                itemHref === scrollSpyTarget.href
-            : pathname &&
-                itemHref &&
-                !itemHref.startsWith("/#") &&
-                (itemHref === "/"
-                  ? pathname === "/"
-                  : pathname === itemHref ||
-                    pathname.startsWith(`${itemHref}/`))
+          pathname &&
+            itemHref &&
+            !itemHref.startsWith("/#") &&
+            (itemHref === "/"
+              ? pathname === "/"
+              : pathname === itemHref ||
+                pathname.startsWith(`${itemHref}/`))
         );
         const isActive =
           activeMenuId === item.id || (!activeMenuId && isRouteActive);
@@ -948,9 +879,9 @@ function MobilePromoCard({
   const isExt = isExternalOrFileHref(resolvedHref);
 
   const cardContent = (
-    <div className="group/promo relative flex flex-col overflow-hidden rounded-2xl border border-[#0066FF]/20 bg-gradient-to-br from-[#0066FF]/[0.04] to-[#0066FF]/[0.1] shadow-sm hover:shadow-md transition-all my-1.5">
+    <div className="group/promo relative flex flex-col overflow-hidden rounded-2xl border border-[#0066FF]/20 bg-gradient-to-br from-[#0066FF]/[0.04] to-[#0066FF]/[0.1] shadow-sm hover:shadow-md transition-all my-1">
       {promo.image && (
-        <div className="relative w-full h-32 sm:h-36 overflow-hidden bg-slate-100">
+        <div className="relative w-full h-24 overflow-hidden bg-slate-100">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={promo.image}
@@ -967,7 +898,7 @@ function MobilePromoCard({
           </div>
         </div>
       )}
-      <div className="p-3 flex flex-col gap-1">
+      <div className="p-2.5 flex flex-col gap-0.5">
         <h4 className="text-sm font-bold text-slate-900 group-hover/promo:text-[#0066FF] transition-colors line-clamp-1">
           {promo.title}
         </h4>
@@ -1157,7 +1088,7 @@ export function Header({
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileExpandedIds, setMobileExpandedIds] = useState<Set<string>>(
-    () => new Set(["nav-submissions"])
+    () => new Set()
   );
   const [centerLogoRatio, setCenterLogoRatio] = useState<number | null>(null);
 
@@ -1384,10 +1315,17 @@ export function Header({
     effectiveConfig.logoUrl ||
     DEFAULT_HEADER_DATA.logoUrl ||
     "/logo/ieee-smc-2027-conference-lockup-transparent.png";
-  const mobileLogoUrl =
+  const rawMobileLogoUrl =
     effectiveConfig.mobileLogoUrl ||
     DEFAULT_HEADER_DATA.mobileLogoUrl ||
     "/logo/ieee-smc-2027-conference-lockup-transparent.png";
+  const mobileLogoUrl =
+    !configOverride &&
+    !previewInBuilder &&
+    !builderCtx &&
+    rawMobileLogoUrl.includes("ieee-smc-2027-logo-group")
+      ? "/logo/ieee-smc-2027-conference-lockup-transparent.png"
+      : rawMobileLogoUrl;
   const logoHref = effectiveConfig.logoHref || "/";
   const brandTitle = effectiveConfig.brand?.conferenceTitle || "IEEE SMC 2027";
   const ctaLabel = effectiveConfig.ctaButton?.label || "Submit Paper";
@@ -1457,6 +1395,7 @@ export function Header({
     setPrevPathname(pathname);
     setMobileMenuOpen(false);
     setMobileSearchFilter("");
+    setMobileExpandedIds(new Set());
   }
 
   useEffect(() => {
@@ -1815,7 +1754,7 @@ export function Header({
         >
           <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] relative">
             {/* Mobile Header */}
-            <div className="flex lg:hidden items-center justify-between w-full h-[60px] sm:h-[68px] gap-2">
+            <div className="flex lg:hidden items-center justify-between w-full h-[64px] sm:h-[68px] gap-2">
               <Link
                 href={logoHref}
                 onClick={() => {
@@ -1824,7 +1763,7 @@ export function Header({
                     window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
                   }
                 }}
-                className="flex items-center gap-2 shrink-0"
+                className="flex items-center gap-2 shrink-0 min-w-0"
                 aria-label={brandTitle}
               >
                 {showLogo && mobileLogoUrl ? (
@@ -1832,7 +1771,7 @@ export function Header({
                   <img
                     src={mobileLogoUrl}
                     alt={brandTitle}
-                    className="h-9 w-auto sm:h-11 object-contain"
+                    className="h-9.5 sm:h-11 w-auto max-w-[175px] sm:max-w-[230px] object-contain"
                   />
                 ) : (
                   <span className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
@@ -1856,7 +1795,7 @@ export function Header({
                 <Link
                   href={portalHref}
                   onClick={closeMenu}
-                  className="flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-[#0066FF] hover:text-white hover:border-[#0066FF] transition-colors"
+                  className="hidden sm:flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-[#0066FF] hover:text-white hover:border-[#0066FF] transition-colors"
                   aria-label={portalLabel}
                   title={portalLabel}
                 >
@@ -1946,8 +1885,8 @@ export function Header({
                     className={cn(
                       "flex items-center justify-center focus:outline-none shrink-0 h-16 z-20 transition-all duration-200 px-1 lg:px-1.5 xl:px-2.5",
                       isWideCenterLogo
-                        ? "max-w-[120px] lg:max-w-[135px] xl:max-w-[165px] 2xl:max-w-[200px]"
-                        : "max-w-[64px] xl:max-w-[76px] 2xl:max-w-[88px]"
+                        ? "max-w-[150px] lg:max-w-[170px] xl:max-w-[205px] 2xl:max-w-[230px]"
+                        : "max-w-[68px] xl:max-w-[80px] 2xl:max-w-[92px]"
                     )}
                     aria-label={brandTitle}
                   >
@@ -1965,10 +1904,10 @@ export function Header({
                         }
                       }}
                       className={cn(
-                        "navbar-logo w-auto max-w-full max-h-full object-contain transition-transform duration-200",
+                        "w-auto max-w-full max-h-full object-contain transition-transform duration-200",
                         isWideCenterLogo
-                          ? "h-8 lg:h-9 xl:h-11 2xl:h-12 max-w-[110px] lg:max-w-[130px] xl:max-w-[160px] 2xl:max-w-[190px]"
-                          : "h-10 lg:h-11 xl:h-13 2xl:h-14 max-w-[56px] xl:max-w-[68px]"
+                          ? "h-10 lg:h-10.5 xl:h-12 2xl:h-13 max-w-[140px] lg:max-w-[160px] xl:max-w-[195px] 2xl:max-w-[220px]"
+                          : "h-11 lg:h-12 xl:h-13 2xl:h-14 max-w-[60px] xl:max-w-[72px]"
                       )}
                     />
                   </Link>
@@ -2038,7 +1977,7 @@ export function Header({
                       <img
                         src={desktopLogoUrl}
                         alt={brandTitle}
-                        className="navbar-logo h-12 xl:h-14 w-auto object-contain"
+                        className="h-12 xl:h-14 w-auto object-contain"
                       />
                     ) : (
                       <span className="font-extrabold text-lg text-slate-900 tracking-tight">
@@ -2105,7 +2044,7 @@ export function Header({
                     <img
                       src={desktopLogoUrl}
                       alt={brandTitle}
-                      className="navbar-logo h-11 xl:h-12 w-auto max-w-[230px] xl:max-w-[260px] object-contain"
+                      className="h-11 xl:h-12 w-auto max-w-[255px] xl:max-w-[295px] object-contain"
                     />
                   ) : (
                     <span className="font-extrabold text-base xl:text-lg text-slate-900 tracking-tight whitespace-nowrap">
@@ -2238,10 +2177,10 @@ export function Header({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="lg:hidden fixed top-[60px] sm:top-[68px] left-0 right-0 bottom-0 bg-white z-[60] flex flex-col overflow-hidden shadow-xl border-t border-slate-200"
+            className="lg:hidden fixed top-[64px] sm:top-[68px] left-0 right-0 bottom-0 bg-white z-[60] flex flex-col overflow-hidden shadow-xl border-t border-slate-200"
           >
             {/* Quick Filter inside Mobile Navigation */}
-            <div className="px-4 pt-3 pb-2 border-b border-slate-100">
+            <div className="px-4 pt-2.5 pb-2 border-b border-slate-100">
               <div className="relative flex items-center">
                 <Search className="absolute left-3 size-4 text-slate-400" />
                 <input
@@ -2249,14 +2188,14 @@ export function Header({
                   value={mobileSearchFilter}
                   onChange={(e) => setMobileSearchFilter(e.target.value)}
                   placeholder={mobileSearchPlaceholder}
-                  className="w-full h-9.5 pl-9 pr-4 text-sm rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15"
+                  className="w-full h-9 pl-9 pr-4 text-sm rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15"
                 />
               </div>
             </div>
 
             {/* Scrollable Tree Navigation Body */}
-            <div className="flex-1 overflow-y-auto px-3.5 py-3 flex flex-col gap-1.5">
-              <div className="flex flex-col gap-1">
+            <div className="flex-1 overflow-y-auto px-3.5 py-2.5 flex flex-col gap-1">
+              <div className="flex flex-col gap-0.5">
                 {filteredMobileNavItems.map((item) => {
                   const cols =
                     item.type === "link"
@@ -2284,12 +2223,20 @@ export function Header({
                     (acc, c) => acc + (c.links?.length || 0),
                     0
                   );
+                  const itemHref = item.href || "";
+                  const isExt = isExternalOrFileHref(itemHref, item.isExternal);
+                  const isItemRouteActive = Boolean(
+                    pathname &&
+                      itemHref &&
+                      !itemHref.startsWith("/#") &&
+                      !isExt &&
+                      (itemHref === "/"
+                        ? pathname === "/"
+                        : pathname === itemHref ||
+                          pathname.startsWith(`${itemHref}/`))
+                  );
 
                   if (isDirectLink) {
-                    const isExt = isExternalOrFileHref(
-                      item.href || "",
-                      item.isExternal
-                    );
                     if (isExt) {
                       return (
                         <a
@@ -2298,10 +2245,10 @@ export function Header({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => setMobileMenuOpen(false)}
-                          className="group/btn relative flex items-center justify-between px-4 py-3 rounded-xl text-[14px] font-bold text-slate-800 hover:bg-[#0066FF] hover:text-white transition-all border-b border-slate-100"
+                          className="group/btn relative flex items-center justify-between px-4 py-2.5 rounded-xl text-[14px] font-bold text-slate-800 hover:bg-slate-100 transition-all border-b border-slate-100"
                         >
                           <span>{item.name}</span>
-                          <ArrowUpRight className="size-3.5 text-slate-400 group-hover/btn:text-white shrink-0" />
+                          <ArrowUpRight className="size-3.5 text-slate-400 group-hover/btn:text-slate-700 shrink-0" />
                         </a>
                       );
                     }
@@ -2311,19 +2258,19 @@ export function Header({
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
                         className={cn(
-                          "group/btn relative flex items-center justify-between px-4 py-3 rounded-xl text-[14px] font-bold transition-all border-b border-slate-100",
-                          pathname === item.href
+                          "group/btn relative flex items-center justify-between px-4 py-2.5 rounded-xl text-[14px] font-bold transition-all border-b border-slate-100",
+                          isItemRouteActive
                             ? "bg-[#0066FF] text-white"
-                            : "text-slate-800 hover:bg-[#0066FF] hover:text-white"
+                            : "text-slate-800 hover:bg-slate-100"
                         )}
                       >
                         <span>{item.name}</span>
                         <ChevronRight
                           className={cn(
                             "w-4 h-4 shrink-0",
-                            pathname === item.href
+                            isItemRouteActive
                               ? "text-white"
-                              : "text-slate-400 group-hover/btn:text-white"
+                              : "text-slate-400 group-hover/btn:text-slate-700"
                           )}
                         />
                       </Link>
@@ -2338,11 +2285,14 @@ export function Header({
                       <button
                         type="button"
                         onClick={() => toggleMobileAccordion(item.id)}
+                        aria-expanded={isExpanded}
                         className={cn(
-                          "group/btn relative flex items-center justify-between px-4 py-3 rounded-xl text-[14px] font-bold text-left transition-all cursor-pointer",
-                          isExpanded
+                          "group/btn relative flex items-center justify-between px-4 py-2.5 rounded-xl text-[14px] font-bold text-left transition-all cursor-pointer",
+                          isItemRouteActive
                             ? "bg-[#0066FF] text-white"
-                            : "text-slate-800 hover:bg-[#0066FF] hover:text-white"
+                            : isExpanded
+                              ? "bg-slate-100 text-slate-900"
+                              : "text-slate-800 hover:bg-slate-100"
                         )}
                       >
                         <span className="truncate">{item.name}</span>
@@ -2351,9 +2301,11 @@ export function Header({
                             <span
                               className={cn(
                                 "text-[11px] font-mono",
-                                isExpanded
+                                isItemRouteActive
                                   ? "text-white/90"
-                                  : "text-slate-400 group-hover/btn:text-white/90"
+                                  : isExpanded
+                                    ? "text-slate-600"
+                                    : "text-slate-400 group-hover/btn:text-slate-600"
                               )}
                             >
                               {totalSubLinks}
@@ -2362,9 +2314,12 @@ export function Header({
                           <ChevronDown
                             className={cn(
                               "w-4 h-4 transition-transform duration-200",
-                              isExpanded
-                                ? "rotate-180 text-white"
-                                : "text-slate-400 group-hover/btn:text-white"
+                              isExpanded && "rotate-180",
+                              isItemRouteActive
+                                ? "text-white"
+                                : isExpanded
+                                  ? "text-slate-700"
+                                  : "text-slate-400 group-hover/btn:text-slate-700"
                             )}
                           />
                         </div>

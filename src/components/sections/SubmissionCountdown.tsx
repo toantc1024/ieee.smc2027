@@ -1,13 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import {
-  Copy,
-  Check,
   ArrowUpRight,
   FileDown,
   CalendarClock,
@@ -52,18 +49,18 @@ function computeCountdownParts(deadlineText: string): CountdownParts | null {
   const m = Number(parsed.startYmd.slice(4, 6));
   const d = Number(parsed.startYmd.slice(6, 8));
   // 23:59:59 AoE (UTC-12) corresponds to next calendar day 11:59:59 UTC
-  const targetUtc = Date.UTC(y, m - 1, d + 1, 11, 59, 59);
-  const diffMs = targetUtc - Date.now();
+  const target = Date.UTC(y, m - 1, d + 1, 11, 59, 59);
+  const now = Date.now();
+  const diffMs = target - now;
 
   if (diffMs <= 0) {
     return { days: 0, hours: 0, minutes: 0, seconds: 0, expired: true };
   }
 
-  const totalSeconds = Math.floor(diffMs / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
+  const days = Math.max(0, Math.floor((target - now) / 86400000));
+  const hours = Math.floor((diffMs % 86400000) / 3600000);
+  const minutes = Math.floor((diffMs % 3600000) / 60000);
+  const seconds = Math.floor((diffMs % 60000) / 1000);
 
   return { days, hours, minutes, seconds, expired: false };
 }
@@ -75,9 +72,8 @@ function pad2(n: number): string {
 export function SubmissionCountdown({
   title = "Paper Submission Deadline",
   deadlineText = "April 08, 2027",
-  iconImage = "/assets/3d/calendar-dates-3d.png",
   calendarEventTitle = "IEEE SMC 2027 Paper Submission Deadline",
-  calendarDates = "20270409T115959Z/20270409T115959Z",
+  calendarDates = "20270408T000000Z/20270409T115959Z",
   calendarLocation = "Sheraton Saigon Grand Opera Hotel, Ho Chi Minh City, Vietnam",
   primaryButtonLabel = "Author Guidelines",
   primaryButtonUrl = "#cfp",
@@ -86,8 +82,6 @@ export function SubmissionCountdown({
   showCalendarActions = true,
 }: SubmissionCountdownProps) {
   const pathname = usePathname();
-  const [copiedDeadline, setCopiedDeadline] = useState(false);
-  const [iconFailed, setIconFailed] = useState(false);
   const [countdown, setCountdown] = useState<CountdownParts | null>(null);
 
   useEffect(() => {
@@ -98,17 +92,6 @@ export function SubmissionCountdown({
   }, [deadlineText]);
 
   const cleanTitle = title.replace(/:$/, "");
-  const resolvedIcon = iconImage?.trim() || "/assets/3d/calendar-dates-3d.png";
-
-  const handleCopyDeadline = () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard
-        .writeText(`IEEE SMC 2027 — ${cleanTitle}: ${deadlineText} 23:59 AoE`)
-        .catch(() => {});
-    }
-    setCopiedDeadline(true);
-    setTimeout(() => setCopiedDeadline(false), 2000);
-  };
 
   const milestoneEvent = {
     title: calendarEventTitle,
@@ -118,14 +101,23 @@ export function SubmissionCountdown({
     url: CONFERENCE_INFO.website,
   };
 
-  const googleCalendarUrl = calendarDates
+  const parsedDeadline = parseDateRangeToYmd(deadlineText);
+  const computedAoeDates = parsedDeadline
+    ? `${parsedDeadline.startYmd}T000000Z/${parsedDeadline.endExclusiveYmd}T115959Z`
+    : "20270408T000000Z/20270409T115959Z";
+  const isLegacyOrZeroSpanDates =
+    !calendarDates ||
+    calendarDates.includes("T165959Z") ||
+    calendarDates === "20270409T115959Z/20270409T115959Z" ||
+    !calendarDates.includes("/");
+  const resolvedCalendarDates = isLegacyOrZeroSpanDates
+    ? computedAoeDates
+    : calendarDates;
+
+  const googleCalendarUrl = resolvedCalendarDates
     ? `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
         calendarEventTitle
-      )}&dates=${encodeURIComponent(
-        calendarDates.includes("/")
-          ? calendarDates
-          : `${calendarDates}/${calendarDates}`
-      )}&details=${encodeURIComponent(
+      )}&dates=${encodeURIComponent(resolvedCalendarDates)}&details=${encodeURIComponent(
         milestoneEvent.description
       )}&location=${encodeURIComponent(calendarLocation)}`
     : buildGoogleCalendarUrl(milestoneEvent);
@@ -175,28 +167,11 @@ export function SubmissionCountdown({
           <div className="corner-dot-br opacity-60" />
 
           <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-5">
-            {/* Left: 3D Calendar Visual Accent + Milestone Date & Calendar Export */}
-            <div className="flex items-center gap-4 sm:gap-5 min-w-0">
-              {resolvedIcon && !iconFailed ? (
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/90 border border-[#0066FF]/15 shadow-2xs p-1.5 shrink-0 flex items-center justify-center">
-                  <Image
-                    src={resolvedIcon}
-                    alt="Submission Deadline Calendar"
-                    width={80}
-                    height={80}
-                    unoptimized={
-                      resolvedIcon.startsWith("/api/") ||
-                      resolvedIcon.startsWith("http")
-                    }
-                    onError={() => setIconFailed(true)}
-                    className="w-full h-full object-contain drop-shadow-xs"
-                  />
-                </div>
-              ) : (
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#0066FF] text-white shadow-sm shrink-0 flex items-center justify-center">
-                  <CalendarClock className="w-7 h-7" />
-                </div>
-              )}
+            {/* Left: Crisp Geometric Calendar Badge + Milestone Date & Calendar Export */}
+            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+              <div className="size-12 rounded-xl bg-[#0066FF] text-white shadow-sm shadow-[#0066FF]/25 shrink-0 flex items-center justify-center">
+                <CalendarClock className="w-6 h-6" />
+              </div>
 
               <div className="min-w-0 space-y-1.5">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#0066FF]">
@@ -212,14 +187,14 @@ export function SubmissionCountdown({
                 </div>
 
                 {showCalendarActions && (
-                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                  <div className="flex flex-nowrap items-center gap-2 pt-0.5">
                     <button
                       type="button"
                       onClick={handleDownloadIcs}
-                      className="inline-flex items-center gap-1 px-2.5 h-7 rounded-lg bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/20 text-xs font-semibold text-[#0066FF] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 h-7 rounded-lg bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/20 text-xs font-semibold text-[#0066FF] whitespace-nowrap transition-colors cursor-pointer"
                       title="Download .ics Calendar Event"
                     >
-                      <CalendarPlus className="w-3.5 h-3.5 text-[#0066FF]" />
+                      <CalendarPlus className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
                       <span>Save .ics</span>
                     </button>
 
@@ -227,31 +202,12 @@ export function SubmissionCountdown({
                       href={googleCalendarUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-2.5 h-7 rounded-lg bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/20 text-xs font-semibold text-slate-700 hover:text-[#0066FF] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 h-7 rounded-lg bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/20 text-xs font-semibold text-slate-700 hover:text-[#0066FF] whitespace-nowrap transition-colors"
                       title="Add to Google Calendar"
                     >
-                      <GoogleCalendarIcon className="w-3.5 h-3.5" />
+                      <GoogleCalendarIcon className="w-3.5 h-3.5 shrink-0" />
                       <span>Google Calendar</span>
                     </a>
-
-                    <button
-                      type="button"
-                      onClick={handleCopyDeadline}
-                      className="inline-flex items-center gap-1 px-2.5 h-7 rounded-lg bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/20 text-xs font-semibold text-slate-600 hover:text-[#0066FF] transition-colors cursor-pointer"
-                      title="Copy deadline"
-                    >
-                      {copiedDeadline ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
-                          <span className="text-emerald-700 font-bold">Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5 text-[#0066FF]" />
-                          <span>Copy</span>
-                        </>
-                      )}
-                    </button>
                   </div>
                 )}
               </div>

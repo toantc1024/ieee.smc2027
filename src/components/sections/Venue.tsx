@@ -61,11 +61,26 @@ export interface VenueProps {
   calloutButtonUrl?: string;
 }
 
+const STANDARD_AIRPORT_TEXT =
+  "7 km • ~25 min from Tan Son Nhat International Airport";
+
+function sanitizeVenueText(text?: string): string {
+  if (!text) return "";
+  return text
+    .replace(/(\d)[–—]star/gi, "$1-star")
+    .replace(
+      /7\s*km\s*(?:\/|•|-|–)?\s*\(?~?(?:20[–-]30\s*mins?|20\s*mins?|25\s*mins?)\s*from\s*(?:Tan Son Nhat(?: International)? Airport|SGN(?: Airport)?)\)?/gi,
+      STANDARD_AIRPORT_TEXT
+    )
+    .replace(/7\s*km\s*\/\s*25\s*min\s*from\s*SGN(?:\s*Airport)?/gi, STANDARD_AIRPORT_TEXT)
+    .replace(/\s*\(([^)]+)\)/g, " • $1");
+}
+
 export function Venue({
   image = "/images/sheraton-saigon-card.jpg",
   attractions = DEFAULT_EDITABLE_ATTRACTIONS,
   title = "Conference Venue & Travel",
-  subtitle = "Sheraton Saigon Grand Opera Hotel • District 1 • 7 km / 25 min from SGN",
+  subtitle = `Sheraton Saigon Grand Opera Hotel • District 1 • ${STANDARD_AIRPORT_TEXT}`,
   venueName = CONFERENCE_INFO.venue,
   description = "88 Dong Khoi Street in downtown District 1 — 200 m from Opera House Metro Station and steps from Nguyen Hue Boulevard.",
   address = "No. 88 Dong Khoi, Saigon Ward, District 1, Ho Chi Minh City, Vietnam",
@@ -73,19 +88,35 @@ export function Venue({
   imageBadge = "5-Star Headquarters Hotel",
   googleMapsUrl = CONFERENCE_INFO.googleMapsUrl,
   hotelBookingUrl = "https://www.marriott.com/en-us/hotels/sgnsi-sheraton-saigon-grand-opera-hotel/overview/",
-  visaUrl = CONFERENCE_INFO.visaUrl,
+  visaUrl,
   travelGuideUrl = "/travel",
   showHeaderButtons = true,
   showTransitCards = true,
   transitCards = DEFAULT_TRANSIT_CARDS,
   showAttractions = false,
 }: VenueProps) {
+  void visaUrl;
   const pathname = usePathname();
   const [copiedAddr, setCopiedAddr] = useState(false);
-  const transitList =
+  const cleanSubtitle = sanitizeVenueText(subtitle);
+  const cleanDescription = sanitizeVenueText(description);
+  const cleanImageBadge = sanitizeVenueText(imageBadge);
+  const transitList = (
     Array.isArray(transitCards) && transitCards.length > 0
       ? transitCards
-      : DEFAULT_TRANSIT_CARDS;
+      : DEFAULT_TRANSIT_CARDS
+  ).map((card) => {
+    const isAirportCard = /sgn|airport|tan son nhat|^7\s*km/i.test(card.title || "");
+    return {
+      ...card,
+      title: isAirportCard
+        ? STANDARD_AIRPORT_TEXT
+        : sanitizeVenueText(card.title),
+      description: sanitizeVenueText(card.description),
+      // Suppress self-duplicating distance/time footer text inside the SGN Airport card
+      footerText: isAirportCard ? undefined : sanitizeVenueText(card.footerText),
+    };
+  });
   const transitIcons = [Globe, Plane, Building2];
   const onTravelPage = pathname === "/travel";
 
@@ -122,8 +153,8 @@ export function Venue({
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
                 {title}
               </h2>
-              {subtitle && (
-                <p className="text-xs sm:text-sm font-medium text-slate-600">{subtitle}</p>
+              {cleanSubtitle && (
+                <p className="text-xs sm:text-sm font-medium text-slate-600">{cleanSubtitle}</p>
               )}
             </div>
 
@@ -158,10 +189,10 @@ export function Venue({
               <div className="space-y-3.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#0066FF]/10 text-[#0066FF] border border-[#0066FF]/20 text-[11px] font-bold">
-                    {imageBadge}
+                    {cleanImageBadge}
                   </span>
                   <span className="inline-block px-2.5 py-0.5 rounded-md bg-white text-slate-700 border border-slate-200 text-[11px] font-mono font-bold">
-                    7 km / 25 min from SGN
+                    {STANDARD_AIRPORT_TEXT}
                   </span>
                 </div>
 
@@ -169,7 +200,7 @@ export function Venue({
                   {venueName}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {description}
+                  {cleanDescription}
                 </p>
 
                 <div className="space-y-2 pt-1">
@@ -233,16 +264,6 @@ export function Venue({
                 >
                   <span>Book Hotel</span>
                   <ExternalLink className="w-3 h-3 text-slate-400" />
-                </a>
-
-                <a
-                  href={visaUrl || "https://evisa.gov.vn"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold transition-colors"
-                >
-                  <Globe className="w-3.5 h-3.5 text-[#0066FF]" />
-                  <span>90-Day e-Visa</span>
                 </a>
               </div>
             </div>

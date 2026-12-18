@@ -1,8 +1,6 @@
 "use client";
 
 import React, { useMemo, useState, useEffect } from "react";
-import Link from "next/link";
-import { motion } from "motion/react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { StatusAlertBanner } from "@/components/shared/StatusAlertBanner";
 import {
@@ -39,14 +37,38 @@ export interface EditableRegistrationTier {
   features: Array<{ text: string }>;
 }
 
+function normalizeStudentLifeTierLabel(id: FeeTier["id"], label: string): string {
+  if (
+    id === "STUDENT" &&
+    /^Student Delegate(\s+or\s+IEEE\s+Life\s+Member)?$/i.test(label.trim())
+  ) {
+    return "Student or IEEE Life Member";
+  }
+  return label;
+}
+
+function normalizeStudentLifeTierDesc(
+  id: FeeTier["id"],
+  description: string
+): string {
+  if (
+    id === "STUDENT" &&
+    description.trim() ===
+      "Full-time undergraduate, master's, and PhD students with valid student ID."
+  ) {
+    return "Full-time university students with valid ID or verified IEEE Life Members.";
+  }
+  return description;
+}
+
 export const DEFAULT_EDITABLE_REGISTRATION_TIERS: EditableRegistrationTier[] =
   (Object.values(REGISTRATION_FEES) as FeeTier[]).map((tier) => ({
     id: tier.id,
-    label: tier.label,
+    label: normalizeStudentLifeTierLabel(tier.id, tier.label),
     badge: tier.badge,
     vnd: tier.vnd,
     usd: tier.usd,
-    description: tier.description,
+    description: normalizeStudentLifeTierDesc(tier.id, tier.description),
     requiresPaper: tier.requiresPaper,
     features: tier.features.map((text) => ({ text })),
   }));
@@ -64,40 +86,46 @@ export interface RegistrationWizardBlockProps {
 }
 
 export function RegistrationWizardBlock({
-  title = "1. Select Delegate Category",
-  subtitle = "Covers technical sessions, IEEE Xplore® proceedings, delegate kit & Gala Banquet.",
+  title = "Online Registration Checkout",
+  subtitle,
   continueLabel = "Continue to Delegate Details",
   defaultCurrency = "USD",
   extraPageVnd = 3750000,
   extraPageUsd = 150,
-  extraBanquetVnd = 2250000,
-  extraBanquetUsd = 90,
+  extraBanquetVnd = 2000000,
+  extraBanquetUsd = 80,
   tiers = DEFAULT_EDITABLE_REGISTRATION_TIERS,
 }: RegistrationWizardBlockProps) {
   const [currentStep, setCurrentStep] = useState<RegistrationStep>("TIER");
   const [selectedTier, setSelectedTier] = useState<FeeTier["id"]>("AUTHOR");
-  const [currency, setCurrency] = useState<"VND" | "USD">(defaultCurrency);
-
-  useEffect(() => {
-    setCurrency(defaultCurrency);
-  }, [defaultCurrency]);
+  const [currencyOverride, setCurrencyOverride] = useState<"VND" | "USD" | null>(
+    null
+  );
+  const currency = currencyOverride ?? defaultCurrency;
 
   const normalizedTiers = useMemo<FeeTier[]>(() => {
     if (!Array.isArray(tiers) || tiers.length === 0) {
-      return Object.values(REGISTRATION_FEES) as FeeTier[];
+      return (Object.values(REGISTRATION_FEES) as FeeTier[]).map((tier) => ({
+        ...tier,
+        label: normalizeStudentLifeTierLabel(tier.id, tier.label),
+        description: normalizeStudentLifeTierDesc(tier.id, tier.description),
+      }));
     }
     return tiers.map((t, index) => {
       const fallback =
         REGISTRATION_FEES[t.id] ||
         (Object.values(REGISTRATION_FEES)[index] as FeeTier) ||
         REGISTRATION_FEES.AUTHOR;
+      const resolvedId = t.id || fallback.id;
+      const rawLabel = t.label || fallback.label;
+      const rawDesc = t.description ?? fallback.description;
       return {
-        id: t.id || fallback.id,
-        label: t.label || fallback.label,
+        id: resolvedId,
+        label: normalizeStudentLifeTierLabel(resolvedId, rawLabel),
         badge: t.badge || fallback.badge,
         vnd: Number(t.vnd) || fallback.vnd,
         usd: Number(t.usd) || fallback.usd,
-        description: t.description ?? fallback.description,
+        description: normalizeStudentLifeTierDesc(resolvedId, rawDesc),
         requiresPaper: t.requiresPaper ?? fallback.requiresPaper,
         features: Array.isArray(t.features)
           ? t.features
@@ -119,7 +147,7 @@ export function RegistrationWizardBlock({
   });
 
   const handleCurrencyChange = (nextCurrency: "VND" | "USD") => {
-    setCurrency(nextCurrency);
+    setCurrencyOverride(nextCurrency);
     setBasicInfo((prev) => ({
       ...prev,
       paymentMethod: nextCurrency === "USD" ? "PAYOO_CARD" : "PAYOO_VIETQR",
@@ -128,7 +156,9 @@ export function RegistrationWizardBlock({
 
   const scrollToWizardHeader = () => {
     if (typeof window === "undefined") return;
-    const el = document.getElementById("reg-header");
+    const el =
+      document.getElementById("registration-wizard") ||
+      document.getElementById("reg-header");
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
@@ -169,7 +199,11 @@ export function RegistrationWizardBlock({
   const [loading, setLoading] = useState(false);
   const [simulatingPayoo, setSimulatingPayoo] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
-  const [registeredData, setRegisteredData] = useState<any>(null);
+  type RegisteredCheckoutData = React.ComponentProps<
+    typeof PayooCheckoutStep
+  >["registeredData"];
+  const [registeredData, setRegisteredData] =
+    useState<RegisteredCheckoutData | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -235,9 +269,6 @@ export function RegistrationWizardBlock({
   const formatMoney = (amount: number) =>
     currency === "VND" ? formatVND(amount) : formatUSD(amount);
 
-  const stepProgressPercent =
-    currentStep === "TIER" ? 33.33 : currentStep === "INFO" ? 66.66 : 100;
-
   const handleSubmitRegistration = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
@@ -291,7 +322,7 @@ export function RegistrationWizardBlock({
 
       setRegisteredData(json.data);
       setCurrentStep("PAYMENT");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToWizardHeader();
     } catch (err: unknown) {
       setErrorMsg(
         err instanceof Error ? err.message : "A server connection error occurred."
@@ -319,10 +350,14 @@ export function RegistrationWizardBlock({
         throw new Error(json.error || "Payoo payment confirmation failed");
       }
 
-      setRegisteredData((prev: any) => ({
-        ...prev,
-        registration: json.data.registration,
-      }));
+      setRegisteredData((prev) =>
+        prev
+          ? {
+              ...prev,
+              registration: json.data.registration,
+            }
+          : prev
+      );
     } catch (err: unknown) {
       setErrorMsg(
         err instanceof Error ? err.message : "Failed to complete Payoo payment"
@@ -333,48 +368,30 @@ export function RegistrationWizardBlock({
   };
 
   return (
-    <div className="w-full bg-[#F5F9FF] pb-10">
-      <RegistrationStepperHeader currentStep={currentStep} />
+    <div
+      id="registration-wizard"
+      className="w-full bg-[#F5F9FF] border-b border-slate-200/80 pb-9 scroll-mt-16"
+    >
+      <RegistrationStepperHeader
+        currentStep={currentStep}
+        title={title}
+        currency={currentStep === "TIER" ? currency : undefined}
+        onChangeCurrency={currentStep === "TIER" ? handleCurrencyChange : undefined}
+        onStepSelect={(step) => {
+          if (step === "TIER" && currentStep === "INFO") {
+            setCurrentStep("TIER");
+          }
+        }}
+      />
 
-      {/* Crisp #0066FF Stepper Progress Bar */}
-      <div className="w-full h-1 bg-[#EBF3FF]">
-        <motion.div
-          className="h-full bg-[#0066FF]"
-          initial={false}
-          animate={{ width: `${stepProgressPercent}%` }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
-        />
-      </div>
-
-      <div className="bg-white border-b border-slate-200/80">
-        <SectionContainer
-          id="reg-portal-bar"
-          fullWidthBg="transparent"
-          borderBottom={false}
-          className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
-        >
-          <div className="flex flex-wrap items-center gap-2 font-medium text-slate-600">
-            <span className="px-2 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-[11px] font-bold">
-              Early Bird Active
-            </span>
-            <span>
-              Through <strong className="font-bold text-[#0F172A]">July 05, 2027</strong> •{" "}
-              <strong className="font-mono font-bold text-[#0066FF]">$580</strong> IEEE Member Author •{" "}
-              <strong className="font-mono font-bold text-[#0066FF]">$450</strong> IEEE SMCS Member
-            </span>
-          </div>
-          <Link
-            href="/portal"
-            className="inline-flex items-center font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline transition-colors"
-          >
-            Already registered? View Delegate Portal →
-          </Link>
-        </SectionContainer>
-      </div>
-
-      <SectionContainer id="reg-content" fullWidthBg="transparent" borderBottom={false} className="pt-6">
+      <SectionContainer
+        id="reg-content"
+        fullWidthBg="transparent"
+        borderBottom={false}
+        className="pt-5"
+      >
         {errorMsg && (
-          <div className="mb-6">
+          <div className="mb-5">
             <StatusAlertBanner
               variant="error"
               message={errorMsg}
@@ -391,6 +408,7 @@ export function RegistrationWizardBlock({
             heading={title}
             subheading={subtitle}
             continueLabel={continueLabel}
+            hideHeader
             onSelectTier={setSelectedTier}
             onChangeCurrency={handleCurrencyChange}
             onNext={() => {

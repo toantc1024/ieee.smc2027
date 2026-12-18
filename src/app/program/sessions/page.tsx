@@ -7,24 +7,31 @@ import { canViewPage } from "@/lib/page-access";
 import { extractPageBlocks } from "@/lib/page-blocks";
 import { PublicPageRenderer } from "@/app/(public)/[slug]/public-page-renderer";
 import { DraftPreviewBanner } from "@/components/shared/draft-preview-banner";
-import { ProgramSessionsFallbackView } from "./sessions-fallback";
+import {
+  TechnicalSessionsBlock,
+  DEFAULT_TECHNICAL_SESSIONS,
+} from "@/components/sections/TechnicalSessionsBlock";
 
 export const dynamic = "force-dynamic";
 
+function stripSiteTitleSuffix(rawTitle?: string | null): string {
+  const cleaned = (rawTitle || "")
+    .replace(/(?:\s*[|•–—-]\s*IEEE SMC 2027)+$/i, "")
+    .trim();
+  return cleaned || "Technical Sessions & Tracks";
+}
+
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await cmsService.getPageByIdOrSlug("program/sessions").catch(() => null);
-  if (page?.meta_title || page?.meta_description) {
-    return {
-      title: page.meta_title || "Technical Sessions & Tracks | IEEE SMC 2027",
-      description:
-        page.meta_description ||
-        "Technical program schedule of oral sessions, tracks, and papers at IEEE SMC 2027.",
-    };
-  }
+  const page = await withTimeout(
+    cmsService.getPageByIdOrSlug("program/sessions").catch(() => null),
+    5000,
+    null
+  );
   return {
-    title: "Technical Sessions & Tracks | IEEE SMC 2027",
+    title: stripSiteTitleSuffix(page?.meta_title),
     description:
-      "Technical program schedule of oral sessions, tracks, and papers at IEEE SMC 2027 in Ho Chi Minh City.",
+      page?.meta_description ||
+      "Five-day technical program schedule of workshops, oral sessions, special sessions, and closing plenary across October 6–10, 2027 at IEEE SMC 2027 in Ho Chi Minh City.",
   };
 }
 
@@ -62,21 +69,27 @@ export default async function ProgramSessionsPage({
         b.props?.syncFromDatabase !== false
     );
     if (needsDbSessions) {
+      let hydratedSessions: unknown = DEFAULT_TECHNICAL_SESSIONS;
       try {
-        const setting = await prisma.setting.findUnique({
-          where: { key: "program_sessions" },
-        });
-        if (Array.isArray(setting?.data)) {
-          blocks = blocks.map((b) =>
-            b.type === "TechnicalSessionsBlock" &&
-            b.props?.syncFromDatabase !== false
-              ? { ...b, props: { ...(b.props || {}), sessions: setting.data } }
-              : b
-          );
+        const setting = await withTimeout(
+          prisma.setting.findUnique({
+            where: { key: "program_sessions" },
+          }),
+          4000,
+          null
+        );
+        if (Array.isArray(setting?.data) && setting.data.length > 0) {
+          hydratedSessions = setting.data;
         }
       } catch {
-        // Non-fatal fallback
+        // Non-fatal fallback to DEFAULT_TECHNICAL_SESSIONS
       }
+      blocks = blocks.map((b) =>
+        b.type === "TechnicalSessionsBlock" &&
+        b.props?.syncFromDatabase !== false
+          ? { ...b, props: { ...(b.props || {}), sessions: hydratedSessions } }
+          : b
+      );
     }
 
     return (
@@ -89,5 +102,9 @@ export default async function ProgramSessionsPage({
     );
   }
 
-  return <ProgramSessionsFallbackView />;
+  return (
+    <div className="w-full flex flex-col">
+      <TechnicalSessionsBlock sessions={DEFAULT_TECHNICAL_SESSIONS} />
+    </div>
+  );
 }
