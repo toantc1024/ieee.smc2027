@@ -201,6 +201,65 @@ test("migratePageBlocks decomposes monoliths, deduplicates committees, and is st
     false
   );
 
+  // Auto-heal when registration page in DB lost all fee/payment blocks (only dates/faq/contact left)
+  const regHealedMissing = migratePageBlocks({
+    slug: "registration",
+    title: "Registration & Payments",
+    blocks: [
+      { id: "dates-1", type: "ImportantDates", props: {}, hidden: false },
+      { id: "faq-1", type: "FAQ", props: {}, hidden: false },
+      {
+        id: "contact-1",
+        type: "ContactCards",
+        props: { email: "smc2027@hcmute.edu.vn" },
+        hidden: false,
+      },
+    ],
+    content: null,
+  });
+  assert.deepEqual(
+    regHealedMissing.blocks.map((b) => b.type),
+    [
+      "RegistrationFeeTableBlock",
+      "RegistrationWizardBlock",
+      "PaymentChannelsBlock",
+      "VatInvoiceNoticeBlock",
+      "ImportantDates",
+      "FAQ",
+      "ContactCards",
+    ]
+  );
+  assert.equal(
+    regHealedMissing.blocks.find((b) => b.type === "ContactCards")?.props.email,
+    "ieeesmc2027@hcmute.edu.vn"
+  );
+  assert.equal(
+    migratePageBlocks({
+      slug: "registration",
+      title: "Registration & Payments",
+      blocks: regHealedMissing.blocks,
+      content: regHealedMissing.content,
+    }).changed,
+    false
+  );
+
+  // Auto-heal when legacy PaymentMethods had hidden:true and hid all decomposed registration blocks
+  const regHealedHidden = migratePageBlocks({
+    slug: "registration",
+    title: "Registration & Payments",
+    blocks: [
+      { id: "pay-hidden", type: "PaymentMethods", props: {}, hidden: true },
+      { id: "faq-1", type: "FAQ", props: {}, hidden: false },
+    ],
+    content: null,
+  });
+  assert.equal(
+    regHealedHidden.blocks
+      .filter((b) => b.type !== "FAQ")
+      .every((b) => b.hidden === false),
+    true
+  );
+
   const travelFirst = migratePageBlocks({
     slug: "travel",
     title: "Venue & Travel",

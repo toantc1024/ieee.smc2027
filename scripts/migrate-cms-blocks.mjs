@@ -84,10 +84,10 @@ const CORE_DEFAULTS = {
     defaultExpanded: false,
   },
   RegistrationWizardBlock: {
-    title: "Conference Registration Portal",
+    title: "Online Registration Checkout",
     subtitle: "Select delegate fee tier and complete participant registration",
-    continueLabel: "Continue to Participant Details",
-    defaultCurrency: "VND",
+    continueLabel: "Continue to Delegate Details",
+    defaultCurrency: "USD",
     extraPageVnd: 3750000,
     extraPageUsd: 150,
     extraBanquetVnd: 2250000,
@@ -429,6 +429,64 @@ function decomposeBlock(block, slug, presentTypes) {
   return [block];
 }
 
+function isHiddenBlock(block) {
+  if (!block || typeof block !== "object") return false;
+  return typeof block.hidden === "boolean"
+    ? block.hidden
+    : block.props?.hidden === true;
+}
+
+const CORE_REGISTRATION_CHECK_TYPES = new Set([
+  "RegistrationFeeTableBlock",
+  "RegistrationWizardBlock",
+  "PaymentChannelsBlock",
+  "PaymentMethods",
+  "RegistrationFeesSection",
+]);
+
+const CANONICAL_REGISTRATION_SPECS = [
+  { id: "fee-table-1", type: "RegistrationFeeTableBlock" },
+  { id: "wizard-1", type: "RegistrationWizardBlock" },
+  { id: "payment-channels-1", type: "PaymentChannelsBlock" },
+  { id: "vat-invoice-1", type: "VatInvoiceNoticeBlock" },
+];
+
+function ensureRegistrationPageBlocks(blocks) {
+  const hasVisibleCore = blocks.some(
+    (b) => CORE_REGISTRATION_CHECK_TYPES.has(b?.type) && !isHiddenBlock(b)
+  );
+  if (hasVisibleCore) return blocks;
+
+  // 1. Unhide any existing registration blocks that were all hidden (e.g. inherited hidden:true)
+  const unhidden = blocks.map((b) => {
+    if (
+      CANONICAL_REGISTRATION_SPECS.some((spec) => spec.type === b?.type) &&
+      isHiddenBlock(b)
+    ) {
+      const nextProps = asRecord(b.props);
+      delete nextProps.hidden;
+      return { ...b, hidden: false, props: nextProps };
+    }
+    return b;
+  });
+
+  // 2. Prepend any missing canonical registration/fee/payment blocks at the top of /registration
+  const existingTypes = new Set(unhidden.map((b) => b?.type));
+  const prepended = [];
+  for (const spec of CANONICAL_REGISTRATION_SPECS) {
+    if (!existingTypes.has(spec.type)) {
+      prepended.push({
+        id: spec.id,
+        type: spec.type,
+        props: hydrateCoreProps(spec.type, {}),
+        hidden: false,
+      });
+    }
+  }
+
+  return [...prepended, ...unhidden];
+}
+
 function migrateSinglePage(page, sessionsFromDb) {
   const rawBlocks = extractBlocks(page).filter(
     (b) => b && typeof b === "object" && typeof b.type === "string"
@@ -437,7 +495,7 @@ function migrateSinglePage(page, sessionsFromDb) {
 
   let working = deduplicateCommittees(rawBlocks);
   const presentTypes = new Set(working.map((b) => b.type));
-  const expanded = [];
+  let expanded = [];
 
   for (const block of working) {
     const parts = decomposeBlock(block, slug, presentTypes);
@@ -447,8 +505,18 @@ function migrateSinglePage(page, sessionsFromDb) {
     }
   }
 
+  if (slug === "registration") {
+    expanded = ensureRegistrationPageBlocks(expanded);
+  }
+
   working = expanded.map((b) => {
     const nextProps = hydrateCoreProps(b.type, b.props);
+    if (
+      (b.type === "ContactCards" || b.type === "ContactSupportSection") &&
+      nextProps.email === "smc2027@hcmute.edu.vn"
+    ) {
+      nextProps.email = "ieeesmc2027@hcmute.edu.vn";
+    }
     if (
       b.type === "TechnicalSessionsBlock" &&
       Array.isArray(sessionsFromDb) &&

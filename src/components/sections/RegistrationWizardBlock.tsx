@@ -92,8 +92,8 @@ export function RegistrationWizardBlock({
   defaultCurrency = "USD",
   extraPageVnd = 3750000,
   extraPageUsd = 150,
-  extraBanquetVnd = 2000000,
-  extraBanquetUsd = 80,
+  extraBanquetVnd = 2250000,
+  extraBanquetUsd = 90,
   tiers = DEFAULT_EDITABLE_REGISTRATION_TIERS,
 }: RegistrationWizardBlockProps) {
   const [currentStep, setCurrentStep] = useState<RegistrationStep>("TIER");
@@ -281,6 +281,10 @@ export function RegistrationWizardBlock({
       setErrorMsg("Please enter a valid email address.");
       return;
     }
+    if (!basicInfo.country.trim()) {
+      setErrorMsg("Please enter your country or region.");
+      return;
+    }
     if (!basicInfo.affiliation.trim()) {
       setErrorMsg("Please enter your university or organization affiliation.");
       return;
@@ -430,7 +434,15 @@ export function RegistrationWizardBlock({
               />
 
               <PaperceptSubmissionSection
-                isAuthorTier={selectedTier === "AUTHOR"}
+                isAuthorTier={Boolean(activeTier.requiresPaper)}
+                extraPageRateLabel={formatMoney(
+                  currency === "VND" ? Number(extraPageVnd) : Number(extraPageUsd)
+                )}
+                extraBanquetRateLabel={formatMoney(
+                  currency === "VND"
+                    ? Number(extraBanquetVnd)
+                    : Number(extraBanquetUsd)
+                )}
                 formData={jsonForm}
                 onChange={setJsonForm}
               />

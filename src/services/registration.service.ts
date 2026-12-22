@@ -52,7 +52,7 @@ export class RegistrationService {
       throw new Error("Invalid delegate registration category.");
     }
     const baseFee = currency === "USD" ? tier.usd : tier.vnd;
-    const extraPages = Math.max(0, Number(formData?.extraPagesCount || 0));
+    const extraPages = Math.min(2, Math.max(0, Number(formData?.extraPagesCount || 0)));
     const extraBanquet = Math.max(0, Number(formData?.extraBanquetTickets || 0));
 
     const pageFee =

@@ -100,12 +100,22 @@ export function getTransferSyntax(registrationCode: string): string {
   return `SMC2027 ${registrationCode.replace(/[^A-Za-z0-9]/g, "")}`;
 }
 
+export const USD_TO_VND_RATE = 25000;
+
 /**
- * Generates official VietQR NAPAS 24/7 image URL
+ * Generates official VietQR NAPAS 24/7 image URL (always denominated in VND)
  */
-export function getVietQrUrl(registrationCode: string, amount: number): string {
+export function getVietQrUrl(
+  registrationCode: string,
+  amount: number,
+  currency: string = "VND"
+): string {
   const syntax = getTransferSyntax(registrationCode);
-  return `https://img.vietqr.io/image/${CONFERENCE_BANK_INFO.bankId}-${CONFERENCE_BANK_INFO.accountNo}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(syntax)}&accountName=${encodeURIComponent(CONFERENCE_BANK_INFO.accountName)}`;
+  const vndAmount =
+    currency.toUpperCase() === "USD"
+      ? Math.round(amount * USD_TO_VND_RATE)
+      : Math.round(amount);
+  return `https://img.vietqr.io/image/${CONFERENCE_BANK_INFO.bankId}-${CONFERENCE_BANK_INFO.accountNo}-compact2.png?amount=${vndAmount}&addInfo=${encodeURIComponent(syntax)}&accountName=${encodeURIComponent(CONFERENCE_BANK_INFO.accountName)}`;
 }
 
 /**

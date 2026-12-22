@@ -52,7 +52,7 @@ const SURCHARGE_POLICY_ITEMS = [
   {
     icon: Utensils,
     label: "Extra Gala Banquet Ticket",
-    value: "$80/guest",
+    value: "$90/guest",
   },
   {
     icon: Award,

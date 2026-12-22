@@ -75,8 +75,14 @@ Module._load = function (request, parent, ...rest) {
   if (request === './travel-fallback') {
     return { TravelFallbackView: (props) => ({ type: 'TravelFallbackView', props }) };
   }
+  if (request === './registration-fallback') {
+    return { RegistrationFallbackView: (props) => ({ type: 'RegistrationFallbackView', props }) };
+  }
   if (request === '@/components/shared/draft-preview-banner') {
     return { DraftPreviewBanner: (props) => ({ type: 'DraftPreviewBanner', props }) };
+  }
+  if (request.startsWith('@/')) {
+    return originalLoad.call(this, path.join(root, 'src', request.slice(2)), parent, ...rest);
   }
   return originalLoad.call(this, request, parent, ...rest);
 };
@@ -85,6 +91,7 @@ const CommitteesPage = require(path.join(root, 'src/app/committees/page.tsx')).d
 const SubmissionsPage = require(path.join(root, 'src/app/submissions/page.tsx')).default;
 const TravelPage = require(path.join(root, 'src/app/travel/page.tsx')).default;
 const NewsPage = require(path.join(root, 'src/app/news/page.tsx')).default;
+const RegistrationPage = require(path.join(root, 'src/app/registration/page.tsx')).default;
 
 (async () => {
   console.log('Testing Public Page Dynamic Sync across standard routes...');
@@ -181,6 +188,38 @@ const NewsPage = require(path.join(root, 'src/app/news/page.tsx')).default;
 
   const travelFallback = await TravelPage({ searchParams: Promise.resolve({}) });
   assert.equal(travelFallback.type.name, 'TravelFallbackView');
+
+  // 6. Registration Page auto-heals missing or all-hidden fee/payment blocks at runtime
+  mockPageData = {
+    id: 'registration',
+    slug: 'registration',
+    title: 'Registration & Payments',
+    version: 3,
+    is_published: true,
+    blocks: [
+      { id: 'dates-1', type: 'ImportantDates', props: {}, hidden: false },
+      { id: 'faq-1', type: 'FAQ', props: {}, hidden: false },
+      { id: 'contact-1', type: 'ContactCards', props: {}, hidden: false },
+    ],
+  };
+  const regHealedRes = await RegistrationPage({ searchParams: Promise.resolve({}) });
+  const regRenderer = regHealedRes.props.children.find(
+    (c) => c && c.type === MockPublicPageRenderer
+  );
+  assert.ok(regRenderer, 'Registration page should render PublicPageRenderer');
+  assert.deepEqual(
+    regRenderer.props.blocks.map((b) => b.type),
+    [
+      'RegistrationFeeTableBlock',
+      'RegistrationWizardBlock',
+      'PaymentChannelsBlock',
+      'VatInvoiceNoticeBlock',
+      'ImportantDates',
+      'FAQ',
+      'ContactCards',
+    ]
+  );
+  console.log('✔ Registration page auto-heals missing fee/payment blocks at runtime');
 
   console.log('✔ Missing-page / empty-database graceful fallbacks verified');
 

@@ -5,11 +5,60 @@ import { withTimeout } from "@/lib";
 import { getCurrentUser } from "@/lib/auth";
 import { canViewPage } from "@/lib/page-access";
 import { extractPageBlocks } from "@/lib/page-blocks";
+import { hydrateBlockPropsServer } from "@/lib/cms-block-defaults";
+import { isBlockHidden } from "@/modules/website-builder/utils/block-presentation";
+import type { PageBlock } from "@/modules/website-builder/types";
 import { PublicPageRenderer } from "@/app/(public)/[slug]/public-page-renderer";
 import { DraftPreviewBanner } from "@/components/shared/draft-preview-banner";
 import { RegistrationFallbackView } from "./registration-fallback";
 
 export const dynamic = "force-dynamic";
+
+const CORE_REGISTRATION_TYPES = new Set([
+  "RegistrationFeeTableBlock",
+  "RegistrationWizardBlock",
+  "PaymentChannelsBlock",
+  "PaymentMethods",
+  "RegistrationFeesSection",
+]);
+
+const CANONICAL_REGISTRATION_BLOCKS: Array<{ id: string; type: string }> = [
+  { id: "fee-table-1", type: "RegistrationFeeTableBlock" },
+  { id: "wizard-1", type: "RegistrationWizardBlock" },
+  { id: "payment-channels-1", type: "PaymentChannelsBlock" },
+  { id: "vat-invoice-1", type: "VatInvoiceNoticeBlock" },
+];
+
+export function ensureRegistrationBlocks(blocks: PageBlock[]): PageBlock[] {
+  const hasVisibleCore = blocks.some(
+    (b) => CORE_REGISTRATION_TYPES.has(b.type) && !isBlockHidden(b)
+  );
+  if (hasVisibleCore) return blocks;
+
+  const unhidden = blocks.map((b) => {
+    if (
+      CANONICAL_REGISTRATION_BLOCKS.some((spec) => spec.type === b.type) &&
+      isBlockHidden(b)
+    ) {
+      const nextProps = { ...(b.props || {}) };
+      delete nextProps.hidden;
+      return { ...b, hidden: false, props: nextProps };
+    }
+    return b;
+  });
+
+  const existingTypes = new Set(unhidden.map((b) => b.type));
+  const prepended: PageBlock[] = CANONICAL_REGISTRATION_BLOCKS.filter(
+    (spec) => !existingTypes.has(spec.type)
+  ).map((spec) => ({
+    id: spec.id,
+    type: spec.type,
+    props: hydrateBlockPropsServer(spec.type, {}),
+    hidden: false,
+  }));
+
+  return [...prepended, ...unhidden];
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await cmsService.getPageByIdOrSlug("registration").catch(() => null);
@@ -55,7 +104,7 @@ export default async function RegistrationPage({
     const user = !page.is_published && isPreview ? await getCurrentUser() : null;
     if (!canViewPage(page.is_published, preview, user?.role)) notFound();
 
-    const blocks = extractPageBlocks(page);
+    const blocks = ensureRegistrationBlocks(extractPageBlocks(page));
     return (
       <div className="w-full flex flex-col">
         {!page.is_published && isPreview && (

@@ -32,7 +32,7 @@ export class PaymentService {
     return {
       provider: "PAYOO",
       merchantId: env.payment.payooMerchantId || "HCMUTE-SMC2027-TEMP",
-      vietQrUrl: getVietQrUrl(registrationCode, feeAmount),
+      vietQrUrl: getVietQrUrl(registrationCode, feeAmount, currency),
       bankInfo: this.getBankDetails(),
       transferSyntax: getTransferSyntax(registrationCode),
       feeAmount,
@@ -143,7 +143,7 @@ export class PaymentService {
       amount: params.amount,
       currency: params.currency,
       checkoutUrl: `${returnUrl}&payooOrder=${encodeURIComponent(orderNo)}`,
-      vietQrUrl: getVietQrUrl(params.registrationCode, params.amount),
+      vietQrUrl: getVietQrUrl(params.registrationCode, params.amount, params.currency),
       transferSyntax: getTransferSyntax(params.registrationCode),
       bankInfo: this.getBankDetails(),
       configured: Boolean(env.payment.payooSecretKey),

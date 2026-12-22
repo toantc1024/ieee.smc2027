@@ -10,12 +10,16 @@ import type { UnstructuredRegistrationFormData } from "@/types";
 
 interface PaperceptSubmissionSectionProps {
   isAuthorTier: boolean;
+  extraPageRateLabel?: string;
+  extraBanquetRateLabel?: string;
   formData: UnstructuredRegistrationFormData;
   onChange: (next: UnstructuredRegistrationFormData) => void;
 }
 
 export function PaperceptSubmissionSection({
   isAuthorTier,
+  extraPageRateLabel = "$150",
+  extraBanquetRateLabel = "$90",
   formData,
   onChange,
 }: PaperceptSubmissionSectionProps) {
@@ -67,7 +71,9 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">Extra Pages Beyond 6 • +$150 / page, max 2</Label>
+          <Label className="text-[#0F172A]">
+            Extra Pages Beyond 6 • +{extraPageRateLabel} / page, max 2
+          </Label>
           <Input
             type="number"
             min={0}
@@ -83,7 +89,9 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">Extra Gala Banquet Tickets • +$90 / ticket</Label>
+          <Label className="text-[#0F172A]">
+            Extra Gala Banquet Tickets • +{extraBanquetRateLabel} / ticket
+          </Label>
           <Input
             type="number"
             min={0}

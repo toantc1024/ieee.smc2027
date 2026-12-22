@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import {
   CONFERENCE_BANK_INFO,
+  USD_TO_VND_RATE,
   formatVND,
   formatUSD,
 } from "@/lib/conference-registration";
@@ -114,6 +115,11 @@ export function PayooCheckoutStep({
                   <span className="text-[11px] font-bold text-slate-600 mt-2">
                     Scan with any banking app or Payoo QR
                   </span>
+                  {registration.currency === "USD" && (
+                    <span className="text-[11px] font-mono font-semibold text-[#0066FF] mt-0.5">
+                      VietQR settlement: {formatVND(Math.round(registration.feeAmount * USD_TO_VND_RATE))}
+                    </span>
+                  )}
                 </div>
 
                 <div className="space-y-3 text-xs">

@@ -318,7 +318,7 @@ export function migratePageBlocks(input: MigratePageInput): MigratePageResult {
   let working = deduplicateCommitteeBlocks(rawBlocks);
 
   const presentTypes = new Set(working.map((b) => b.type));
-  const expanded: MigratableBlock[] = [];
+  let expanded: MigratableBlock[] = [];
   for (const block of working) {
     const parts = decomposeLegacyBlock(block, normalizedSlug, presentTypes);
     for (const part of parts) {
@@ -326,11 +326,65 @@ export function migratePageBlocks(input: MigratePageInput): MigratePageResult {
       expanded.push(part);
     }
   }
+
+  // Guarantee registration page never loses all fee/checkout/payment blocks
+  if (normalizedSlug === "registration") {
+    const coreRegTypes = new Set([
+      "RegistrationFeeTableBlock",
+      "RegistrationWizardBlock",
+      "PaymentChannelsBlock",
+      "PaymentMethods",
+      "RegistrationFeesSection",
+    ]);
+    const canonicalSpecs = [
+      { id: "fee-table-1", type: "RegistrationFeeTableBlock" },
+      { id: "wizard-1", type: "RegistrationWizardBlock" },
+      { id: "payment-channels-1", type: "PaymentChannelsBlock" },
+      { id: "vat-invoice-1", type: "VatInvoiceNoticeBlock" },
+    ];
+    const isHidden = (b: MigratableBlock) =>
+      typeof b.hidden === "boolean" ? b.hidden : asRecord(b.props).hidden === true;
+
+    const hasVisibleCore = expanded.some(
+      (b) => coreRegTypes.has(b.type) && !isHidden(b)
+    );
+
+    if (!hasVisibleCore) {
+      expanded = expanded.map((b) => {
+        if (canonicalSpecs.some((s) => s.type === b.type) && isHidden(b)) {
+          const cleanedProps = { ...asRecord(b.props) };
+          delete cleanedProps.hidden;
+          return { ...b, hidden: false, props: cleanedProps };
+        }
+        return b;
+      });
+      const present = new Set(expanded.map((b) => b.type));
+      const prepended: MigratableBlock[] = [];
+      for (const spec of canonicalSpecs) {
+        if (!present.has(spec.type)) {
+          prepended.push({
+            id: spec.id,
+            type: spec.type,
+            props: hydrateBlockPropsServer(spec.type, {}),
+            hidden: false,
+          });
+        }
+      }
+      expanded = [...prepended, ...expanded];
+    }
+  }
+
   working = expanded;
 
   // Hydrate missing props without overwriting customized user props or explicit empty arrays
   working = working.map((b) => {
     const nextProps = hydrateBlockPropsServer(b.type, asRecord(b.props));
+    if (
+      (b.type === "ContactCards" || b.type === "ContactSupportSection") &&
+      nextProps.email === "smc2027@hcmute.edu.vn"
+    ) {
+      nextProps.email = "ieeesmc2027@hcmute.edu.vn";
+    }
     if (
       b.type === "TechnicalSessionsBlock" &&
       Array.isArray(input.sessionsFromDb) &&
