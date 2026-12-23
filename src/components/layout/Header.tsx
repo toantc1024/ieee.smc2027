@@ -1578,14 +1578,30 @@ export function Header({
     return [];
   }, [activeItem, previewInBuilder, builderCtx, configOverride]);
 
+  const hasRegistrationNav = useMemo(
+    () =>
+      navLinks.some(
+        (n) =>
+          n.href?.startsWith("/registration") ||
+          n.columns?.some((c) =>
+            c.links?.some((l) => l.href?.startsWith("/registration"))
+          ) ||
+          n.children?.some((l) => l.href?.startsWith("/registration"))
+      ),
+    [navLinks]
+  );
+
   // Live Omnibox Search Results (CFP_TRACKS 69 topics + templates .zip/.docx/.pdf + sections)
   const omniboxResults = useMemo<OmniboxItem[]>(() => {
+    const activeQuickItems = hasRegistrationNav
+      ? OMNIBOX_QUICK_ITEMS
+      : OMNIBOX_QUICK_ITEMS.filter((item) => item.href !== "/registration");
     const q = searchQuery.trim().toLowerCase();
     if (!q) {
-      return OMNIBOX_QUICK_ITEMS.slice(0, 6);
+      return activeQuickItems.slice(0, 6);
     }
 
-    const matchedQuick = OMNIBOX_QUICK_ITEMS.filter(
+    const matchedQuick = activeQuickItems.filter(
       (r) =>
         r.title.toLowerCase().includes(q) ||
         (r.subtitle && r.subtitle.toLowerCase().includes(q)) ||
@@ -1616,7 +1632,7 @@ export function Header({
       0,
       8
     );
-  }, [searchQuery]);
+  }, [searchQuery, hasRegistrationNav]);
 
   if (isHiddenOnAdmin) {
     return null;
@@ -2545,7 +2561,9 @@ export function Header({
                     href: "/templates/IEEE-SMC-2027-Word-Template.docx",
                     external: true,
                   },
-                  { label: "Registration", href: "/registration" },
+                  ...(hasRegistrationNav
+                    ? [{ label: "Registration", href: "/registration" }]
+                    : []),
                   { label: "e-Visa & Hotel", href: "/travel" },
                 ].map((tag) =>
                   tag.external ? (

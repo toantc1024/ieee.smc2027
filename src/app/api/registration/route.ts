@@ -7,6 +7,7 @@ import {
   emailService,
 } from "@/services";
 import { requireAdminRequest, apiSuccess, apiError } from "@/lib";
+import { getPublicPaymentStatus } from "@/lib/payment-status";
 import type { ParticipantType, PaymentStatus, UnstructuredRegistrationFormData } from "@/types";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -61,6 +62,16 @@ export async function POST(req: NextRequest) {
     }
 
     const session = await authService.getSession();
+    if (session?.user?.role !== "ADMIN") {
+      const paymentStatus = await getPublicPaymentStatus();
+      if (!paymentStatus.paymentEnabled) {
+        return apiError(
+          "Online registration and fee payment is currently closed.",
+          403
+        );
+      }
+    }
+
     const registration = await registrationService.createRegistration({
       userId: session?.user?.id || null,
       fullName: cleanFullName,

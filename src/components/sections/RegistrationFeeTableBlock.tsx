@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
   ShieldCheck,
   CalendarPlus,
@@ -12,7 +12,10 @@ import {
 } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { REGISTRATION_RATES } from "@/components/sections/PaymentMethods";
-import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
+import {
+  BuilderBlockContext,
+  subItemAttr,
+} from "@/modules/website-builder/utils/sub-item-path";
 import { downloadIcsFile } from "@/lib/calendar-export";
 import { CONFERENCE_INFO } from "@/data/conference";
 import { ViewportReveal } from "@/components/motion/motion-primitives";
@@ -78,6 +81,22 @@ export function RegistrationFeeTableBlock({
   colLate = "Late / On-Site",
   rates = REGISTRATION_RATES,
 }: RegistrationFeeTableBlockProps) {
+  const builderCtx = useContext(BuilderBlockContext);
+  const inBuilderEdit = Boolean(builderCtx && !builderCtx.isPreview);
+  const [hasCheckoutOnPage, setHasCheckoutOnPage] = useState(true);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const check = () => {
+      const el =
+        document.getElementById("registration-wizard") ||
+        document.getElementById("reg-header");
+      setHasCheckoutOnPage(Boolean(el));
+    };
+    const timer = window.setTimeout(check, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const rows = Array.isArray(rates) && rates.length > 0 ? rates : REGISTRATION_RATES;
 
   const resolvedBadge =
@@ -146,14 +165,16 @@ export function RegistrationFeeTableBlock({
               <span>Save Jul 05 .ics</span>
             </button>
 
-            <a
-              href="#registration-wizard"
-              onClick={handleScrollToWizard}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-2xs transition-colors"
-            >
-              <span>Start Online Registration</span>
-              <ArrowDown className="w-3.5 h-3.5" />
-            </a>
+            {(hasCheckoutOnPage || inBuilderEdit) && (
+              <a
+                href="#registration-wizard"
+                onClick={handleScrollToWizard}
+                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-2xs transition-colors"
+              >
+                <span>Start Online Registration</span>
+                <ArrowDown className="w-3.5 h-3.5" />
+              </a>
+            )}
           </div>
         </div>
 

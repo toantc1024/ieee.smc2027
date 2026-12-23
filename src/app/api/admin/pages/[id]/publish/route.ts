@@ -7,6 +7,7 @@ import {
   revalidatePagePaths,
 } from "@/lib";
 import { STANDARD_CONFERENCE_PAGES, formatPageRecord } from "../../route";
+import { syncPaymentSettingFromRegistrationPage } from "@/lib/payment-status";
 
 export const dynamic = "force-dynamic";
 
@@ -86,6 +87,15 @@ export async function POST(
     });
 
     revalidatePagePaths(updated.slug);
+    if (updated.slug === "registration") {
+      await syncPaymentSettingFromRegistrationPage(
+        updated.isPublished,
+        updated.blocks
+      ).catch((err) =>
+        console.warn("[publish] payment_settings sync warning:", err)
+      );
+      revalidatePagePaths("portal");
+    }
     if (updated.slug === "committees") {
       revalidatePagePaths("home");
     }

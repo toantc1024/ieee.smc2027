@@ -1,8 +1,21 @@
-import { paymentService, registrationService } from "@/services";
+import { authService, paymentService, registrationService } from "@/services";
 import { apiSuccess, apiError } from "@/lib";
+import { getPublicPaymentStatus } from "@/lib/payment-status";
 
 export async function POST(request: Request) {
   try {
+    const session = await authService.getSession();
+    const isAdmin = session?.user?.role === "ADMIN";
+    if (!isAdmin) {
+      const paymentStatus = await getPublicPaymentStatus();
+      if (!paymentStatus.paymentEnabled) {
+        return apiError(
+          "Online fee payment is currently closed by the Organizing Secretariat.",
+          403
+        );
+      }
+    }
+
     const body = await request.json();
     const { registrationCode, method = "PAYOO_VIETQR" } = body;
 

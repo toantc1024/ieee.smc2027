@@ -24,6 +24,7 @@ for (const ext of ['.ts', '.tsx']) {
 
 let mockPageData = null;
 let mockUser = null;
+let mockPaymentEnabled = true;
 
 function MockPublicPageRenderer(props) {
   return { type: 'PublicPageRenderer', props };
@@ -77,6 +78,15 @@ Module._load = function (request, parent, ...rest) {
   }
   if (request === './registration-fallback') {
     return { RegistrationFallbackView: (props) => ({ type: 'RegistrationFallbackView', props }) };
+  }
+  if (request === '@/lib/payment-status') {
+    return {
+      getPublicPaymentStatus: async () => ({
+        paymentEnabled: mockPaymentEnabled,
+        registrationPagePublished: true,
+        hasVisibleCheckoutBlock: mockPaymentEnabled,
+      }),
+    };
   }
   if (request === '@/components/shared/draft-preview-banner') {
     return { DraftPreviewBanner: (props) => ({ type: 'DraftPreviewBanner', props }) };
@@ -189,7 +199,8 @@ const RegistrationPage = require(path.join(root, 'src/app/registration/page.tsx'
   const travelFallback = await TravelPage({ searchParams: Promise.resolve({}) });
   assert.equal(travelFallback.type.name, 'TravelFallbackView');
 
-  // 6. Registration Page auto-heals missing or all-hidden fee/payment blocks at runtime
+  // 6. Registration Page respects admin hiding payment blocks and paymentEnabled:false toggle
+  mockPaymentEnabled = false;
   mockPageData = {
     id: 'registration',
     slug: 'registration',
@@ -197,29 +208,29 @@ const RegistrationPage = require(path.join(root, 'src/app/registration/page.tsx'
     version: 3,
     is_published: true,
     blocks: [
-      { id: 'dates-1', type: 'ImportantDates', props: {}, hidden: false },
+      { id: 'fee-table-1', type: 'RegistrationFeeTableBlock', props: {}, hidden: false },
+      { id: 'wizard-1', type: 'RegistrationWizardBlock', props: {}, hidden: false },
+      { id: 'payment-channels-1', type: 'PaymentChannelsBlock', props: {}, hidden: false },
       { id: 'faq-1', type: 'FAQ', props: {}, hidden: false },
-      { id: 'contact-1', type: 'ContactCards', props: {}, hidden: false },
     ],
   };
-  const regHealedRes = await RegistrationPage({ searchParams: Promise.resolve({}) });
-  const regRenderer = regHealedRes.props.children.find(
+  const regClosedRes = await RegistrationPage({ searchParams: Promise.resolve({}) });
+  const regRenderer = regClosedRes.props.children.find(
     (c) => c && c.type === MockPublicPageRenderer
   );
-  assert.ok(regRenderer, 'Registration page should render PublicPageRenderer');
-  assert.deepEqual(
-    regRenderer.props.blocks.map((b) => b.type),
-    [
-      'RegistrationFeeTableBlock',
-      'RegistrationWizardBlock',
-      'PaymentChannelsBlock',
-      'VatInvoiceNoticeBlock',
-      'ImportantDates',
-      'FAQ',
-      'ContactCards',
-    ]
+  assert.ok(regRenderer, 'Registration page should render PublicPageRenderer when fee table/FAQ remain visible');
+  assert.equal(
+    regRenderer.props.blocks.find((b) => b.id === 'wizard-1').hidden,
+    true,
+    'RegistrationWizardBlock must be hidden when online payment is turned off'
   );
-  console.log('✔ Registration page auto-heals missing fee/payment blocks at runtime');
+  assert.equal(
+    regRenderer.props.blocks.find((b) => b.id === 'payment-channels-1').hidden,
+    true,
+    'PaymentChannelsBlock must be hidden when online payment is turned off'
+  );
+  mockPaymentEnabled = true;
+  console.log('✔ Registration page respects admin turning off online payment');
 
   console.log('✔ Missing-page / empty-database graceful fallbacks verified');
 

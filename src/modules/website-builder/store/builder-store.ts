@@ -455,7 +455,11 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     const existing = findBlock(data.content, id);
     if (!existing) return;
     const hidden = typeof existing.hidden === "boolean" ? existing.hidden : Boolean(existing.props?.hidden);
-    const content = mapBlocks(data.content, id, (block) => ({ ...block, hidden: !hidden }));
+    const content = mapBlocks(data.content, id, (block) => {
+      const nextProps = { ...(block.props || {}) };
+      delete nextProps.hidden;
+      return { ...block, hidden: !hidden, props: nextProps };
+    });
     set({ data: { ...data, content }, isDirty: true, undoStack: [cloneData(data), ...undoStack].slice(0, MAX_HISTORY_DEPTH), redoStack: [] });
   },
 

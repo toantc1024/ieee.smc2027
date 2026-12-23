@@ -98,6 +98,7 @@ function PortalContent() {
   const [sessionUser, setSessionUser] = useState<any>(null);
   const [qrBadgeDataUrl, setQrBadgeDataUrl] = useState<string>("");
   const [activeTab, setActiveTab] = useState<PortalTab>("OVERVIEW");
+  const [paymentEnabled, setPaymentEnabled] = useState<boolean>(true);
 
   const [customKey, setCustomKey] = useState("");
   const [customVal, setCustomVal] = useState("");
@@ -211,7 +212,16 @@ function PortalContent() {
     const loadInitialState = async () => {
       setLoading(true);
       try {
-        const meRes = await fetch("/api/auth/me", { cache: "no-store" });
+        const [meRes, payRes] = await Promise.all([
+          fetch("/api/auth/me", { cache: "no-store" }),
+          fetch("/api/payment/settings", { cache: "no-store" }).catch(() => null),
+        ]);
+        if (payRes && payRes.ok) {
+          const payJson = await payRes.json().catch(() => null);
+          if (active && typeof payJson?.data?.paymentEnabled === "boolean") {
+            setPaymentEnabled(payJson.data.paymentEnabled);
+          }
+        }
         const meJson = meRes.ok ? await meRes.json() : null;
         const meUser = meJson?.user ?? meJson?.data?.user ?? null;
         const profileRes = meUser
@@ -645,12 +655,14 @@ function PortalContent() {
                 <span>Sign In to Portal</span>
                 <ChevronRight className="size-4" />
               </Link>
-              <Link
-                href="/registration"
-                className="inline-flex items-center justify-center h-10 px-5 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF] text-[#0052CC] hover:bg-[#EBF3FF] font-semibold text-xs sm:text-sm transition-colors"
-              >
-                Register for Pass
-              </Link>
+              {paymentEnabled && (
+                <Link
+                  href="/registration"
+                  className="inline-flex items-center justify-center h-10 px-5 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF] text-[#0052CC] hover:bg-[#EBF3FF] font-semibold text-xs sm:text-sm transition-colors"
+                >
+                  Register for Pass
+                </Link>
+              )}
             </div>
           </div>
         )}
@@ -701,15 +713,17 @@ function PortalContent() {
                   </Button>
                 </Link>
               )}
-              <Link href="/registration">
-                <Button
-                  size="sm"
-                  className="h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs"
-                >
-                  <span>Register for Pass</span>
-                  <ChevronRight className="size-3.5" />
-                </Button>
-              </Link>
+              {paymentEnabled && (
+                <Link href="/registration">
+                  <Button
+                    size="sm"
+                    className="h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs"
+                  >
+                    <span>Register for Pass</span>
+                    <ChevronRight className="size-3.5" />
+                  </Button>
+                </Link>
+              )}
             </div>
           </div>
         )}
@@ -1067,50 +1081,62 @@ function PortalContent() {
                     </div>
 
                     {!isPaid ? (
-                      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 rounded-xl bg-[#F5F9FF] border border-[#D6E6FF] p-4">
-                        <img
-                          src={getVietQrUrl(
-                            regData.registrationCode,
-                            regData.feeAmount
-                          )}
-                          alt="VietQR Payment Code"
-                          className="size-36 object-contain rounded-xl bg-white p-2 border border-[#D6E6FF] shrink-0"
-                        />
-                        <div className="space-y-2.5 text-xs flex-1">
-                          <div>
-                            <p className="font-bold text-slate-900 text-sm">
-                              Complete Registration Payment
-                            </p>
-                            <p className="text-slate-600 mt-0.5 leading-relaxed">
-                              Scan VietQR or transfer with memo{" "}
-                              <strong className="font-mono text-[#0052CC]">
-                                {getTransferSyntax(regData.registrationCode)}
-                              </strong>{" "}
-                              to {CONFERENCE_BANK_INFO.bankId}{" "}
-                              {CONFERENCE_BANK_INFO.accountNo}.
-                            </p>
-                          </div>
-
-                          <Button
-                            type="button"
-                            disabled={simulatingPayoo}
-                            onClick={handleSimulatePayoo}
-                            className="h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs"
-                          >
-                            {simulatingPayoo ? (
-                              <>
-                                <Loader2 className="size-3.5 animate-spin" />
-                                <span>Verifying payment...</span>
-                              </>
-                            ) : (
-                              <>
-                                <CreditCard className="size-3.5" />
-                                <span>Confirm Payoo Payment</span>
-                              </>
+                      paymentEnabled ? (
+                        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 rounded-xl bg-[#F5F9FF] border border-[#D6E6FF] p-4">
+                          <img
+                            src={getVietQrUrl(
+                              regData.registrationCode,
+                              regData.feeAmount,
+                              regData.currency
                             )}
-                          </Button>
+                            alt="VietQR Payment Code"
+                            className="size-36 object-contain rounded-xl bg-white p-2 border border-[#D6E6FF] shrink-0"
+                          />
+                          <div className="space-y-2.5 text-xs flex-1">
+                            <div>
+                              <p className="font-bold text-slate-900 text-sm">
+                                Complete Registration Payment
+                              </p>
+                              <p className="text-slate-600 mt-0.5 leading-relaxed">
+                                Scan VietQR or transfer with memo{" "}
+                                <strong className="font-mono text-[#0052CC]">
+                                  {getTransferSyntax(regData.registrationCode)}
+                                </strong>{" "}
+                                to {CONFERENCE_BANK_INFO.bankId}{" "}
+                                {CONFERENCE_BANK_INFO.accountNo}.
+                              </p>
+                            </div>
+
+                            <Button
+                              type="button"
+                              disabled={simulatingPayoo}
+                              onClick={handleSimulatePayoo}
+                              className="h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs"
+                            >
+                              {simulatingPayoo ? (
+                                <>
+                                  <Loader2 className="size-3.5 animate-spin" />
+                                  <span>Verifying payment...</span>
+                                </>
+                              ) : (
+                                <>
+                                  <CreditCard className="size-3.5" />
+                                  <span>Confirm Payoo Payment</span>
+                                </>
+                              )}
+                            </Button>
+                          </div>
                         </div>
-                      </div>
+                      ) : (
+                        <div className="rounded-xl bg-amber-50/70 border border-amber-200 p-4 text-xs text-amber-900">
+                          <p className="font-bold text-sm">
+                            Online Fee Payment Currently Closed
+                          </p>
+                          <p className="mt-0.5 text-amber-800">
+                            Online fee settlement is currently turned off by the Organizing Secretariat. You will be notified when the payment gateway opens.
+                          </p>
+                        </div>
+                      )
                     ) : (
                       <div className="rounded-xl bg-emerald-50/80 border border-emerald-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="space-y-0.5 text-xs">

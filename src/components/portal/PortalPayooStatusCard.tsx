@@ -78,7 +78,11 @@ export function PortalPayooStatusCard({
           <div className="space-y-4 pt-2">
             <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl bg-[#F4F8FD] border border-[#D4E4F2]">
               <img
-                src={getVietQrUrl(regData.registrationCode, regData.feeAmount)}
+                src={getVietQrUrl(
+                  regData.registrationCode,
+                  regData.feeAmount,
+                  regData.currency
+                )}
                 alt="Payoo VietQR"
                 className="w-40 h-40 object-contain rounded-lg bg-white p-2 border border-[#D4E4F2]"
               />

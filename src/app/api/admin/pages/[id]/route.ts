@@ -11,6 +11,7 @@ import { extractPageBlocks } from "@/lib/page-blocks";
 import { STANDARD_CONFERENCE_PAGES, normalizeSlug, formatPageRecord } from "../route";
 import { isValidPageParent } from "@/modules/website-builder/utils/page-tree";
 import { syncSharedBlocksAcrossPages } from "@/lib/block-sync";
+import { syncPaymentSettingFromRegistrationPage } from "@/lib/payment-status";
 
 export const dynamic = "force-dynamic";
 
@@ -334,6 +335,16 @@ async function handleUpdate(
       updatedPage.blocks,
       previousBlocks
     );
+
+    if (updatedPage.slug === "registration") {
+      await syncPaymentSettingFromRegistrationPage(
+        updatedPage.isPublished,
+        updatedPage.blocks
+      ).catch((err) =>
+        console.warn("[pages] payment_settings sync warning:", err)
+      );
+      revalidatePagePaths("portal");
+    }
 
     const res = apiSuccess({ page: formatPageRecord(updatedPage) }, 200);
     res.headers.set("Cache-Control", NO_STORE_HEADERS["Cache-Control"]);

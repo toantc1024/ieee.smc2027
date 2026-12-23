@@ -22,7 +22,9 @@ import {
   Copy,
   FileText,
   Loader2,
+  Power,
 } from "lucide-react";
+import { broadcastCmsUpdate } from "@/lib/cms-live-sync";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StatusAlertBanner } from "@/components/shared/StatusAlertBanner";
@@ -93,6 +95,10 @@ export default function AdminRegistrationsPage() {
   const [inspectReg, setInspectReg] = useState<RegistrationRecord | null>(null);
   const [savingJson, setSavingJson] = useState(false);
 
+  // Public Online Payment master toggle
+  const [paymentEnabled, setPaymentEnabled] = useState<boolean>(true);
+  const [togglingPayment, setTogglingPayment] = useState<boolean>(false);
+
   const loadRegistrations = useCallback(async () => {
     setLoading(true);
     setErrorMsg("");
@@ -116,7 +122,16 @@ export default function AdminRegistrationsPage() {
     let mounted = true;
     const init = async () => {
       try {
-        const res = await fetch("/api/registration");
+        const [res, payRes] = await Promise.all([
+          fetch("/api/registration"),
+          fetch("/api/payment/settings", { cache: "no-store" }).catch(() => null),
+        ]);
+        if (payRes && payRes.ok) {
+          const payJson = await payRes.json().catch(() => null);
+          if (mounted && typeof payJson?.data?.paymentEnabled === "boolean") {
+            setPaymentEnabled(payJson.data.paymentEnabled);
+          }
+        }
         const json = await res.json();
         if (!res.ok || !json.success) {
           throw new Error(json.error || "Failed to load registrations");
@@ -210,6 +225,38 @@ export default function AdminRegistrationsPage() {
       return true;
     });
   }, [registrations, statusFilter, categoryFilter, search]);
+
+  const handleToggleOnlinePayment = async () => {
+    if (togglingPayment) return;
+    const nextEnabled = !paymentEnabled;
+    setTogglingPayment(true);
+    setErrorMsg("");
+    setSuccessMsg("");
+    try {
+      const res = await fetch("/api/payment/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ paymentEnabled: nextEnabled }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json?.success) {
+        throw new Error(json?.error || "Failed to update payment status");
+      }
+      setPaymentEnabled(Boolean(json.data?.paymentEnabled));
+      broadcastCmsUpdate("page", { id: "registration", slug: "registration" });
+      setSuccessMsg(
+        nextEnabled
+          ? "Online fee payment & checkout is now OPEN on /registration and /portal."
+          : "Online fee payment & checkout is now TURNED OFF on /registration and /portal."
+      );
+    } catch (err: unknown) {
+      setErrorMsg(
+        err instanceof Error ? err.message : "Failed to toggle online payment"
+      );
+    } finally {
+      setTogglingPayment(false);
+    }
+  };
 
   const handleCopyCode = (code: string) => {
     navigator.clipboard?.writeText(code).catch(() => null);
@@ -431,6 +478,33 @@ export default function AdminRegistrationsPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleToggleOnlinePayment}
+            disabled={togglingPayment}
+            title={
+              paymentEnabled
+                ? "Click to turn OFF public online fee payment"
+                : "Click to turn ON public online fee payment"
+            }
+            className={`inline-flex items-center gap-2 h-9 px-3.5 rounded-xl border text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 ${
+              paymentEnabled
+                ? "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700"
+                : "border-amber-300 bg-amber-50 text-amber-900 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-800"
+            }`}
+          >
+            {togglingPayment ? (
+              <Loader2 className="size-3.5 animate-spin" />
+            ) : (
+              <Power className="size-3.5" />
+            )}
+            <span>
+              {paymentEnabled
+                ? "Online Payment: ON"
+                : "Online Payment: OFF"}
+            </span>
+          </button>
+
           <Link
             href="/admin/checkin"
             className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors"
