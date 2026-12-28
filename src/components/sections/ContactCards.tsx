@@ -284,14 +284,14 @@ export function ContactCards({
             <Headset className="size-3.5" />
             Direct Secretariat Support
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-[#004776]">
             <span>{cleanedTitle}</span>
             {showAccent && (
               <span className="text-[#0066FF]"> {trimmedAccent}</span>
             )}
           </h2>
           {subtitle && (
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{subtitle}</p>
+            <p className="text-base sm:text-[17px] text-slate-600 leading-relaxed">{subtitle}</p>
           )}
         </ViewportReveal>
 
@@ -331,22 +331,22 @@ export function ContactCards({
                           )}
                         </div>
                         {card.eyebrow && (
-                          <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
+                          <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                             {card.eyebrow}
                           </span>
                         )}
                       </div>
 
-                      <h3 className="text-lg font-bold text-[#004776] mb-1 leading-snug">
+                      <h3 className="text-lg sm:text-[19px] font-bold text-[#004776] mb-1.5 leading-snug">
                         {card.title}
                       </h3>
-                      <p className="text-sm leading-relaxed text-slate-600">
+                      <p className="text-[14.5px] sm:text-[15px] leading-relaxed text-slate-600">
                         {card.description}
                       </p>
                     </div>
 
                     {card.primaryValue && (
-                      <div className="min-h-[68px] flex flex-col justify-center p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl text-sm">
+                      <div className="min-h-[72px] flex flex-col justify-center p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl text-[15px]">
                         <span
                           className={`block font-bold text-[#004776] ${
                             card.primaryValue.includes("@") ||
@@ -358,7 +358,7 @@ export function ContactCards({
                           {card.primaryValue}
                         </span>
                         {card.secondaryValue && (
-                          <span className="block text-slate-500 mt-0.5 text-xs leading-snug">
+                          <span className="block text-slate-500 mt-0.5 text-[13px] leading-snug">
                             {card.secondaryValue}
                           </span>
                         )}
@@ -381,10 +381,10 @@ export function ContactCards({
                           ? "noopener noreferrer"
                           : undefined
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#0066FF] hover:bg-[#0052CC] text-white transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl text-[13px] sm:text-sm font-semibold whitespace-nowrap bg-[#0066FF] hover:bg-[#0052CC] text-white transition-colors"
                     >
                       <span className="whitespace-nowrap">{card.actionLabel || "Open"}</span>
-                      <ExternalLink className="size-3 shrink-0" />
+                      <ExternalLink className="size-3.5 shrink-0" />
                     </a>
 
                     <button
@@ -395,7 +395,7 @@ export function ContactCards({
                           card.copyValue || card.primaryValue
                         )
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-[#004776] border border-slate-200 hover:border-[#0066FF] hover:text-[#0066FF] transition-colors cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl text-[13px] sm:text-sm font-semibold whitespace-nowrap bg-white text-[#004776] border border-slate-200 hover:border-[#0066FF] hover:text-[#0066FF] transition-colors cursor-pointer"
                     >
                       {copiedKey === copyKey ? (
                         <>

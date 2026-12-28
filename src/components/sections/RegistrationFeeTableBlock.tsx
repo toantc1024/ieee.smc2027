@@ -191,16 +191,16 @@ export function RegistrationFeeTableBlock({
                 <span>{includedBadge}</span>
               </div>
             )}
-            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776] whitespace-pre-line">
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-[#004776] whitespace-pre-line">
               {title}
             </h2>
             {showDistinctScheduleHeading && (
-              <p className="text-base font-bold text-[#004776] whitespace-pre-line">
+              <p className="text-base sm:text-lg font-bold text-[#004776] whitespace-pre-line">
                 {scheduleHeading}
               </p>
             )}
             {subtitle && (
-              <p className="text-sm sm:text-base font-medium text-slate-600 whitespace-pre-line leading-relaxed">
+              <p className="text-base sm:text-[17px] font-medium text-slate-600 whitespace-pre-line leading-relaxed">
                 {subtitle}
               </p>
             )}
@@ -240,7 +240,7 @@ export function RegistrationFeeTableBlock({
         <div className="hidden sm:block rounded-2xl bg-white border border-slate-200/90 shadow-2xs overflow-hidden">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#F5F9FF] border-b border-slate-200 text-xs sm:text-sm font-extrabold uppercase tracking-wide text-[#004776]">
+              <tr className="bg-[#F5F9FF] border-b border-slate-200 text-sm sm:text-[15px] font-extrabold uppercase tracking-wide text-[#004776]">
                 <th className="py-4 px-6 text-[#004776] whitespace-pre-line leading-snug align-middle">
                   <span>{colCategory}</span>
                   {showDistinctEntitlementsHeader && (
@@ -287,7 +287,7 @@ export function RegistrationFeeTableBlock({
                       }`}
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-base sm:text-[17px] font-bold text-[#004776] whitespace-pre-line leading-snug">
+                        <span className="text-base sm:text-[18px] font-bold text-[#004776] whitespace-pre-line leading-snug">
                           {row.category}
                         </span>
                         {row.popular ? (
@@ -305,21 +305,21 @@ export function RegistrationFeeTableBlock({
                         ) : null}
                       </div>
                       {row.note && (
-                        <div className="text-xs sm:text-sm text-slate-600 mt-1 whitespace-pre-line leading-relaxed">
+                        <div className="text-sm sm:text-[15px] text-slate-600 mt-1 whitespace-pre-line leading-relaxed">
                           {row.note}
                         </div>
                       )}
                     </td>
-                    <td className="py-4 px-5 font-extrabold text-lg sm:text-xl tabular-nums text-[#0066FF] bg-[#EBF3FF]/45 whitespace-pre-line">
+                    <td className="py-4 px-5 font-extrabold text-xl sm:text-[22px] tabular-nums text-[#0066FF] bg-[#EBF3FF]/45 whitespace-pre-line">
                       {cleanEarlyBird}
                     </td>
                     {showStandardCol && (
-                      <td className="py-4 px-5 font-bold text-base sm:text-lg tabular-nums text-[#004776] whitespace-pre-line">
+                      <td className="py-4 px-5 font-bold text-lg sm:text-xl tabular-nums text-[#004776] whitespace-pre-line">
                         {(row.standard || "").replace(/\s*USD$/i, "")}
                       </td>
                     )}
                     {showLateCol && (
-                      <td className="py-4 px-5 font-semibold text-base sm:text-lg tabular-nums text-[#004776]/80 whitespace-pre-line">
+                      <td className="py-4 px-5 font-semibold text-lg sm:text-xl tabular-nums text-[#004776]/85 whitespace-pre-line">
                         {(row.late || "").replace(/\s*USD$/i, "")}
                       </td>
                     )}
@@ -432,10 +432,10 @@ export function RegistrationFeeTableBlock({
                     <Icon className="w-4.5 h-4.5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-sm sm:text-base font-extrabold text-[#004776] whitespace-pre-line leading-snug">
+                    <div className="text-base sm:text-[17px] font-extrabold text-[#004776] whitespace-pre-line leading-snug">
                       {item.label}
                     </div>
-                    <div className="text-xs sm:text-sm font-medium text-slate-600 mt-1 whitespace-pre-line leading-relaxed">
+                    <div className="text-sm sm:text-[15px] font-medium text-slate-600 mt-1 whitespace-pre-line leading-relaxed">
                       {item.value}
                     </div>
                   </div>

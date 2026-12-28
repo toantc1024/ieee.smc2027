@@ -197,6 +197,23 @@ function hydrateCoreProps(type, props) {
           : [],
       };
     });
+  if (
+    (type === "PaperSubmissionGuidelinesSection" || type === "PaperTemplates") &&
+    Array.isArray(next.templates)
+  ) {
+    next.templates = next.templates.map((tpl, idx) => {
+      if (!tpl || typeof tpl !== "object") return tpl;
+      if (!tpl.downloadUrl) {
+        const isLatex = /latex/i.test(String(tpl.name || "")) || idx === 0;
+        return {
+          ...tpl,
+          downloadUrl: isLatex
+            ? "/templates/IEEE-SMC-2027-LaTeX-Template.zip"
+            : "/templates/IEEE-SMC-2027-Word-Template.docx",
+        };
+      }
+      return tpl;
+    });
   }
   return next;
 }

@@ -989,8 +989,39 @@ test("applySharedBlockSyncToTargetBlocks syncs CFP blocks, cfpPdfUrl, and PaperT
   assert.equal((forward.updated[1].props?.categories as Array<{ title: string }>)[0].title, "Regular Track");
   assert.equal(forward.updated[2].props?.title, "CFP Brochure v2");
   assert.equal(forward.updated[2].props?.cfpPdfUrl, "/api/images/public/uploads/cfp-v2.pdf");
-  assert.equal(forward.updated[3].props?.cfpPdfUrl, "/api/images/public/uploads/cfp-v2.pdf");
+  // SubmissionCountdown stays strictly page/SS-specific so Workshop/Special Session countdowns never clobber CFP or each other
+  assert.equal(forward.updated[3].props?.cfpPdfUrl, "/cfp-ieee-smc-2027.pdf");
   assert.equal(forward.updated[4].props?.templatesHeading, "Updated Templates");
+
+  const workshopBlocks = [
+    {
+      id: "cd-ws",
+      type: "SubmissionCountdown",
+      props: {
+        title: "WORKSHOP PROPOSAL DEADLINE",
+        deadlineText: "February 15, 2027",
+        secondaryButtonLabel: "CFW PDF",
+        cfpPdfUrl: "/api/images/public/uploads/cfw-2027.pdf",
+      },
+    },
+  ];
+  const ssTargetBlocks = [
+    {
+      id: "cd-ss",
+      type: "SubmissionCountdown",
+      props: {
+        title: "SPECIAL SESSION PROPOSAL DEADLINE",
+        deadlineText: "February 15, 2027",
+        secondaryButtonLabel: "CFSS PDF",
+        cfpPdfUrl: "/api/images/public/uploads/cfss-2027.pdf",
+      },
+    },
+  ];
+  const countdownIsolation = applySharedBlockSyncToTargetBlocks(workshopBlocks, ssTargetBlocks);
+  assert.equal(countdownIsolation.changed, false);
+  assert.equal(countdownIsolation.updated[0].props?.title, "SPECIAL SESSION PROPOSAL DEADLINE");
+  assert.equal(countdownIsolation.updated[0].props?.secondaryButtonLabel, "CFSS PDF");
+  assert.equal(countdownIsolation.updated[0].props?.cfpPdfUrl, "/api/images/public/uploads/cfss-2027.pdf");
 
   // Direction B: Editing split CFP blocks on `submissions` -> syncs back to `CallForPapers` & `PaperTemplates` on `home`
   const editedSubmissions = [

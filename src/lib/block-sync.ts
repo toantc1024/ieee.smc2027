@@ -41,7 +41,6 @@ export const SHARED_BLOCK_FAMILIES: readonly (readonly string[])[] = [
   ["CfpPoliciesBlock"],
   ["SubmissionCategoriesBlock"],
   ["CfpBrochureBannerBlock"],
-  ["SubmissionCountdown"],
   ["CfpSubscribe"],
   ["VenueOverviewBlock", "Venue", "VenueLocationSection"],
   ["TransitLogisticsBlock"],
@@ -95,8 +94,7 @@ function extractCfpPdfUrl(blocks: PageBlockLike[]): string | undefined {
     if (
       (b?.type === "CfpPoliciesBlock" ||
         b?.type === "CfpBrochureBannerBlock" ||
-        b?.type === "CallForPapers" ||
-        b?.type === "SubmissionCountdown") &&
+        b?.type === "CallForPapers") &&
       typeof b.props?.cfpPdfUrl === "string" &&
       b.props.cfpPdfUrl.trim().length > 0
     ) {
@@ -302,13 +300,12 @@ export function applySharedBlockSyncToTargetBlocks(
       }
     }
 
-    // 5. Propagate updated cfpPdfUrl to all CFP-linked blocks (including HeroCarousel / Hero / Footer links)
+    // 5. Propagate updated cfpPdfUrl to all CFP-linked blocks (excluding SubmissionCountdown, which is page/SS-specific)
     if (syncedCfpPdfUrl) {
       if (
         type === "CallForPapers" ||
         type === "CfpPoliciesBlock" ||
         type === "CfpBrochureBannerBlock" ||
-        type === "SubmissionCountdown" ||
         type === "FooterSection"
       ) {
         nextProps.cfpPdfUrl = syncedCfpPdfUrl;
@@ -496,9 +493,33 @@ async function persistUpdatedPageBlocks(
   revalidatePagePaths(targetPage.slug);
 }
 
+const CORE_SYNCED_PAGE_SLUGS = new Set([
+  "",
+  "home",
+  "index",
+  "committees",
+  "submissions",
+  "call-for-papers",
+  "program",
+  "registration",
+  "travel",
+  "venue",
+  "venue-travel",
+  "news",
+  "contact",
+  "sponsors",
+  "partnership-exhibition",
+  "keynotes",
+  "faq",
+  "about",
+]);
+
 /**
- * Synchronize ALL shared conference sections across every page and global Settings
- * whenever a page is saved or rolled back.
+ * Synchronize ALL shared conference sections across core canonical pages and global Settings
+ * whenever a core page is saved or rolled back.
+ * Custom sub-pages (such as individual Special Sessions, Call for Workshops, Call for Tutorials,
+ * or dedicated SS pages) stay isolated so their custom deadlines, portals, and content never
+ * overwrite each other or clobber core pages.
  */
 export async function syncSharedBlocksAcrossPages(
   sourceSlug: string,
@@ -518,10 +539,18 @@ export async function syncSharedBlocksAcrossPages(
   }
 
   const normalizedSource = sourceSlug.replace(/^\/+|\/+$/g, "");
+  if (!CORE_SYNCED_PAGE_SLUGS.has(normalizedSource)) {
+    return;
+  }
 
-  // 1. Universal shared-block propagation across ALL other pages (parallelized)
+  // 1. Universal shared-block propagation across other core canonical pages (parallelized)
   const otherPages = await prisma.page.findMany({
-    where: { slug: { not: normalizedSource } },
+    where: {
+      slug: {
+        not: normalizedSource,
+        in: Array.from(CORE_SYNCED_PAGE_SLUGS).filter(Boolean),
+      },
+    },
     select: { id: true, slug: true, title: true, blocks: true, content: true },
   });
 

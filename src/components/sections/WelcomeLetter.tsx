@@ -99,7 +99,7 @@ export function WelcomeLetter({
                 {datesLocation}
               </div>
             )}
-            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004776]">
+            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-bold tracking-[-0.02em] leading-tight text-[#004776]">
               {heading ? (
                 heading
               ) : (
@@ -107,7 +107,7 @@ export function WelcomeLetter({
               )}
             </h2>
             {singleSubtitle && (
-              <p className="text-xs sm:text-sm text-slate-600 font-medium">
+              <p className="text-sm sm:text-base text-slate-600 font-medium">
                 {singleSubtitle}
               </p>
             )}
@@ -118,41 +118,41 @@ export function WelcomeLetter({
               href={CONFERENCE_INFO.cfpPdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-md bg-slate-50 hover:bg-[#EBF3FF] border border-slate-200 hover:border-[#0066FF]/30 text-[#004776] hover:text-[#0066FF] text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-md bg-slate-50 hover:bg-[#EBF3FF] border border-slate-200 hover:border-[#0066FF]/30 text-[#004776] hover:text-[#0066FF] text-[13px] sm:text-sm font-semibold transition-colors"
             >
-              <FileDown className="w-3.5 h-3.5 text-[#0066FF]" />
+              <FileDown className="w-4 h-4 text-[#0066FF]" />
               <span>CFP PDF</span>
             </a>
             <Link
               href="/submissions#dates"
-              className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-md bg-slate-50 hover:bg-[#EBF3FF] border border-slate-200 hover:border-[#0066FF]/30 text-[#004776] hover:text-[#0066FF] text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-md bg-slate-50 hover:bg-[#EBF3FF] border border-slate-200 hover:border-[#0066FF]/30 text-[#004776] hover:text-[#0066FF] text-[13px] sm:text-sm font-semibold transition-colors"
             >
-              <Calendar className="w-3.5 h-3.5 text-[#0066FF]" />
+              <Calendar className="w-4 h-4 text-[#0066FF]" />
               <span>Important Dates</span>
             </Link>
             <Link
               href="/submissions"
-              className="inline-flex items-center gap-1 h-8.5 px-3.5 rounded-md bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 h-9.5 px-4 rounded-md bg-[#0066FF] hover:bg-[#0052CC] text-white text-[13px] sm:text-sm font-semibold transition-colors"
             >
               <span>Call for Papers</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
 
         {/* Welcome Letter Prose */}
-        <div className="pt-5 space-y-3.5 max-w-5xl">
-          <p className="text-base sm:text-lg font-bold text-[#004776] border-l-[3px] border-[#0066FF] pl-3">
+        <div className="pt-5 space-y-4 max-w-5xl">
+          <p className="text-lg sm:text-xl font-bold text-[#004776] border-l-[3px] border-[#0066FF] pl-3">
             {salutation}
           </p>
 
           {body && body !== "<p></p>" ? (
             <div
-              className="space-y-3 text-sm sm:text-[15px] leading-[1.72] text-slate-700 [&_strong]:text-[#004776] [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-[#0066FF] [&_a]:underline"
+              className="space-y-3.5 text-[15px] sm:text-base leading-[1.76] text-slate-700 [&_strong]:text-[#004776] [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-[#0066FF] [&_a]:underline"
               dangerouslySetInnerHTML={{ __html: body }}
             />
           ) : (
-            <div className="space-y-3 text-sm sm:text-[15px] leading-[1.72] text-slate-700">
+            <div className="space-y-3.5 text-[15px] sm:text-base leading-[1.76] text-slate-700">
               <p>
                 It is our great pleasure and honor to welcome you to the{" "}
                 <strong className="text-[#004776] font-semibold">

@@ -182,17 +182,17 @@ export function ImportantDates({
       <ViewportReveal className="py-8 sm:py-11 space-y-6">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-1 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#004776]">
+          <div className="space-y-1.5 max-w-2xl">
+            <h2 className="text-2xl sm:text-[34px] font-extrabold tracking-tight text-[#004776]">
               {title}
             </h2>
-            <p className="text-sm sm:text-base text-slate-600">
+            <p className="text-base sm:text-[17px] text-slate-600 leading-relaxed">
               {subtitle || timezoneNotice}
             </p>
             {subtitle &&
               timezoneNotice &&
               timezoneNotice.trim() !== subtitle.trim() && (
-                <p className="text-xs sm:text-sm text-[#0066FF] font-medium">
+                <p className="text-sm text-[#0066FF] font-medium">
                   {timezoneNotice}
                 </p>
               )}
@@ -202,9 +202,9 @@ export function ImportantDates({
             <button
               type="button"
               onClick={handleDownloadAllIcs}
-              className="group inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-[#EBF3FF] hover:bg-[#0066FF] border border-[#0066FF]/25 text-[#0066FF] hover:text-white text-xs font-bold transition-colors cursor-pointer"
+              className="group inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#EBF3FF] hover:bg-[#0066FF] border border-[#0066FF]/25 text-[#0066FF] hover:text-white text-sm font-bold transition-colors cursor-pointer"
             >
-              <CalendarPlus className="w-3.5 h-3.5 text-[#0066FF] group-hover:text-white transition-colors" />
+              <CalendarPlus className="w-4 h-4 text-[#0066FF] group-hover:text-white transition-colors" />
               <span>Export All .ics</span>
             </button>
 
@@ -212,16 +212,16 @@ export function ImportantDates({
               href={CONFERENCE_INFO.cfpPdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-white hover:bg-[#EBF3FF]/60 border border-slate-200 hover:border-[#0066FF]/35 text-[#004776] hover:text-[#0066FF] text-xs font-semibold shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-[#EBF3FF]/60 border border-slate-200 hover:border-[#0066FF]/35 text-[#004776] hover:text-[#0066FF] text-sm font-semibold shadow-2xs transition-colors"
             >
-              <FileDown className="w-3.5 h-3.5 text-[#0066FF]" />
+              <FileDown className="w-4 h-4 text-[#0066FF]" />
               <span>CFP PDF</span>
             </a>
 
             {ctaLabel && viewDetailsUrl && (
               <Link
                 href={viewDetailsUrl}
-                className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-2xs transition-colors"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-sm font-bold shadow-2xs transition-colors"
               >
                 <span>{ctaLabel}</span>
               </Link>
@@ -268,22 +268,22 @@ export function ImportantDates({
                   whileHover={{ y: -2 }}
                   transition={SPRING_LIFT}
                   className={cn(
-                    "group relative rounded-xl p-4 border bg-white transition-all flex flex-col justify-between gap-3",
+                    "group relative rounded-xl p-5 border bg-white transition-all flex flex-col justify-between gap-3.5",
                     isHighlightedActive
                       ? "border-[#0066FF] ring-2 ring-[#0066FF]/20 shadow-sm shadow-[#0066FF]/10"
                       : "border-slate-200/90 hover:border-[#0066FF]/45 shadow-2xs",
                     isPast && "opacity-60"
                   )}
                 >
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-[10.5px] font-bold tabular-nums text-slate-400">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs sm:text-[13px] font-bold tabular-nums text-[#004776]/60">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
                         <span
                           className={cn(
-                            "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10.5px] font-bold tracking-wide",
+                            "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs sm:text-[13px] font-bold tracking-wide",
                             isHighlightedActive
                               ? "bg-[#0066FF] text-white"
                               : isPast
@@ -304,7 +304,7 @@ export function ImportantDates({
                           <span>{statusLabel}</span>
                         </span>
                         {item.category && (
-                          <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[10px] font-semibold text-slate-600">
+                          <span className="px-2 py-0.5 rounded-md bg-slate-100 text-xs font-semibold text-slate-600">
                             {item.category}
                           </span>
                         )}
@@ -320,16 +320,16 @@ export function ImportantDates({
                         }
                         title={`Export ${cleanTitle} .ics`}
                         aria-label={`Export ${cleanTitle} to calendar`}
-                        className="inline-flex items-center gap-1 h-7 px-2 rounded-lg bg-[#EBF3FF]/80 hover:bg-[#0066FF] border border-[#0066FF]/20 text-[#0066FF] hover:text-white text-[10.5px] font-bold transition-colors cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg bg-[#EBF3FF]/80 hover:bg-[#0066FF] border border-[#0066FF]/20 text-[#0066FF] hover:text-white text-xs sm:text-[13px] font-bold transition-colors cursor-pointer shrink-0"
                       >
-                        <CalendarPlus className="w-3 h-3" />
+                        <CalendarPlus className="w-3.5 h-3.5" />
                         <span>.ics</span>
                       </button>
                     </div>
 
-                    <div className="text-base sm:text-lg font-extrabold text-[#004776] tracking-tight">
+                    <div className="text-lg sm:text-[21px] font-extrabold text-[#004776] tracking-tight leading-snug">
                       {hasOriginalDiff && (
-                        <span className="line-through text-slate-400 text-xs sm:text-sm mr-1.5 font-normal">
+                        <span className="line-through text-slate-400 text-sm mr-2 font-normal">
                           {item.originalDeadline}
                         </span>
                       )}
@@ -339,17 +339,17 @@ export function ImportantDates({
                     </div>
                   </div>
 
-                  <div className="flex items-end justify-between gap-2 pt-1.5 border-t border-slate-100">
+                  <div className="flex items-end justify-between gap-2.5 pt-2.5 border-t border-slate-100">
                     <Link
                       href={targetHref}
-                      className="text-sm sm:text-[15px] font-semibold text-[#004776] group-hover:text-[#0066FF] leading-snug transition-colors"
+                      className="text-[15px] sm:text-base font-semibold text-[#004776] group-hover:text-[#0066FF] leading-snug transition-colors"
                     >
                       {cleanTitle}
                     </Link>
                     {typeof daysLeft === "number" && daysLeft >= 0 && (
                       <span
                         className={cn(
-                          "px-2 py-0.5 rounded-md text-xs font-bold shrink-0 tabular-nums",
+                          "px-2.5 py-1 rounded-md text-xs sm:text-[13px] font-bold shrink-0 tabular-nums",
                           isHighlightedActive
                             ? "bg-[#EBF3FF] text-[#0066FF]"
                             : "bg-slate-100 text-slate-600"

@@ -118,7 +118,7 @@ export function ConferenceHighlights({
                   >
                     <div>
                       <div className="h-1 w-8 rounded-full bg-[#0066FF] group-hover:w-12 transition-all mb-3" />
-                      <div className="tabular-nums text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#0066FF] tracking-tight leading-none">
+                      <div className="tabular-nums text-3xl sm:text-4xl font-extrabold text-[#0066FF] tracking-tight leading-none">
                         {parsed ? (
                           <>
                             <NumberTicker
@@ -138,11 +138,11 @@ export function ConferenceHighlights({
                           </span>
                         )}
                       </div>
-                      <div className="text-sm sm:text-[15px] font-bold text-[#004776] mt-2.5 leading-snug">
+                      <div className="text-base sm:text-[17px] font-bold text-[#004776] mt-2.5 leading-snug">
                         {stat.label}
                       </div>
                     </div>
-                    <div className="text-xs font-semibold text-slate-500 mt-1.5">
+                    <div className="text-[13px] sm:text-sm font-semibold text-slate-500 mt-1.5">
                       {stat.sub}
                     </div>
                   </motion.div>
@@ -154,7 +154,7 @@ export function ConferenceHighlights({
 
         {showIndexingBanner && badgeList.length > 0 && (
           <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0052CC] via-[#0066FF] to-[#0284C7] text-white px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-sm shadow-[#0066FF]/15">
-            <div className="flex items-start sm:items-center gap-2 text-xs sm:text-sm font-semibold text-white/95">
+            <div className="flex items-start sm:items-center gap-2 text-sm sm:text-[15px] font-semibold text-white/95">
               <CheckCircle2 className="w-4 h-4 text-white shrink-0 mt-0.5 sm:mt-0" />
               <p className="leading-snug">
                 <span className="text-white font-bold">

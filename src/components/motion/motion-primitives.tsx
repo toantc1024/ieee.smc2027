@@ -282,7 +282,7 @@ export function MotionPillTabs<T extends string = string>({
               aria-selected={isActive}
               onClick={() => onChange(tab.id)}
               className={cn(
-                "relative z-10 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer select-none",
+                "relative z-10 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] sm:text-sm font-semibold transition-colors cursor-pointer select-none",
                 isActive
                   ? "text-white"
                   : variant === "dark"
@@ -383,7 +383,7 @@ export function SmoothAccordionItem({
                 {badge}
               </span>
             ))}
-          <span className="text-sm sm:text-[15px] font-semibold text-[#004776] group-hover:text-[#0066FF] transition-colors leading-snug">
+          <span className="text-[15px] sm:text-[17px] font-semibold text-[#004776] group-hover:text-[#0066FF] transition-colors leading-snug">
             {title}
           </span>
         </div>
@@ -412,7 +412,7 @@ export function SmoothAccordionItem({
             className="overflow-hidden"
           >
             <div className="w-full border-t border-slate-100 px-5 pb-4 pt-3.5">
-              <div className="max-w-3xl text-sm text-slate-600 leading-relaxed">
+              <div className="max-w-3xl text-[14.5px] sm:text-[15.5px] text-slate-600 leading-relaxed">
                 {children}
               </div>
             </div>
