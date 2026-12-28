@@ -42,6 +42,7 @@ export interface ImportantDatesProps {
   timezoneNotice?: string;
   ctaLabel?: string;
   dates?: ImportantDateItem[];
+  showCalendarExport?: boolean;
 }
 
 export const OFFICIAL_2027_DATES: ImportantDateItem[] = [
@@ -137,6 +138,7 @@ export function ImportantDates({
   ctaLabel,
   viewDetailsUrl,
   dates,
+  showCalendarExport = false,
 }: ImportantDatesProps) {
   const safeDates = Array.isArray(dates) ? dates : OFFICIAL_2027_DATES;
   const [daysMap, setDaysMap] = useState<Record<number, number | null>>({});
@@ -199,20 +201,22 @@ export function ImportantDates({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={handleDownloadAllIcs}
-              className="group inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#E8EFF5] hover:bg-[#023051] border border-[#023051]/25 text-[#023051] hover:text-white text-sm font-bold transition-colors cursor-pointer"
-            >
-              <CalendarPlus className="w-4 h-4 text-[#023051] group-hover:text-white transition-colors" />
-              <span>Export All .ics</span>
-            </button>
+            {showCalendarExport && (
+              <button
+                type="button"
+                onClick={handleDownloadAllIcs}
+                className="group inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-[#023051] border border-slate-200 hover:border-[#023051] text-[#023051] hover:text-white text-sm font-bold shadow-2xs transition-colors cursor-pointer"
+              >
+                <CalendarPlus className="w-4 h-4 text-[#023051] group-hover:text-white transition-colors" />
+                <span>Add All to Calendar</span>
+              </button>
+            )}
 
             <a
               href={CONFERENCE_INFO.cfpPdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-[#E8EFF5]/60 border border-slate-200 hover:border-[#023051]/35 text-[#023051] hover:text-[#023051] text-sm font-semibold shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-[#F8FAFC] border border-slate-200 hover:border-[#023051]/40 text-[#023051] text-sm font-semibold shadow-2xs transition-colors"
             >
               <FileDown className="w-4 h-4 text-[#023051]" />
               <span>CFP PDF</span>
@@ -310,21 +314,23 @@ export function ImportantDates({
                         )}
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() =>
-                          downloadIcsFile(
-                            [toCalendarEvent(item)],
-                            `ieee-smc-2027-${item.id || idx}.ics`
-                          )
-                        }
-                        title={`Export ${cleanTitle} .ics`}
-                        aria-label={`Export ${cleanTitle} to calendar`}
-                        className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg bg-[#E8EFF5]/80 hover:bg-[#023051] border border-[#023051]/20 text-[#023051] hover:text-white text-xs sm:text-[13px] font-bold transition-colors cursor-pointer shrink-0"
-                      >
-                        <CalendarPlus className="w-3.5 h-3.5" />
-                        <span>.ics</span>
-                      </button>
+                      {showCalendarExport && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            downloadIcsFile(
+                              [toCalendarEvent(item)],
+                              `ieee-smc-2027-${item.id || idx}.ics`
+                            )
+                          }
+                          title={`Add ${cleanTitle} to calendar`}
+                          aria-label={`Add ${cleanTitle} to calendar`}
+                          className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg bg-white hover:bg-[#023051] border border-slate-200 hover:border-[#023051] text-[#023051] hover:text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                        >
+                          <CalendarPlus className="w-3.5 h-3.5" />
+                          <span>Calendar</span>
+                        </button>
+                      )}
                     </div>
 
                     <div className="text-lg sm:text-[21px] font-extrabold text-[#023051] tracking-tight leading-snug">

@@ -1481,8 +1481,8 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
     }),
     showCalendarActions: {
       type: "switch",
-      label: "Show calendar & copy links",
-      defaultValue: true,
+      label: "Show Google Calendar shortcut",
+      defaultValue: false,
     },
     primaryButtonLabel: text("Primary button label", {
       defaultValue: "Author Guidelines",
@@ -1920,8 +1920,8 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
       },
       itemFields: registrationRateItemFields,
     },
-    icsButtonLabel: text("Calendar .ics button label", {
-      defaultValue: "Save Jul 05 .ics",
+    icsButtonLabel: text("Optional calendar button label", {
+      defaultValue: "",
     }),
     registerButtonLabel: text("Register button label", {
       defaultValue: "Start Online Registration",

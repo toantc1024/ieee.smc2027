@@ -103,7 +103,7 @@ export function WorkshopTutorialSection({
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-10 h-10 rounded-xl bg-[#023051]/10 text-[#023051] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#023051] text-white shadow-2xs flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
                     {(card.footerLabel || card.footerValue) && (

@@ -12,7 +12,6 @@ import {
   Layers,
   BookOpen,
   Briefcase,
-  CalendarPlus,
   ArrowUpRight,
   ChevronDown,
   Send,
@@ -35,7 +34,6 @@ import {
   subItemAttr,
   useActiveBuilderSubIndex,
 } from "@/modules/website-builder/utils/sub-item-path";
-import { downloadIcsFile } from "@/lib/calendar-export";
 import {
   ViewportReveal,
   BorderBeam,
@@ -251,21 +249,6 @@ export function CallForPapers({
       !submissionUrl.includes("ras.papercept.net")
   );
 
-  const handleSaveDeadlineIcs = () => {
-    downloadIcsFile(
-      [
-        {
-          title: "IEEE SMC 2027 Paper Submission Deadline",
-          dateText: submissionDeadline,
-          description: "Full manuscript submission deadline for IEEE SMC 2027.",
-          location: `${CONFERENCE_INFO.venue}, ${CONFERENCE_INFO.address}`,
-          url: CONFERENCE_INFO.website,
-        },
-      ],
-      "ieee-smc-2027-cfp-deadline.ics"
-    );
-  };
-
   const selectedTrack = resolvedTracks[activeCatIdx] || resolvedTracks[0];
   const categoryIcons = [FileText, Layers, BookOpen, Briefcase];
   const ActiveIcon = categoryIcons[activeCatIdx % categoryIcons.length];
@@ -398,14 +381,6 @@ export function CallForPapers({
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={handleSaveDeadlineIcs}
-                    className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#023051]/25 text-[#023051] text-xs font-semibold transition-colors cursor-pointer"
-                  >
-                    <CalendarPlus className="w-3.5 h-3.5 text-[#023051]" />
-                    <span>Save Apr 08 .ics</span>
-                  </button>
                   <Link
                     href="/#subscribe"
                     onClick={() => setShowPortalDrawer(false)}

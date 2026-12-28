@@ -232,20 +232,24 @@ export const PromoCardBlock = React.memo(function PromoCardBlock({
         aria-hidden="true"
       />
 
-      {/* 5. Top Image Banner */}
+      {/* 5. Top Framed Image Banner */}
       {promoCard.image && (
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100 z-[2]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={promoCard.image}
-            alt={promoCard.title}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover/promo:scale-105"
-          />
-          {promoCard.badge && (
-            <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#023051] backdrop-blur-sm shadow-sm group-hover/promo:bg-white group-hover/promo:text-[#023051] transition-colors">
-              {promoCard.badge}
-            </div>
-          )}
+        <div className="relative z-[2] p-2 pb-0">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200/80 group-hover/promo:border-white/25 bg-slate-100">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={promoCard.image}
+              alt={promoCard.title}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover transition-transform duration-300 group-hover/promo:scale-105"
+            />
+            {promoCard.badge && (
+              <div className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#023051] text-white shadow-sm group-hover/promo:bg-white group-hover/promo:text-[#023051] transition-colors">
+                {promoCard.badge}
+              </div>
+            )}
+          </div>
         </div>
       )}
 
@@ -442,7 +446,7 @@ const StripeMenuItem = React.memo(function StripeMenuItem({
       )}
     >
       {hasIcon ? (
-        <div className="size-6 rounded-lg bg-[#023051]/10 text-[#023051] group-hover/item:bg-white/20 group-hover/item:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+        <div className="size-6 rounded-lg bg-[#023051] text-white group-hover/item:bg-white group-hover/item:text-[#023051] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs transition-colors">
           {React.createElement(getNavIcon(link.icon), {
             className: "w-3.5 h-3.5",
           })}
@@ -739,12 +743,12 @@ function NavItems({
       className={cn(
         "flex items-center flex-nowrap h-full",
         align === "center" &&
-          "justify-center w-full gap-0.5 sm:gap-1 lg:gap-1 xl:gap-1.5 2xl:gap-2",
-        align === "between" && "justify-between w-full gap-0.5 xl:gap-1.5",
+          "justify-start mx-auto w-max max-w-full gap-0.5 2xl:gap-1.5",
+        align === "between" && "justify-between w-full min-w-max gap-1 2xl:gap-1.5",
         align === "start" &&
-          "justify-start w-full gap-0.5 sm:gap-1 lg:gap-1 xl:gap-1.5 2xl:gap-2",
+          "justify-start mr-auto w-max max-w-full gap-0.5 2xl:gap-1.5",
         align === "end" &&
-          "justify-end w-full gap-0.5 sm:gap-1 lg:gap-1 xl:gap-1.5 2xl:gap-2"
+          "justify-start ml-auto w-max max-w-full gap-0.5 2xl:gap-1.5"
       )}
     >
       {items.map((item, index) => {
@@ -764,18 +768,10 @@ function NavItems({
         );
         const isActive =
           activeMenuId === item.id || (!activeMenuId && isRouteActive);
-
-        const isFirst = index === 0;
-        const isLast = index === items.length - 1;
-        const edgeOffsetClass =
-          position === "left" && isFirst
-            ? "-ml-1.5 xl:-ml-2"
-            : (position === "right" || position === "all") && isLast
-              ? "-mr-1.5 xl:-mr-2"
-              : "";
+        void position;
 
         const triggerClasses = cn(
-          "group/btn inline-flex items-center justify-center gap-0.5 lg:gap-1 font-bold text-[12px] lg:text-[12.5px] xl:text-[13.5px] px-2.5 xl:px-3 h-9 rounded-lg transition-all duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
+          "group/btn inline-flex items-center justify-center gap-0.5 2xl:gap-1 font-bold text-[12.5px] 2xl:text-[13.5px] px-2 2xl:px-3 h-9 rounded-lg transition-all duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
           isActive
             ? "bg-[#023051] text-white shadow-sm shadow-[#023051]/20 hover:bg-[#03406B] hover:text-white"
             : "text-[#023051] hover:bg-[#023051] hover:text-white hover:shadow-sm hover:shadow-[#023051]/20"
@@ -785,10 +781,9 @@ function NavItems({
           <div
             key={item.id}
             className={cn(
-              "relative flex items-center h-full py-1.5 px-0.5 shrink-0 group/nav-item",
+              "relative flex items-center h-full py-1.5 shrink-0 group/nav-item",
               activeMenuId === item.id &&
-                "before:absolute before:top-0 before:bottom-[-8px] before:inset-x-0 before:content-[''] before:pointer-events-auto",
-              edgeOffsetClass
+                "before:absolute before:top-0 before:bottom-[-8px] before:inset-x-0 before:content-[''] before:pointer-events-auto"
             )}
             onMouseEnter={() => {
               if (hasMegaMenu) {
@@ -878,20 +873,24 @@ function MobilePromoCard({
   const cardContent = (
     <div className="group/promo relative flex flex-col overflow-hidden rounded-2xl border border-[#023051]/20 bg-gradient-to-br from-[#023051]/[0.04] to-[#023051]/[0.1] shadow-sm hover:shadow-md transition-all my-1">
       {promo.image && (
-        <div className="relative w-full h-24 overflow-hidden bg-slate-100">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={promo.image}
-            alt={promo.title}
-            className="w-full h-full object-cover group-hover/promo:scale-105 transition-transform duration-500"
-          />
-          {promo.badge && (
-            <span className="absolute top-2 left-2 z-10 px-2 py-0.5 text-[10px] font-bold rounded-md bg-[#023051] text-white shadow-xs">
-              {promo.badge}
-            </span>
-          )}
-          <div className="absolute bottom-2 right-2 p-1.5 rounded-full bg-white/95 text-[#023051] shadow-xs">
-            <ArrowUpRight className="size-3.5" />
+        <div className="p-2 pb-0">
+          <div className="relative w-full h-24 overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={promo.image}
+              alt={promo.title}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover group-hover/promo:scale-105 transition-transform duration-500"
+            />
+            {promo.badge && (
+              <span className="absolute top-2 left-2 z-10 px-2 py-0.5 text-[10px] font-bold rounded-md bg-[#023051] text-white shadow-xs">
+                {promo.badge}
+              </span>
+            )}
+            <div className="absolute bottom-2 right-2 p-1.5 rounded-full bg-white/95 text-[#023051] shadow-xs">
+              <ArrowUpRight className="size-3.5" />
+            </div>
           </div>
         </div>
       )}
@@ -949,7 +948,7 @@ function MobileLinkItem({
       )}
     >
       {hasIcon ? (
-        <div className="size-7 rounded-lg bg-[#023051]/10 text-[#023051] group-hover/item:bg-white/20 group-hover/item:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+        <div className="size-7 rounded-lg bg-[#023051] text-white group-hover/item:bg-white group-hover/item:text-[#023051] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs transition-colors">
           {React.createElement(getNavIcon(link.icon), {
             className: "size-3.5",
           })}
@@ -1581,7 +1580,7 @@ export function Header({
     <>
       {/* ── Signature HCM-UTE Vibrant Active Blue TopBar ── */}
       {showTopbar && (
-        <div className="navbar-topbar page-border-x-light hidden lg:block bg-[#023051] py-1.5 text-white relative z-50">
+        <div className="navbar-topbar page-border-x-light hidden xl:block bg-[#023051] py-1.5 text-white relative z-50">
           <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] flex h-8 items-center justify-between text-xs gap-3">
             {/* Left Side: Hotline, Email & Quick Links */}
             <div className="flex items-center gap-3.5 min-w-0 flex-1 overflow-hidden">
@@ -1706,8 +1705,8 @@ export function Header({
           className="navbar-header page-border-x-dark w-full bg-white shadow-[-8px_0_25px_-10px_rgba(0,0,0,0.05),8px_0_25px_-10px_rgba(0,0,0,0.05)] border-b border-slate-200/80 transition-shadow duration-200 ease-out relative"
         >
           <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] relative">
-            {/* Mobile Header */}
-            <div className="flex lg:hidden items-center justify-between w-full h-[64px] sm:h-[68px] gap-2">
+            {/* Mobile & Compact Laptop Header (< 1280px prevents any Logo/Nav collision) */}
+            <div className="flex xl:hidden items-center justify-between w-full h-[64px] sm:h-[68px] gap-2">
               <Link
                 href={logoHref}
                 onClick={() => {
@@ -1808,8 +1807,8 @@ export function Header({
 
             {/* Desktop Header — Variant Switcher */}
             {variant === "centered" ? (
-              <div className="hidden lg:grid grid-cols-[1fr_auto_1fr] items-center w-full h-[4.5rem] gap-1 lg:gap-1.5 xl:gap-3 2xl:gap-5">
-                <nav className="flex items-center justify-start w-full h-full min-w-0 relative z-[60]">
+              <div className="hidden xl:grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center w-full h-[4.5rem] gap-3 2xl:gap-5">
+                <nav className="flex items-center justify-start w-full h-full min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden relative z-30">
                   <NavItems
                     items={leftNavLinks}
                     allItems={navLinks}
@@ -1836,10 +1835,10 @@ export function Header({
                     onMouseEnter={handleContentMouseEnter}
                     onMouseLeave={handleMouseLeave}
                     className={cn(
-                      "flex items-center justify-center focus:outline-none shrink-0 h-16 z-20 transition-all duration-200 px-1 lg:px-1.5 xl:px-2.5",
+                      "flex items-center justify-center focus:outline-none shrink-0 h-16 z-40 transition-all duration-200 px-2.5",
                       isWideCenterLogo
-                        ? "max-w-[150px] lg:max-w-[170px] xl:max-w-[205px] 2xl:max-w-[230px]"
-                        : "max-w-[68px] xl:max-w-[80px] 2xl:max-w-[92px]"
+                        ? "max-w-[180px] 2xl:max-w-[215px]"
+                        : "max-w-[76px] 2xl:max-w-[90px]"
                     )}
                     aria-label={brandTitle}
                   >
@@ -1859,8 +1858,8 @@ export function Header({
                       className={cn(
                         "w-auto max-w-full max-h-full object-contain transition-transform duration-200",
                         isWideCenterLogo
-                          ? "h-10 lg:h-10.5 xl:h-12 2xl:h-13 max-w-[140px] lg:max-w-[160px] xl:max-w-[195px] 2xl:max-w-[220px]"
-                          : "h-11 lg:h-12 xl:h-13 2xl:h-14 max-w-[60px] xl:max-w-[72px]"
+                          ? "h-10 2xl:h-11 max-w-[165px] 2xl:max-w-[200px]"
+                          : "h-11 2xl:h-13 max-w-[68px]"
                       )}
                     />
                   </Link>
@@ -1868,14 +1867,14 @@ export function Header({
                   <Link
                     href={logoHref}
                     onClick={closeMenu}
-                    className="font-extrabold text-base xl:text-lg text-[#023051] tracking-tight whitespace-nowrap px-2 shrink-0"
+                    className="font-extrabold text-base 2xl:text-lg text-[#023051] tracking-tight whitespace-nowrap px-2 shrink-0 z-40"
                   >
                     {brandTitle}
                   </Link>
                 )}
 
-                <div className="flex items-center justify-end w-full h-full min-w-0 gap-2 relative z-[60]">
-                  <nav className="flex items-center justify-end h-full min-w-0">
+                <div className="flex items-center justify-end w-full h-full min-w-0 gap-2 relative z-30">
+                  <nav className="flex items-center flex-1 h-full min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     <NavItems
                       items={rightNavLinks}
                       allItems={navLinks}
@@ -1893,7 +1892,7 @@ export function Header({
                     <Link
                       href={portalHref}
                       onClick={closeMenu}
-                      className="inline-flex items-center justify-center gap-1 h-9 px-2.5 text-xs font-bold text-[#023051] hover:bg-[#023051] hover:text-white rounded-lg transition-all whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1 h-9 px-2.5 text-xs font-bold text-[#023051] hover:bg-[#023051] hover:text-white rounded-lg transition-all whitespace-nowrap shrink-0"
                     >
                       <User className="size-3.5 shrink-0" />
                       <span>{portalLabel}</span>
@@ -1912,7 +1911,7 @@ export function Header({
                 </div>
               </div>
             ) : variant === "stacked" ? (
-              <div className="hidden lg:flex flex-col w-full">
+              <div className="hidden xl:flex flex-col w-full">
                 <div className="py-2.5 border-b border-slate-200/70 flex items-center justify-between gap-4">
                   <Link
                     href={logoHref}
@@ -1930,7 +1929,7 @@ export function Header({
                       <img
                         src={desktopLogoUrl}
                         alt={brandTitle}
-                        className="h-12 xl:h-14 w-auto object-contain"
+                        className="h-11 2xl:h-12 w-auto max-w-[235px] object-contain"
                       />
                     ) : (
                       <span className="font-extrabold text-lg text-[#023051] tracking-tight">
@@ -1961,7 +1960,7 @@ export function Header({
                     )}
                   </div>
                 </div>
-                <nav className="h-12 flex items-center justify-between w-full relative z-[60]">
+                <nav className="h-12 flex items-center justify-between w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden relative z-30">
                   <NavItems
                     items={navLinks}
                     allItems={navLinks}
@@ -1978,7 +1977,7 @@ export function Header({
               </div>
             ) : (
               /* Left-Aligned (default HCM-UTE variant) & Minimal */
-              <div className="hidden lg:flex items-center justify-start w-full h-[4.5rem] gap-3 xl:gap-5">
+              <div className="hidden xl:flex items-center justify-between w-full h-[4.5rem] gap-3 2xl:gap-5">
                 <Link
                   href={logoHref}
                   onClick={() => {
@@ -1989,7 +1988,7 @@ export function Header({
                   }}
                   onMouseEnter={handleContentMouseEnter}
                   onMouseLeave={handleMouseLeave}
-                  className="flex items-center justify-center focus:outline-none shrink-0 h-16 relative"
+                  className="flex items-center justify-start focus:outline-none shrink-0 h-16 relative z-40"
                   aria-label={brandTitle}
                 >
                   {showLogo && desktopLogoUrl ? (
@@ -1997,16 +1996,16 @@ export function Header({
                     <img
                       src={desktopLogoUrl}
                       alt={brandTitle}
-                      className="h-11 xl:h-12 w-auto max-w-[255px] xl:max-w-[295px] object-contain"
+                      className="h-10 2xl:h-11 w-auto max-w-[205px] 2xl:max-w-[240px] object-contain"
                     />
                   ) : (
-                    <span className="font-extrabold text-base xl:text-lg text-[#023051] tracking-tight whitespace-nowrap">
+                    <span className="font-extrabold text-base 2xl:text-lg text-[#023051] tracking-tight whitespace-nowrap">
                       {brandTitle}
                     </span>
                   )}
                 </Link>
 
-                <nav className="flex items-center justify-end flex-1 h-full min-w-0 relative z-[60]">
+                <nav className="flex items-center flex-1 h-full min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden relative z-30">
                   <NavItems
                     items={navLinks}
                     allItems={navLinks}
@@ -2033,14 +2032,14 @@ export function Header({
                 )}
 
                 {showCta && variant !== "minimal" && (
-                  <div className="flex items-center gap-2 shrink-0 pl-1">
+                  <div className="flex items-center gap-2 shrink-0">
                     {isExternalOrFileHref(ctaHref) ? (
                       <a
                         href={ctaHref}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={closeMenu}
-                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#023051] hover:bg-[#03406B] rounded-xl shadow-sm shadow-[#023051]/25 transition-all duration-150 select-none whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-3.5 2xl:px-4 text-xs 2xl:text-[13px] font-bold text-white bg-[#023051] hover:bg-[#03406B] rounded-xl shadow-sm shadow-[#023051]/25 transition-all duration-150 select-none whitespace-nowrap"
                       >
                         <span>{ctaLabel}</span>
                         <ArrowUpRight className="size-3.5 shrink-0" />
@@ -2049,7 +2048,7 @@ export function Header({
                       <Link
                         href={ctaHref}
                         onClick={closeMenu}
-                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#023051] hover:bg-[#03406B] rounded-xl shadow-sm shadow-[#023051]/25 transition-all duration-150 select-none whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-3.5 2xl:px-4 text-xs 2xl:text-[13px] font-bold text-white bg-[#023051] hover:bg-[#03406B] rounded-xl shadow-sm shadow-[#023051]/25 transition-all duration-150 select-none whitespace-nowrap"
                       >
                         <span>{ctaLabel}</span>
                         <ArrowUpRight className="size-3.5 shrink-0" />
@@ -2130,7 +2129,7 @@ export function Header({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="lg:hidden fixed top-[64px] sm:top-[68px] left-0 right-0 bottom-0 bg-white z-[60] flex flex-col overflow-hidden shadow-xl border-t border-slate-200"
+            className="xl:hidden fixed top-[64px] sm:top-[68px] left-0 right-0 bottom-0 bg-white z-[60] flex flex-col overflow-hidden shadow-xl border-t border-slate-200"
           >
             {/* Quick Filter inside Mobile Navigation */}
             <div className="px-4 pt-2.5 pb-2 border-b border-slate-100">

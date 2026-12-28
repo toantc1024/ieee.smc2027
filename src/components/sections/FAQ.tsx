@@ -180,7 +180,7 @@ export function FAQ({
         {shouldShowFooterPrompt && (
           <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-sm text-[#023051] font-medium">
-              <div className="size-8 rounded-lg bg-[#023051]/10 text-[#023051] flex items-center justify-center shrink-0">
+              <div className="size-8 rounded-lg bg-[#023051] text-white shadow-2xs flex items-center justify-center shrink-0">
                 <HelpCircle className="size-4" />
               </div>
               <span>{footerPrompt}</span>

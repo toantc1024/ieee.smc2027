@@ -164,7 +164,7 @@ export function PaymentChannelsBlock({
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#023051]/10 text-[#023051] flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-xl bg-[#023051] text-white shadow-2xs flex items-center justify-center">
                       <Icon className="w-4.5 h-4.5" />
                     </div>
                     {ch.badge && (

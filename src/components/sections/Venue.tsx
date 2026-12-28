@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import {
@@ -13,10 +12,10 @@ import {
   Plane,
   Copy,
   Check,
-  CalendarPlus,
   Mail,
   Phone,
 } from "lucide-react";
+import { ProgressiveImage } from "@/components/ui/ProgressiveImage";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { CONFERENCE_INFO } from "@/data/conference";
 import {
@@ -29,7 +28,6 @@ import {
   type EditableAttraction,
 } from "@/components/sections/CityAttractionsBlock";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
-import { downloadIcsFile } from "@/lib/calendar-export";
 import { ViewportReveal, SPRING_LIFT } from "@/components/motion/motion-primitives";
 
 export interface VenueProps {
@@ -111,21 +109,6 @@ export function Venue({
     setTimeout(() => setCopiedAddr(false), 1800);
   };
 
-  const handleSaveDates = () => {
-    downloadIcsFile(
-      [
-        {
-          title: "IEEE SMC 2027 — Ho Chi Minh City",
-          dateText: "October 6–10, 2027",
-          description: `${venueName} — ${address}`,
-          location: `${venueName}, ${address}`,
-          url: CONFERENCE_INFO.website,
-        },
-      ],
-      "ieee-smc-2027-venue.ics"
-    );
-  };
-
   return (
     <>
       <SectionContainer id="venue" fullWidthBg="bg-white">
@@ -143,26 +126,15 @@ export function Venue({
               )}
             </div>
 
-            {showHeaderButtons && (
+            {showHeaderButtons && travelGuideUrl && (
               <div className="flex flex-wrap items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={handleSaveDates}
-                  className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-[#023051] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                <Link
+                  href={travelGuideUrl}
+                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
                 >
-                  <CalendarPlus className="w-3.5 h-3.5 text-[#023051]" />
-                  <span>Oct 6–10 .ics</span>
-                </button>
-
-                {travelGuideUrl && (
-                  <Link
-                    href={travelGuideUrl}
-                    className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
-                  >
-                    <span>Travel &amp; 90-Day e-Visa</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
-                )}
+                  <span>Travel &amp; 90-Day e-Visa</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             )}
           </div>
@@ -301,23 +273,20 @@ export function Venue({
               </div>
             </div>
 
-            {/* Right 6 Cols: Unobstructed Sheraton Saigon Photo */}
-            <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[340px] rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
-              <Image
-                src={image || "/images/sheraton-saigon-card.jpg"}
-                alt={venueName}
-                fill
-                unoptimized={/^(?:\/api\/|https?:\/\/|blob:|data:)/i.test(
-                  image || ""
+            {/* Right 6 Cols: Padded Framed Sheraton Saigon Photo Aligned 1:1 With Left Column */}
+            <div className="lg:col-span-6 rounded-2xl bg-white border border-slate-200/90 p-2.5 sm:p-3 shadow-sm flex flex-col">
+              <div className="relative w-full flex-1 min-h-[260px] sm:min-h-[340px] rounded-xl overflow-hidden border border-slate-200/80 bg-slate-100">
+                <ProgressiveImage
+                  src={image || "/images/sheraton-saigon-card.jpg"}
+                  alt={venueName}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+                {imageCaptionLabel && (
+                  <div className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-[#023051] text-white text-xs font-semibold border border-white/15 shadow-2xs">
+                    {imageCaptionLabel}
+                  </div>
                 )}
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-              {imageCaptionLabel && (
-                <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#023051]/85 backdrop-blur-md text-white text-xs font-semibold border border-white/15">
-                  {imageCaptionLabel}
-                </div>
-              )}
+              </div>
             </div>
           </div>
 
@@ -343,7 +312,7 @@ export function Venue({
                           className="w-10 h-10 rounded-xl object-cover border border-slate-200"
                         />
                       ) : (
-                        <div className="w-10 h-10 rounded-xl bg-[#023051]/10 text-[#023051] flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-xl bg-[#023051] text-white shadow-2xs flex items-center justify-center">
                           <Icon className="w-5 h-5" />
                         </div>
                       )}

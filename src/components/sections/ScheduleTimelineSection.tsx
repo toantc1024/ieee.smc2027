@@ -6,7 +6,6 @@ import { motion, AnimatePresence, LayoutGroup } from "motion/react";
 import {
   MapPin,
   User,
-  CalendarPlus,
   ChevronDown,
   Clock,
   ArrowUpRight,
@@ -17,7 +16,6 @@ import {
   subItemAttr,
   useActiveBuilderSubIndex,
 } from "@/modules/website-builder/utils/sub-item-path";
-import { downloadIcsFile } from "@/lib/calendar-export";
 import { CONFERENCE_INFO } from "@/data/conference";
 import {
   ACCORDION_TRANSITION,
@@ -290,21 +288,6 @@ export function ScheduleTimelineSection({
     setExpandedEvents((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const handleExportScheduleIcs = () => {
-    downloadIcsFile(
-      [
-        {
-          title: "IEEE SMC 2027 Conference Program",
-          dateText: "October 6–10, 2027",
-          description: "IEEE SMC 2027 in Ho Chi Minh City, Vietnam.",
-          location: `${CONFERENCE_INFO.venue}, ${CONFERENCE_INFO.address}`,
-          url: CONFERENCE_INFO.website,
-        },
-      ],
-      "ieee-smc-2027-program.ics"
-    );
-  };
-
   return (
     <SectionContainer id="schedule" fullWidthBg="bg-[#F8FAFC]">
       <ViewportReveal className="py-7 sm:py-9 space-y-4">
@@ -325,15 +308,6 @@ export function ScheduleTimelineSection({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 self-start md:self-auto shrink-0">
-            <button
-              type="button"
-              onClick={handleExportScheduleIcs}
-              className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-white hover:bg-[#E8EFF5] border border-slate-200 hover:border-[#023051]/40 text-[#023051] hover:text-[#023051] text-xs sm:text-sm font-bold shadow-2xs transition-colors cursor-pointer"
-            >
-              <CalendarPlus className="w-3.5 h-3.5 text-[#023051]" />
-              <span>Add to Calendar</span>
-            </button>
-
             <Link
               href="/program/sessions"
               className="inline-flex items-center gap-1.5 h-9.5 px-4 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs sm:text-sm font-bold shadow-xs shadow-[#023051]/20 transition-colors"

@@ -104,7 +104,7 @@ export function VisaInformationSection({
                 className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#023051]/35 p-5 sm:p-6 shadow-2xs transition-colors flex flex-col justify-between gap-5"
               >
                 <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#023051]/10 text-[#023051] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[#023051] text-white shadow-2xs flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
 

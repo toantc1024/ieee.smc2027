@@ -111,7 +111,7 @@ export const SERVER_BLOCK_DEFAULTS: Record<string, Record<string, unknown>> = {
     primaryButtonUrl: "/submissions",
     secondaryButtonLabel: "Download CFP PDF",
     cfpPdfUrl: CONFERENCE_INFO.cfpPdfUrl,
-    showCalendarActions: true,
+    showCalendarActions: false,
   },
   ConferenceHighlights: {
     items: CONFERENCE_STATS,

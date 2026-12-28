@@ -262,7 +262,7 @@ export function PaperTemplates({
                       >
                         <div className="space-y-2.5">
                           <div className="flex items-center justify-between gap-2">
-                            <div className="w-9 h-9 rounded-xl bg-[#E8EFF5] text-[#023051] flex items-center justify-center">
+                            <div className="w-9 h-9 rounded-xl bg-[#023051] text-white shadow-2xs flex items-center justify-center">
                               <Icon className="w-4.5 h-4.5" />
                             </div>
                             <span className="px-2.5 py-0.5 rounded-lg bg-[#F8FAFC] border border-[#023051]/20 text-[11px] font-bold text-[#023051]">

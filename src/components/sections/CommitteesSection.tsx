@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useMemo } from "react";
-import Image from "next/image";
+import { ProgressiveImage } from "@/components/ui/ProgressiveImage";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import {
   Carousel,
@@ -336,35 +336,35 @@ function CommitteeCard({
       className="group/card relative flex flex-col w-full h-full select-none cursor-grab active:cursor-grabbing"
     >
       {/* The Card Box */}
-      <div className="relative rounded-lg bg-white border border-slate-200 group-hover/card:border-[#023051] transition-colors duration-200 flex flex-col flex-1 overflow-hidden h-full">
-        {/* Top: Portrait Canvas */}
-        <div
-          className={cn(
-            "relative w-full aspect-[3/4] transition-colors duration-300 overflow-hidden flex items-end justify-center shrink-0 p-0 pointer-events-none select-none",
-            hasPhoto ? "bg-slate-50" : "bg-transparent"
-          )}
-        >
-          {/* Photo cutout or layered frosted-glass square abstract fallback */}
-          <div className="relative w-full h-full flex items-end justify-center z-10 p-0 pointer-events-none select-none">
-            {hasPhoto && photo ? (
-              <Image
-                src={photo}
-                alt={name}
-                fill
-                unoptimized={/^(?:\/api\/|https?:\/\/|blob:|data:)/i.test(photo)}
-                draggable={false}
-                className="object-cover object-bottom scale-105 origin-bottom pointer-events-none select-none transition-transform duration-300 group-hover/card:scale-[1.07]"
-                sizes="(max-width: 640px) 150px, (max-width: 768px) 175px, (max-width: 1024px) 195px, (max-width: 1280px) 210px, 220px"
-                onError={() => setFailedPhoto(photo || null)}
-              />
-            ) : (
-              <AbstractGlassSquareFallback seed={name} />
+      <div className="relative rounded-xl bg-white border border-slate-200 group-hover/card:border-[#023051] transition-colors duration-200 flex flex-col flex-1 overflow-hidden h-full">
+        {/* Top: Framed Portrait Canvas */}
+        <div className="p-2 pb-0 shrink-0">
+          <div
+            className={cn(
+              "relative w-full aspect-[3/4] rounded-lg border border-slate-200/80 transition-colors duration-300 overflow-hidden flex items-end justify-center p-0 pointer-events-none select-none",
+              hasPhoto ? "bg-slate-50" : "bg-[#F8FAFC]"
             )}
+          >
+            {/* Photo cutout or layered frosted-glass square abstract fallback */}
+            <div className="relative w-full h-full flex items-end justify-center z-10 p-0 pointer-events-none select-none">
+              {hasPhoto && photo ? (
+                <ProgressiveImage
+                  src={photo}
+                  alt={name}
+                  draggable={false}
+                  onError={() => setFailedPhoto(photo || null)}
+                  sizes="(max-width: 640px) 150px, (max-width: 768px) 175px, (max-width: 1024px) 195px, (max-width: 1280px) 210px, 220px"
+                  className="object-cover object-bottom scale-105 origin-bottom pointer-events-none select-none group-hover/card:scale-[1.07]"
+                />
+              ) : (
+                <AbstractGlassSquareFallback seed={name} />
+              )}
+            </div>
           </div>
         </div>
 
         {/* Bottom Details Section */}
-        <div className="relative z-20 w-full p-3 bg-white border-t border-slate-100 flex flex-col justify-between flex-1 min-h-[104px] sm:min-h-[112px]">
+        <div className="relative z-20 w-full p-3 bg-white flex flex-col justify-between flex-1 min-h-[104px] sm:min-h-[112px]">
           <div className="relative z-10">
             <span className="inline-block text-[10.5px] font-bold uppercase tracking-wider text-[#023051] mb-0.5 line-clamp-1">
               {member.role || "Committee Member"}

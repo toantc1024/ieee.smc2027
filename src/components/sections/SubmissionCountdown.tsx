@@ -7,14 +7,12 @@ import {
   ArrowUpRight,
   FileDown,
   CalendarClock,
-  CalendarPlus,
 } from "lucide-react";
 import { CONFERENCE_INFO } from "@/data/conference";
 import { GoogleCalendarIcon } from "@/components/common/ProviderIcons";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import {
   buildGoogleCalendarUrl,
-  downloadIcsFile,
   parseDateRangeToYmd,
 } from "@/lib/calendar-export";
 import { SPRING_LIFT } from "@/components/motion/motion-primitives";
@@ -79,7 +77,7 @@ export function SubmissionCountdown({
   primaryButtonUrl = "#cfp",
   secondaryButtonLabel = "CFP PDF",
   cfpPdfUrl = CONFERENCE_INFO.cfpPdfUrl,
-  showCalendarActions = true,
+  showCalendarActions = false,
 }: SubmissionCountdownProps) {
   const [countdown, setCountdown] = useState<CountdownParts | null>(null);
 
@@ -120,10 +118,6 @@ export function SubmissionCountdown({
         milestoneEvent.description
       )}&location=${encodeURIComponent(calendarLocation)}`
     : buildGoogleCalendarUrl(milestoneEvent);
-
-  const handleDownloadIcs = () => {
-    downloadIcsFile([milestoneEvent], "ieee-smc-2027-submission-deadline.ics");
-  };
 
   const resolvedPdfUrl = (cfpPdfUrl ?? "").trim() || "/cfp-ieee-smc-2027.pdf";
   const resolvedPrimaryUrl = primaryButtonUrl || "#cfp";
@@ -184,21 +178,11 @@ export function SubmissionCountdown({
 
                 {showCalendarActions && (
                   <div className="flex flex-nowrap items-center gap-2 pt-1">
-                    <button
-                      type="button"
-                      onClick={handleDownloadIcs}
-                      className="inline-flex items-center gap-1.5 px-3 h-8.5 rounded-lg bg-white hover:bg-[#E8EFF5] border border-[#023051]/20 text-[13px] sm:text-sm font-semibold text-[#023051] whitespace-nowrap transition-colors cursor-pointer"
-                      title="Download .ics Calendar Event"
-                    >
-                      <CalendarPlus className="w-4 h-4 text-[#023051] shrink-0" />
-                      <span>Save .ics</span>
-                    </button>
-
                     <a
                       href={googleCalendarUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 h-8.5 rounded-lg bg-white hover:bg-[#E8EFF5] border border-[#023051]/20 text-[13px] sm:text-sm font-semibold text-[#023051] hover:text-[#023051] whitespace-nowrap transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 h-8.5 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#023051]/20 text-[13px] sm:text-sm font-semibold text-[#023051] whitespace-nowrap transition-colors"
                       title="Add to Google Calendar"
                     >
                       <GoogleCalendarIcon className="w-4 h-4 shrink-0" />

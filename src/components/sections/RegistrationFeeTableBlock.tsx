@@ -89,7 +89,7 @@ export function RegistrationFeeTableBlock({
   rates,
   showSurcharges = true,
   surcharges,
-  icsButtonLabel = "Save Jul 05 .ics",
+  icsButtonLabel = "",
   registerButtonLabel = "Start Online Registration",
   registerButtonUrl = "#registration-wizard",
 }: RegistrationFeeTableBlockProps) {
@@ -212,11 +212,12 @@ export function RegistrationFeeTableBlock({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            {icsButtonLabel && (
+            {icsButtonLabel &&
+              !/\.ics\b/i.test(icsButtonLabel) && (
               <button
                 type="button"
                 onClick={handleSaveEarlyBirdIcs}
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-[#E8EFF5] text-[#023051] border border-[#023051]/25 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-[#F8FAFC] text-[#023051] border border-[#023051]/25 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
               >
                 <CalendarPlus className="w-4 h-4 shrink-0" />
                 <span>{icsButtonLabel}</span>
@@ -428,7 +429,7 @@ export function RegistrationFeeTableBlock({
                   {...subItemAttr(["surcharges", idx])}
                   className="px-5 py-4 flex items-start gap-3.5"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-[#E8EFF5] text-[#023051] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-xl bg-[#023051] text-white shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
                     <Icon className="w-4.5 h-4.5" />
                   </div>
                   <div className="min-w-0">

@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Bell, ArrowRight, User, Layers, Cpu, Users } from "lucide-react";
+import { ProgressiveImage } from "@/components/ui/ProgressiveImage";
 import { CONFERENCE_INFO } from "@/data/conference";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
@@ -114,26 +114,25 @@ export function KeynoteSpeakersSection({
                 transition={SPRING_LIFT}
                 className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#023051]/45 shadow-2xs hover:shadow-md transition-colors overflow-hidden flex flex-col"
               >
-                <div className="relative w-full aspect-[16/10] bg-slate-100 overflow-hidden flex items-center justify-center">
-                  {spk.photo ? (
-                    <Image
-                      src={spk.photo}
-                      alt={spk.name}
-                      fill
-                      unoptimized={/^(?:\/api\/|https?:\/\/|blob:|data:)/i.test(
-                        spk.photo
-                      )}
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <User className="w-11 h-11 text-slate-300" />
-                  )}
+                <div className="p-2.5 sm:p-3 pb-0">
+                  <div className="relative w-full aspect-[16/10] rounded-xl border border-slate-200/80 bg-slate-100 overflow-hidden flex items-center justify-center">
+                    {spk.photo ? (
+                      <ProgressiveImage
+                        src={spk.photo}
+                        alt={spk.name}
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                      />
+                    ) : (
+                      <div className="size-12 rounded-xl bg-[#023051] text-white flex items-center justify-center shadow-2xs">
+                        <User className="w-6 h-6" />
+                      </div>
+                    )}
+                  </div>
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between gap-3">
                   <div>
                     {spk.role && (
-                      <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#023051]/10 text-[#023051] text-xs font-bold mb-1.5">
+                      <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#023051] text-white text-xs font-bold mb-1.5">
                         {spk.role}
                       </span>
                     )}
@@ -188,10 +187,8 @@ export function KeynoteSpeakersSection({
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border text-xs font-bold ${item.accent}`}
-                        >
-                          <Icon className="w-3.5 h-3.5" />
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#023051] text-white text-xs font-bold shadow-2xs">
+                          <Icon className="w-3.5 h-3.5 text-white" />
                           <span>{item.slot}</span>
                         </span>
                         <span className="text-xs font-semibold text-slate-400">

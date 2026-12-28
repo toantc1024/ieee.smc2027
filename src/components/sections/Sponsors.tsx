@@ -82,7 +82,7 @@ function SponsorLogoBadge({ type }: { type: SponsorItem["logoType"] }) {
 
   if (type === "ieee" || type === "ieee-smc") {
     return (
-      <div className="size-12 rounded-xl bg-[#023051]/10 border border-[#023051]/20 flex items-center justify-center text-[#023051] group-hover:bg-[#023051] group-hover:text-white transition-colors">
+      <div className="size-12 rounded-xl bg-[#023051] flex items-center justify-center text-white shadow-2xs transition-colors">
         <IeeeIcon className="w-6 h-6" />
       </div>
     );
@@ -90,14 +90,14 @@ function SponsorLogoBadge({ type }: { type: SponsorItem["logoType"] }) {
 
   if (type === "ieee-cis" || type === "ieee-ras") {
     return (
-      <div className="size-12 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-amber-700 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+      <div className="size-12 rounded-xl bg-[#023051] flex items-center justify-center text-white shadow-2xs transition-colors">
         <Award className="w-5 h-5" />
       </div>
     );
   }
 
   return (
-    <div className="size-12 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 group-hover:bg-slate-800 group-hover:text-white transition-colors">
+    <div className="size-12 rounded-xl bg-[#023051] flex items-center justify-center text-white shadow-2xs transition-colors">
       <Building2 className="w-5 h-5" />
     </div>
   );

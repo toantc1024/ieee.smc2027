@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { ProgressiveImage } from "@/components/ui/ProgressiveImage";
 import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowUpRight,
@@ -155,24 +155,20 @@ export function CityAttractionsBlock({
                 transition={SPRING_LIFT}
                 className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#023051]/40 shadow-2xs hover:shadow-md transition-colors overflow-hidden flex flex-col"
               >
-                <div className="relative w-full aspect-[16/10] bg-slate-100 overflow-hidden">
-                  {item.image && (
-                    <Image
+                <div className="p-2.5 sm:p-3 pb-0">
+                  <div className="relative w-full aspect-[16/10] rounded-xl border border-slate-200/80 bg-slate-100 overflow-hidden">
+                    <ProgressiveImage
                       src={item.image}
                       alt={item.name}
-                      fill
-                      unoptimized={/^(?:\/api\/|https?:\/\/|blob:|data:)/i.test(
-                        item.image
-                      )}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      className="group-hover:scale-[1.04]"
                     />
-                  )}
-                  {item.badge && (
-                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#023051]/85 backdrop-blur-md text-white text-xs font-semibold">
-                      {item.badge}
-                    </span>
-                  )}
+                    {item.badge && (
+                      <span className="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-[#023051] text-white text-xs font-semibold shadow-2xs">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="p-5 flex-1 flex flex-col justify-between gap-3.5">

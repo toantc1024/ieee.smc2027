@@ -663,13 +663,13 @@ export function VisualHeaderCanvas({
             variant === "stacked"
               ? "py-3 space-y-2.5"
               : variant === "centered"
-                ? "h-[72px] grid grid-cols-[1fr_auto_1fr] items-center gap-4"
-                : "h-[72px] flex items-center justify-start gap-6"
+                ? "h-[72px] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3"
+                : "h-[72px] flex items-center justify-between gap-4"
           )}
         >
           {variant === "centered" ? (
             <>
-              <nav className="flex items-center justify-start h-full gap-1 min-w-0">
+              <nav className="flex items-center justify-start h-full gap-1 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {leftNavLinks.map((item) => {
                   const navIdx = config.navLinks.findIndex((n) => n.id === item.id);
                   return renderTriggerButton(item, navIdx);
@@ -691,7 +691,7 @@ export function VisualHeaderCanvas({
                   <img
                     src={desktopLogo}
                     alt={brandTitle}
-                    className="h-12 w-auto max-w-[160px] object-contain"
+                    className="h-10 w-auto max-w-[165px] object-contain"
                   />
                 ) : (
                   <span className="font-extrabold text-base text-foreground tracking-tight whitespace-nowrap">
@@ -701,7 +701,7 @@ export function VisualHeaderCanvas({
               </div>
 
               <div className="flex items-center justify-end h-full gap-2 min-w-0">
-                <nav className="flex items-center justify-end h-full gap-1 min-w-0">
+                <nav className="flex items-center flex-1 h-full gap-1 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                   {rightNavLinks.map((item) => {
                     const navIdx = config.navLinks.findIndex((n) => n.id === item.id);
                     return renderTriggerButton(item, navIdx);
@@ -789,8 +789,8 @@ export function VisualHeaderCanvas({
                     src={desktopLogo}
                     alt={brandTitle}
                     className={cn(
-                      "w-auto object-contain",
-                      variant === "minimal" ? "h-10" : "h-12 xl:h-13"
+                      "w-auto max-w-[205px] object-contain",
+                      variant === "minimal" ? "h-9.5" : "h-10 xl:h-11"
                     )}
                   />
                 ) : (
@@ -803,9 +803,9 @@ export function VisualHeaderCanvas({
               {/* Nav Triggers Row (HCM-UTE Solid Blue Hover + Admin Square Hover Frame) */}
               <nav
                 className={cn(
-                  "flex items-center gap-1 flex-wrap h-full",
-                  variant === "left-aligned" && "flex-1 justify-start",
-                  variant === "minimal" && "flex-1 justify-end"
+                  "flex items-center gap-1 flex-nowrap h-full min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+                  variant === "left-aligned" && "justify-end",
+                  variant === "minimal" && "justify-end"
                 )}
               >
                 {config.navLinks.map((item, navIdx) =>

@@ -126,7 +126,7 @@ export function SubmissionPortalsBlock({
                       className={
                         isPrimary
                           ? "w-9 h-9 rounded-xl bg-white/15 border border-white/25 text-white flex items-center justify-center"
-                          : "w-9 h-9 rounded-xl bg-[#E8EFF5] text-[#023051] flex items-center justify-center"
+                          : "w-9 h-9 rounded-xl bg-[#023051] text-white shadow-2xs flex items-center justify-center"
                       }
                     >
                       <Icon className="w-4.5 h-4.5" />

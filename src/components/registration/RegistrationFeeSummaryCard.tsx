@@ -95,7 +95,7 @@ export function RegistrationFeeSummaryCard({
                 : "border border-slate-200 bg-white hover:border-[#023051]/40"
             }`}
           >
-            <div className="size-8 rounded-lg bg-[#E8EFF5] border border-[#023051]/25 text-[#023051] flex items-center justify-center shrink-0">
+            <div className="size-8 rounded-lg bg-[#023051] text-white shadow-2xs flex items-center justify-center shrink-0">
               <QrCode className="size-4" />
             </div>
             <div>
@@ -117,7 +117,7 @@ export function RegistrationFeeSummaryCard({
                 : "border border-slate-200 bg-white hover:border-[#023051]/40"
             }`}
           >
-            <div className="size-8 rounded-lg bg-[#E8EFF5] border border-[#023051]/25 text-[#023051] flex items-center justify-center shrink-0">
+            <div className="size-8 rounded-lg bg-[#023051] text-white shadow-2xs flex items-center justify-center shrink-0">
               <CreditCard className="size-4" />
             </div>
             <div>

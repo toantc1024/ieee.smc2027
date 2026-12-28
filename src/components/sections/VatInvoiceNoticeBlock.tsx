@@ -25,7 +25,7 @@ export function VatInvoiceNoticeBlock({
       <div className="py-5">
         <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-[#023051]/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-xl bg-white text-[#023051] border border-slate-200 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#023051] text-white shadow-2xs flex items-center justify-center shrink-0">
               <Receipt className="w-4 h-4" />
             </div>
             <div>

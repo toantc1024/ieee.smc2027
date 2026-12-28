@@ -70,7 +70,7 @@ export function VisitorInfoBlock({
                 className="rounded-2xl bg-slate-50/90 border border-slate-200/90 hover:border-[#023051]/35 p-5 flex flex-col justify-between gap-3 transition-colors"
               >
                 <div className="space-y-2">
-                  <div className="w-9 h-9 rounded-lg bg-[#023051]/10 text-[#023051] flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-lg bg-[#023051] text-white shadow-2xs flex items-center justify-center">
                     <Icon className="w-4.5 h-4.5" />
                   </div>
                   <div className="text-base font-extrabold text-[#023051]">

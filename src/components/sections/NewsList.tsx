@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { ProgressiveImage } from "@/components/ui/ProgressiveImage";
 import { motion } from "motion/react";
 import {
   Search,
@@ -49,7 +49,6 @@ export function NewsList({
 
   const hasExplicitItems = Array.isArray(itemsProp) && itemsProp.length > 0;
   const [fetchedItems, setFetchedItems] = useState<NewsItem[]>(DEFAULT_NEWS_ITEMS);
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -306,41 +305,24 @@ export function NewsList({
                   transition={SPRING_LIFT}
                   className="group flex flex-col overflow-hidden rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-lg hover:border-[#023051]/40 transition-shadow"
                 >
-                  <Link
-                    href={detailUrl}
-                    className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 border-b border-slate-100 block"
-                  >
-                    {news.image && !failedImages[news.id] ? (
-                      <Image
+                  <div className="p-2.5 sm:p-3 pb-0">
+                    <Link
+                      href={detailUrl}
+                      className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100 block"
+                    >
+                      <ProgressiveImage
                         src={news.image}
                         alt={news.title}
-                        fill
-                        unoptimized
-                        onError={() =>
-                          setFailedImages((prev) => ({
-                            ...prev,
-                            [news.id]: true,
-                          }))
-                        }
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
+                        className="group-hover:scale-[1.04]"
                       />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center p-6 bg-gradient-to-br from-slate-50 via-white to-[#F8FAFC]">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src="/logo/ieee-smc-2027-conference-lockup-transparent.png"
-                          alt="IEEE SMC 2027"
-                          className="max-h-14 max-w-full object-contain"
-                        />
-                      </div>
-                    )}
-                    {news.category && (
-                      <span className="absolute top-3 left-3 z-10 inline-flex items-center rounded-lg bg-[#023051]/85 backdrop-blur-md text-white px-2.5 py-1 text-[11px] font-semibold">
-                        {news.category}
-                      </span>
-                    )}
-                  </Link>
+                      {news.category && (
+                        <span className="absolute top-2.5 left-2.5 z-10 inline-flex items-center rounded-lg bg-[#023051] text-white px-2.5 py-1 text-[11px] font-semibold shadow-2xs">
+                          {news.category}
+                        </span>
+                      )}
+                    </Link>
+                  </div>
 
                   <div className="flex flex-1 flex-col justify-between p-5 gap-4">
                     <div className="space-y-2">

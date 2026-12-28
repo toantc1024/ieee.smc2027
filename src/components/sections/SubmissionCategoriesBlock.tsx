@@ -114,7 +114,7 @@ export function SubmissionCategoriesBlock({
                           className="w-9 h-9 rounded-xl object-cover border border-slate-200 bg-white shrink-0"
                         />
                       ) : (
-                        <div className="w-9 h-9 rounded-xl bg-[#E8EFF5] text-[#023051] flex items-center justify-center shrink-0">
+                        <div className="w-9 h-9 rounded-xl bg-[#023051] text-white shadow-2xs flex items-center justify-center shrink-0">
                           <Icon className="w-4.5 h-4.5" />
                         </div>
                       )}

@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight, Play, Cpu, Compass, Plane } from "lucide-react";
+import { ProgressiveImage } from "@/components/ui/ProgressiveImage";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { subItemAttr } from "@/modules/website-builder/utils/sub-item-path";
 import {
@@ -125,55 +125,53 @@ export function ConferenceVideo({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          {/* Lazy 16:9 Cinema Poster Facade */}
-          <div className="lg:col-span-7">
-            <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-slate-200 bg-slate-950 shadow-md">
-              {isPlaying ? (
-                <iframe
-                  key={playerSource}
-                  src={playerSource === "QQ_VIDEO" ? qqEmbedUrl : autoplayYoutube}
-                  title="Ho Chi Minh City Video Showcase"
-                  className="w-full h-full absolute inset-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setIsPlaying(true)}
-                  aria-label="Play Ho Chi Minh City showcase video"
-                  className="group absolute inset-0 w-full h-full cursor-pointer text-left"
-                >
-                  <Image
-                    src={posterImage || "/images/hcmc_skyline.jpg"}
-                    alt="Ho Chi Minh City Skyline"
-                    fill
-                    unoptimized={/^(?:\/api\/|https?:\/\/|blob:|data:)/i.test(
-                      posterImage || ""
-                    )}
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] opacity-80"
+          {/* Framed Cinema Poster Facade — Stretches Full Height To Align Top & Bottom Flush With Right Card */}
+          <div className="lg:col-span-7 flex flex-col">
+            <div className="p-2.5 sm:p-3 bg-white border border-slate-200/90 rounded-2xl shadow-sm flex-1 flex flex-col">
+              <div className="relative w-full flex-1 min-h-[240px] sm:min-h-[340px] lg:min-h-0 aspect-video lg:aspect-auto rounded-xl overflow-hidden border border-slate-200/80 bg-[#023051]">
+                {isPlaying ? (
+                  <iframe
+                    key={playerSource}
+                    src={playerSource === "QQ_VIDEO" ? qqEmbedUrl : autoplayYoutube}
+                    title="Ho Chi Minh City Video Showcase"
+                    className="w-full h-full absolute inset-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <motion.span
-                      whileHover={{ scale: 1.08 }}
-                      whileTap={{ scale: 0.95 }}
-                      transition={SPRING_LIFT}
-                      className="w-16 h-16 rounded-full bg-white text-[#023051] shadow-2xl flex items-center justify-center"
-                    >
-                      <Play className="w-6 h-6 fill-current ml-0.5 text-[#023051]" />
-                    </motion.span>
-                  </div>
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs sm:text-sm font-semibold">
-                    <span>Destination Showcase • Ho Chi Minh City</span>
-                    <span className="px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-md">
-                      Click to Play
-                    </span>
-                  </div>
-                </button>
-              )}
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setIsPlaying(true)}
+                    aria-label="Play Ho Chi Minh City showcase video"
+                    className="group absolute inset-0 w-full h-full cursor-pointer text-left"
+                  >
+                    <ProgressiveImage
+                      src={posterImage || "/images/hcmc_skyline.jpg"}
+                      alt="Ho Chi Minh City Skyline"
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="group-hover:scale-[1.03] opacity-90"
+                    />
+                    <div className="absolute inset-0 z-[3] bg-gradient-to-t from-[#023051]/85 via-[#023051]/25 to-transparent" />
+                    <div className="absolute inset-0 z-[4] flex items-center justify-center">
+                      <motion.span
+                        whileHover={{ scale: 1.08 }}
+                        whileTap={{ scale: 0.95 }}
+                        transition={SPRING_LIFT}
+                        className="w-16 h-16 rounded-full bg-white text-[#023051] shadow-2xl flex items-center justify-center"
+                      >
+                        <Play className="w-6 h-6 fill-current ml-0.5 text-[#023051]" />
+                      </motion.span>
+                    </div>
+                    <div className="absolute bottom-4 left-4 right-4 z-[4] flex items-center justify-between text-white text-xs sm:text-sm font-semibold">
+                      <span>Destination Showcase • Ho Chi Minh City</span>
+                      <span className="px-2.5 py-1 rounded-md bg-[#023051]/80 border border-white/20">
+                        Click to Play
+                      </span>
+                    </div>
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
@@ -206,13 +204,9 @@ export function ConferenceVideo({
                           {...subItemAttr(["highlights", hIdx])}
                           className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/70"
                         >
-                          <Icon
-                            className={`w-4.5 h-4.5 mt-0.5 shrink-0 ${
-                              hl.iconType === "plane"
-                                ? "text-emerald-600"
-                                : "text-[#023051]"
-                            }`}
-                          />
+                          <div className="size-9 rounded-xl bg-[#023051] text-white shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
+                            <Icon className="w-4.5 h-4.5 text-white" />
+                          </div>
                           <div>
                             <div className="text-sm font-bold text-[#023051]">
                               {hl.title}

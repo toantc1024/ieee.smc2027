@@ -4,9 +4,9 @@ import { cmsService } from "@/services";
 import { withTimeout } from "@/lib";
 import { getCurrentUser } from "@/lib/auth";
 import { canViewPage } from "@/lib/page-access";
+import { extractPageBlocks } from "@/lib/page-blocks";
 import { PublicPageRenderer } from "@/app/(public)/[slug]/public-page-renderer";
 import { DraftPreviewBanner } from "@/components/shared/draft-preview-banner";
-import type { PageBlock } from "@/modules/website-builder/types";
 import { SubmissionsFallbackView } from "./submissions-fallback";
 
 export const dynamic = "force-dynamic";
@@ -64,20 +64,7 @@ export default async function SubmissionsPage({
     const user = !page.is_published && isPreview ? await getCurrentUser() : null;
     if (!canViewPage(page.is_published, preview, user?.role)) notFound();
 
-    let blocks: PageBlock[] = [];
-    const contentRecord = page.content as unknown as { content?: PageBlock[] } | null;
-    if (
-      contentRecord &&
-      typeof contentRecord === "object" &&
-      Array.isArray(contentRecord.content) &&
-      (contentRecord.content.length > 0 ||
-        !Array.isArray(page.blocks) ||
-        page.blocks.length === 0)
-    ) {
-      blocks = contentRecord.content;
-    } else if (Array.isArray(page.blocks)) {
-      blocks = page.blocks as unknown as PageBlock[];
-    }
+    const blocks = extractPageBlocks(page);
 
     return (
       <div className="w-full flex flex-col">

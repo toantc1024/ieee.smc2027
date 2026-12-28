@@ -29,7 +29,7 @@ export function DelegateIdentitySection({
   return (
     <Card className="rounded-2xl border-slate-200/90 shadow-2xs">
       <div className="flex items-center gap-3 pb-3 border-b border-slate-200/80">
-        <div className="size-9 rounded-xl bg-[#E8EFF5] border border-[#023051]/25 text-[#023051] flex items-center justify-center shrink-0">
+        <div className="size-9 rounded-xl bg-[#023051] text-white shadow-2xs flex items-center justify-center shrink-0">
           <User className="size-4.5" />
         </div>
         <div>

@@ -316,7 +316,7 @@ export function ContactCards({
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                     <div>
                       <div className="flex items-center justify-between mb-3.5">
-                        <div className="size-10 rounded-xl bg-[#023051]/10 text-[#023051] group-hover:bg-[#023051] group-hover:text-white flex items-center justify-center transition-colors">
+                        <div className="size-10 rounded-xl bg-[#023051] text-white shadow-2xs flex items-center justify-center transition-colors">
                           {showCustomImage ? (
                             <Image
                               src={card.iconImage!}
@@ -327,7 +327,7 @@ export function ContactCards({
                               className="size-5 object-contain"
                             />
                           ) : (
-                            <CardIcon className="size-4.5" />
+                            <CardIcon className="size-4.5 text-white" />
                           )}
                         </div>
                         {card.eyebrow && (

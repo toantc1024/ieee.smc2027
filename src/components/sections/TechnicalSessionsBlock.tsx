@@ -506,8 +506,8 @@ export function TechnicalSessionsBlock({
           {/* Crisp Active Blue Pre-Acceptance Notice Banner */}
           <div className="rounded-2xl bg-[#E8EFF5] text-[#023051] p-4 sm:p-5 border border-[#023051]/25 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="size-10 rounded-xl bg-white border border-[#023051]/20 shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
-                <FileCheck2 className="size-5 text-[#023051]" />
+              <div className="size-10 rounded-xl bg-[#023051] text-white shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
+                <FileCheck2 className="size-5 text-white" />
               </div>
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
