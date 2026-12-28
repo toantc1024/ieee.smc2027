@@ -13,6 +13,7 @@ export type RegistrationStep = "TIER" | "INFO" | "PAYMENT";
 interface RegistrationStepperHeaderProps {
   currentStep: RegistrationStep;
   title?: string;
+  subtitle?: string;
   currency?: "VND" | "USD";
   onChangeCurrency?: (currency: "VND" | "USD") => void;
   onStepSelect?: (step: RegistrationStep) => void;
@@ -24,24 +25,17 @@ const STEPS: Array<{ id: RegistrationStep; num: number; label: string }> = [
   { id: "PAYMENT", num: 3, label: "Checkout" },
 ];
 
-const LEGACY_PORTAL_TITLES = new Set([
-  "Conference Registration Portal",
-  "1. Select Delegate Category",
-]);
-
 export function RegistrationStepperHeader({
   currentStep,
   title,
+  subtitle,
   currency,
   onChangeCurrency,
   onStepSelect,
 }: RegistrationStepperHeaderProps) {
   const motionSafe = useMotionSafe();
   const activeIdx = STEPS.findIndex((s) => s.id === currentStep);
-  const displayTitle =
-    title && !LEGACY_PORTAL_TITLES.has(title.trim())
-      ? title
-      : "Online Registration Checkout";
+  const displayTitle = title || "Online Registration Checkout";
 
   return (
     <div className="bg-white border-b border-slate-200/80">
@@ -54,9 +48,14 @@ export function RegistrationStepperHeader({
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           {/* Left: Clean Portal Heading */}
           <div className="flex items-center justify-between lg:justify-start gap-3">
-            <h2 className="text-base sm:text-lg font-extrabold text-[#0F172A] tracking-tight whitespace-nowrap">
-              {displayTitle}
-            </h2>
+            <div>
+              <h2 className="text-base sm:text-lg font-extrabold text-[#004776] tracking-tight">
+                {displayTitle}
+              </h2>
+              {subtitle && (
+                <p className="text-xs text-slate-600 mt-0.5">{subtitle}</p>
+              )}
+            </div>
             <Link
               href="/portal"
               className="lg:hidden inline-flex items-center gap-1 text-xs font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline transition-colors whitespace-nowrap"
@@ -77,12 +76,12 @@ export function RegistrationStepperHeader({
                 <>
                   <span
                     className={cn(
-                      "size-5 rounded-full flex items-center justify-center text-[11px] font-mono font-extrabold shrink-0",
+                      "size-5 rounded-full flex items-center justify-center text-[11px] font-extrabold tabular-nums shrink-0",
                       isActive
                         ? "bg-white text-[#0066FF]"
                         : isCompleted
                           ? "bg-emerald-600 text-white"
-                          : "bg-slate-200 text-slate-700"
+                          : "bg-slate-200 text-[#004776]"
                     )}
                   >
                     {isCompleted ? <Check className="w-3 h-3" /> : step.num}
@@ -134,7 +133,7 @@ export function RegistrationStepperHeader({
                       type="button"
                       onClick={() => onChangeCurrency(curr)}
                       className={`relative px-3 py-1 rounded-lg cursor-pointer transition-colors ${
-                        active ? "text-white" : "text-slate-600 hover:text-[#0F172A]"
+                        active ? "text-white" : "text-slate-600 hover:text-[#004776]"
                       }`}
                     >
                       {active && (

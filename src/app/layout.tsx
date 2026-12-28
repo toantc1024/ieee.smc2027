@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Newsreader, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -9,21 +9,8 @@ import { UmamiTracker } from "@/modules/analytics";
 import { cmsService } from "@/services";
 import { withTimeout } from "@/lib";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin", "vietnamese"],
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin", "vietnamese"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin", "vietnamese"],
   display: "swap",
 });
@@ -179,7 +166,7 @@ export default async function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${jakarta.variable} ${newsreader.variable} ${jetbrainsMono.variable} ${jakarta.className} h-full antialiased scroll-smooth`}
+      className={`${inter.variable} ${inter.className} h-full antialiased scroll-smooth`}
     >
       <head>
         <script
@@ -187,7 +174,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdEvent) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-slate-900 font-sans selection:bg-[#00629B] selection:text-white relative">
+      <body className="min-h-full flex flex-col bg-white text-[#004776] font-sans selection:bg-[#0066FF] selection:text-white relative">
         <Header initialConfig={layoutSettings.header} />
 
         {/* Main Content */}

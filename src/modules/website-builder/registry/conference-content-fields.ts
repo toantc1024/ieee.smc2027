@@ -1,5 +1,8 @@
 import type { FieldDefinition } from "../types";
-import { DEFAULT_CAROUSEL_SLIDES } from "@/components/sections/HeroCarousel";
+import {
+  DEFAULT_CAROUSEL_SLIDES,
+  DEFAULT_HERO_QUICK_LINKS,
+} from "@/components/sections/HeroCarousel";
 import { CHAIR_MEMBERS, DEFAULT_WELCOME_LETTER_HTML } from "@/components/sections/WelcomeLetter";
 import { CHAIR_PHOTO_MAP } from "@/components/sections/CommitteesSection";
 import { OFFICIAL_2027_DATES } from "@/components/sections/ImportantDates";
@@ -26,6 +29,12 @@ import { DEFAULT_TRANSIT_CARDS } from "@/components/sections/TransitLogisticsBlo
 import { DEFAULT_EDITABLE_ATTRACTIONS } from "@/components/sections/CityAttractionsBlock";
 import { DEFAULT_VISITOR_INFO_ITEMS } from "@/components/sections/VisitorInfoBlock";
 import { DEFAULT_PAYMENT_CHANNELS } from "@/components/sections/PaymentChannelsBlock";
+import { DEFAULT_FEE_SURCHARGES } from "@/components/sections/RegistrationFeeTableBlock";
+import {
+  DEFAULT_CFP_AUTHOR_RULES,
+  DEFAULT_CFP_WORKFLOW_STEPS,
+} from "@/components/sections/CallForPapers";
+import { DEFAULT_VIDEO_HIGHLIGHTS } from "@/components/sections/ConferenceVideo";
 import { DEFAULT_EDITABLE_REGISTRATION_TIERS } from "@/components/sections/RegistrationWizardBlock";
 import { DEFAULT_TECHNICAL_SESSIONS } from "@/components/sections/TechnicalSessionsBlock";
 import { DEFAULT_FOOTER_CONFIG } from "@/components/layout/Footer";
@@ -216,6 +225,46 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
       },
     },
     showOverlayText: { type: "switch", label: "Show text and buttons" },
+    showQuickBar: {
+      type: "switch",
+      label: "Show deadline & quick-apply strip",
+      defaultValue: true,
+    },
+    quickDeadlineLabel: text("Desktop deadline label", {
+      defaultValue: "Paper Submission: Apr 08, 2027",
+    }),
+    quickMobileDeadlineLabel: text("Mobile deadline label", {
+      defaultValue: "Full Paper: Apr 08, 2027",
+    }),
+    quickLinks: {
+      type: "array",
+      label: "Quick-apply buttons",
+      itemLabel: "button",
+      itemLabelKey: "label",
+      defaultValue: DEFAULT_HERO_QUICK_LINKS,
+      defaultItem: {
+        label: "New Quick Link",
+        mobileLabel: "Quick Link",
+        href: "/submissions",
+        iconType: "layers",
+        highlight: false,
+      },
+      itemFields: {
+        label: text("Desktop button label"),
+        mobileLabel: text("Mobile short label"),
+        href: text("Destination URL"),
+        iconType: {
+          type: "select",
+          label: "Icon",
+          options: [
+            { label: "Topics / Layers", value: "layers" },
+            { label: "Document / Templates", value: "file" },
+            { label: "Download PDF", value: "download" },
+          ],
+        },
+        highlight: { type: "switch", label: "Highlight button" },
+      },
+    },
   },
 
   KeynoteSpeakersSection: {
@@ -283,6 +332,36 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
         popular: false,
       },
       itemFields: registrationRateItemFields,
+    },
+    showSurcharges: {
+      type: "switch",
+      label: "Show surcharges & policy boxes",
+      defaultValue: true,
+    },
+    surcharges: {
+      type: "array",
+      label: "Surcharge & policy boxes",
+      itemLabel: "box",
+      itemLabelKey: "label",
+      defaultValue: DEFAULT_FEE_SURCHARGES,
+      defaultItem: {
+        iconType: "file",
+        label: "New Policy Item",
+        value: "Policy details or rate",
+      },
+      itemFields: {
+        iconType: {
+          type: "select",
+          label: "Box icon",
+          options: [
+            { label: "Document / Pages", value: "file" },
+            { label: "Banquet / Dining", value: "utensils" },
+            { label: "Author Policy / Award", value: "award" },
+          ],
+        },
+        label: text("Box heading"),
+        value: paragraph("Box content"),
+      },
     },
     showPaymentChannels: {
       type: "switch",
@@ -431,6 +510,24 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
       },
     },
     emptyTemplatesText: text("Empty templates text", { defaultValue: "No templates added yet." }),
+    showOverleaf: {
+      type: "switch",
+      label: "Show Overleaf setup card",
+      defaultValue: true,
+    },
+    overleafTitle: text("Overleaf card heading", {
+      defaultValue: "Overleaf Quick Setup",
+    }),
+    overleafDescription: paragraph("Overleaf card description", {
+      defaultValue:
+        "Download the LaTeX .zip above, choose New Project → Upload Project in Overleaf, and compile with pdfLaTeX.",
+    }),
+    overleafButtonLabel: text("Overleaf button label", {
+      defaultValue: "Overleaf Gallery",
+    }),
+    overleafUrl: text("Overleaf URL", {
+      defaultValue: "https://www.overleaf.com/gallery/tagged/ieee-official",
+    }),
     showComplianceNotice: {
       type: "switch",
       label: "Show compliance notice",
@@ -701,6 +798,7 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
             room: text("Location"),
             speakers: text("Speakers"),
             track: text("Track"),
+            description: paragraph("Session summary"),
           },
         },
       },
@@ -972,6 +1070,15 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
   },
 
   PastConferencesSection: {
+    showHostCard: {
+      type: "switch",
+      label: "Show 2027 Host destination card",
+      defaultValue: true,
+    },
+    hostBadge: text("Host card badge", { defaultValue: "2027 HOST" }),
+    hostYear: text("Host year", { defaultValue: "2027" }),
+    hostCity: text("Host city", { defaultValue: "Ho Chi Minh City" }),
+    hostDates: text("Host dates", { defaultValue: "Oct 6–10, 2027" }),
     conferences: {
       type: "array",
       label: "Past conferences",
@@ -998,6 +1105,11 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
   },
 
   About: {
+    badge: text("Top badge", { defaultValue: "IEEE SMC Society × HCM-UTE" }),
+    heading: text("Section heading", {
+      defaultValue: "Flagship Society & Scholarly Publications",
+    }),
+    lead: paragraph("Custom introduction paragraph"),
     theme: paragraph("Conference theme", { defaultValue: CONFERENCE_INFO.theme }),
     publicationsTitle: text("Publications heading", {
       defaultValue: "Affiliated IEEE SMC Publications",
@@ -1025,6 +1137,63 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
       defaultValue: CONFERENCE_INFO.cfpPdfUrl,
       group: "Media",
     }),
+    showWorkflowSteps: {
+      type: "switch",
+      label: "Show 4-step workflow bar",
+      defaultValue: true,
+    },
+    workflowSteps: {
+      type: "array",
+      label: "4-step author workflow",
+      itemLabel: "step",
+      itemLabelKey: "title",
+      defaultValue: DEFAULT_CFP_WORKFLOW_STEPS,
+      defaultItem: {
+        title: "New Author Step",
+        summary: "Short summary",
+        detail: "Step instructions for authors.",
+        href: "#cfp",
+        cta: "Learn More",
+        iconType: "compass",
+      },
+      itemFields: {
+        iconType: {
+          type: "select",
+          label: "Step icon",
+          options: [
+            { label: "Compass / Track", value: "compass" },
+            { label: "Document / Format", value: "file" },
+            { label: "Send / Submit", value: "send" },
+            { label: "Award / Publish", value: "award" },
+          ],
+        },
+        title: text("Step title"),
+        summary: text("Card summary"),
+        detail: paragraph("Expanded detail"),
+        cta: text("Link label"),
+        href: text("Destination URL"),
+      },
+    },
+    showAuthorRules: {
+      type: "switch",
+      label: "Show author policy summary boxes",
+      defaultValue: true,
+    },
+    authorRules: {
+      type: "array",
+      label: "Author policy summary boxes",
+      itemLabel: "rule",
+      itemLabelKey: "label",
+      defaultValue: DEFAULT_CFP_AUTHOR_RULES,
+      defaultItem: {
+        label: "Policy Rule",
+        value: "Key rule summary",
+      },
+      itemFields: {
+        label: text("Box heading"),
+        value: paragraph("Box content"),
+      },
+    },
     showPolicyCards: { type: "switch", label: "Show submission policies", defaultValue: true },
     policyCards: {
       type: "array",
@@ -1090,7 +1259,11 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
   },
 
   MediaGallerySection: {
-    viewDetailsUrl: text("Venue details link", { group: "Links", defaultValue: "#venue" }),
+    posterImage: image("Video poster image", {
+      group: "Media",
+      defaultValue: "/images/hcmc_skyline.jpg",
+    }),
+    viewDetailsUrl: text("Venue details link", { group: "Links", defaultValue: "/travel" }),
     qqVideoVid: text("QQ Video ID", { group: "Media", defaultValue: "x3508h1k2m9" }),
     youtubeTabLabel: text("YouTube switcher label", { defaultValue: "International Stream" }),
     qqTabLabel: text("QQ Video switcher label", { defaultValue: "QQ Video · China Access" }),
@@ -1101,6 +1274,31 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
       defaultValue:
         "Hosted by Ho Chi Minh City University of Technology and Engineering in Vietnam's vibrant technological hub — where systems science, human-machine interaction, and cybernetics converge for global research collaboration.",
     }),
+    highlights: {
+      type: "array",
+      label: "Destination highlight boxes",
+      itemLabel: "highlight",
+      itemLabelKey: "title",
+      defaultValue: DEFAULT_VIDEO_HIGHLIGHTS,
+      defaultItem: {
+        iconType: "cpu",
+        title: "New Highlight",
+        description: "Destination highlight summary",
+      },
+      itemFields: {
+        iconType: {
+          type: "select",
+          label: "Icon",
+          options: [
+            { label: "Engineering / AI", value: "cpu" },
+            { label: "Culture / Compass", value: "compass" },
+            { label: "Airport / Flight", value: "plane" },
+          ],
+        },
+        title: text("Heading"),
+        description: paragraph("Description"),
+      },
+    },
     buttonLabel: text("Side card button label", {
       defaultValue: "Explore Venue & City Details",
     }),
@@ -1692,6 +1890,45 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
       },
       itemFields: registrationRateItemFields,
     },
+    showSurcharges: {
+      type: "switch",
+      label: "Show 3 bottom surcharge & policy boxes",
+      defaultValue: true,
+    },
+    surcharges: {
+      type: "array",
+      label: "Bottom surcharge & policy boxes",
+      itemLabel: "box",
+      itemLabelKey: "label",
+      defaultValue: DEFAULT_FEE_SURCHARGES,
+      defaultItem: {
+        iconType: "file",
+        label: "New Policy Box",
+        value: "Policy details or rate",
+      },
+      itemFields: {
+        iconType: {
+          type: "select",
+          label: "Box icon",
+          options: [
+            { label: "Document / Overlength Pages", value: "file" },
+            { label: "Banquet / Dining", value: "utensils" },
+            { label: "Author Policy / Award", value: "award" },
+          ],
+        },
+        label: text("Box heading"),
+        value: paragraph("Box content"),
+      },
+    },
+    icsButtonLabel: text("Calendar .ics button label", {
+      defaultValue: "Save Jul 05 .ics",
+    }),
+    registerButtonLabel: text("Register button label", {
+      defaultValue: "Start Online Registration",
+    }),
+    registerButtonUrl: text("Register button URL", {
+      defaultValue: "#registration-wizard",
+    }),
   },
 
   PaymentChannelsBlock: {
@@ -1745,6 +1982,7 @@ export const CONFERENCE_CONTENT_FIELDS: Record<string, Record<string, FieldDefin
     continueLabel: text("Continue button label", {
       defaultValue: "Continue to Participant Details",
     }),
+    footerNote: paragraph("Bottom notice text"),
     defaultCurrency: {
       type: "select",
       label: "Default display currency",

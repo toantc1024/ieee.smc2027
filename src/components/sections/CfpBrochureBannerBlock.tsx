@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ExternalLink, FileDown, Eye } from "lucide-react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
@@ -29,6 +29,9 @@ export function CfpBrochureBannerBlock({
   defaultExpanded = false,
 }: CfpBrochureBannerBlockProps) {
   const [showPdfViewer, setShowPdfViewer] = useState(defaultExpanded);
+  useEffect(() => {
+    setShowPdfViewer(Boolean(defaultExpanded));
+  }, [defaultExpanded]);
   const resolvedPdfUrl = (cfpPdfUrl ?? "").trim() || "/cfp-ieee-smc-2027.pdf";
 
   return (
@@ -84,7 +87,7 @@ export function CfpBrochureBannerBlock({
               className="overflow-hidden"
             >
               <div className="mt-3 border border-slate-200 rounded-2xl overflow-hidden bg-slate-50 shadow-sm">
-                <div className="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between text-xs font-semibold text-slate-800">
+                <div className="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between text-xs font-semibold text-[#004776]">
                   <span>{viewerHeading}</span>
                   <a
                     href={resolvedPdfUrl}

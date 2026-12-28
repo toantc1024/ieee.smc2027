@@ -225,20 +225,17 @@ export function ContactCards({
 }: ContactCardsProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const resolvedCards: ContactCardItem[] =
-    Array.isArray(cards) && cards.length > 0
-      ? cards.map((card) =>
-          normalizeContactCard(card, hotline || CONFERENCE_INFO.hotline)
-        )
-      : buildDefaultContactCards({
-          email: email || CONFERENCE_INFO.contactEmail,
-          location,
-          venue: venue || CONFERENCE_INFO.venue,
-          address: address || CONFERENCE_INFO.address,
-          website,
-          hotline: hotline || CONFERENCE_INFO.hotline,
-          googleMapsUrl: googleMapsUrl || CONFERENCE_INFO.googleMapsUrl,
-        });
+  const resolvedCards: ContactCardItem[] = Array.isArray(cards)
+    ? cards
+    : buildDefaultContactCards({
+        email: email || CONFERENCE_INFO.contactEmail,
+        location,
+        venue: venue || CONFERENCE_INFO.venue,
+        address: address || CONFERENCE_INFO.address,
+        website,
+        hotline: hotline || CONFERENCE_INFO.hotline,
+        googleMapsUrl: googleMapsUrl || CONFERENCE_INFO.googleMapsUrl,
+      });
 
   const handleCopy = async (key: string, text: string) => {
     try {
@@ -287,14 +284,14 @@ export function ContactCards({
             <Headset className="size-3.5" />
             Direct Secretariat Support
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
             <span>{cleanedTitle}</span>
             {showAccent && (
               <span className="text-[#0066FF]"> {trimmedAccent}</span>
             )}
           </h2>
           {subtitle && (
-            <p className="text-sm text-slate-600 leading-relaxed">{subtitle}</p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{subtitle}</p>
           )}
         </ViewportReveal>
 
@@ -340,18 +337,18 @@ export function ContactCards({
                         )}
                       </div>
 
-                      <h3 className="text-base font-bold text-slate-900 mb-1 leading-snug">
+                      <h3 className="text-lg font-bold text-[#004776] mb-1 leading-snug">
                         {card.title}
                       </h3>
-                      <p className="text-xs leading-relaxed text-slate-600">
+                      <p className="text-sm leading-relaxed text-slate-600">
                         {card.description}
                       </p>
                     </div>
 
                     {card.primaryValue && (
-                      <div className="min-h-[64px] flex flex-col justify-center p-3 bg-slate-50 border border-slate-200/80 rounded-xl text-xs">
+                      <div className="min-h-[68px] flex flex-col justify-center p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl text-sm">
                         <span
-                          className={`block font-mono font-bold text-slate-900 ${
+                          className={`block font-bold text-[#004776] ${
                             card.primaryValue.includes("@") ||
                             card.primaryValue.startsWith("http")
                               ? "break-all"
@@ -361,7 +358,7 @@ export function ContactCards({
                           {card.primaryValue}
                         </span>
                         {card.secondaryValue && (
-                          <span className="block text-slate-500 mt-0.5 text-[11.5px] leading-snug">
+                          <span className="block text-slate-500 mt-0.5 text-xs leading-snug">
                             {card.secondaryValue}
                           </span>
                         )}
@@ -398,7 +395,7 @@ export function ContactCards({
                           card.copyValue || card.primaryValue
                         )
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-slate-800 border border-slate-200 hover:border-[#0066FF] hover:text-[#0066FF] transition-colors cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-[#004776] border border-slate-200 hover:border-[#0066FF] hover:text-[#0066FF] transition-colors cursor-pointer"
                     >
                       {copiedKey === copyKey ? (
                         <>

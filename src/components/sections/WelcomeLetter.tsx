@@ -79,21 +79,14 @@ export function WelcomeLetter({
   body,
 }: WelcomeLetterProps) {
   const safeChairs = Array.isArray(chairs) ? chairs : [];
-  const isLegacyInterleavedSeed =
-    safeChairs.length === 4 &&
-    safeChairs[0]?.name?.includes("Yo-Ping Huang") &&
-    safeChairs[1]?.name?.includes("Saeid Nahavandi") &&
-    safeChairs[2]?.name?.includes("Dinh-Thanh Chau") &&
-    safeChairs[3]?.name?.includes("Hieu-Giang Le");
+  const orderedChairs = safeChairs.map((chair, origIdx) => ({ chair, origIdx }));
 
-  const orderedChairs = isLegacyInterleavedSeed
-    ? [1, 3, 0, 2].map((origIdx) => ({
-        chair: safeChairs[origIdx],
-        origIdx,
-      }))
-    : safeChairs.map((chair, origIdx) => ({ chair, origIdx }));
-
-  const singleSubtitle = title?.trim() || subtitle?.trim() || "";
+  const singleSubtitle =
+    subtitle?.trim() &&
+    subtitle.trim() !==
+      "Invitation from the IEEE SMC 2027 General Chairs & Organizing Leadership"
+      ? subtitle.trim()
+      : title?.trim() || subtitle?.trim() || "";
 
   return (
     <SectionContainer id="welcome" fullWidthBg="bg-white">
@@ -106,7 +99,7 @@ export function WelcomeLetter({
                 {datesLocation}
               </div>
             )}
-            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-slate-900">
+            <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004776]">
               {heading ? (
                 heading
               ) : (
@@ -125,14 +118,14 @@ export function WelcomeLetter({
               href={CONFERENCE_INFO.cfpPdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-md bg-slate-50 hover:bg-[#EBF3FF] border border-slate-200 hover:border-[#0066FF]/30 text-slate-900 hover:text-[#0066FF] text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-md bg-slate-50 hover:bg-[#EBF3FF] border border-slate-200 hover:border-[#0066FF]/30 text-[#004776] hover:text-[#0066FF] text-xs font-semibold transition-colors"
             >
               <FileDown className="w-3.5 h-3.5 text-[#0066FF]" />
               <span>CFP PDF</span>
             </a>
             <Link
               href="/submissions#dates"
-              className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-md bg-slate-50 hover:bg-[#EBF3FF] border border-slate-200 hover:border-[#0066FF]/30 text-slate-900 hover:text-[#0066FF] text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-md bg-slate-50 hover:bg-[#EBF3FF] border border-slate-200 hover:border-[#0066FF]/30 text-[#004776] hover:text-[#0066FF] text-xs font-semibold transition-colors"
             >
               <Calendar className="w-3.5 h-3.5 text-[#0066FF]" />
               <span>Important Dates</span>
@@ -149,32 +142,32 @@ export function WelcomeLetter({
 
         {/* Welcome Letter Prose */}
         <div className="pt-5 space-y-3.5 max-w-5xl">
-          <p className="text-base sm:text-lg font-bold text-slate-900 border-l-[3px] border-[#0066FF] pl-3">
+          <p className="text-base sm:text-lg font-bold text-[#004776] border-l-[3px] border-[#0066FF] pl-3">
             {salutation}
           </p>
 
           {body && body !== "<p></p>" ? (
             <div
-              className="space-y-3 text-sm sm:text-[15px] leading-[1.72] text-slate-700 [&_strong]:text-slate-900 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-[#0066FF] [&_a]:underline"
+              className="space-y-3 text-sm sm:text-[15px] leading-[1.72] text-slate-700 [&_strong]:text-[#004776] [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-[#0066FF] [&_a]:underline"
               dangerouslySetInnerHTML={{ __html: body }}
             />
           ) : (
             <div className="space-y-3 text-sm sm:text-[15px] leading-[1.72] text-slate-700">
               <p>
                 It is our great pleasure and honor to welcome you to the{" "}
-                <strong className="text-slate-900 font-semibold">
+                <strong className="text-[#004776] font-semibold">
                   2027 IEEE International Conference on Systems, Man, and Cybernetics
                 </strong>
                 , to be held on{" "}
-                <strong className="text-slate-900 font-semibold">
+                <strong className="text-[#004776] font-semibold">
                   October 6–10, 2027
                 </strong>{" "}
                 in{" "}
-                <strong className="text-slate-900 font-semibold">
+                <strong className="text-[#004776] font-semibold">
                   Ho Chi Minh City, Vietnam
                 </strong>
                 , sponsored by the{" "}
-                <strong className="text-slate-900 font-semibold">
+                <strong className="text-[#004776] font-semibold">
                   IEEE Systems, Man, and Cybernetics Society
                 </strong>
                 .
@@ -182,7 +175,7 @@ export function WelcomeLetter({
 
               <p>
                 Under the overarching theme{" "}
-                <strong className="text-slate-900 font-semibold">
+                <strong className="text-[#004776] font-semibold">
                   &ldquo;{theme}&rdquo;
                 </strong>
                 , SMC 2027 brings together global researchers and industry leaders for
@@ -193,7 +186,7 @@ export function WelcomeLetter({
 
               <p>
                 We look forward to welcoming you in person at the{" "}
-                <strong className="text-slate-900 font-semibold">
+                <strong className="text-[#004776] font-semibold">
                   Sheraton Saigon Grand Opera Hotel
                 </strong>{" "}
                 in Ho Chi Minh City for an inspiring scientific and cultural experience.
@@ -202,7 +195,7 @@ export function WelcomeLetter({
           )}
 
           {showSignatures && orderedChairs.length > 0 && closingText && (
-            <p className="pt-1 text-sm sm:text-base font-bold text-slate-900">
+            <p className="pt-1 text-sm sm:text-base font-bold text-[#004776]">
               {closingText}
             </p>
           )}
@@ -247,7 +240,7 @@ export function WelcomeLetter({
                     <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/20">
                       {chair.role}
                     </span>
-                    <h3 className="mt-1.5 text-sm sm:text-[15px] font-bold text-slate-900 group-hover:text-[#0066FF] tracking-tight leading-snug transition-colors">
+                    <h3 className="mt-1.5 text-sm sm:text-[15px] font-bold text-[#004776] group-hover:text-[#0066FF] tracking-tight leading-snug transition-colors">
                       {chair.name}
                     </h3>
                     <p className="mt-0.5 text-[11.5px] sm:text-xs text-slate-500 leading-snug">

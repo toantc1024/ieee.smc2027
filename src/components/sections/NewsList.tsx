@@ -215,7 +215,7 @@ export function NewsList({
               <Newspaper className="size-3.5" />
               Conference Bulletin
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#004776]">
               {title}
             </h2>
             {subtitle && (
@@ -228,7 +228,7 @@ export function NewsList({
           {!isNewsPage && (
             <Link
               href="/news"
-              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-slate-100 hover:bg-[#0066FF] border border-slate-200 hover:border-[#0066FF] text-slate-900 hover:text-white text-xs sm:text-sm font-semibold transition-colors self-start md:self-auto shrink-0 whitespace-nowrap group/all"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-slate-100 hover:bg-[#0066FF] border border-slate-200 hover:border-[#0066FF] text-[#004776] hover:text-white text-xs sm:text-sm font-semibold transition-colors self-start md:self-auto shrink-0 whitespace-nowrap group/all"
             >
               <span>View All Bulletins</span>
               <ArrowUpRight className="size-4 text-[#0066FF] group-hover/all:text-white transition-colors" />
@@ -260,7 +260,7 @@ export function NewsList({
                   placeholder="Search announcements..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9.5 pr-8 h-10 bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#0066FF] rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-colors"
+                  className="w-full pl-9.5 pr-8 h-10 bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#0066FF] rounded-xl text-xs sm:text-sm text-[#004776] placeholder:text-slate-400 focus:outline-none transition-colors"
                 />
                 {searchQuery && (
                   <button
@@ -336,7 +336,7 @@ export function NewsList({
                       </div>
                     )}
                     {news.category && (
-                      <span className="absolute top-3 left-3 z-10 inline-flex items-center rounded-lg bg-slate-950/80 backdrop-blur-md text-white px-2.5 py-1 text-[11px] font-semibold">
+                      <span className="absolute top-3 left-3 z-10 inline-flex items-center rounded-lg bg-[#004776]/85 backdrop-blur-md text-white px-2.5 py-1 text-[11px] font-semibold">
                         {news.category}
                       </span>
                     )}
@@ -350,7 +350,7 @@ export function NewsList({
                       </div>
 
                       <Link href={detailUrl} className="block">
-                        <h3 className="line-clamp-2 text-base font-bold tracking-tight text-slate-900 group-hover:text-[#0066FF] transition-colors leading-snug">
+                        <h3 className="line-clamp-2 text-base font-bold tracking-tight text-[#004776] group-hover:text-[#0066FF] transition-colors leading-snug">
                           {news.title}
                         </h3>
                       </Link>

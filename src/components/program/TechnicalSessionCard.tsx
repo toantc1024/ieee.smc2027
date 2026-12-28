@@ -73,17 +73,17 @@ export function TechnicalSessionCard({
       >
         <div className="space-y-2 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-md bg-[#0066FF] text-white text-xs font-bold font-mono tracking-tight">
+            <span className="px-2.5 py-0.5 rounded-md bg-[#0066FF] text-white text-xs font-bold tracking-tight">
               {session.code}
             </span>
-            <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold">
+            <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-[#004776] border border-slate-200 text-xs font-semibold">
               {session.trackName}
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
               <Calendar className="size-3.5 text-[#0066FF]" />
               {session.dayLabel}
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-medium font-mono text-slate-600">
+            <span className="inline-flex items-center gap-1 text-xs font-medium tabular-nums text-slate-600">
               <Clock className="size-3.5 text-[#0066FF]" />
               {session.timeSlot}
             </span>
@@ -93,18 +93,18 @@ export function TechnicalSessionCard({
             </span>
           </div>
 
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#0066FF] transition-colors tracking-tight leading-snug">
+          <h3 className="text-base sm:text-lg font-bold text-[#004776] group-hover:text-[#0066FF] transition-colors tracking-tight leading-snug">
             {session.title}
           </h3>
 
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
             <span className="inline-flex items-center gap-1.5">
               <Users className="size-3.5 text-[#0066FF]" />
-              <strong className="text-slate-800">Chair:</strong> {session.chair}
+              <strong className="text-[#004776]">Chair:</strong> {session.chair}
             </span>
             {session.coChair && (
               <span>
-                <strong className="text-slate-800">Co-Chair:</strong>{" "}
+                <strong className="text-[#004776]">Co-Chair:</strong>{" "}
                 {session.coChair}
               </span>
             )}
@@ -150,10 +150,10 @@ export function TechnicalSessionCard({
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-bold font-mono text-[#0066FF] bg-white px-2 py-0.5 rounded-md border border-slate-200">
+                      <span className="font-bold text-[#0066FF] bg-white px-2 py-0.5 rounded-md border border-slate-200">
                         {paper.id}
                       </span>
-                      <span className="font-semibold text-slate-900 text-xs sm:text-sm leading-snug">
+                      <span className="font-semibold text-[#004776] text-xs sm:text-sm leading-snug">
                         {paper.title}
                       </span>
                     </div>
@@ -162,7 +162,7 @@ export function TechnicalSessionCard({
                       <span>{paper.authors}</span>
                     </p>
                   </div>
-                  <span className="font-semibold font-mono text-slate-700 bg-white px-2.5 py-1 rounded-md border border-slate-200 self-start sm:self-center shrink-0">
+                  <span className="font-semibold tabular-nums text-[#004776] bg-white px-2.5 py-1 rounded-md border border-slate-200 self-start sm:self-center shrink-0">
                     {paper.time}
                   </span>
                 </div>

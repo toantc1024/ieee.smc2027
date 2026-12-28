@@ -48,24 +48,25 @@ export interface TransitLogisticsBlockProps {
 export function TransitLogisticsBlock({
   title = "Airport Transit & Local Access",
   subtitle = "7 km / 25 min arrival from Tan Son Nhat International Airport to District 1.",
-  cards = DEFAULT_TRANSIT_CARDS,
+  cards,
 }: TransitLogisticsBlockProps) {
-  const list =
-    Array.isArray(cards) && cards.length > 0 ? cards : DEFAULT_TRANSIT_CARDS;
+  const list = Array.isArray(cards) ? cards : DEFAULT_TRANSIT_CARDS;
   const transitIcons = [Globe, Plane, Building2];
 
   return (
     <SectionContainer id="transit-logistics" fullWidthBg="bg-[#F8FAFC]">
-      <ViewportReveal className="py-7 sm:py-9 space-y-5">
+      <ViewportReveal className="py-8 sm:py-10 space-y-5">
         {(title || subtitle) && (
-          <div className="space-y-1 max-w-2xl">
+          <div className="space-y-1.5 max-w-3xl">
             {title && (
-              <h2 className="text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold text-[#004776] tracking-tight">
                 {title}
               </h2>
             )}
             {subtitle && (
-              <p className="text-xs sm:text-sm font-medium text-slate-600">{subtitle}</p>
+              <p className="text-sm sm:text-base font-medium text-slate-600">
+                {subtitle}
+              </p>
             )}
           </div>
         )}
@@ -73,41 +74,57 @@ export function TransitLogisticsBlock({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {list.map((card, idx) => {
             const Icon = transitIcons[idx % transitIcons.length];
+            const showCustomImage =
+              card.image && !card.image.startsWith("/assets/3d");
             return (
               <motion.div
                 key={idx}
                 {...subItemAttr(["cards", idx])}
                 whileHover={{ y: -2 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-3.5"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
-                    <Icon className="w-4.5 h-4.5" />
-                  </div>
-                  <h3 className="text-base font-extrabold text-slate-900">
+                  {showCustomImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      className="w-10 h-10 rounded-xl object-cover border border-slate-200"
+                    />
+                  ) : (
+                    <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                  )}
+                  <h3 className="text-lg font-extrabold text-[#004776]">
                     {card.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {card.description}
                   </p>
                 </div>
 
-                {card.linkUrl ? (
-                  <a
-                    href={card.linkUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline pt-3 border-t border-slate-100"
-                  >
-                    <span>{card.linkLabel || card.linkUrl}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                ) : card.footerText ? (
-                  <div className="text-xs font-mono font-bold text-slate-700 pt-3 border-t border-slate-100">
-                    {card.footerText}
+                {(card.footerText || card.linkUrl) && (
+                  <div className="pt-3 border-t border-slate-100 space-y-1.5">
+                    {card.footerText && (
+                      <div className="text-xs sm:text-sm font-bold text-[#004776]">
+                        {card.footerText}
+                      </div>
+                    )}
+                    {card.linkUrl && (
+                      <a
+                        href={card.linkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline"
+                      >
+                        <span>{card.linkLabel || card.linkUrl}</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                   </div>
-                ) : null}
+                )}
               </motion.div>
             );
           })}

@@ -662,7 +662,7 @@ export function VisualFooterCanvas({
                       )}
                     </div>
 
-                    <h4 className="text-white font-semibold text-sm uppercase mb-4 tracking-wide pr-10">
+                    <h4 className="text-white font-semibold text-sm uppercase mb-4 tracking-wide pr-10 whitespace-pre-line">
                       {group.heading || `Column ${gIdx + 1}`}
                     </h4>
                     <ul className="space-y-2">
@@ -712,7 +712,7 @@ export function VisualFooterCanvas({
                               setDragOverLink(null);
                             }}
                             className={cn(
-                              "text-white/90 text-sm truncate px-1 py-0.5 -mx-1 hover:bg-white/10 hover:text-white cursor-grab active:cursor-grabbing",
+                              "text-white/90 text-sm whitespace-pre-line px-1 py-0.5 -mx-1 hover:bg-white/10 hover:text-white cursor-grab active:cursor-grabbing",
                               isLinkOver && "border-t-2 border-t-white"
                             )}
                           >
@@ -817,24 +817,26 @@ export function FooterInspector({
               <Label className="text-xs font-semibold text-slate-700 mb-1 block">
                 Badge Text
               </Label>
-              <Input
+              <Textarea
                 value={config.badgeText}
                 onChange={(e) =>
                   onUpdateConfig((prev) => ({ ...prev, badgeText: e.target.value }))
                 }
-                className="h-8 text-xs bg-white"
+                rows={Math.min(3, Math.max(1, (config.badgeText || "").split("\n").length))}
+                className="min-h-[34px] py-1.5 text-xs bg-white resize-y"
               />
             </div>
             <div>
               <Label className="text-xs font-semibold text-slate-700 mb-1 block">
                 Conference Dates
               </Label>
-              <Input
+              <Textarea
                 value={config.datesText}
                 onChange={(e) =>
                   onUpdateConfig((prev) => ({ ...prev, datesText: e.target.value }))
                 }
-                className="h-8 text-xs bg-white"
+                rows={Math.min(3, Math.max(1, (config.datesText || "").split("\n").length))}
+                className="min-h-[34px] py-1.5 text-xs bg-white resize-y"
               />
             </div>
           </div>
@@ -843,12 +845,13 @@ export function FooterInspector({
             <Label className="text-xs font-semibold text-slate-700 mb-1 block">
               Banner Heading
             </Label>
-            <Input
+            <Textarea
               value={config.heading}
               onChange={(e) =>
                 onUpdateConfig((prev) => ({ ...prev, heading: e.target.value }))
               }
-              className="h-8 text-xs bg-white font-semibold"
+              rows={Math.min(4, Math.max(1, (config.heading || "").split("\n").length))}
+              className="min-h-[34px] py-1.5 text-xs bg-white font-semibold resize-y"
             />
           </div>
 
@@ -999,24 +1002,26 @@ export function FooterInspector({
             <Label className="text-xs font-semibold text-slate-700 mb-1 block">
               Venue Name
             </Label>
-            <Input
+            <Textarea
               value={config.venueName}
               onChange={(e) =>
                 onUpdateConfig((prev) => ({ ...prev, venueName: e.target.value }))
               }
-              className="h-8 text-xs bg-white"
+              rows={Math.min(3, Math.max(1, (config.venueName || "").split("\n").length))}
+              className="min-h-[34px] py-1.5 text-xs bg-white resize-y"
             />
           </div>
           <div>
             <Label className="text-xs font-semibold text-slate-700 mb-1 block">
               Address
             </Label>
-            <Input
+            <Textarea
               value={config.address}
               onChange={(e) =>
                 onUpdateConfig((prev) => ({ ...prev, address: e.target.value }))
               }
-              className="h-8 text-xs bg-white"
+              rows={Math.min(3, Math.max(1, (config.address || "").split("\n").length))}
+              className="min-h-[34px] py-1.5 text-xs bg-white resize-y"
             />
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -1174,10 +1179,11 @@ export function FooterInspector({
             <Label className="text-xs font-semibold text-slate-700 mb-1 block">
               Column Heading
             </Label>
-            <Input
+            <Textarea
               value={group.heading}
               onChange={(e) => updateGroup({ heading: e.target.value })}
-              className="h-8 text-xs font-bold bg-white"
+              rows={Math.min(3, Math.max(1, (group.heading || "").split("\n").length))}
+              className="min-h-[34px] py-1.5 text-xs font-bold bg-white resize-y"
             />
           </div>
 
@@ -1216,11 +1222,12 @@ export function FooterInspector({
               key={lIdx}
               className="flex items-center gap-2 p-2 rounded-lg border border-slate-200 bg-slate-50/50"
             >
-              <Input
+              <Textarea
                 value={link.label}
                 onChange={(e) => updateLink(lIdx, { label: e.target.value })}
+                rows={Math.min(3, Math.max(1, (link.label || "").split("\n").length))}
                 placeholder="Link label"
-                className="h-8 text-xs bg-white w-56 font-medium"
+                className="min-h-[34px] py-1.5 text-xs bg-white w-56 font-medium resize-y"
               />
               <Input
                 value={link.href}
@@ -1301,7 +1308,7 @@ export function FooterInspector({
           <Label className="text-xs font-semibold text-slate-700 mb-1 block">
             Left Copyright Text
           </Label>
-          <Input
+          <Textarea
             value={config.copyrightText}
             onChange={(e) =>
               onUpdateConfig((prev) => ({
@@ -1309,14 +1316,15 @@ export function FooterInspector({
                 copyrightText: e.target.value,
               }))
             }
-            className="h-9 text-xs bg-white"
+            rows={Math.min(3, Math.max(1, (config.copyrightText || "").split("\n").length))}
+            className="min-h-[38px] py-2 text-xs bg-white resize-y"
           />
         </div>
         <div>
           <Label className="text-xs font-semibold text-slate-700 mb-1 block">
             Right Venue / Credit Text
           </Label>
-          <Input
+          <Textarea
             value={config.footerRightText}
             onChange={(e) =>
               onUpdateConfig((prev) => ({
@@ -1324,7 +1332,8 @@ export function FooterInspector({
                 footerRightText: e.target.value,
               }))
             }
-            className="h-9 text-xs bg-white"
+            rows={Math.min(3, Math.max(1, (config.footerRightText || "").split("\n").length))}
+            className="min-h-[38px] py-2 text-xs bg-white resize-y"
           />
         </div>
       </div>

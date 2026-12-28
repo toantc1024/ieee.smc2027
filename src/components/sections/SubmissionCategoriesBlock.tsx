@@ -69,12 +69,11 @@ export interface SubmissionCategoriesBlockProps {
 export function SubmissionCategoriesBlock({
   title = "Submission Tracks & Deadlines",
   subtitle = "Select the contribution category matching your manuscript or session proposal.",
-  categories = DEFAULT_SUBMISSION_CATEGORIES,
+  categories,
 }: SubmissionCategoriesBlockProps) {
-  const list =
-    Array.isArray(categories) && categories.length > 0
-      ? categories
-      : DEFAULT_SUBMISSION_CATEGORIES;
+  const list = Array.isArray(categories)
+    ? categories
+    : DEFAULT_SUBMISSION_CATEGORIES;
   const fallbackIcons = [FileText, Layers, BookOpen];
 
   return (
@@ -83,7 +82,7 @@ export function SubmissionCategoriesBlock({
         {(title || subtitle) && (
           <div className="space-y-1 max-w-2xl">
             {title && (
-              <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900">
+              <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#004776]">
                 {title}
               </h2>
             )}
@@ -106,35 +105,65 @@ export function SubmissionCategoriesBlock({
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#EBF3FF] text-[#0066FF] flex items-center justify-center">
-                      <Icon className="w-4.5 h-4.5" />
+                    <div className="flex items-center gap-2">
+                      {cat.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={cat.image}
+                          alt={cat.title}
+                          className="w-9 h-9 rounded-xl object-cover border border-slate-200 bg-white shrink-0"
+                        />
+                      ) : (
+                        <div className="w-9 h-9 rounded-xl bg-[#EBF3FF] text-[#0066FF] flex items-center justify-center shrink-0">
+                          <Icon className="w-4.5 h-4.5" />
+                        </div>
+                      )}
+                      {cat.badge && (
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
+                          {cat.badge}
+                        </span>
+                      )}
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-lg bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/20 text-[11px] font-mono font-bold">
-                      {cat.deadline}
-                    </span>
+                    {cat.deadline && (
+                      <span className="px-2.5 py-0.5 rounded-lg bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/20 text-[11px] font-bold">
+                        {cat.deadline}
+                      </span>
+                    )}
                   </div>
 
                   <div>
-                    <h3 className="text-base font-extrabold text-slate-900 leading-snug">
+                    <h3 className="text-lg font-extrabold text-[#004776] leading-snug">
                       {cat.title}
                     </h3>
-                    <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                    <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
                       {cat.description}
                     </p>
                   </div>
                 </div>
 
-                <ul className="space-y-1.5 pt-3 border-t border-slate-100">
-                  {(cat.checklist || []).map((item, cIdx) => (
-                    <li
-                      key={cIdx}
-                      className="flex items-start gap-2 text-xs text-slate-700 font-medium"
-                    >
-                      <Check className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
-                      <span>{item.text}</span>
-                    </li>
-                  ))}
-                </ul>
+                {(cat.checklist || []).length > 0 && (
+                  <ul className="space-y-1.5 pt-3 border-t border-slate-100">
+                    {(cat.checklist || []).map((item, cIdx) => (
+                      <li
+                        key={cIdx}
+                        {...subItemAttr(["categories", idx, "checklist", cIdx])}
+                        className="flex items-start gap-2 text-[13.5px] text-[#004776]/90 font-medium"
+                      >
+                        <Check className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
+                        {item.url ? (
+                          <a
+                            href={item.url}
+                            className="text-[#0066FF] hover:underline"
+                          >
+                            {item.text}
+                          </a>
+                        ) : (
+                          <span>{item.text}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </motion.div>
             );
           })}

@@ -272,9 +272,10 @@ function getFallbackEventSummary(ev: TimelineEvent, dateStr: string): string {
 export function ScheduleTimelineSection({
   title = "5-Day Program Schedule",
   subtitle = "October 6–10, 2027 · Sheraton Saigon Grand Opera Hotel",
-  days = DEFAULT_DAYS,
+  venueBadge,
+  days,
 }: ScheduleTimelineProps) {
-  const safeDays = Array.isArray(days) && days.length > 0 ? days : DEFAULT_DAYS;
+  const safeDays = Array.isArray(days) ? days : DEFAULT_DAYS;
   const [requestedDay, setRequestedDay] = useState(0);
   const [expandedEvents, setExpandedEvents] = useState<Record<string, boolean>>({});
 
@@ -282,7 +283,7 @@ export function ScheduleTimelineSection({
   const activeDayIdx =
     builderIdx !== null
       ? builderIdx
-      : Math.max(0, Math.min(requestedDay, safeDays.length - 1));
+      : Math.max(0, Math.min(requestedDay, Math.max(0, safeDays.length - 1)));
   const currentDay = safeDays[activeDayIdx] || safeDays[0];
 
   const toggleEventDetails = (key: string) => {
@@ -308,12 +309,18 @@ export function ScheduleTimelineSection({
     <SectionContainer id="schedule" fullWidthBg="bg-[#F8FAFC]">
       <ViewportReveal className="py-7 sm:py-9 space-y-4">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3.5">
-          <div className="space-y-1 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+          <div className="space-y-1.5 max-w-3xl">
+            {venueBadge && (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/20 text-xs font-bold">
+                <MapPin className="w-3.5 h-3.5" />
+                <span>{venueBadge}</span>
+              </span>
+            )}
+            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
               {title}
             </h2>
             {subtitle && (
-              <p className="text-xs sm:text-sm text-slate-600">{subtitle}</p>
+              <p className="text-sm sm:text-base text-slate-600">{subtitle}</p>
             )}
           </div>
 
@@ -321,7 +328,7 @@ export function ScheduleTimelineSection({
             <button
               type="button"
               onClick={handleExportScheduleIcs}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-white hover:bg-[#EBF3FF] border border-slate-200 hover:border-[#0066FF]/40 text-slate-800 hover:text-[#0066FF] text-xs font-bold shadow-2xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-white hover:bg-[#EBF3FF] border border-slate-200 hover:border-[#0066FF]/40 text-[#004776] hover:text-[#0066FF] text-xs sm:text-sm font-bold shadow-2xs transition-colors cursor-pointer"
             >
               <CalendarPlus className="w-3.5 h-3.5 text-[#0066FF]" />
               <span>Add to Calendar</span>
@@ -329,7 +336,7 @@ export function ScheduleTimelineSection({
 
             <Link
               href="/program/sessions"
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs shadow-[#0066FF]/20 transition-colors"
+              className="inline-flex items-center gap-1.5 h-9.5 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shadow-xs shadow-[#0066FF]/20 transition-colors"
             >
               <span>Technical Sessions</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -376,7 +383,7 @@ export function ScheduleTimelineSection({
                   )}
                   <div
                     className={cn(
-                      "text-[11px] font-mono font-bold uppercase",
+                      "text-[11px] font-bold uppercase tabular-nums",
                       isActive ? "text-blue-100" : "text-[#0066FF]"
                     )}
                   >
@@ -402,16 +409,16 @@ export function ScheduleTimelineSection({
               transition={{ duration: 0.18 }}
               className="space-y-2.5"
             >
-              <div className="px-4 py-3 rounded-xl bg-[#EBF3FF] border border-[#0066FF]/25 text-slate-900 flex flex-wrap items-center justify-between gap-2">
+              <div className="px-4 py-3 rounded-xl bg-[#EBF3FF] border border-[#0066FF]/25 text-[#004776] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="px-2 py-0.5 rounded-md bg-[#0066FF] text-white text-[11px] font-mono font-bold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[#0066FF] text-white text-xs font-bold tabular-nums">
                     Day {currentDay.dayNumber}
                   </span>
-                  <span className="text-xs sm:text-sm font-extrabold text-slate-900">
+                  <span className="text-sm sm:text-base font-extrabold text-[#004776]">
                     {currentDay.theme}
                   </span>
                 </div>
-                <span className="text-xs font-mono font-bold text-[#0066FF]">
+                <span className="text-xs sm:text-sm font-bold text-[#0066FF]">
                   {currentDay.dateStr}
                 </span>
               </div>
@@ -442,12 +449,12 @@ export function ScheduleTimelineSection({
                         className="group w-full text-left px-3.5 py-3 sm:px-4 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-[#EBF3FF]/35 transition-colors cursor-pointer focus:outline-none"
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4 min-w-0">
-                          <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-mono font-bold tabular-nums text-[#0066FF] shrink-0 sm:w-32">
+                          <span className="inline-flex items-center gap-1.5 text-sm font-bold tabular-nums text-[#0066FF] shrink-0 sm:w-34">
                             <Clock className="w-3.5 h-3.5 shrink-0" />
                             <span>{ev.time}</span>
                           </span>
                           <div className="space-y-0.5 min-w-0">
-                            <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#0066FF] transition-colors leading-snug">
+                            <h4 className="text-sm sm:text-base font-bold text-[#004776] group-hover:text-[#0066FF] transition-colors leading-snug">
                               {ev.title}
                             </h4>
                             <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">

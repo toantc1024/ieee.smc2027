@@ -74,28 +74,21 @@ export function VisaInformationSection({
   visaLetterEmail = "ieeesmc2027@hcmute.edu.vn",
   cards,
 }: VisaInformationProps) {
-  const resolvedVisaUrl =
-    !evisaUrl || evisaUrl.includes("xuatnhapcanh")
-      ? "https://evisa.gov.vn"
-      : evisaUrl;
-  const safeCards =
-    Array.isArray(cards) && cards.length > 0
-      ? cards.map((c) =>
-          c.buttonUrl?.includes("xuatnhapcanh")
-            ? { ...c, buttonUrl: "https://evisa.gov.vn" }
-            : c
-        )
-      : buildDefaultVisaCards(resolvedVisaUrl, visaLetterEmail);
+  const safeCards = Array.isArray(cards)
+    ? cards
+    : buildDefaultVisaCards(evisaUrl, visaLetterEmail);
 
   return (
     <SectionContainer id="visa" fullWidthBg="bg-[#F8FAFC]">
       <ViewportReveal className="py-8 sm:py-10 space-y-5">
-        <div className="space-y-1 max-w-2xl">
-          <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900">
+        <div className="space-y-1.5 max-w-3xl">
+          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-xs sm:text-sm font-medium text-slate-600">{subtitle}</p>
+            <p className="text-sm sm:text-base font-medium text-slate-600">
+              {subtitle}
+            </p>
           )}
         </div>
 
@@ -116,56 +109,76 @@ export function VisaInformationSection({
                   </div>
 
                   <div>
-                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+                    <h3 className="text-lg font-extrabold text-[#004776]">
                       {card.title}
                     </h3>
-                    <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <p className="mt-1 text-sm text-slate-600 leading-relaxed">
                       {card.description}
                     </p>
                   </div>
 
-                  <ul className="space-y-1.5 pt-1">
-                    {(card.bullets || []).map((b, bIdx) => (
-                      <li
-                        key={bIdx}
-                        className="flex items-start gap-2 text-xs text-slate-700 font-medium"
-                      >
-                        <Check className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
-                        <span>{b.text.replace(/^\d+\.\s*/, "")}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                  {card.bulletsHeading && (
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#0066FF] pt-1">
+                      {card.bulletsHeading}
+                    </div>
+                  )}
 
-                <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                  {card.buttonUrl ? (
-                    <a
-                      href={card.buttonUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs transition-colors"
-                    >
-                      <span>{card.buttonLabel || "Apply at evisa.gov.vn"}</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  ) : (
-                    <>
-                      <Link
-                        href="/registration"
-                        className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs transition-colors"
-                      >
-                        <span>{card.contactLabel || "Request via Registration"}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
-                      <a
-                        href={`mailto:${card.contactEmail || visaLetterEmail}?subject=IEEE%20SMC%202027%20Visa%20Invitation%20Letter`}
-                        className="text-xs font-semibold text-slate-600 hover:text-[#0066FF] transition-colors"
-                      >
-                        {card.contactEmail || visaLetterEmail}
-                      </a>
-                    </>
+                  {(card.bullets || []).length > 0 && (
+                    <ul className="space-y-1.5 pt-0.5">
+                      {(card.bullets || []).map((b, bIdx) => (
+                        <li
+                          key={bIdx}
+                          {...subItemAttr(["cards", idx, "bullets", bIdx])}
+                          className="flex items-start gap-2 text-sm text-[#004776]/90 font-medium"
+                        >
+                          <Check className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                          <span>{b.text}</span>
+                        </li>
+                      ))}
+                    </ul>
                   )}
                 </div>
+
+                {(card.buttonUrl || card.contactLabel || card.contactEmail) && (
+                  <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+                    {card.buttonUrl && (
+                      <a
+                        href={card.buttonUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+                      >
+                        <span>{card.buttonLabel || "Apply at evisa.gov.vn"}</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+
+                    {(card.contactLabel || (!card.buttonUrl && card.contactEmail)) && (
+                      <Link
+                        href="/registration"
+                        className={
+                          card.buttonUrl
+                            ? "inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#0066FF] hover:underline"
+                            : "inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+                        }
+                      >
+                        <span>
+                          {card.contactLabel || "Request via Registration"}
+                        </span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </Link>
+                    )}
+
+                    {card.contactEmail && (
+                      <a
+                        href={`mailto:${card.contactEmail}?subject=IEEE%20SMC%202027%20Visa%20Invitation%20Letter`}
+                        className="text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0066FF] transition-colors"
+                      >
+                        {card.contactEmail}
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             );
           })}

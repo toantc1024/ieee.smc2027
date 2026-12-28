@@ -34,7 +34,7 @@ export function InvoiceCustomJsonSection({
         <div className="flex items-center gap-2.5">
           <Receipt className="size-5 text-[#0066FF] shrink-0" />
           <div>
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-[#004776]">
               Institutional Tax &amp; VAT Invoice
             </h3>
             <p className="text-xs text-slate-600">
@@ -43,7 +43,7 @@ export function InvoiceCustomJsonSection({
           </div>
         </div>
 
-        <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800 hover:border-[#0066FF]/50 cursor-pointer select-none">
+        <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-[#004776] hover:border-[#0066FF]/50 cursor-pointer select-none">
           <input
             type="checkbox"
             checked={isOpen}

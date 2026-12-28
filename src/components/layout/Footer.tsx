@@ -386,11 +386,11 @@ export function Footer(props: FooterProps = {}) {
                 <div className="mb-4" />
               )}
 
-              <div className="space-y-2.5 text-sm text-white/95">
+                <div className="space-y-2.5 text-sm text-white/95">
                 {(venueName || address) && (
                   <div className="flex items-start gap-3">
                     <MapPin className="w-4 h-4 mt-0.5 text-white shrink-0" />
-                    <span>
+                    <span className="whitespace-pre-line">
                       {venueName}
                       {venueName && address ? `, ${address}` : address}
                     </span>
@@ -485,7 +485,7 @@ export function Footer(props: FooterProps = {}) {
                                 rel="noopener noreferrer"
                                 className="text-white/90 text-sm hover:text-white transition-colors duration-150 inline-flex items-center gap-1 group"
                               >
-                                <span>{link.label}</span>
+                                <span className="whitespace-pre-line">{link.label}</span>
                                 <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all duration-150 shrink-0 text-white" />
                               </a>
                             ) : (
@@ -494,7 +494,7 @@ export function Footer(props: FooterProps = {}) {
                                 prefetch={false}
                                 className="text-white/90 text-sm hover:text-white transition-colors duration-150 inline-flex items-center gap-1 group"
                               >
-                                <span>{link.label}</span>
+                                <span className="whitespace-pre-line">{link.label}</span>
                                 <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all duration-150 shrink-0 text-white" />
                               </Link>
                             )}

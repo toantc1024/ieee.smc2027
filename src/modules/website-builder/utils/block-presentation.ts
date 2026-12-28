@@ -34,8 +34,13 @@ export function getBlockPresentation(block: PageBlock): { className: string; sty
     (typeof styles.backgroundColor === "string" && styles.backgroundColor.includes("gradient(") ? styles.backgroundColor : "");
   if (bgGradient) {
     style.background = bgGradient;
+    classes.push("builder-has-custom-bg");
   } else if (typeof styles.backgroundColor === "string" && styles.backgroundColor) {
     style.backgroundColor = styles.backgroundColor;
+    classes.push("builder-has-custom-bg");
+  }
+  if (typeof styles.textColor === "string" && styles.textColor) {
+    classes.push("builder-has-custom-text");
   }
   if (typeof styles.shadow === "string" && styles.shadow) style.boxShadow = styles.shadow;
   if (style.borderWidth) style.borderStyle = "solid";

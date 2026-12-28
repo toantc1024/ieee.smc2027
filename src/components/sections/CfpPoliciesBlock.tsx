@@ -45,22 +45,28 @@ export interface CfpPoliciesBlockProps {
 export function CfpPoliciesBlock({
   title = "Official Submission & Publication Policies",
   subtitle = "IEEE peer-review and proceedings indexing standards for IEEE SMC 2027.",
+  introText,
   cfpPdfUrl = CONFERENCE_INFO.cfpPdfUrl,
   downloadButtonLabel = "Download CFP PDF",
-  policies = DEFAULT_CFP_POLICIES,
+  policies,
 }: CfpPoliciesBlockProps) {
-  const list = Array.isArray(policies) && policies.length > 0 ? policies : DEFAULT_CFP_POLICIES;
+  const list = Array.isArray(policies) ? policies : DEFAULT_CFP_POLICIES;
 
   return (
     <SectionContainer id="cfp-policies" fullWidthBg="bg-white">
       <ViewportReveal className="py-7 sm:py-9 space-y-5">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1 max-w-2xl">
-            <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#004776]">
               {title}
             </h2>
             {subtitle && (
               <p className="text-xs sm:text-sm text-slate-600">{subtitle}</p>
+            )}
+            {introText && (
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {introText}
+              </p>
             )}
           </div>
 
@@ -93,21 +99,33 @@ export function CfpPoliciesBlock({
                 className="rounded-2xl bg-[#F5F9FF] border border-[#0066FF]/15 p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
-                    {item.eyebrow}
-                  </span>
-                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
+                      {item.eyebrow}
+                    </span>
+                    {item.iconImage && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={item.iconImage}
+                        alt={item.title}
+                        className="w-7 h-7 rounded-lg object-contain"
+                      />
+                    )}
+                  </div>
+                  <h3 className="text-lg font-extrabold text-[#004776]">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-200/70 flex items-center gap-2 text-xs font-semibold text-slate-800">
-                  <Icon className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
-                  <span>{item.footerText}</span>
-                </div>
+                {item.footerText && (
+                  <div className="pt-3 border-t border-slate-200/70 flex items-center gap-2 text-[13.5px] font-semibold text-[#004776]">
+                    <Icon className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                    <span>{item.footerText}</span>
+                  </div>
+                )}
               </div>
             );
           })}

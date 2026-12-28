@@ -114,7 +114,7 @@ export interface SponsorsProps {
 }
 
 export function Sponsors({
-  sponsors = SPONSORS,
+  sponsors,
   title = "Organizers & Supporting Societies",
   subtitle = "IEEE societies and institutional partners behind IEEE SMC 2027 in Ho Chi Minh City.",
   prospectusLabel = "Become a Sponsor",
@@ -122,7 +122,7 @@ export function Sponsors({
   showSocietyBanner = true,
   societyBannerLabel = "Official IEEE Society Sponsorship & Host Institution",
 }: SponsorsProps) {
-  const safeSponsors = Array.isArray(sponsors) && sponsors.length > 0 ? sponsors : SPONSORS;
+  const safeSponsors = Array.isArray(sponsors) ? sponsors : SPONSORS;
   const displayTitle =
     title === "Sponsors & Partners & Supporting Societies"
       ? "Sponsors, Partners & Supporting Societies"
@@ -132,16 +132,16 @@ export function Sponsors({
     <SectionContainer id="sponsors" fullWidthBg="bg-white">
       <div className="py-10 sm:py-14 space-y-6">
         <ViewportReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
+          <div className="space-y-2 max-w-3xl">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] text-[11px] font-bold uppercase tracking-wider">
               <ShieldCheck className="size-3.5" />
               Institutional Backing
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
               {displayTitle}
             </h2>
             {subtitle && (
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {subtitle}
               </p>
             )}
@@ -160,7 +160,7 @@ export function Sponsors({
 
         {showSocietyBanner && (
           <div className="w-full px-6 py-6 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col items-center justify-center text-center">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
               {societyBannerLabel}
             </span>
             <IeeeSmc2027LogoGroup
@@ -171,65 +171,73 @@ export function Sponsors({
           </div>
         )}
 
-        <StaggerGroup className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
-          {safeSponsors.map((s, index) => {
-            const normalizedShortName =
-              s.shortName === "Host University" ? "HCM-UTE" : s.shortName || s.name;
-            const useCustomLogo =
-              s.logo &&
-              !s.logo.includes("square-logo") &&
-              !s.logo.includes("tagline");
+        {safeSponsors.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
+            No sponsors listed yet.
+          </div>
+        ) : (
+          <StaggerGroup className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+            {safeSponsors.map((s, index) => {
+              const normalizedShortName =
+                s.shortName === "Host University"
+                  ? "HCM-UTE"
+                  : s.shortName || s.name;
+              const useCustomLogo = Boolean(s.logo && s.logo.trim());
 
-            const cardInner = (
-              <>
-                <div className="mb-3 flex items-center justify-center">
-                  {useCustomLogo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={s.logo}
-                      alt={s.name || normalizedShortName}
-                      className="h-11 w-full object-contain"
-                    />
+              const cardInner = (
+                <>
+                  <div className="mb-3 flex items-center justify-center">
+                    {useCustomLogo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={s.logo}
+                        alt={s.name || normalizedShortName}
+                        className="h-11 w-full object-contain"
+                      />
+                    ) : (
+                      <SponsorLogoBadge type={s.logoType || "ieee"} />
+                    )}
+                  </div>
+
+                  <div className="w-full pt-3 border-t border-slate-100">
+                    <div className="text-sm font-bold text-[#004776] group-hover:text-[#0066FF] transition-colors leading-snug">
+                      {normalizedShortName}
+                    </div>
+                    {s.name && s.name !== normalizedShortName && (
+                      <div className="sr-only">{s.name}</div>
+                    )}
+                    <div className="mt-0.5 text-xs text-slate-500 leading-snug">
+                      {s.type}
+                    </div>
+                  </div>
+                </>
+              );
+
+              return (
+                <StaggerItem key={index} {...subItemAttr(["sponsors", index])}>
+                  {s.url ? (
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={s.name || normalizedShortName}
+                      className="h-full p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#0066FF]/40 hover:shadow-md text-center flex flex-col items-center justify-between min-h-[158px] transition-all group"
+                    >
+                      {cardInner}
+                    </a>
                   ) : (
-                    <SponsorLogoBadge type={s.logoType || "ieee"} />
+                    <div
+                      title={s.name || normalizedShortName}
+                      className="h-full p-4 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 text-center flex flex-col items-center justify-between min-h-[158px] transition-all group"
+                    >
+                      {cardInner}
+                    </div>
                   )}
-                </div>
-
-                <div className="w-full pt-3 border-t border-slate-100">
-                  <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#0066FF] transition-colors leading-snug">
-                    {normalizedShortName}
-                  </div>
-                  <div className="mt-0.5 text-[11px] text-slate-500 leading-snug">
-                    {s.type}
-                  </div>
-                </div>
-              </>
-            );
-
-            return (
-              <StaggerItem key={index} {...subItemAttr(["sponsors", index])}>
-                {s.url ? (
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={s.name || normalizedShortName}
-                    className="h-full p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#0066FF]/40 hover:shadow-md text-center flex flex-col items-center justify-between min-h-[152px] transition-all group"
-                  >
-                    {cardInner}
-                  </a>
-                ) : (
-                  <div
-                    title={s.name || normalizedShortName}
-                    className="h-full p-4 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 text-center flex flex-col items-center justify-between min-h-[152px] transition-all group"
-                  >
-                    {cardInner}
-                  </div>
-                )}
-              </StaggerItem>
-            );
-          })}
-        </StaggerGroup>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
+        )}
       </div>
     </SectionContainer>
   );

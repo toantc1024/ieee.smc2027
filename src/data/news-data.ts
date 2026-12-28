@@ -26,7 +26,7 @@ export const AUTHENTIC_NEWS_VISUALS = [
 ] as const;
 
 const INAPPROPRIATE_NEWS_IMAGE_PATTERN =
-  /^\/news\/|^\/api\/images\/|^\/uploads\/|^\/login\/posters\/hcmute-gate|gtsd|top-50|doanh[\s_-]*nghiep|hoi-thao|aun\.|4\.0-tech|khoi[\s_-]*nghiep|giai-nha-robot|vina-ute|hydro\.|freshman|student-gate|landmark81\.jpg|opera-house\.jpg/i;
+  /^\/news\/|^\/login\/posters\/hcmute-gate|gtsd|top-50|doanh[\s_-]*nghiep|hoi-thao|aun\.|4\.0-tech|khoi[\s_-]*nghiep|giai-nha-robot|vina-ute|hydro\.|freshman|student-gate|landmark81\.jpg|opera-house\.jpg/i;
 
 export function isInappropriateNewsImage(image?: string | null): boolean {
   if (!image || !image.trim()) return false;

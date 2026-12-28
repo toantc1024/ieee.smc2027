@@ -2,13 +2,13 @@
 
 import React, { useContext, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, LayoutGroup } from "motion/react";
 import {
   Search,
   LayoutGrid,
   Layers,
   Cpu,
+  ShieldCheck,
   Users,
   X,
   Check,
@@ -35,7 +35,7 @@ const HOMEPAGE_TOPIC_LIMIT = 12;
 
 export interface EditableTrackPillar extends Omit<TrackPillar, "id"> {
   id: string;
-  iconType?: "systems" | "cybernetics" | "humans";
+  iconType?: "systems" | "cybernetics" | "humans" | "cpu" | "shield" | "brain";
 }
 
 export interface TracksExplorerProps {
@@ -47,17 +47,16 @@ export interface TracksExplorerProps {
 }
 
 export function TracksExplorer({
-  pillars = TECHNICAL_TRACKS,
+  pillars,
   title = "Technical Tracks & 69 CFP Topics",
   subtitle = "Filter 69 topics across 3 IEEE SMC pillars or select any topic to copy its code and start your submission.",
   searchPlaceholder = "Search all 69 topics across SSE, CYB & HMS...",
-  compactPreview,
+  compactPreview = false,
 }: TracksExplorerProps) {
-  const pathname = usePathname();
   const builderCtx = useContext(BuilderBlockContext);
 
   const safePillars = useMemo(
-    () => (Array.isArray(pillars) && pillars.length > 0 ? pillars : TECHNICAL_TRACKS),
+    () => (Array.isArray(pillars) ? pillars : TECHNICAL_TRACKS),
     [pillars]
   );
 
@@ -154,7 +153,7 @@ export function TracksExplorer({
     return perPillarMatches[idx] || [];
   }, [resolvedTab, perPillarMatches, safePillars.length]);
 
-  const isCompactMode = compactPreview ?? pathname === "/";
+  const isCompactMode = Boolean(compactPreview);
 
   const canCollapseHomepage =
     isCompactMode &&
@@ -170,9 +169,11 @@ export function TracksExplorer({
   }, [canCollapseHomepage, isHomepageExpanded, visibleItems]);
 
   const getPillarIcon = (pillar: EditableTrackPillar) => {
-    const key = (pillar.iconType || pillar.id || pillar.code).toLowerCase();
-    if (key.includes("cyb")) return Cpu;
-    if (key.includes("hum") || key.includes("hms")) return Users;
+    const key = (pillar.iconType || pillar.id || pillar.code || "").toLowerCase();
+    if (key.includes("shield")) return ShieldCheck;
+    if (key.includes("cpu") || key.includes("cyb")) return Cpu;
+    if (key.includes("brain") || key.includes("hum") || key.includes("hms"))
+      return Users;
     return Layers;
   };
 
@@ -198,7 +199,7 @@ export function TracksExplorer({
         {/* Header & Cross-Pillar Instant Search */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3.5">
           <div className="space-y-1 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#004776]">
               {title}
             </h2>
             {subtitle && (
@@ -223,7 +224,7 @@ export function TracksExplorer({
                   setSelectedTab("all");
                 }
               }}
-              className="w-full pl-9.5 pr-8.5 h-10 text-xs sm:text-sm bg-white border border-slate-200/90 rounded-xl shadow-2xs focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15 transition-all text-slate-900 placeholder:text-slate-400"
+              className="w-full pl-9.5 pr-8.5 h-10 text-xs sm:text-sm bg-white border border-slate-200/90 rounded-xl shadow-2xs focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15 transition-all text-[#004776] placeholder:text-slate-400"
             />
             {searchQuery && (
               <button
@@ -253,7 +254,7 @@ export function TracksExplorer({
                 "relative z-10 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer select-none",
                 resolvedTab === "all"
                   ? "text-white"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/80"
+                  : "text-slate-600 hover:text-[#004776] hover:bg-slate-100/80"
               )}
             >
               {resolvedTab === "all" && (
@@ -272,7 +273,7 @@ export function TracksExplorer({
               <span>All Pillars</span>
               <span
                 className={cn(
-                  "px-1.5 py-0.5 rounded-md text-[11px] font-mono tabular-nums",
+                  "px-1.5 py-0.5 rounded-md text-[11px] tabular-nums",
                   resolvedTab === "all"
                     ? "bg-white/20 text-white"
                     : "bg-slate-100 text-slate-600"
@@ -300,7 +301,7 @@ export function TracksExplorer({
                     "relative z-10 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer select-none",
                     isActive
                       ? "text-white"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/80"
+                      : "text-slate-600 hover:text-[#004776] hover:bg-slate-100/80"
                   )}
                 >
                   {isActive && (
@@ -321,7 +322,7 @@ export function TracksExplorer({
                   </span>
                   <span
                     className={cn(
-                      "px-1.5 py-0.5 rounded-md text-[11px] font-mono tabular-nums",
+                      "px-1.5 py-0.5 rounded-md text-[11px] tabular-nums",
                       isActive
                         ? "bg-white/20 text-white"
                         : "bg-slate-100 text-slate-600"
@@ -335,6 +336,24 @@ export function TracksExplorer({
           </div>
         </LayoutGroup>
 
+        {activePillar && (activePillar.subtitle || activePillar.description) && (
+          <div className="rounded-xl bg-white border border-slate-200/85 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-bold text-[#0066FF]">
+                {activePillar.code}
+              </span>
+              {activePillar.subtitle && (
+                <span className="font-semibold text-[#004776]">
+                  {activePillar.subtitle}
+                </span>
+              )}
+            </div>
+            {activePillar.description && (
+              <span className="text-slate-600">{activePillar.description}</span>
+            )}
+          </div>
+        )}
+
         {/* Crisp Active Blue Selected-Topic Apply Card */}
         <AnimatePresence initial={false}>
           {selectedTopic && (
@@ -344,17 +363,17 @@ export function TracksExplorer({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
-              className="rounded-2xl bg-[#EBF3FF] border border-[#0066FF]/30 text-slate-900 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
+              className="rounded-2xl bg-[#EBF3FF] border border-[#0066FF]/30 text-[#004776] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="px-2.5 py-0.5 rounded-md bg-[#0066FF] text-white text-xs font-mono font-bold shrink-0 shadow-2xs">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#0066FF] text-white text-xs font-bold shrink-0 shadow-2xs">
                   {selectedTopic.topic.code || selectedTopic.pillarCode}
                 </span>
                 <div className="min-w-0">
-                  <div className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                  <div className="text-sm sm:text-base font-bold text-[#004776]">
                     {selectedTopic.topic.name}
                   </div>
-                  <div className="text-[11px] font-medium text-[#0066FF] truncate">
+                  <div className="text-xs font-medium text-[#0066FF]">
                     {selectedTopic.pillarCode} · {selectedTopic.pillarTitle}
                   </div>
                 </div>
@@ -392,7 +411,7 @@ export function TracksExplorer({
                   type="button"
                   onClick={() => setSelectedTopic(null)}
                   aria-label="Clear selected topic"
-                  className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-[#0066FF]/10 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg text-slate-500 hover:text-[#004776] hover:bg-[#0066FF]/10 transition-colors cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -471,7 +490,7 @@ export function TracksExplorer({
                               : "bg-slate-300 group-hover:bg-[#0066FF]"
                           )}
                         />
-                        <span className="text-xs sm:text-[13px] font-semibold text-slate-800 group-hover:text-slate-950 leading-snug">
+                        <span className="text-[13.5px] sm:text-sm font-semibold text-[#004776] group-hover:text-[#0066FF] leading-snug">
                           {topic.name}
                         </span>
                       </button>
@@ -484,7 +503,7 @@ export function TracksExplorer({
                         title={`Copy ${topicCode}`}
                         aria-label={`Copy topic code ${topicCode}`}
                         className={cn(
-                          "inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10.5px] font-mono font-bold border shrink-0 transition-colors cursor-pointer",
+                          "inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold border shrink-0 transition-colors cursor-pointer",
                           isCodeCopied
                             ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                             : isSelected

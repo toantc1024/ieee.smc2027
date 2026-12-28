@@ -352,7 +352,7 @@ function LoginView() {
               <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF] px-3.5 py-2.5 text-xs">
                 <div className="min-w-0 truncate text-slate-600">
                   Signed in as{" "}
-                  <strong className="text-slate-900">{sessionUser.name}</strong>
+                  <strong className="text-[#004776]">{sessionUser.name}</strong>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {sessionUser.role === "ADMIN" && (
@@ -489,7 +489,7 @@ function LoginView() {
                       <div className="space-y-1">
                         <Label
                           htmlFor="signin-email"
-                          className="text-xs font-semibold text-slate-900"
+                          className="text-xs font-semibold text-[#004776]"
                         >
                           Email Address
                         </Label>
@@ -512,7 +512,7 @@ function LoginView() {
                         <div className="flex items-center justify-between">
                           <Label
                             htmlFor="signin-password"
-                            className="text-xs font-semibold text-slate-900"
+                            className="text-xs font-semibold text-[#004776]"
                           >
                             Password
                           </Label>
@@ -580,7 +580,7 @@ function LoginView() {
                       type="button"
                       onClick={handleGoogleLogin}
                       disabled={googleLoading || loading}
-                      className="w-full h-10 flex items-center justify-center gap-2.5 px-4 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF]/60 hover:bg-[#EBF3FF] text-slate-900 font-semibold text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50"
+                      className="w-full h-10 flex items-center justify-center gap-2.5 px-4 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF]/60 hover:bg-[#EBF3FF] text-[#004776] font-semibold text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50"
                     >
                       <GoogleLogo className="size-4 shrink-0" />
                       <span>
@@ -597,7 +597,7 @@ function LoginView() {
                         <div className="space-y-1">
                           <Label
                             htmlFor="otp-email"
-                            className="text-xs font-semibold text-slate-900"
+                            className="text-xs font-semibold text-[#004776]"
                           >
                             Email Address
                           </Label>
@@ -639,7 +639,7 @@ function LoginView() {
                         <div className="flex items-center justify-between rounded-xl bg-[#F5F9FF] border border-[#D6E6FF] px-3 py-2 text-xs text-slate-600">
                           <span className="truncate">
                             Code sent to{" "}
-                            <strong className="text-slate-900">{email}</strong>
+                            <strong className="text-[#004776]">{email}</strong>
                           </span>
                           <button
                             type="button"
@@ -657,7 +657,7 @@ function LoginView() {
                         <div className="space-y-1">
                           <Label
                             htmlFor="otp-code"
-                            className="text-xs font-semibold text-slate-900"
+                            className="text-xs font-semibold text-[#004776]"
                           >
                             6-Digit Verification Code
                           </Label>
@@ -679,7 +679,7 @@ function LoginView() {
                               }
                             }}
                             placeholder="000000"
-                            className="h-11 tracking-[0.35em] text-center font-mono font-bold text-lg border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                            className="h-11 tracking-[0.35em] text-center tabular-nums font-bold text-lg border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
                           />
                         </div>
 
@@ -721,7 +721,7 @@ function LoginView() {
                         <GoogleLogo className="size-4" />
                       </div>
                       <div className="space-y-0.5">
-                        <p className="text-xs font-bold text-slate-900">
+                        <p className="text-xs font-bold text-[#004776]">
                           One-Click Google Workspace & Academic Sign-In
                         </p>
                         <p className="text-[11px] text-slate-600 leading-relaxed">
@@ -755,7 +755,7 @@ function LoginView() {
                   type="button"
                   onClick={handleGoogleLogin}
                   disabled={googleLoading || loading}
-                  className="w-full h-10 flex items-center justify-center gap-2.5 px-4 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF]/60 hover:bg-[#EBF3FF] text-slate-900 font-semibold text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50"
+                  className="w-full h-10 flex items-center justify-center gap-2.5 px-4 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF]/60 hover:bg-[#EBF3FF] text-[#004776] font-semibold text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <GoogleLogo className="size-4 shrink-0" />
                   <span>
@@ -776,7 +776,7 @@ function LoginView() {
                     <div className="space-y-1">
                       <Label
                         htmlFor="signup-name"
-                        className="text-xs font-semibold text-slate-900"
+                        className="text-xs font-semibold text-[#004776]"
                       >
                         Full Name
                       </Label>
@@ -797,7 +797,7 @@ function LoginView() {
                     <div className="space-y-1">
                       <Label
                         htmlFor="signup-affiliation"
-                        className="text-xs font-semibold text-slate-900"
+                        className="text-xs font-semibold text-[#004776]"
                       >
                         Affiliation
                       </Label>
@@ -819,7 +819,7 @@ function LoginView() {
                     <div className="space-y-1">
                       <Label
                         htmlFor="signup-email"
-                        className="text-xs font-semibold text-slate-900"
+                        className="text-xs font-semibold text-[#004776]"
                       >
                         Email Address
                       </Label>
@@ -841,7 +841,7 @@ function LoginView() {
                       <div className="flex items-center justify-between">
                         <Label
                           htmlFor="signup-password"
-                          className="text-xs font-semibold text-slate-900"
+                          className="text-xs font-semibold text-[#004776]"
                         >
                           Password
                         </Label>
@@ -880,7 +880,7 @@ function LoginView() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-900">
+                    <Label className="text-xs font-semibold text-[#004776]">
                       Participation Track
                     </Label>
                     <div className="grid grid-cols-3 rounded-xl bg-[#F5F9FF] p-1 border border-[#D6E6FF]">

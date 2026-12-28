@@ -31,36 +31,21 @@ export interface FAQProps {
 }
 
 export function FAQ({
-  items = FAQS,
+  items,
   title = "Frequently Asked Questions",
   subtitle = "Quick answers on IEEE paper formatting, deadlines, registration, and Vietnam travel.",
   footerPrompt = "Need assistance with paper submissions, invitation letters, or registration?",
   contactButtonLabel = "Email Secretariat",
   contactEmail = CONFERENCE_INFO.contactEmail,
-  showFooterPrompt = false,
+  showFooterPrompt = true,
 }: FAQProps) {
-  const isLegacyRedundantPrompt =
-    typeof footerPrompt === "string" &&
-    /Have an inquiry not answered above/i.test(footerPrompt);
-  const shouldShowFooterPrompt =
-    Boolean(showFooterPrompt) && !isLegacyRedundantPrompt;
-  // Defensive sanitizer for legacy test-polluted DB entries
-  const isPollutedTitle =
-    typeof title === "string" && /Studio Live Synced Heading/i.test(title);
-  const resolvedTitle = isPollutedTitle
-    ? "Frequently Asked Questions"
-    : title || "Frequently Asked Questions";
+  const shouldShowFooterPrompt = Boolean(showFooterPrompt && footerPrompt);
+  const resolvedTitle = title || "Frequently Asked Questions";
 
   const safeItems = useMemo(() => {
-    if (!Array.isArray(items) || items.length === 0) return FAQS;
-    if (
-      items.length <= 1 &&
-      (isPollutedTitle || /sample|test|placeholder/i.test(items[0]?.question || ""))
-    ) {
-      return FAQS;
-    }
-    return items;
-  }, [items, isPollutedTitle]);
+    if (items === undefined) return FAQS;
+    return Array.isArray(items) ? items : [];
+  }, [items]);
 
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [activeCategory, setActiveCategory] = useState<string>("All");
@@ -125,16 +110,16 @@ export function FAQ({
     <SectionContainer id="faq" fullWidthBg="bg-[#F5F9FF]">
       <div className="py-10 sm:py-14 space-y-6">
         <ViewportReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
+          <div className="space-y-2 max-w-3xl">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] text-[11px] font-bold uppercase tracking-wider">
               <HelpCircle className="size-3.5" />
-              Author & Delegate Helpdesk
+              Author &amp; Delegate Helpdesk
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
               {resolvedTitle}
             </h2>
             {subtitle && (
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {subtitle}
               </p>
             )}
@@ -167,10 +152,25 @@ export function FAQ({
                   onToggle={() =>
                     setOpenIndex(openIndex === faq.origIdx ? null : faq.origIdx)
                   }
-                  badge={faq.rawCategory || undefined}
+                  badge={
+                    faq.rawCategory ? (
+                      <span
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold shrink-0 transition-colors ${
+                          openIndex === faq.origIdx
+                            ? "bg-[#0066FF] text-white"
+                            : "bg-slate-100 text-[#004776] border border-slate-200"
+                        }`}
+                      >
+                        <span className="sr-only">Category: </span>
+                        {faq.rawCategory}
+                      </span>
+                    ) : undefined
+                  }
                   title={faq.question}
                 >
-                  <p className="text-slate-600 leading-relaxed">{faq.answer}</p>
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    {faq.answer}
+                  </p>
                 </SmoothAccordionItem>
               </div>
             ))}
@@ -179,7 +179,7 @@ export function FAQ({
 
         {shouldShowFooterPrompt && (
           <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 font-medium">
+            <div className="flex items-center gap-2.5 text-sm text-[#004776] font-medium">
               <div className="size-8 rounded-lg bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center shrink-0">
                 <HelpCircle className="size-4" />
               </div>
@@ -187,7 +187,7 @@ export function FAQ({
             </div>
             <a
               href={`mailto:${contactEmail || CONFERENCE_INFO.contactEmail}`}
-              className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-colors shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-colors shrink-0"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>{contactButtonLabel}</span>

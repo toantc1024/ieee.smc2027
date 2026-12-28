@@ -889,6 +889,8 @@ function isCarouselHeroProps(props: Record<string, any>): boolean {
       "autoplayDuration" in props ||
       "showOverlayText" in props ||
       "showIndicators" in props ||
+      "showQuickBar" in props ||
+      "quickLinks" in props ||
       Object.keys(props).every((key) => key === "children"))
   );
 }

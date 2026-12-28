@@ -72,7 +72,8 @@ export function ViewportReveal({
   className,
   delay = 0,
   y = 16,
-}: {
+  ...rest
+}: React.ComponentPropsWithoutRef<typeof motion.div> & {
   children: React.ReactNode;
   className?: string;
   delay?: number;
@@ -81,11 +82,16 @@ export function ViewportReveal({
   const { disableEntrance } = useMotionSafe();
 
   if (disableEntrance) {
-    return <div className={className}>{children}</div>;
+    return (
+      <div className={className} {...(rest as React.HTMLAttributes<HTMLDivElement>)}>
+        {children}
+      </div>
+    );
   }
 
   return (
     <motion.div
+      {...rest}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12, margin: "0px 0px -36px 0px" }}
@@ -104,7 +110,8 @@ export function StaggerGroup({
   children,
   className,
   stagger = 0.055,
-}: {
+  ...rest
+}: React.ComponentPropsWithoutRef<typeof motion.div> & {
   children: React.ReactNode;
   className?: string;
   stagger?: number;
@@ -112,11 +119,16 @@ export function StaggerGroup({
   const { disableEntrance } = useMotionSafe();
 
   if (disableEntrance) {
-    return <div className={className}>{children}</div>;
+    return (
+      <div className={className} {...(rest as React.HTMLAttributes<HTMLDivElement>)}>
+        {children}
+      </div>
+    );
   }
 
   return (
     <motion.div
+      {...rest}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.1, margin: "0px 0px -32px 0px" }}
@@ -138,18 +150,24 @@ export function StaggerGroup({
 export function StaggerItem({
   children,
   className,
-}: {
+  ...rest
+}: React.ComponentPropsWithoutRef<typeof motion.div> & {
   children: React.ReactNode;
   className?: string;
 }) {
   const { disableEntrance } = useMotionSafe();
 
   if (disableEntrance) {
-    return <div className={className}>{children}</div>;
+    return (
+      <div className={className} {...(rest as React.HTMLAttributes<HTMLDivElement>)}>
+        {children}
+      </div>
+    );
   }
 
   return (
     <motion.div
+      {...rest}
       variants={{
         hidden: { opacity: 0, y: 14 },
         visible: { opacity: 1, y: 0, transition: EASE_REVEAL },
@@ -269,7 +287,7 @@ export function MotionPillTabs<T extends string = string>({
                   ? "text-white"
                   : variant === "dark"
                     ? "text-slate-200 hover:text-white"
-                    : "text-slate-600 hover:text-slate-900"
+                    : "text-slate-600 hover:text-[#004776]"
               )}
             >
               {isActive && (
@@ -289,7 +307,7 @@ export function MotionPillTabs<T extends string = string>({
               {typeof tab.count === "number" && (
                 <span
                   className={cn(
-                    "px-1.5 py-0.5 rounded-md text-[11px] font-mono tabular-nums leading-none",
+                    "px-1.5 py-0.5 rounded-md text-[11px] font-semibold leading-none",
                     isActive
                       ? "bg-white/20 text-white"
                       : variant === "dark"
@@ -365,7 +383,7 @@ export function SmoothAccordionItem({
                 {badge}
               </span>
             ))}
-          <span className="text-sm sm:text-[15px] font-semibold text-slate-900 group-hover:text-[#0066FF] transition-colors leading-snug">
+          <span className="text-sm sm:text-[15px] font-semibold text-[#004776] group-hover:text-[#0066FF] transition-colors leading-snug">
             {title}
           </span>
         </div>
@@ -491,7 +509,7 @@ export function CfpQuickApplyDock() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 12, scale: 0.96 }}
                 transition={SPRING_DRAWER}
-                className="pointer-events-auto mb-2.5 w-full sm:w-[460px] rounded-2xl bg-white/98 backdrop-blur-xl border border-[#0066FF]/20 shadow-[0_16px_44px_-10px_rgba(0,102,255,0.22)] p-4 sm:p-5 text-slate-900"
+                className="pointer-events-auto mb-2.5 w-full sm:w-[460px] rounded-2xl bg-white/98 backdrop-blur-xl border border-[#0066FF]/20 shadow-[0_16px_44px_-10px_rgba(0,102,255,0.22)] p-4 sm:p-5 text-[#004776]"
               >
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-2">
@@ -526,19 +544,19 @@ export function CfpQuickApplyDock() {
                   <div className="grid grid-cols-3 gap-2 text-center">
                     <div className="rounded-lg bg-white p-2 border border-slate-200/80">
                       <div className="text-[10px] font-semibold uppercase text-slate-500">Submission</div>
-                      <div className="mt-0.5 text-xs font-bold font-mono text-[#0066FF]">
+                      <div className="mt-0.5 text-xs font-bold tabular-nums text-[#0066FF]">
                         {activeTrack.deadline}
                       </div>
                     </div>
                     <div className="rounded-lg bg-white p-2 border border-slate-200/80">
                       <div className="text-[10px] font-semibold uppercase text-slate-500">Notification</div>
-                      <div className="mt-0.5 text-xs font-bold font-mono text-slate-900">
+                      <div className="mt-0.5 text-xs font-bold tabular-nums text-[#004776]">
                         {activeTrack.notification}
                       </div>
                     </div>
                     <div className="rounded-lg bg-white p-2 border border-slate-200/80">
                       <div className="text-[10px] font-semibold uppercase text-slate-500">Next Step</div>
-                      <div className="mt-0.5 text-xs font-bold font-mono text-slate-900">
+                      <div className="mt-0.5 text-xs font-bold tabular-nums text-[#004776]">
                         {activeTrack.cameraReady}
                       </div>
                     </div>
@@ -553,7 +571,7 @@ export function CfpQuickApplyDock() {
                   <a
                     href="/templates/IEEE-SMC-2027-LaTeX-Template.zip"
                     download
-                    className="flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-lg bg-[#F5F9FF] hover:bg-[#EBF3FF] border border-[#0066FF]/15 text-slate-900 text-xs font-semibold transition-colors"
+                    className="flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-lg bg-[#F5F9FF] hover:bg-[#EBF3FF] border border-[#0066FF]/15 text-[#004776] text-xs font-semibold transition-colors"
                   >
                     <FileText className="w-3.5 h-3.5 text-[#0066FF]" />
                     <span>LaTeX .zip</span>
@@ -561,7 +579,7 @@ export function CfpQuickApplyDock() {
                   <a
                     href="/templates/IEEE-SMC-2027-Word-Template.docx"
                     download
-                    className="flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-lg bg-[#F5F9FF] hover:bg-[#EBF3FF] border border-[#0066FF]/15 text-slate-900 text-xs font-semibold transition-colors"
+                    className="flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-lg bg-[#F5F9FF] hover:bg-[#EBF3FF] border border-[#0066FF]/15 text-[#004776] text-xs font-semibold transition-colors"
                   >
                     <FileText className="w-3.5 h-3.5 text-[#0066FF]" />
                     <span>Word .docx</span>
@@ -570,7 +588,7 @@ export function CfpQuickApplyDock() {
                     href={CONFERENCE_INFO.cfpPdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-lg bg-[#F5F9FF] hover:bg-[#EBF3FF] border border-[#0066FF]/15 text-slate-900 text-xs font-semibold transition-colors"
+                    className="flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-lg bg-[#F5F9FF] hover:bg-[#EBF3FF] border border-[#0066FF]/15 text-[#004776] text-xs font-semibold transition-colors"
                   >
                     <FileDown className="w-3.5 h-3.5 text-[#0066FF]" />
                     <span>CFP PDF</span>
@@ -582,7 +600,7 @@ export function CfpQuickApplyDock() {
                   <Link
                     href="/submissions#tracks"
                     onClick={() => setOpen(false)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl border border-slate-200 hover:border-[#0066FF]/35 bg-white hover:bg-[#F5F9FF] text-slate-900 text-xs font-semibold transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl border border-slate-200 hover:border-[#0066FF]/35 bg-white hover:bg-[#F5F9FF] text-[#004776] text-xs font-semibold transition-colors"
                   >
                     <Layers className="w-3.5 h-3.5 text-[#0066FF]" />
                     <span>69 CFP Topics</span>
@@ -607,7 +625,7 @@ export function CfpQuickApplyDock() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={SPRING_DRAWER}
-            className="pointer-events-auto relative inline-flex items-center gap-2 sm:gap-3 pl-3.5 pr-2 py-1.5 rounded-full bg-white/95 text-slate-900 border border-[#0066FF]/20 shadow-[0_12px_36px_-8px_rgba(0,102,255,0.24)] backdrop-blur-xl"
+            className="pointer-events-auto relative inline-flex items-center gap-2 sm:gap-3 pl-3.5 pr-2 py-1.5 rounded-full bg-white/95 text-[#004776] border border-[#0066FF]/20 shadow-[0_12px_36px_-8px_rgba(0,102,255,0.24)] backdrop-blur-xl"
           >
             <BorderBeam size={70} duration={8} colorFrom="#38bdf8" colorTo="#0066FF" />
             <button
@@ -618,9 +636,9 @@ export function CfpQuickApplyDock() {
             >
               <Calendar className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
               <span className="font-medium text-slate-600 hidden sm:inline">Paper Deadline:</span>
-              <span className="font-bold font-mono text-slate-900">Apr 08, 2027</span>
+              <span className="font-bold tabular-nums text-[#004776]">Apr 08, 2027</span>
               {daysLeft !== null && (
-                <span className="hidden md:inline-flex px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/20 text-[11px] font-mono font-bold">
+                <span className="hidden md:inline-flex px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/20 text-[11px] tabular-nums font-bold">
                   {daysLeft}d left
                 </span>
               )}

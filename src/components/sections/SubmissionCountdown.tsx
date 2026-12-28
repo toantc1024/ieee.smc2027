@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
@@ -72,6 +71,7 @@ function pad2(n: number): string {
 export function SubmissionCountdown({
   title = "Paper Submission Deadline",
   deadlineText = "April 08, 2027",
+  iconImage,
   calendarEventTitle = "IEEE SMC 2027 Paper Submission Deadline",
   calendarDates = "20270408T000000Z/20270409T115959Z",
   calendarLocation = "Sheraton Saigon Grand Opera Hotel, Ho Chi Minh City, Vietnam",
@@ -81,7 +81,6 @@ export function SubmissionCountdown({
   cfpPdfUrl = CONFERENCE_INFO.cfpPdfUrl,
   showCalendarActions = true,
 }: SubmissionCountdownProps) {
-  const pathname = usePathname();
   const [countdown, setCountdown] = useState<CountdownParts | null>(null);
 
   useEffect(() => {
@@ -126,21 +125,9 @@ export function SubmissionCountdown({
     downloadIcsFile([milestoneEvent], "ieee-smc-2027-submission-deadline.ics");
   };
 
-  const resolvedPdfUrl = (cfpPdfUrl ?? "").trim() || "/CFP - IEEE SMC 2027.pdf";
-  const onSubmissionsPage = pathname === "/submissions";
-
-  const resolvedPrimaryUrl =
-    onSubmissionsPage &&
-    (primaryButtonUrl === "/submissions" || !primaryButtonUrl)
-      ? "#cfp"
-      : primaryButtonUrl === "/#cfp"
-        ? "#cfp"
-        : primaryButtonUrl || "#cfp";
-
-  const cleanSecondaryLabel = (secondaryButtonLabel || "CFP PDF").replace(
-    /\s*\(PDF\)/i,
-    " PDF"
-  );
+  const resolvedPdfUrl = (cfpPdfUrl ?? "").trim() || "/cfp-ieee-smc-2027.pdf";
+  const resolvedPrimaryUrl = primaryButtonUrl || "#cfp";
+  const cleanSecondaryLabel = secondaryButtonLabel ?? "CFP PDF";
 
   const units = countdown
     ? [
@@ -169,19 +156,28 @@ export function SubmissionCountdown({
           <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-5">
             {/* Left: Crisp Geometric Calendar Badge + Milestone Date & Calendar Export */}
             <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-              <div className="size-12 rounded-xl bg-[#0066FF] text-white shadow-sm shadow-[#0066FF]/25 shrink-0 flex items-center justify-center">
-                <CalendarClock className="w-6 h-6" />
-              </div>
+              {iconImage && iconImage !== "/assets/3d/calendar-dates-3d.png" ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={iconImage}
+                  alt={cleanTitle}
+                  className="size-12 rounded-xl object-contain bg-white border border-[#0066FF]/20 p-1.5 shrink-0"
+                />
+              ) : (
+                <div className="size-12 rounded-xl bg-[#0066FF] text-white shadow-sm shadow-[#0066FF]/25 shrink-0 flex items-center justify-center">
+                  <CalendarClock className="w-6 h-6" />
+                </div>
+              )}
 
               <div className="min-w-0 space-y-1.5">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#0066FF]">
                   {cleanTitle}
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-none">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#004776] tracking-tight leading-none">
                     {deadlineText}
                   </h2>
-                  <span className="px-2 py-0.5 rounded-full bg-[#0066FF]/10 border border-[#0066FF]/20 text-[#0066FF] text-[11px] font-mono font-bold leading-none">
+                  <span className="px-2 py-0.5 rounded-full bg-[#0066FF]/10 border border-[#0066FF]/20 text-[#0066FF] text-[11px] font-bold leading-none">
                     23:59 AoE
                   </span>
                 </div>
@@ -216,22 +212,22 @@ export function SubmissionCountdown({
             {/* Center: Vibrant Active-Blue (#0066FF) Tabular Countdown Tiles */}
             <div aria-live="off" className="flex items-center gap-1.5 sm:gap-2">
               {countdown?.expired ? (
-                <span className="px-3.5 py-2 rounded-xl bg-white border border-[#0066FF]/25 text-[#0066FF] text-xs font-mono font-bold shadow-2xs">
+                <span className="px-3.5 py-2 rounded-xl bg-white border border-[#0066FF]/25 text-[#0066FF] text-xs font-bold shadow-2xs">
                   Submission Window Closed
                 </span>
               ) : (
                 units.map((unit, idx) => (
                   <React.Fragment key={unit.label}>
                     <div className="min-w-[58px] sm:min-w-[66px] rounded-xl bg-white border border-[#0066FF]/20 px-2.5 py-2 text-center shadow-2xs">
-                      <div className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-[#0066FF] leading-none">
+                      <div className="text-xl sm:text-2xl font-extrabold tabular-nums text-[#0066FF] leading-none">
                         {unit.value}
                       </div>
-                      <div className="mt-1 text-[10px] font-bold font-mono tracking-wider text-slate-500 leading-none">
+                      <div className="mt-1 text-[10px] font-bold tracking-wider text-slate-500 leading-none">
                         {unit.label}
                       </div>
                     </div>
                     {idx < units.length - 1 && (
-                      <span className="text-[#0066FF]/45 font-mono font-bold text-sm select-none">
+                      <span className="text-[#0066FF]/45 font-bold text-sm select-none">
                         :
                       </span>
                     )}

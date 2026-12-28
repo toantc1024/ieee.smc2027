@@ -41,41 +41,42 @@ export interface VisitorInfoBlockProps {
 export function VisitorInfoBlock({
   title = "Practical Delegate Essentials",
   subtitle = "",
-  items = DEFAULT_VISITOR_INFO_ITEMS,
+  items,
 }: VisitorInfoBlockProps) {
-  const list =
-    Array.isArray(items) && items.length > 0 ? items : DEFAULT_VISITOR_INFO_ITEMS;
+  const list = Array.isArray(items) ? items : DEFAULT_VISITOR_INFO_ITEMS;
   const icons = [Sun, CreditCard, Car, PhoneCall];
 
   return (
     <SectionContainer id="visitor-info" fullWidthBg="bg-white">
-      <ViewportReveal className="py-7 sm:py-9 space-y-4">
-        <div className="space-y-1">
-          <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+      <ViewportReveal className="py-8 sm:py-10 space-y-5">
+        <div className="space-y-1.5">
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#004776] tracking-tight">
             {title}
           </h3>
           {subtitle && (
-            <p className="text-xs sm:text-sm font-medium text-slate-600">{subtitle}</p>
+            <p className="text-sm sm:text-base font-medium text-slate-600">
+              {subtitle}
+            </p>
           )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {list.map((item, idx) => {
             const Icon = icons[idx % icons.length];
             return (
               <div
                 key={idx}
                 {...subItemAttr(["items", idx])}
-                className="rounded-2xl bg-slate-50/90 border border-slate-200/90 hover:border-[#0066FF]/35 p-4 flex flex-col justify-between gap-2.5 transition-colors"
+                className="rounded-2xl bg-slate-50/90 border border-slate-200/90 hover:border-[#0066FF]/35 p-5 flex flex-col justify-between gap-3 transition-colors"
               >
                 <div className="space-y-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
-                    <Icon className="w-4 h-4" />
+                  <div className="w-9 h-9 rounded-lg bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
+                    <Icon className="w-4.5 h-4.5" />
                   </div>
-                  <div className="text-sm font-extrabold text-slate-900">
+                  <div className="text-base font-extrabold text-[#004776]">
                     {item.title}
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -85,10 +86,10 @@ export function VisitorInfoBlock({
                     href={item.linkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline pt-2 border-t border-slate-200/70"
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline pt-2 border-t border-slate-200/70"
                   >
                     <span>{item.linkLabel || "Learn More"}</span>
-                    <ExternalLink className="w-3 h-3" />
+                    <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
               </div>

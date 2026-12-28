@@ -540,7 +540,9 @@ function ArrayField(props: InspectorFieldProps) {
       item?.groupName ||
       item?.dateStr ||
       item?.category;
-    if (typeof raw === "string" && raw.trim()) return raw;
+    if (typeof raw === "string" && raw.trim()) {
+      return raw.replace(/\s*\n+\s*/g, " · ").trim();
+    }
     if (raw && typeof raw === "object" && "en" in raw && typeof (raw as { en?: string }).en === "string") {
       return (raw as { en: string }).en;
     }
@@ -1136,11 +1138,30 @@ export function InspectorField(props: InspectorFieldProps) {
     );
   }
 
+  const lastKey = String(path[path.length - 1] || "");
+  const isSingleLineMachineText =
+    field.type === "text" &&
+    (/^(?:id|slug|url|href|src|email|contactEmail|qqVideoVid|hotlineRaw|fileName|copyValue|mapsQuery|calendarDates|day|code)$/i.test(
+      lastKey
+    ) ||
+      /(?:Url|Href|Email|Id|Slug|Query)$/.test(lastKey) ||
+      /\b(?:URL|Email|ID)\b/.test(field.label));
+  const textString = String(textValue ?? "");
+  const autoRows = Math.min(6, Math.max(1, textString.split("\n").length));
+
   return (
     <div className="space-y-1.5">
-      <Label htmlFor={id} className="text-sm font-bold text-slate-900">
-        {field.label}
-      </Label>
+      <div className="flex items-center justify-between gap-2">
+        <Label htmlFor={id} className="text-sm font-bold text-[#004776]">
+          {field.label}
+        </Label>
+        {(field.type === "textarea" ||
+          (field.type === "text" && !isSingleLineMachineText)) && (
+          <span className="text-[10.5px] font-medium text-slate-400 select-none">
+            Enter ↵ new line
+          </span>
+        )}
+      </div>
       {field.type === "richtext" ? (
         <RichTextField id={id} content={String(textValue)} onChange={changeText} />
       ) : field.type === "textarea" ? (
@@ -1151,7 +1172,7 @@ export function InspectorField(props: InspectorFieldProps) {
           placeholder={field.placeholder}
           aria-describedby={field.description ? descriptionId : undefined}
           onChange={(event) => changeText(event.target.value)}
-          className="min-h-24 resize-y bg-white text-sm font-medium leading-relaxed border-blue-100/90 rounded-lg p-3"
+          className="min-h-24 resize-y bg-white text-sm font-medium leading-relaxed text-[#004776] border-blue-100/90 rounded-lg p-3"
         />
       ) : field.type === "select" ? (
         <select
@@ -1164,7 +1185,7 @@ export function InspectorField(props: InspectorFieldProps) {
             );
             onChange(path, option?.value ?? event.target.value);
           }}
-          className="h-10 w-full rounded-lg border border-blue-100/90 bg-white px-3 text-sm font-medium text-slate-900 focus:border-[#115eff] focus:outline-none focus:ring-2 focus:ring-[#115eff]/15"
+          className="h-10 w-full rounded-lg border border-blue-100/90 bg-white px-3 text-sm font-medium text-[#004776] focus:border-[#115eff] focus:outline-none focus:ring-2 focus:ring-[#115eff]/15"
         >
           {field.options?.map((option) => (
             <option key={option.value} value={option.value}>
@@ -1172,6 +1193,20 @@ export function InspectorField(props: InspectorFieldProps) {
             </option>
           ))}
         </select>
+      ) : field.type === "text" && !isSingleLineMachineText ? (
+        <Textarea
+          id={id}
+          rows={autoRows}
+          value={textValue}
+          disabled={disabled}
+          placeholder={field.placeholder}
+          aria-describedby={field.description ? descriptionId : undefined}
+          onChange={(event) => changeText(event.target.value)}
+          className={cn(
+            "min-h-10 resize-y bg-white text-sm font-medium leading-snug text-[#004776] border-blue-100/90 rounded-lg px-3 py-2",
+            autoRows === 1 && "h-10 overflow-hidden"
+          )}
+        />
       ) : (
         <Input
           id={id}
@@ -1188,7 +1223,7 @@ export function InspectorField(props: InspectorFieldProps) {
               ? onChange(path, event.target.value === "" ? "" : Number(event.target.value))
               : changeText(event.target.value)
           }
-          className="h-10 min-w-0 bg-white text-sm font-medium border-blue-100/90 rounded-lg px-3"
+          className="h-10 min-w-0 bg-white text-sm font-medium text-[#004776] border-blue-100/90 rounded-lg px-3"
         />
       )}
       {field.description && (

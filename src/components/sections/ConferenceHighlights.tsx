@@ -93,7 +93,9 @@ export function ConferenceHighlights({
   const statList = Array.isArray(items) ? items : [];
   const badgeList = Array.isArray(indexingBadges) ? indexingBadges : [];
   const resolvedIndexingDescription =
-    normalizeIndexingDescription(indexingDescription);
+    indexingDescription === undefined
+      ? CONCISE_INDEXING_DESCRIPTION
+      : indexingDescription.trim();
 
   return (
     <SectionContainer id="highlights" fullWidthBg="bg-white">
@@ -136,7 +138,7 @@ export function ConferenceHighlights({
                           </span>
                         )}
                       </div>
-                      <div className="text-sm sm:text-[15px] font-bold text-slate-900 mt-2.5 leading-snug">
+                      <div className="text-sm sm:text-[15px] font-bold text-[#004776] mt-2.5 leading-snug">
                         {stat.label}
                       </div>
                     </div>

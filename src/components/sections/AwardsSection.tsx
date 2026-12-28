@@ -72,25 +72,25 @@ function resolveAwardIcon(iconType: EditableAwardItem["iconType"], idx: number) 
 }
 
 export function AwardsSection({
-  awards = AWARDS_LIST,
+  awards,
   title = "IEEE SMC 2027 Honors & Paper Awards",
   subtitle = "Presented at the Gala Banquet on October 8, 2027 · Sheraton Saigon Grand Opera.",
 }: AwardsProps) {
-  const safeAwards = Array.isArray(awards) && awards.length > 0 ? awards : AWARDS_LIST;
+  const safeAwards = Array.isArray(awards) ? awards : AWARDS_LIST;
 
   return (
     <SectionContainer id="awards" fullWidthBg="bg-[#F8FAFC]">
-      <ViewportReveal className="py-7 sm:py-9 space-y-4">
-        <div className="space-y-1 max-w-2xl">
-          <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900">
+      <ViewportReveal className="py-8 sm:py-10 space-y-5">
+        <div className="space-y-1.5 max-w-3xl">
+          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-xs sm:text-sm text-slate-600">{subtitle}</p>
+            <p className="text-sm sm:text-base text-slate-600">{subtitle}</p>
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {safeAwards.map((item, idx) => {
             const Icon = resolveAwardIcon(item.iconType, idx);
             return (
@@ -99,27 +99,27 @@ export function AwardsSection({
                 {...subItemAttr(["awards", idx])}
                 whileHover={{ y: -3 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF]/40 p-4 shadow-2xs hover:shadow-md transition-colors flex items-start gap-3.5"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF]/40 p-5 shadow-2xs hover:shadow-md transition-colors flex items-start gap-4"
               >
-                <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-700 flex items-center justify-center shrink-0">
-                  <Icon className="w-4.5 h-4.5" />
+                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-700 flex items-center justify-center shrink-0">
+                  <Icon className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1 space-y-2">
                   <div>
-                    <h3 className="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
+                    <h3 className="text-base sm:text-lg font-extrabold text-[#004776] leading-snug">
                       {item.title}
                     </h3>
-                    <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">
+                    <p className="mt-1 text-sm text-slate-600 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-lg bg-[#0066FF]/8 text-[#0066FF] border border-[#0066FF]/20 text-[11px] font-bold">
+                    <span className="px-2.5 py-0.5 rounded-lg bg-[#0066FF]/8 text-[#0066FF] border border-[#0066FF]/20 text-xs font-bold">
                       {item.prize}
                     </span>
                     {item.recognitionLabel && (
-                      <span className="text-[11px] font-medium text-slate-400">
+                      <span className="text-xs font-medium text-slate-500">
                         {item.recognitionLabel}
                       </span>
                     )}

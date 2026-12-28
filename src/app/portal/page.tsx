@@ -500,7 +500,7 @@ function PortalContent() {
   const customFieldEntries = Object.entries(editJson.customFields || {});
 
   return (
-    <div className="min-h-screen bg-[#F5F9FF] text-slate-900 pb-16">
+    <div className="min-h-screen bg-[#F5F9FF] text-[#004776] pb-16">
       {/* Top Portal Header */}
       <header className="bg-white border-b border-[#D6E6FF]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -508,7 +508,7 @@ function PortalContent() {
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
               IEEE SMC 2027 · Delegate Hub
             </p>
-            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#004776]">
               Pass & Registration Portal
             </h1>
           </div>
@@ -531,7 +531,7 @@ function PortalContent() {
                   placeholder="SMC27-XXXXXX"
                   value={searchCode}
                   onChange={(e) => setSearchCode(e.target.value)}
-                  className="pl-8 h-9 text-xs font-mono uppercase border-[#D6E6FF] bg-[#F5F9FF]/60 focus:bg-white focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                  className="pl-8 h-9 text-xs tabular-nums uppercase border-[#D6E6FF] bg-[#F5F9FF]/60 focus:bg-white focus:border-[#0066FF] focus:ring-[#0066FF]/15"
                 />
               </div>
               <Button
@@ -640,7 +640,7 @@ function PortalContent() {
               <QrCode className="size-6" />
             </div>
             <div className="space-y-1.5">
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-[#004776]">
                 Access Your Delegate Pass
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
@@ -684,7 +684,7 @@ function PortalContent() {
               )}
               <div className="space-y-0.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-base sm:text-lg font-bold text-slate-900">
+                  <h2 className="text-base sm:text-lg font-bold text-[#004776]">
                     {sessionUser.name}
                   </h2>
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/20">
@@ -746,7 +746,7 @@ function PortalContent() {
 
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-lg font-bold text-slate-900 truncate">
+                  <h2 className="text-lg font-bold text-[#004776] truncate">
                     {regData.fullName}
                   </h2>
                   <span
@@ -776,7 +776,7 @@ function PortalContent() {
                   <button
                     type="button"
                     onClick={() => handleCopyCode(regData.registrationCode)}
-                    className="inline-flex items-center gap-1 font-mono font-bold text-[#0052CC] hover:text-[#0066FF] cursor-pointer"
+                    className="inline-flex items-center gap-1 tabular-nums font-bold text-[#0052CC] hover:text-[#0066FF] cursor-pointer"
                     title="Copy registration code"
                   >
                     <span>{regData.registrationCode}</span>
@@ -804,7 +804,7 @@ function PortalContent() {
                       void hydrateStateFromRegistration(target);
                     }
                   }}
-                  className="h-9 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF] px-2.5 text-xs font-mono font-semibold text-[#0052CC] outline-none focus:border-[#0066FF]"
+                  className="h-9 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF] px-2.5 text-xs tabular-nums font-semibold text-[#0052CC] outline-none focus:border-[#0066FF]"
                 >
                   {userRegistrations.map((r) => (
                     <option key={r.id} value={r.registrationCode}>
@@ -941,7 +941,7 @@ function PortalContent() {
                     {/* Ticket Body */}
                     <div className="px-5 pb-5 pt-1 text-center space-y-4">
                       <div className="space-y-1">
-                        <h4 className="text-lg font-extrabold text-slate-900">
+                        <h4 className="text-lg font-extrabold text-[#004776]">
                           {regData.fullName}
                         </h4>
                         <p className="text-xs text-slate-600">
@@ -969,7 +969,7 @@ function PortalContent() {
                           onClick={() =>
                             handleCopyCode(regData.registrationCode)
                           }
-                          className="inline-flex items-center gap-2 rounded-xl bg-[#EBF3FF] hover:bg-[#D6E6FF]/70 border border-[#0066FF]/20 px-4 py-1.5 font-mono text-sm font-bold tracking-wider text-[#0052CC] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 rounded-xl bg-[#EBF3FF] hover:bg-[#D6E6FF]/70 border border-[#0066FF]/20 px-4 py-1.5 tabular-nums text-sm font-bold tracking-wider text-[#0052CC] transition-colors cursor-pointer"
                         >
                           <span>{regData.registrationCode}</span>
                           {copiedCode ? (
@@ -985,7 +985,7 @@ function PortalContent() {
                           <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
                             PaperCept ID
                           </span>
-                          <span className="text-xs font-bold text-slate-900 font-mono">
+                          <span className="text-xs font-bold text-[#004776] tabular-nums">
                             {editJson.paperId || "Not linked"}
                           </span>
                         </div>
@@ -1012,7 +1012,7 @@ function PortalContent() {
                       <span className="text-[11px] font-semibold text-slate-500 block">
                         Registration Fee
                       </span>
-                      <span className="text-sm sm:text-base font-extrabold text-slate-900 mt-1 block">
+                      <span className="text-sm sm:text-base font-extrabold text-[#004776] mt-1 block">
                         {regData.currency === "VND"
                           ? formatVND(regData.feeAmount)
                           : formatUSD(regData.feeAmount)}
@@ -1072,10 +1072,10 @@ function PortalContent() {
                   {/* Payment & Official Receipt Module */}
                   <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
                     <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                      <h3 className="text-sm font-bold text-slate-900">
+                      <h3 className="text-sm font-bold text-[#004776]">
                         Payment & Official Documents
                       </h3>
-                      <span className="text-xs font-mono text-slate-500">
+                      <span className="text-xs tabular-nums text-slate-500">
                         {regData.paymentMethod || "PAYOO_VIETQR"}
                       </span>
                     </div>
@@ -1094,12 +1094,12 @@ function PortalContent() {
                           />
                           <div className="space-y-2.5 text-xs flex-1">
                             <div>
-                              <p className="font-bold text-slate-900 text-sm">
+                              <p className="font-bold text-[#004776] text-sm">
                                 Complete Registration Payment
                               </p>
                               <p className="text-slate-600 mt-0.5 leading-relaxed">
                                 Scan VietQR or transfer with memo{" "}
-                                <strong className="font-mono text-[#0052CC]">
+                                <strong className="tabular-nums text-[#0052CC]">
                                   {getTransferSyntax(regData.registrationCode)}
                                 </strong>{" "}
                                 to {CONFERENCE_BANK_INFO.bankId}{" "}
@@ -1183,7 +1183,7 @@ function PortalContent() {
                   {/* Delegate Logistics Snapshot */}
                   <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-bold text-slate-900">
+                      <h3 className="text-sm font-bold text-[#004776]">
                         Delegate Record Summary
                       </h3>
                       <button
@@ -1200,7 +1200,7 @@ function PortalContent() {
                         <span className="text-slate-500 font-semibold block">
                           Accepted Paper
                         </span>
-                        <span className="font-bold text-slate-900 mt-0.5 block truncate">
+                        <span className="font-bold text-[#004776] mt-0.5 block truncate">
                           {editJson.paperTitle ||
                             editJson.paperId ||
                             "No paper linked"}
@@ -1211,7 +1211,7 @@ function PortalContent() {
                         <span className="text-slate-500 font-semibold block">
                           Passport Number
                         </span>
-                        <span className="font-bold text-slate-900 mt-0.5 block">
+                        <span className="font-bold text-[#004776] mt-0.5 block">
                           {editJson.passportNumber || "Not provided"}
                         </span>
                       </div>
@@ -1220,7 +1220,7 @@ function PortalContent() {
                         <span className="text-slate-500 font-semibold block">
                           Dietary Preference
                         </span>
-                        <span className="font-bold text-slate-900 mt-0.5 block">
+                        <span className="font-bold text-[#004776] mt-0.5 block">
                           {editJson.dietaryRequirement || "Normal"}
                         </span>
                       </div>
@@ -1229,7 +1229,7 @@ function PortalContent() {
                         <span className="text-slate-500 font-semibold block">
                           Flight & Hotel
                         </span>
-                        <span className="font-bold text-slate-900 mt-0.5 block truncate">
+                        <span className="font-bold text-[#004776] mt-0.5 block truncate">
                           {editJson.arrivalFlight || "Flight TBD"} ·{" "}
                           {editJson.hotelName || "Hotel TBD"}
                         </span>
@@ -1248,7 +1248,7 @@ function PortalContent() {
                   <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
                       <div>
-                        <h3 className="text-base font-bold text-slate-900">
+                        <h3 className="text-base font-bold text-[#004776]">
                           Delegate Identity & PaperCept Details
                         </h3>
                         <p className="text-xs text-slate-600 mt-0.5">
@@ -1286,7 +1286,7 @@ function PortalContent() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Full Name on Badge
                         </Label>
                         <Input
@@ -1303,7 +1303,7 @@ function PortalContent() {
                       </div>
 
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Phone Number
                         </Label>
                         <Input
@@ -1320,7 +1320,7 @@ function PortalContent() {
                       </div>
 
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Affiliation / University
                         </Label>
                         <Input
@@ -1337,7 +1337,7 @@ function PortalContent() {
                       </div>
 
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Country / Region
                         </Label>
                         <Input
@@ -1354,7 +1354,7 @@ function PortalContent() {
                       </div>
 
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           PaperCept Paper ID
                         </Label>
                         <Input
@@ -1366,12 +1366,12 @@ function PortalContent() {
                             })
                           }
                           placeholder="SMC27-1042"
-                          className="font-mono border-slate-200 focus:border-[#0066FF]"
+                          className="tabular-nums border-slate-200 focus:border-[#0066FF]"
                         />
                       </div>
 
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           IEEE Member Number
                         </Label>
                         <Input
@@ -1383,12 +1383,12 @@ function PortalContent() {
                             })
                           }
                           placeholder="98765432"
-                          className="font-mono border-slate-200 focus:border-[#0066FF]"
+                          className="tabular-nums border-slate-200 focus:border-[#0066FF]"
                         />
                       </div>
 
                       <div className="sm:col-span-2 space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Accepted Paper Title
                         </Label>
                         <Input
@@ -1405,7 +1405,7 @@ function PortalContent() {
                       </div>
 
                       <div className="sm:col-span-2 space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Short Speaker Bio
                         </Label>
                         <textarea
@@ -1415,7 +1415,7 @@ function PortalContent() {
                             setEditJson({ ...editJson, bio: e.target.value })
                           }
                           placeholder="Research interests and session chair notes..."
-                          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15 outline-none"
+                          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#004776] placeholder:text-slate-400 focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15 outline-none"
                         />
                       </div>
                     </div>
@@ -1450,7 +1450,7 @@ function PortalContent() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#F5F9FF] border border-[#D6E6FF] p-4">
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-slate-900">
+                          <span className="text-sm font-bold text-[#004776]">
                             Vietnam Visa Invitation Letter
                           </span>
                           <span
@@ -1482,7 +1482,7 @@ function PortalContent() {
                           }
                           className="size-4 rounded border-[#D6E6FF] accent-[#0066FF]"
                         />
-                        <span className="text-xs font-bold text-slate-900">
+                        <span className="text-xs font-bold text-[#004776]">
                           Request Visa Letter
                         </span>
                       </label>
@@ -1490,7 +1490,7 @@ function PortalContent() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Passport Number
                         </Label>
                         <Input
@@ -1502,12 +1502,12 @@ function PortalContent() {
                             })
                           }
                           placeholder="C12345678"
-                          className="font-mono uppercase border-slate-200 focus:border-[#0066FF]"
+                          className="tabular-nums uppercase border-slate-200 focus:border-[#0066FF]"
                         />
                       </div>
 
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Passport Issue Date
                         </Label>
                         <Input
@@ -1524,7 +1524,7 @@ function PortalContent() {
                       </div>
 
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Passport Expiry Date
                         </Label>
                         <Input
@@ -1541,7 +1541,7 @@ function PortalContent() {
                       </div>
 
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Nationality
                         </Label>
                         <Input
@@ -1558,7 +1558,7 @@ function PortalContent() {
                       </div>
 
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Consulate / Embassy City
                         </Label>
                         <Input
@@ -1575,7 +1575,7 @@ function PortalContent() {
                       </div>
 
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Dietary Preference
                         </Label>
                         <Input
@@ -1592,7 +1592,7 @@ function PortalContent() {
                       </div>
 
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Arrival Flight
                         </Label>
                         <Input
@@ -1609,7 +1609,7 @@ function PortalContent() {
                       </div>
 
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Hotel in Ho Chi Minh City
                         </Label>
                         <Input
@@ -1626,7 +1626,7 @@ function PortalContent() {
                       </div>
 
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Travel & Arrival Notes
                         </Label>
                         <Input
@@ -1662,7 +1662,7 @@ function PortalContent() {
                 {activeTab === "BILLING" && (
                   <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
                     <div className="border-b border-slate-100 pb-3">
-                      <h3 className="text-base font-bold text-slate-900">
+                      <h3 className="text-base font-bold text-[#004776]">
                         Institutional Tax Invoice & Custom Metadata
                       </h3>
                       <p className="text-xs text-slate-600 mt-0.5">
@@ -1672,7 +1672,7 @@ function PortalContent() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Billing Organization
                         </Label>
                         <Input
@@ -1689,7 +1689,7 @@ function PortalContent() {
                       </div>
 
                       <div className="space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Tax ID / VAT Code
                         </Label>
                         <Input
@@ -1701,12 +1701,12 @@ function PortalContent() {
                             })
                           }
                           placeholder="0301234567"
-                          className="font-mono border-slate-200 focus:border-[#0066FF]"
+                          className="tabular-nums border-slate-200 focus:border-[#0066FF]"
                         />
                       </div>
 
                       <div className="sm:col-span-2 space-y-1">
-                        <Label className="text-xs font-semibold text-slate-900">
+                        <Label className="text-xs font-semibold text-[#004776]">
                           Billing Address
                         </Label>
                         <Input
@@ -1724,7 +1724,7 @@ function PortalContent() {
                     </div>
 
                     <div className="pt-4 border-t border-slate-100 space-y-3">
-                      <Label className="text-xs font-semibold text-slate-900 block">
+                      <Label className="text-xs font-semibold text-[#004776] block">
                         Additional Grant or Reimbursement References
                       </Label>
                       <div className="flex flex-col sm:flex-row gap-2">

@@ -59,33 +59,10 @@ export interface SubmissionPortalsBlockProps {
 
 export function SubmissionPortalsBlock({
   title = "Submission Portals & Electronic Workflow",
-  subtitle = "Upload manuscripts via Papercept, submit organized session proposals, and validate camera-ready IEEE Xplore PDFs.",
-  portals = DEFAULT_SUBMISSION_PORTALS,
+  subtitle = "Upload manuscripts, submit organized session proposals, and validate camera-ready IEEE Xplore PDFs.",
+  portals,
 }: SubmissionPortalsBlockProps) {
-  const rawList =
-    Array.isArray(portals) && portals.length > 0
-      ? portals
-      : DEFAULT_SUBMISSION_PORTALS;
-
-  // Sanitize legacy ras.papercept.net links stored in DB so authors never land on IEEE RAS instead of SMC
-  const list = rawList.map((p, idx) => {
-    if (p.url?.includes("ras.papercept.net")) {
-      return idx === 0
-        ? {
-            ...p,
-            badge: "Primary Portal",
-            url: "/#subscribe",
-            buttonLabel: "Notify When Papercept Opens",
-          }
-        : {
-            ...p,
-            badge: "Camera-Ready",
-            url: "https://ieee-pdf-express.org",
-            buttonLabel: "Open IEEE PDF eXpress",
-          };
-    }
-    return p;
-  });
+  const list = Array.isArray(portals) ? portals : DEFAULT_SUBMISSION_PORTALS;
 
   const icons = [Send, Layers, ShieldCheck];
 
@@ -97,24 +74,26 @@ export function SubmissionPortalsBlock({
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EBF3FF] border border-[#0066FF]/20 text-[#0066FF] text-[11px] font-bold uppercase tracking-wider">
               Electronic Portals
             </span>
-            <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#004776]">
               {title}
             </h2>
             {subtitle && (
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {subtitle}
               </p>
             )}
           </div>
-          <span className="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-[#F4F8FF] border border-[#0066FF]/20 text-[#0066FF] text-[11px] font-mono font-bold shrink-0">
-            Feb 15 Proposals • Apr 08 Papers • Jul 15 Final
-          </span>
+          {list.length > 0 && (
+            <span className="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-[#F4F8FF] border border-[#0066FF]/20 text-[#0066FF] text-[11px] font-bold shrink-0">
+              Feb 15 Proposals • Apr 08 Papers • Jul 15 Final
+            </span>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {list.map((portal, idx) => {
             const Icon = icons[idx % icons.length];
-            const isPrimary = Boolean(portal.primary || idx === 0);
+            const isPrimary = Boolean(portal.primary);
             const isExternal =
               portal.url?.startsWith("http") || portal.url?.startsWith("mailto:");
 
@@ -152,23 +131,25 @@ export function SubmissionPortalsBlock({
                     >
                       <Icon className="w-4.5 h-4.5" />
                     </div>
-                    <span
-                      className={
-                        isPrimary
-                          ? "px-2.5 py-0.5 rounded-full bg-white/15 border border-white/30 text-white text-[11px] font-bold"
-                          : "px-2.5 py-0.5 rounded-full bg-[#F4F8FF] border border-[#0066FF]/20 text-[#0066FF] text-[11px] font-bold"
-                      }
-                    >
-                      {portal.badge}
-                    </span>
+                    {portal.badge && (
+                      <span
+                        className={
+                          isPrimary
+                            ? "px-2.5 py-0.5 rounded-full bg-white/15 border border-white/30 text-white text-[11px] font-bold"
+                            : "px-2.5 py-0.5 rounded-full bg-[#F4F8FF] border border-[#0066FF]/20 text-[#0066FF] text-[11px] font-bold"
+                        }
+                      >
+                        {portal.badge}
+                      </span>
+                    )}
                   </div>
 
                   <div>
                     <div
                       className={
                         isPrimary
-                          ? "text-[11px] font-mono font-bold text-white/85"
-                          : "text-[11px] font-mono font-bold text-[#0066FF]"
+                          ? "text-xs font-bold text-white/85"
+                          : "text-xs font-bold text-[#0066FF]"
                       }
                     >
                       {portal.system}
@@ -176,8 +157,8 @@ export function SubmissionPortalsBlock({
                     <h3
                       className={
                         isPrimary
-                          ? "text-base font-extrabold text-white mt-0.5 leading-snug"
-                          : "text-base font-extrabold text-slate-900 mt-0.5 leading-snug"
+                          ? "text-lg font-extrabold text-white mt-0.5 leading-snug"
+                          : "text-lg font-extrabold text-[#004776] mt-0.5 leading-snug"
                       }
                     >
                       {portal.name}
@@ -185,8 +166,8 @@ export function SubmissionPortalsBlock({
                     <p
                       className={
                         isPrimary
-                          ? "mt-1.5 text-xs text-white/90 leading-relaxed"
-                          : "mt-1.5 text-xs text-slate-600 leading-relaxed"
+                          ? "mt-1.5 text-sm text-white/90 leading-relaxed"
+                          : "mt-1.5 text-sm text-slate-600 leading-relaxed"
                       }
                     >
                       {portal.description}

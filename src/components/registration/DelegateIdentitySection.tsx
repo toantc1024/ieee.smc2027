@@ -33,7 +33,7 @@ export function DelegateIdentitySection({
           <User className="size-4.5" />
         </div>
         <div>
-          <h3 className="text-base font-bold text-[#0F172A]">
+          <h3 className="text-base font-bold text-[#004776]">
             Delegate Identity & Badge Photo
           </h3>
           <p className="text-xs text-slate-600">
@@ -55,7 +55,7 @@ export function DelegateIdentitySection({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">Full Name *</Label>
+          <Label className="text-[#004776]">Full Name *</Label>
           <Input
             required
             placeholder="Prof. Nguyen Van A"
@@ -65,7 +65,7 @@ export function DelegateIdentitySection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">Email Address *</Label>
+          <Label className="text-[#004776]">Email Address *</Label>
           <Input
             type="email"
             required
@@ -76,7 +76,7 @@ export function DelegateIdentitySection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">Phone / Mobile</Label>
+          <Label className="text-[#004776]">Phone / Mobile</Label>
           <Input
             placeholder="+84 901 234 567"
             value={value.phone}
@@ -85,7 +85,7 @@ export function DelegateIdentitySection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">Country / Region *</Label>
+          <Label className="text-[#004776]">Country / Region *</Label>
           <Input
             required
             placeholder="Vietnam, Japan, Germany, USA..."
@@ -95,7 +95,7 @@ export function DelegateIdentitySection({
         </div>
 
         <div className="sm:col-span-2 space-y-1.5">
-          <Label className="text-[#0F172A]">University / Organization Affiliation *</Label>
+          <Label className="text-[#004776]">University / Organization Affiliation *</Label>
           <Input
             required
             placeholder="Ho Chi Minh City University of Technology and Engineering"

@@ -29,6 +29,30 @@ export interface RegistrationRateRow {
   popular?: boolean;
 }
 
+export interface RegistrationSurchargeItem {
+  iconType?: "file" | "utensils" | "award";
+  label: string;
+  value: string;
+}
+
+export const DEFAULT_FEE_SURCHARGES: RegistrationSurchargeItem[] = [
+  {
+    iconType: "file",
+    label: "Overlength Pages",
+    value: "$150/page, max +2 pages beyond 6 pages",
+  },
+  {
+    iconType: "utensils",
+    label: "Extra Gala Banquet Ticket",
+    value: "$90/guest",
+  },
+  {
+    iconType: "award",
+    label: "Author Policy",
+    value: "1 full author registration covers 1 accepted paper",
+  },
+];
+
 export interface RegistrationFeeTableBlockProps {
   title?: string;
   subtitle?: string;
@@ -41,45 +65,33 @@ export interface RegistrationFeeTableBlockProps {
   colLate?: string;
   colEntitlements?: string;
   rates?: RegistrationRateRow[];
+  showSurcharges?: boolean;
+  surcharges?: RegistrationSurchargeItem[];
+  icsButtonLabel?: string;
+  registerButtonLabel?: string;
+  registerButtonUrl?: string;
 }
 
 const DEFAULT_INCLUDED_BADGE =
   "IEEE Xplore® Proceedings • Early Bird Until Jul 05, 2027";
 
-const SURCHARGE_POLICY_ITEMS = [
-  {
-    icon: FileText,
-    label: "Overlength Pages",
-    value: "$150/page, max +2 pages beyond 6 pages",
-  },
-  {
-    icon: Utensils,
-    label: "Extra Gala Banquet Ticket",
-    value: "$90/guest",
-  },
-  {
-    icon: Award,
-    label: "Author Policy",
-    value: "1 full author registration covers 1 accepted paper",
-  },
-] as const;
-
-function normalizeCategoryLabel(category: string): string {
-  if (/^Student Delegate(\s+or\s+IEEE\s+Life\s+Member)?$/i.test(category.trim())) {
-    return "Student or IEEE Life Member";
-  }
-  return category;
-}
-
 export function RegistrationFeeTableBlock({
   title = "Official Registration Fee Schedule",
   subtitle = "USD rates • Early Bird closes July 05, 2027 • Author cutoff August 05, 2027",
+  scheduleHeading,
+  earlyBirdNote,
   includedBadge = DEFAULT_INCLUDED_BADGE,
   colCategory = "Category",
   colEarlyBird = "Early Bird • Jul 05",
   colStandard = "Regular • Aug 05",
   colLate = "Late / On-Site",
-  rates = REGISTRATION_RATES,
+  colEntitlements,
+  rates,
+  showSurcharges = true,
+  surcharges,
+  icsButtonLabel = "Save Jul 05 .ics",
+  registerButtonLabel = "Start Online Registration",
+  registerButtonUrl = "#registration-wizard",
 }: RegistrationFeeTableBlockProps) {
   const builderCtx = useContext(BuilderBlockContext);
   const inBuilderEdit = Boolean(builderCtx && !builderCtx.isPreview);
@@ -97,14 +109,31 @@ export function RegistrationFeeTableBlock({
     return () => window.clearTimeout(timer);
   }, []);
 
-  const rows = Array.isArray(rates) && rates.length > 0 ? rates : REGISTRATION_RATES;
+  const rows = Array.isArray(rates) ? rates : REGISTRATION_RATES;
+  const surchargeList = Array.isArray(surcharges)
+    ? surcharges
+    : DEFAULT_FEE_SURCHARGES;
 
-  const resolvedBadge =
-    !includedBadge ||
-    /scopus/i.test(includedBadge) ||
-    includedBadge === "IEEE Xplore®, Kit, Lunches & Banquet Included"
-      ? DEFAULT_INCLUDED_BADGE
-      : includedBadge;
+  const showStandardCol =
+    Boolean(colStandard?.trim()) ||
+    rows.some((r) => Boolean(r.standard?.trim()));
+  const showLateCol =
+    Boolean(colLate?.trim()) || rows.some((r) => Boolean(r.late?.trim()));
+
+  const showDistinctScheduleHeading = Boolean(
+    scheduleHeading?.trim() &&
+      scheduleHeading.trim() !== title?.trim() &&
+      scheduleHeading.trim() !== "Registration Fee Schedule"
+  );
+  const showDistinctEarlyBirdNote = Boolean(
+    earlyBirdNote?.trim() &&
+      earlyBirdNote.trim() !== subtitle?.trim() &&
+      earlyBirdNote.trim() !==
+        "All prices in USD. Early bird registration deadline: July 05, 2027"
+  );
+  const showDistinctEntitlementsHeader = Boolean(
+    colEntitlements?.trim() && colEntitlements.trim() !== "Entitlements"
+  );
 
   const handleSaveEarlyBirdIcs = () => {
     downloadIcsFile(
@@ -122,81 +151,126 @@ export function RegistrationFeeTableBlock({
   };
 
   const handleScrollToWizard = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (typeof document === "undefined") return;
+    if (
+      typeof document === "undefined" ||
+      (registerButtonUrl && !registerButtonUrl.startsWith("#"))
+    ) {
+      return;
+    }
+    const anchorId = (registerButtonUrl || "#registration-wizard").replace(
+      /^#/,
+      ""
+    );
     const target =
+      document.getElementById(anchorId) ||
       document.getElementById("registration-wizard") ||
       document.getElementById("reg-header");
     if (target) {
       e.preventDefault();
       target.scrollIntoView({ behavior: "smooth", block: "start" });
       if (typeof window !== "undefined" && window.history?.replaceState) {
-        window.history.replaceState(null, "", "#registration-wizard");
+        window.history.replaceState(null, "", `#${anchorId}`);
       }
     }
   };
 
   const isRecommendedRow = (row: RegistrationRateRow) =>
-    Boolean(row.popular) || /SMCS|IEEE Member Author/i.test(row.category);
+    Boolean(row.popular) || /SMCS|IEEE Member Author/i.test(row.category || "");
+
+  const mobilePriceColCount =
+    1 + (showStandardCol ? 1 : 0) + (showLateCol ? 1 : 0);
 
   return (
     <SectionContainer id="registration-fees" fullWidthBg="bg-[#F5F9FF]">
-      <ViewportReveal className="py-8 sm:py-10 space-y-4">
+      <ViewportReveal className="py-8 sm:py-11 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="space-y-1.5 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs font-bold">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#0066FF]" />
-              <span>{resolvedBadge}</span>
-            </div>
-            <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#0F172A]">
+          <div className="space-y-2 max-w-3xl">
+            {includedBadge && (
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs sm:text-[13px] font-bold whitespace-pre-line">
+                <ShieldCheck className="w-4 h-4 text-[#0066FF] shrink-0" />
+                <span>{includedBadge}</span>
+              </div>
+            )}
+            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776] whitespace-pre-line">
               {title}
             </h2>
+            {showDistinctScheduleHeading && (
+              <p className="text-base font-bold text-[#004776] whitespace-pre-line">
+                {scheduleHeading}
+              </p>
+            )}
             {subtitle && (
-              <p className="text-xs sm:text-sm font-medium text-slate-600">{subtitle}</p>
+              <p className="text-sm sm:text-base font-medium text-slate-600 whitespace-pre-line leading-relaxed">
+                {subtitle}
+              </p>
+            )}
+            {showDistinctEarlyBirdNote && (
+              <p className="text-sm font-medium text-[#0066FF] whitespace-pre-line">
+                {earlyBirdNote}
+              </p>
             )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={handleSaveEarlyBirdIcs}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-white hover:bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs font-bold transition-colors cursor-pointer"
-            >
-              <CalendarPlus className="w-3.5 h-3.5" />
-              <span>Save Jul 05 .ics</span>
-            </button>
-
-            {(hasCheckoutOnPage || inBuilderEdit) && (
-              <a
-                href="#registration-wizard"
-                onClick={handleScrollToWizard}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-2xs transition-colors"
+            {icsButtonLabel && (
+              <button
+                type="button"
+                onClick={handleSaveEarlyBirdIcs}
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
               >
-                <span>Start Online Registration</span>
-                <ArrowDown className="w-3.5 h-3.5" />
+                <CalendarPlus className="w-4 h-4 shrink-0" />
+                <span>{icsButtonLabel}</span>
+              </button>
+            )}
+
+            {registerButtonLabel && (hasCheckoutOnPage || inBuilderEdit) && (
+              <a
+                href={registerButtonUrl || "#registration-wizard"}
+                onClick={handleScrollToWizard}
+                className="inline-flex items-center gap-1.5 h-10 px-4.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shadow-2xs transition-colors"
+              >
+                <span>{registerButtonLabel}</span>
+                <ArrowDown className="w-4 h-4 shrink-0" />
               </a>
             )}
           </div>
         </div>
 
-        {/* Desktop 3-Rate Side-by-Side Table */}
+        {/* Desktop Side-by-Side Table */}
         <div className="hidden sm:block rounded-2xl bg-white border border-slate-200/90 shadow-2xs overflow-hidden">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#F5F9FF] border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
-                <th className="py-3.5 px-5 text-[#0F172A]">{colCategory}</th>
-                <th className="py-3.5 px-4 font-mono text-[#0066FF] bg-[#EBF3FF]/80">
+              <tr className="bg-[#F5F9FF] border-b border-slate-200 text-xs sm:text-sm font-extrabold uppercase tracking-wide text-[#004776]">
+                <th className="py-4 px-6 text-[#004776] whitespace-pre-line leading-snug align-middle">
+                  <span>{colCategory}</span>
+                  {showDistinctEntitlementsHeader && (
+                    <span className="ml-2 text-xs font-semibold normal-case text-slate-500">
+                      • {colEntitlements}
+                    </span>
+                  )}
+                </th>
+                <th className="py-4 px-5 text-[#0066FF] bg-[#EBF3FF]/80 whitespace-pre-line leading-snug align-middle">
                   {colEarlyBird}
                 </th>
-                <th className="py-3.5 px-4 font-mono text-slate-600">
-                  {colStandard}
-                </th>
-                <th className="py-3.5 px-4 font-mono text-slate-600">{colLate}</th>
+                {showStandardCol && (
+                  <th className="py-4 px-5 text-[#004776] whitespace-pre-line leading-snug align-middle">
+                    {colStandard}
+                  </th>
+                )}
+                {showLateCol && (
+                  <th className="py-4 px-5 text-[#004776] whitespace-pre-line leading-snug align-middle">
+                    {colLate}
+                  </th>
+                )}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-sm">
+            <tbody className="divide-y divide-slate-100 text-base">
               {rows.map((row, idx) => {
                 const highlighted = isRecommendedRow(row);
-                const displayCategory = normalizeCategoryLabel(row.category);
+                const cleanEarlyBird = (row.earlyBird || "").replace(
+                  /\s*USD$/i,
+                  ""
+                );
                 return (
                   <tr
                     key={idx}
@@ -208,38 +282,47 @@ export function RegistrationFeeTableBlock({
                     }`}
                   >
                     <td
-                      className={`py-3.5 px-5 ${
+                      className={`py-4 px-6 ${
                         row.popular ? "border-l-4 border-l-[#0066FF]" : ""
                       }`}
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-bold text-[#0F172A]">
-                          {displayCategory}
+                        <span className="text-base sm:text-[17px] font-bold text-[#004776] whitespace-pre-line leading-snug">
+                          {row.category}
                         </span>
                         {row.popular ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-[11px] font-bold tracking-tight">
-                            <CheckCircle2 className="w-3 h-3" />
-                            Recommended • $580 Early Bird
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs font-bold tracking-tight">
+                            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                            Recommended
+                            {cleanEarlyBird
+                              ? ` • ${cleanEarlyBird} Early Bird`
+                              : ""}
                           </span>
                         ) : highlighted ? (
-                          <span className="px-2 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-[10.5px] font-bold tracking-tight">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs font-bold tracking-tight">
                             IEEE SMCS Member
                           </span>
                         ) : null}
                       </div>
                       {row.note && (
-                        <div className="text-xs text-slate-600 mt-0.5">{row.note}</div>
+                        <div className="text-xs sm:text-sm text-slate-600 mt-1 whitespace-pre-line leading-relaxed">
+                          {row.note}
+                        </div>
                       )}
                     </td>
-                    <td className="py-3.5 px-4 font-mono font-extrabold text-base tabular-nums text-[#0066FF] bg-[#EBF3FF]/45">
-                      {row.earlyBird.replace(/\s*USD$/i, "")}
+                    <td className="py-4 px-5 font-extrabold text-lg sm:text-xl tabular-nums text-[#0066FF] bg-[#EBF3FF]/45 whitespace-pre-line">
+                      {cleanEarlyBird}
                     </td>
-                    <td className="py-3.5 px-4 font-mono font-semibold tabular-nums text-[#0F172A]">
-                      {row.standard.replace(/\s*USD$/i, "")}
-                    </td>
-                    <td className="py-3.5 px-4 font-mono font-medium tabular-nums text-slate-500">
-                      {row.late.replace(/\s*USD$/i, "")}
-                    </td>
+                    {showStandardCol && (
+                      <td className="py-4 px-5 font-bold text-base sm:text-lg tabular-nums text-[#004776] whitespace-pre-line">
+                        {(row.standard || "").replace(/\s*USD$/i, "")}
+                      </td>
+                    )}
+                    {showLateCol && (
+                      <td className="py-4 px-5 font-semibold text-base sm:text-lg tabular-nums text-[#004776]/80 whitespace-pre-line">
+                        {(row.late || "").replace(/\s*USD$/i, "")}
+                      </td>
+                    )}
                   </tr>
                 );
               })}
@@ -251,7 +334,6 @@ export function RegistrationFeeTableBlock({
         <div className="sm:hidden space-y-3">
           {rows.map((row, idx) => {
             const highlighted = isRecommendedRow(row);
-            const displayCategory = normalizeCategoryLabel(row.category);
             return (
               <div
                 key={idx}
@@ -264,68 +346,104 @@ export function RegistrationFeeTableBlock({
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-sm font-extrabold text-[#0F172A]">
-                      {displayCategory}
+                    <span className="text-base font-extrabold text-[#004776] whitespace-pre-line">
+                      {row.category}
                     </span>
                     {highlighted && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-[10.5px] font-bold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs font-bold">
                         {row.popular ? "Author Rate" : "IEEE SMCS Member"}
                       </span>
                     )}
                   </div>
                   {row.note && (
-                    <div className="text-xs text-slate-600 mt-0.5">{row.note}</div>
+                    <div className="text-sm text-slate-600 mt-1 whitespace-pre-line leading-relaxed">
+                      {row.note}
+                    </div>
                   )}
                 </div>
-                <div className="grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-xl p-2 border bg-[#EBF3FF] border-[#0066FF]/30">
-                    <div className="text-[10px] font-bold text-[#0066FF]">Early Bird</div>
-                    <div className="text-sm font-extrabold font-mono tabular-nums text-[#0066FF] mt-0.5">
-                      {row.earlyBird.replace(/\s*USD$/i, "")}
+                <div
+                  className={`grid gap-2 text-center ${
+                    mobilePriceColCount === 1
+                      ? "grid-cols-1"
+                      : mobilePriceColCount === 2
+                        ? "grid-cols-2"
+                        : "grid-cols-3"
+                  }`}
+                >
+                  <div className="rounded-xl p-2.5 border bg-[#EBF3FF] border-[#0066FF]/30">
+                    <div className="text-[11px] font-bold text-[#0066FF] whitespace-pre-line leading-tight">
+                      {colEarlyBird || "Early Bird"}
+                    </div>
+                    <div className="text-base font-extrabold tabular-nums text-[#0066FF] mt-1">
+                      {(row.earlyBird || "").replace(/\s*USD$/i, "")}
                     </div>
                   </div>
-                  <div className="rounded-xl p-2 border bg-[#F5F9FF] border-slate-200/80">
-                    <div className="text-[10px] font-semibold text-slate-600">Regular</div>
-                    <div className="text-xs font-bold font-mono tabular-nums text-[#0F172A] mt-1">
-                      {row.standard.replace(/\s*USD$/i, "")}
+                  {showStandardCol && (
+                    <div className="rounded-xl p-2.5 border bg-[#F5F9FF] border-slate-200/80">
+                      <div className="text-[11px] font-semibold text-[#004776] whitespace-pre-line leading-tight">
+                        {colStandard || "Regular"}
+                      </div>
+                      <div className="text-sm font-bold tabular-nums text-[#004776] mt-1">
+                        {(row.standard || "").replace(/\s*USD$/i, "")}
+                      </div>
                     </div>
-                  </div>
-                  <div className="rounded-xl bg-[#F5F9FF] border border-slate-200/80 p-2">
-                    <div className="text-[10px] font-semibold text-slate-500">Late</div>
-                    <div className="text-xs font-semibold font-mono tabular-nums text-slate-600 mt-1">
-                      {row.late.replace(/\s*USD$/i, "")}
+                  )}
+                  {showLateCol && (
+                    <div className="rounded-xl bg-[#F5F9FF] border border-slate-200/80 p-2.5">
+                      <div className="text-[11px] font-semibold text-slate-600 whitespace-pre-line leading-tight">
+                        {colLate || "Late"}
+                      </div>
+                      <div className="text-sm font-semibold tabular-nums text-[#004776]/80 mt-1">
+                        {(row.late || "").replace(/\s*USD$/i, "")}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Surcharges & Author Policy Summary Strip */}
-        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
-          {SURCHARGE_POLICY_ITEMS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.label}
-                className="px-4 py-3 flex items-start gap-3"
-              >
-                <div className="w-7 h-7 rounded-lg bg-[#EBF3FF] text-[#0066FF] flex items-center justify-center shrink-0 mt-0.5">
-                  <Icon className="w-3.5 h-3.5" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-extrabold text-[#0F172A]">
-                    {item.label}
+        {/* Editable Surcharges & Author Policy Summary Strip */}
+        {showSurcharges && surchargeList.length > 0 && (
+          <div
+            className={`rounded-2xl bg-white border border-slate-200/90 shadow-2xs grid grid-cols-1 ${
+              surchargeList.length === 1
+                ? "md:grid-cols-1"
+                : surchargeList.length === 2
+                  ? "md:grid-cols-2"
+                  : "md:grid-cols-3"
+            } divide-y md:divide-y-0 md:divide-x divide-slate-200/80`}
+          >
+            {surchargeList.map((item, idx) => {
+              const Icon =
+                item.iconType === "utensils"
+                  ? Utensils
+                  : item.iconType === "award"
+                    ? Award
+                    : FileText;
+              return (
+                <div
+                  key={idx}
+                  {...subItemAttr(["surcharges", idx])}
+                  className="px-5 py-4 flex items-start gap-3.5"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-[#EBF3FF] text-[#0066FF] flex items-center justify-center shrink-0 mt-0.5">
+                    <Icon className="w-4.5 h-4.5" />
                   </div>
-                  <div className="text-xs font-medium text-slate-600 mt-0.5">
-                    {item.value}
+                  <div className="min-w-0">
+                    <div className="text-sm sm:text-base font-extrabold text-[#004776] whitespace-pre-line leading-snug">
+                      {item.label}
+                    </div>
+                    <div className="text-xs sm:text-sm font-medium text-slate-600 mt-1 whitespace-pre-line leading-relaxed">
+                      {item.value}
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </ViewportReveal>
     </SectionContainer>
   );

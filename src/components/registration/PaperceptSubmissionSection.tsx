@@ -30,7 +30,7 @@ export function PaperceptSubmissionSection({
           <FileText className="size-4.5" />
         </div>
         <div>
-          <h3 className="text-base font-bold text-[#0F172A]">
+          <h3 className="text-base font-bold text-[#004776]">
             PaperCept Manuscript & IEEE Proof
           </h3>
           <p className="text-xs text-slate-600">
@@ -41,7 +41,7 @@ export function PaperceptSubmissionSection({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">PaperCept Paper ID {isAuthorTier ? "*" : ""}</Label>
+          <Label className="text-[#004776]">PaperCept Paper ID {isAuthorTier ? "*" : ""}</Label>
           <Input
             required={isAuthorTier}
             placeholder="SMC27-1042"
@@ -51,7 +51,7 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">IEEE Membership Number</Label>
+          <Label className="text-[#004776]">IEEE Membership Number</Label>
           <Input
             placeholder="98765432"
             value={formData.ieeeMemberNumber || ""}
@@ -62,7 +62,7 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="sm:col-span-2 space-y-1.5">
-          <Label className="text-[#0F172A]">Accepted Paper Title</Label>
+          <Label className="text-[#004776]">Accepted Paper Title</Label>
           <Input
             placeholder="Cybernetic Human-Machine Teaming for Autonomous Systems..."
             value={formData.paperTitle || ""}
@@ -71,7 +71,7 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">
+          <Label className="text-[#004776]">
             Extra Pages Beyond 6 • +{extraPageRateLabel} / page, max 2
           </Label>
           <Input
@@ -89,7 +89,7 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">
+          <Label className="text-[#004776]">
             Extra Gala Banquet Tickets • +{extraBanquetRateLabel} / ticket
           </Label>
           <Input

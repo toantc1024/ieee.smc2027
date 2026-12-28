@@ -106,31 +106,13 @@ export const OFFICIAL_2027_DATES: ImportantDateItem[] = [
   },
 ];
 
-function shortenVerboseDateTitle(raw: string): string {
-  const s = (raw || "").trim();
-  if (/Submission of Proposals for Special Sessions/i.test(s))
-    return "Special Session, Tutorial & Workshop Proposals";
-  if (/Special Sessions.*Acceptance Notification/i.test(s))
-    return "Special Session & Workshop Acceptance Notice";
-  if (/Paper Submission for Workshops, Regular/i.test(s))
-    return "Full Paper Submission — Regular, Special & Workshops";
-  if (/Notification of Papers Acceptance/i.test(s))
-    return "Paper Acceptance Notification";
-  if (/Early Bird/i.test(s)) return "Early Bird Registration Deadline";
-  if (/Camera-Ready/i.test(s)) return "Final Camera-Ready Paper Submission";
-  if (/Late.*Author/i.test(s) && !/Non-Author/i.test(s))
-    return "Author Late Registration Deadline";
-  if (/Non-Author/i.test(s)) return "Non-Author Late Registration Deadline";
-  return s;
-}
-
 function toCalendarEvent(item: ImportantDateItem): CalendarMilestoneEvent {
   const effectiveDate =
     item.extendedDeadline || item.date || item.originalDeadline || "";
   return {
-    title: `IEEE SMC 2027: ${shortenVerboseDateTitle(item.title)}`,
+    title: `IEEE SMC 2027: ${item.title}`,
     dateText: effectiveDate,
-    description: `${shortenVerboseDateTitle(item.title)} — ${effectiveDate} 23:59 AoE. IEEE SMC 2027, Ho Chi Minh City, Vietnam.`,
+    description: `${item.title} — ${effectiveDate} 23:59 AoE. IEEE SMC 2027, Ho Chi Minh City, Vietnam.`,
     location: `${CONFERENCE_INFO.venue}, ${CONFERENCE_INFO.address}`,
     url: CONFERENCE_INFO.website,
   };
@@ -152,10 +134,11 @@ export function ImportantDates({
   title = "Important Dates & CFP Deadlines",
   subtitle = "All submission deadlines close at 23:59 Anywhere on Earth.",
   timezoneNotice = "All deadlines close at 23:59 Anywhere on Earth.",
-  dates = OFFICIAL_2027_DATES,
+  ctaLabel,
+  viewDetailsUrl,
+  dates,
 }: ImportantDatesProps) {
-  const safeDates =
-    Array.isArray(dates) && dates.length > 0 ? dates : OFFICIAL_2027_DATES;
+  const safeDates = Array.isArray(dates) ? dates : OFFICIAL_2027_DATES;
   const [daysMap, setDaysMap] = useState<Record<number, number | null>>({});
 
   useEffect(() => {
@@ -200,12 +183,19 @@ export function ImportantDates({
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#004776]">
               {title}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
+            <p className="text-sm sm:text-base text-slate-600">
               {subtitle || timezoneNotice}
             </p>
+            {subtitle &&
+              timezoneNotice &&
+              timezoneNotice.trim() !== subtitle.trim() && (
+                <p className="text-xs sm:text-sm text-[#0066FF] font-medium">
+                  {timezoneNotice}
+                </p>
+              )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -222,11 +212,20 @@ export function ImportantDates({
               href={CONFERENCE_INFO.cfpPdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-white hover:bg-[#EBF3FF]/60 border border-slate-200 hover:border-[#0066FF]/35 text-slate-800 hover:text-[#0066FF] text-xs font-semibold shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-white hover:bg-[#EBF3FF]/60 border border-slate-200 hover:border-[#0066FF]/35 text-[#004776] hover:text-[#0066FF] text-xs font-semibold shadow-2xs transition-colors"
             >
               <FileDown className="w-3.5 h-3.5 text-[#0066FF]" />
               <span>CFP PDF</span>
             </a>
+
+            {ctaLabel && viewDetailsUrl && (
+              <Link
+                href={viewDetailsUrl}
+                className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-2xs transition-colors"
+              >
+                <span>{ctaLabel}</span>
+              </Link>
+            )}
           </div>
         </div>
 
@@ -236,27 +235,31 @@ export function ImportantDates({
             {safeDates.map((item, idx) => {
               const displayDate =
                 item.extendedDeadline || item.date || item.originalDeadline || "";
-              const hasExtension = Boolean(
-                item.extendedDeadline &&
-                  item.originalDeadline &&
-                  item.extendedDeadline !== item.originalDeadline
+              const hasOriginalDiff = Boolean(
+                item.originalDeadline &&
+                  displayDate &&
+                  item.originalDeadline !== displayDate
               );
-              const cleanTitle = shortenVerboseDateTitle(item.title);
+              const cleanTitle = item.title;
               const daysLeft = daysMap[idx];
               const isPast = typeof daysLeft === "number" && daysLeft < 0;
               const isNextDeadline = idx === nextDeadlineIdx;
               const isPrimaryPaper = /April 08/i.test(displayDate);
-              const isHighlightedActive = !isPast && (isNextDeadline || isPrimaryPaper);
+              const isHighlightedActive =
+                !isPast &&
+                (Boolean(item.highlight) || isNextDeadline || isPrimaryPaper);
               const isReg = /Registration/i.test(cleanTitle);
-              const targetHref = isReg ? "/registration" : "/submissions";
+              const targetHref = viewDetailsUrl || (isReg ? "/registration" : "/submissions");
 
-              const statusLabel = isPast
-                ? "Closed"
-                : isNextDeadline
-                  ? "Next Deadline"
-                  : isPrimaryPaper
-                    ? "Primary Deadline"
-                    : "Upcoming";
+              const statusLabel =
+                item.status?.trim() ||
+                (isPast
+                  ? "Closed"
+                  : isNextDeadline
+                    ? "Next Deadline"
+                    : isPrimaryPaper
+                      ? "Primary Deadline"
+                      : "Upcoming");
 
               return (
                 <motion.div
@@ -274,9 +277,9 @@ export function ImportantDates({
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10.5px] font-mono font-bold text-slate-400">
-                          0{idx + 1}
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[10.5px] font-bold tabular-nums text-slate-400">
+                          {String(idx + 1).padStart(2, "0")}
                         </span>
                         <span
                           className={cn(
@@ -300,6 +303,11 @@ export function ImportantDates({
                           )}
                           <span>{statusLabel}</span>
                         </span>
+                        {item.category && (
+                          <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[10px] font-semibold text-slate-600">
+                            {item.category}
+                          </span>
+                        )}
                       </div>
 
                       <button
@@ -312,16 +320,16 @@ export function ImportantDates({
                         }
                         title={`Export ${cleanTitle} .ics`}
                         aria-label={`Export ${cleanTitle} to calendar`}
-                        className="inline-flex items-center gap-1 h-7 px-2 rounded-lg bg-[#EBF3FF]/80 hover:bg-[#0066FF] border border-[#0066FF]/20 text-[#0066FF] hover:text-white text-[10.5px] font-mono font-bold transition-colors cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1 h-7 px-2 rounded-lg bg-[#EBF3FF]/80 hover:bg-[#0066FF] border border-[#0066FF]/20 text-[#0066FF] hover:text-white text-[10.5px] font-bold transition-colors cursor-pointer shrink-0"
                       >
                         <CalendarPlus className="w-3 h-3" />
                         <span>.ics</span>
                       </button>
                     </div>
 
-                    <div className="text-sm sm:text-base font-extrabold font-mono text-slate-900 tracking-tight">
-                      {hasExtension && (
-                        <span className="line-through text-slate-400 text-xs mr-1.5 font-normal">
+                    <div className="text-base sm:text-lg font-extrabold text-[#004776] tracking-tight">
+                      {hasOriginalDiff && (
+                        <span className="line-through text-slate-400 text-xs sm:text-sm mr-1.5 font-normal">
                           {item.originalDeadline}
                         </span>
                       )}
@@ -331,17 +339,17 @@ export function ImportantDates({
                     </div>
                   </div>
 
-                  <div className="flex items-end justify-between gap-2 pt-1 border-t border-slate-100">
+                  <div className="flex items-end justify-between gap-2 pt-1.5 border-t border-slate-100">
                     <Link
                       href={targetHref}
-                      className="text-xs sm:text-[13px] font-semibold text-slate-700 group-hover:text-[#0066FF] leading-snug transition-colors"
+                      className="text-sm sm:text-[15px] font-semibold text-[#004776] group-hover:text-[#0066FF] leading-snug transition-colors"
                     >
                       {cleanTitle}
                     </Link>
                     {typeof daysLeft === "number" && daysLeft >= 0 && (
                       <span
                         className={cn(
-                          "px-2 py-0.5 rounded-md text-[10.5px] font-mono font-bold shrink-0 tabular-nums",
+                          "px-2 py-0.5 rounded-md text-xs font-bold shrink-0 tabular-nums",
                           isHighlightedActive
                             ? "bg-[#EBF3FF] text-[#0066FF]"
                             : "bg-slate-100 text-slate-600"

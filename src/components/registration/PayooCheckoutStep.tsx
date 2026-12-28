@@ -61,7 +61,7 @@ export function PayooCheckoutStep({
               <Badge variant={isPaid ? "success" : "warning"}>
                 {isPaid ? "PAYMENT CONFIRMED" : "AWAITING PAYOO PAYMENT"}
               </Badge>
-              <h2 className="text-lg font-extrabold text-[#0F172A] mt-2">
+              <h2 className="text-lg font-extrabold text-[#004776] mt-2">
                 Payoo Payment Gateway — {registration.registrationCode}
               </h2>
             </div>
@@ -69,7 +69,7 @@ export function PayooCheckoutStep({
               <p className="text-xs text-slate-500 font-bold">
                 Amount Due
               </p>
-              <p className="text-xl font-extrabold font-mono text-[#0066FF] tabular-nums">
+              <p className="text-xl font-extrabold text-[#0066FF] tabular-nums">
                 {registration.currency === "VND"
                   ? formatVND(registration.feeAmount)
                   : formatUSD(registration.feeAmount)}
@@ -116,7 +116,7 @@ export function PayooCheckoutStep({
                     Scan with any banking app or Payoo QR
                   </span>
                   {registration.currency === "USD" && (
-                    <span className="text-[11px] font-mono font-semibold text-[#0066FF] mt-0.5">
+                    <span className="text-[11px] font-semibold text-[#0066FF] mt-0.5">
                       VietQR settlement: {formatVND(Math.round(registration.feeAmount * USD_TO_VND_RATE))}
                     </span>
                   )}
@@ -127,7 +127,7 @@ export function PayooCheckoutStep({
                     <span className="text-slate-500 block font-bold text-[10px] uppercase tracking-wider">
                       Beneficiary Bank
                     </span>
-                    <span className="font-bold text-[#0F172A] text-sm mt-0.5 block">
+                    <span className="font-bold text-[#004776] text-sm mt-0.5 block">
                       {CONFERENCE_BANK_INFO.bankName}
                     </span>
                   </div>
@@ -137,7 +137,7 @@ export function PayooCheckoutStep({
                       <span className="text-slate-500 block font-bold text-[10px] uppercase tracking-wider">
                         Account Number
                       </span>
-                      <span className="font-mono font-bold text-[#0F172A] text-sm mt-0.5 block">
+                      <span className="font-bold text-[#004776] text-sm mt-0.5 block">
                         {CONFERENCE_BANK_INFO.accountNo}
                       </span>
                     </div>
@@ -161,7 +161,7 @@ export function PayooCheckoutStep({
                       <span className="text-[#0066FF] block font-bold text-[10px] uppercase tracking-wider">
                         Required Transfer Memo
                       </span>
-                      <span className="font-mono font-extrabold text-[#0F172A] text-sm mt-0.5 block">
+                      <span className="font-extrabold text-[#004776] text-sm mt-0.5 block">
                         {payment.transferSyntax}
                       </span>
                     </div>
@@ -214,7 +214,7 @@ export function PayooCheckoutStep({
           <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs font-bold">
             Digital Conference Badge
           </span>
-          <h3 className="text-lg font-extrabold text-[#0F172A]">
+          <h3 className="text-lg font-extrabold text-[#004776]">
             {registration.fullName}
           </h3>
           <p className="text-xs text-slate-600 -mt-3">
@@ -229,7 +229,7 @@ export function PayooCheckoutStep({
             />
           )}
 
-          <div className="text-base font-mono font-extrabold text-[#0066FF] bg-[#EBF3FF] px-4 py-1.5 rounded-xl border border-[#0066FF]/25">
+          <div className="text-base font-extrabold text-[#0066FF] bg-[#EBF3FF] px-4 py-1.5 rounded-xl border border-[#0066FF]/25">
             {registration.registrationCode}
           </div>
 

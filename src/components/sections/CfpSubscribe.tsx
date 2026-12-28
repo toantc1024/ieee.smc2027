@@ -66,7 +66,7 @@ export function CfpSubscribe({
                 <BellRing className="size-3.5" />
                 Author Alert Service
               </span>
-              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#004776]">
                 {title}
               </h3>
               {subtitle && (
@@ -85,12 +85,12 @@ export function CfpSubscribe({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.22 }}
-                    className="p-4 bg-slate-50 text-slate-900 border border-slate-200 rounded-xl flex items-start justify-between gap-3"
+                    className="p-4 bg-slate-50 text-[#004776] border border-slate-200 rounded-xl flex items-start justify-between gap-3"
                   >
                     <div className="flex items-start gap-3">
                       <CheckCircle2 className="w-5 h-5 text-[#0066FF] shrink-0 mt-0.5" />
                       <div className="text-xs sm:text-sm text-slate-600">
-                        <span className="font-extrabold text-slate-900 block text-sm">
+                        <span className="font-extrabold text-[#004776] block text-sm">
                           Alert Subscription Confirmed
                         </span>
                         {successMessage}{" "}
@@ -133,7 +133,7 @@ export function CfpSubscribe({
                           setEmail(e.target.value);
                           if (errorMsg) setErrorMsg(null);
                         }}
-                        className="grow px-4 h-11 bg-white text-slate-900 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0066FF] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/15 placeholder:text-slate-400 disabled:opacity-60 transition-colors"
+                        className="grow px-4 h-11 bg-white text-[#004776] text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0066FF] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/15 placeholder:text-slate-400 disabled:opacity-60 transition-colors"
                       />
                       <button
                         type="submit"

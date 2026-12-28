@@ -473,15 +473,15 @@ export function SortableBlock({
         className={cn(
           "absolute inset-0 pointer-events-none z-[60] transition-colors duration-100 border-2 rounded-none",
           isSelected
-            ? isHidden ? "border-amber-500 shadow-xs" : "border-[#115eff] shadow-xs"
+            ? isHidden ? "border-amber-500 shadow-xs" : "border-blue-600 shadow-xs"
             : isHovered
-              ? isHidden ? "border-amber-400/80 border-dashed" : "border-[#115eff]/70"
+              ? isHidden ? "border-amber-400/80 border-dashed" : "border-blue-500/70"
               : isHidden ? "border-dashed border-amber-400/40" : "border-transparent"
         )}
       >
         {isSelected && (
           <>
-            {["-top-1.25 -left-1.25", "-top-1.25 -right-1.25", "-bottom-1.25 -left-1.25", "-bottom-1.25 -right-1.25"].map((position) => <span key={position} className={cn("absolute w-2.5 h-2.5 bg-white border-2 rounded-none shadow-md pointer-events-none z-[70]", position, isHidden ? "border-amber-500" : "border-[#115eff]")} />)}
+            {["-top-1.25 -left-1.25", "-top-1.25 -right-1.25", "-bottom-1.25 -left-1.25", "-bottom-1.25 -right-1.25"].map((position) => <span key={position} className={cn("absolute w-2.5 h-2.5 bg-white border-2 rounded-none shadow-md pointer-events-none z-[70]", position, isHidden ? "border-amber-500" : "border-blue-600")} />)}
           </>
         )}
       </div>

@@ -68,28 +68,30 @@ export function WorkshopTutorialSection({
   contactEmail = "ieeesmc2027@hcmute.edu.vn",
   cards,
 }: WorkshopTutorialProps) {
-  const safeCards =
-    Array.isArray(cards) && cards.length > 0
-      ? cards
-      : buildDefaultWorkshopCards(proposalDeadline, contactEmail);
+  const safeCards = Array.isArray(cards)
+    ? cards
+    : buildDefaultWorkshopCards(proposalDeadline, contactEmail);
 
   return (
     <SectionContainer id="workshops" fullWidthBg="bg-white">
-      <ViewportReveal className="py-7 sm:py-9 space-y-4">
-        <div className="space-y-1 max-w-2xl">
-          <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900">
+      <ViewportReveal className="py-8 sm:py-10 space-y-5">
+        <div className="space-y-1.5 max-w-3xl">
+          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776] whitespace-pre-line">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-xs sm:text-sm text-slate-600">{subtitle}</p>
+            <p className="text-sm sm:text-base text-slate-600 whitespace-pre-line leading-relaxed">
+              {subtitle}
+            </p>
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {safeCards.map((card, idx) => {
             const Icon = card.iconType === "tutorial" ? BookOpen : FileCheck;
             const mailHref =
-              card.footerHref || `mailto:${contactEmail}?subject=IEEE%20SMC%202027%20Proposal`;
+              card.footerHref ||
+              `mailto:${contactEmail}?subject=IEEE%20SMC%202027%20Proposal`;
 
             return (
               <motion.div
@@ -97,47 +99,51 @@ export function WorkshopTutorialSection({
                 {...subItemAttr(["cards", idx])}
                 whileHover={{ y: -3 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#0066FF]/45 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-3.5"
+                className="rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#0066FF]/45 p-5 sm:p-6 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-4"
               >
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
-                      <Icon className="w-4.5 h-4.5" />
+                    <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
+                      <Icon className="w-5 h-5" />
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-mono font-bold">
-                      Due {card.footerValue || proposalDeadline}
-                    </span>
+                    {(card.footerLabel || card.footerValue) && (
+                      <span className="px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold whitespace-pre-line">
+                        {card.footerLabel ? `${card.footerLabel}: ` : "Due "}
+                        {card.footerValue || proposalDeadline}
+                      </span>
+                    )}
                   </div>
 
                   <div>
-                    <h3 className="text-base font-extrabold text-slate-900">
+                    <h3 className="text-lg font-extrabold text-[#004776] whitespace-pre-line">
                       {card.title}
                     </h3>
-                    <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">
+                    <p className="mt-1 text-sm text-slate-600 leading-relaxed whitespace-pre-line">
                       {card.description}
                     </p>
                   </div>
 
-                  <ul className="space-y-1 pt-0.5">
+                  <ul className="space-y-1.5 pt-1">
                     {(card.bullets || []).map((b, bIdx) => (
                       <li
                         key={bIdx}
-                        className="flex items-start gap-2 text-xs text-slate-700 font-medium"
+                        {...subItemAttr(["cards", idx, "bullets", bIdx])}
+                        className="flex items-start gap-2 text-sm text-[#004776]/90 font-medium"
                       >
-                        <Check className="w-3.5 h-3.5 text-[#0066FF] mt-0.5 shrink-0" />
+                        <Check className="w-4 h-4 text-[#0066FF] mt-0.5 shrink-0" />
                         <span>{b.text}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-slate-500 truncate">
+                <div className="pt-3.5 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                  <span className="text-xs sm:text-sm font-medium text-slate-500 truncate">
                     {contactEmail}
                   </span>
                   <a
                     href={mailHref}
-                    className="inline-flex items-center gap-1 h-8 px-3 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-2xs transition-colors shrink-0"
+                    className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shadow-2xs transition-colors shrink-0"
                   >
                     <span>Submit Proposal</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />

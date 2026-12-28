@@ -29,7 +29,7 @@ export function VatInvoiceNoticeBlock({
               <Receipt className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-sm sm:text-base font-bold text-slate-900">
+              <h4 className="text-sm sm:text-base font-bold text-[#004776]">
                 {title}
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
@@ -48,7 +48,7 @@ export function VatInvoiceNoticeBlock({
               href={`mailto:${email || CONFERENCE_INFO.contactEmail}?subject=${encodeURIComponent(
                 emailSubject || "IEEE SMC 2027 VAT Invoice Request"
               )}`}
-              className="shrink-0 h-9.5 px-4 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm rounded-xl border border-slate-200 transition-colors whitespace-nowrap flex items-center justify-center shadow-2xs"
+              className="shrink-0 h-9.5 px-4 bg-white hover:bg-slate-100 text-[#004776] font-semibold text-xs sm:text-sm rounded-xl border border-slate-200 transition-colors whitespace-nowrap flex items-center justify-center shadow-2xs"
             >
               {buttonLabel}
             </a>

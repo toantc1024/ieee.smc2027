@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { motion, LayoutGroup } from "motion/react";
 import {
   ArrowRight,
@@ -43,6 +42,38 @@ export interface CarouselSlide {
   };
 }
 
+export interface HeroQuickLinkItem {
+  label: string;
+  mobileLabel?: string;
+  href: string;
+  iconType?: "layers" | "file" | "download";
+  highlight?: boolean;
+}
+
+export const DEFAULT_HERO_QUICK_LINKS: HeroQuickLinkItem[] = [
+  {
+    label: "69 CFP Topics",
+    mobileLabel: "69 Topics",
+    href: "#tracks",
+    iconType: "layers",
+    highlight: false,
+  },
+  {
+    label: "LaTeX & Word Templates",
+    mobileLabel: "Templates",
+    href: "#templates",
+    iconType: "file",
+    highlight: false,
+  },
+  {
+    label: "Official CFP PDF",
+    mobileLabel: "CFP PDF",
+    href: "/cfp-ieee-smc-2027.pdf",
+    iconType: "download",
+    highlight: true,
+  },
+];
+
 export const DEFAULT_CAROUSEL_SLIDES: CarouselSlide[] = [
   {
     id: 1,
@@ -71,15 +102,11 @@ export interface HeroCarouselProps {
   autoplayDuration?: number;
   showOverlayText?: boolean;
   showIndicators?: boolean;
+  showQuickBar?: boolean;
+  quickDeadlineLabel?: string;
+  quickMobileDeadlineLabel?: string;
+  quickLinks?: HeroQuickLinkItem[];
   className?: string;
-}
-
-function isOfficialBannerImage(src: string): boolean {
-  return (
-    src.includes("hero-desktop-smc2027") ||
-    src.includes("hero-mobile-smc2027") ||
-    src.includes("Bìa Web IEEE SMC 2027")
-  );
 }
 
 export function HeroCarousel({
@@ -87,13 +114,22 @@ export function HeroCarousel({
   autoplayDuration = DEFAULT_AUTOPLAY_DURATION,
   showOverlayText = false,
   showIndicators = false,
+  showQuickBar = true,
+  quickDeadlineLabel = "Paper Submission: Apr 08, 2027",
+  quickMobileDeadlineLabel = "Full Paper: Apr 08, 2027",
+  quickLinks,
   className,
 }: HeroCarouselProps = {}) {
-  const router = useRouter();
   const slides =
-    Array.isArray(slidesProp) && slidesProp.length > 0
-      ? slidesProp
-      : DEFAULT_CAROUSEL_SLIDES;
+    slidesProp === undefined
+      ? DEFAULT_CAROUSEL_SLIDES
+      : Array.isArray(slidesProp)
+        ? slidesProp
+        : DEFAULT_CAROUSEL_SLIDES;
+
+  const resolvedQuickLinks = Array.isArray(quickLinks)
+    ? quickLinks
+    : DEFAULT_HERO_QUICK_LINKS;
 
   const { prefersReduced, inBuilder } = useMotionSafe();
   const [requestedSlide, setCurrentSlide] = useState(0);
@@ -163,46 +199,30 @@ export function HeroCarousel({
     [nextSlide, prevSlide]
   );
 
-  const handleTracksJump = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (typeof document === "undefined") return;
-    const tracksEl = document.getElementById("tracks");
-    if (tracksEl) {
+  const handleQuickLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    if (typeof document === "undefined" || !href.startsWith("#")) return;
+    const id = href.slice(1);
+    const targetEl = document.getElementById(id);
+    if (targetEl) {
       e.preventDefault();
       if (typeof window !== "undefined") {
-        window.history.replaceState(null, "", "#tracks");
+        window.history.replaceState(null, "", href);
       }
-      tracksEl.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
-    } else {
+      targetEl.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
+    } else if (id === "tracks" || id === "templates") {
       e.preventDefault();
-      router.push("/submissions#tracks");
+      window.location.href = `/submissions${href}`;
     }
   };
 
-  const handleTemplatesJump = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (typeof document === "undefined") return;
-    const templatesEl = document.getElementById("templates");
-    if (templatesEl) {
-      e.preventDefault();
-      if (typeof window !== "undefined") {
-        window.history.replaceState(null, "", "#templates");
-      }
-      templatesEl.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
-    } else {
-      e.preventDefault();
-      router.push("/submissions#templates");
-    }
-  };
+  const shouldShowOverlay = Boolean(showOverlayText);
 
-  const activeDesktopSrc =
-    activeSlide.image || DEFAULT_CAROUSEL_SLIDES[0].image;
-  const shouldShowOverlay =
-    Boolean(showOverlayText) && !isOfficialBannerImage(activeDesktopSrc);
-
-  const rawSecondaryHref = activeSlide.secondaryAction?.href?.trim();
+  const rawSecondaryHref = activeSlide?.secondaryAction?.href?.trim();
   const cfpPdfHref =
-    rawSecondaryHref &&
-    rawSecondaryHref.toLowerCase().endsWith(".pdf") &&
-    rawSecondaryHref !== "/CFP - IEEE SMC 2027.pdf"
+    rawSecondaryHref && rawSecondaryHref !== "/CFP - IEEE SMC 2027.pdf"
       ? rawSecondaryHref
       : "/cfp-ieee-smc-2027.pdf";
 
@@ -219,7 +239,7 @@ export function HeroCarousel({
       {/* 1. Clean 100% Clarity Hero Banner Stage */}
       <section
         aria-label="IEEE SMC 2027 Conference Hero Banner"
-        {...subItemAttr(["slides", activeIdx])}
+        {...(slides.length > 0 ? subItemAttr(["slides", activeIdx]) : {})}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={handleTouchStart}
@@ -236,8 +256,6 @@ export function HeroCarousel({
             ? /^(?:\/api\/|https?:\/\/|blob:|data:)/i.test(mobileSrc)
             : false;
           const isCurrent = index === activeIdx;
-          const slideAllowsOverlay =
-            Boolean(showOverlayText) && !isOfficialBannerImage(desktopSrc);
 
           return (
             <motion.div
@@ -291,15 +309,15 @@ export function HeroCarousel({
                 />
               )}
 
-              {slideAllowsOverlay && (
+              {shouldShowOverlay && (
                 <div className="absolute inset-0 bg-gradient-to-r from-[#003D99]/85 via-[#0052CC]/50 to-transparent pointer-events-none" />
               )}
             </motion.div>
           );
         })}
 
-        {/* Optional Narrative Overlay (Disabled by default & suppressed on official hero artwork) */}
-        {shouldShowOverlay && (
+        {/* Optional Narrative Overlay */}
+        {shouldShowOverlay && activeSlide && (
           <div className="absolute inset-0 z-10 pointer-events-none flex items-center">
             <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)]">
               <div className="max-w-2xl space-y-3 sm:space-y-4 pointer-events-auto">
@@ -322,23 +340,27 @@ export function HeroCarousel({
                   </p>
                 )}
                 <div className="pt-1 flex flex-wrap items-center gap-3">
-                  {activeSlide.primaryAction && (
+                  {activeSlide.primaryAction?.label && (
                     <Link
                       href={activeSlide.primaryAction.href || "/submissions"}
                       className="inline-flex items-center justify-center gap-2 h-11 px-6 bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-sm rounded-xl shadow-md transition-colors"
                     >
-                      <span>{activeSlide.primaryAction.label || "Submit Paper"}</span>
+                      <span>{activeSlide.primaryAction.label}</span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                   )}
-                  {activeSlide.secondaryAction && (
+                  {activeSlide.secondaryAction?.label && (
                     <a
                       href={cfpPdfHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      target={cfpPdfHref.endsWith(".pdf") ? "_blank" : undefined}
+                      rel={
+                        cfpPdfHref.endsWith(".pdf")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
                       className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white/95 hover:bg-white text-[#0066FF] font-bold text-sm rounded-xl shadow-sm transition-colors"
                     >
-                      <span>{activeSlide.secondaryAction.label || "Official CFP PDF"}</span>
+                      <span>{activeSlide.secondaryAction.label}</span>
                     </a>
                   )}
                 </div>
@@ -348,7 +370,7 @@ export function HeroCarousel({
         )}
 
         {/* Multi-Slide Controls & Active-Blue Pill Indicators */}
-        {slides.length > 1 && (
+        {(slides.length > 1 || (showIndicators && slides.length > 0)) && (
           <div className="absolute inset-x-0 bottom-3 sm:bottom-5 z-20 pointer-events-none">
             <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] flex items-center justify-between gap-3">
               {(showIndicators || slides.length > 1) && (
@@ -384,134 +406,160 @@ export function HeroCarousel({
                 </LayoutGroup>
               )}
 
-              <div className="pointer-events-auto ml-auto flex items-center gap-1.5 opacity-95 sm:opacity-0 sm:group-hover/carousel:opacity-100 transition-opacity duration-200">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsPaused(true);
-                    prevSlide();
-                  }}
-                  aria-label="Previous slide"
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-[#0066FF] text-[#0066FF] hover:text-white border border-[#0066FF]/20 shadow-md backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsPaused(true);
-                    nextSlide();
-                  }}
-                  aria-label="Next slide"
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-[#0066FF] text-[#0066FF] hover:text-white border border-[#0066FF]/20 shadow-md backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
+              {slides.length > 1 && (
+                <div className="pointer-events-auto ml-auto flex items-center gap-1.5 opacity-95 sm:opacity-0 sm:group-hover/carousel:opacity-100 transition-opacity duration-200">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsPaused(true);
+                      prevSlide();
+                    }}
+                    aria-label="Previous slide"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-[#0066FF] text-[#0066FF] hover:text-white border border-[#0066FF]/20 shadow-md backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsPaused(true);
+                      nextSlide();
+                    }}
+                    aria-label="Next slide"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-[#0066FF] text-[#0066FF] hover:text-white border border-[#0066FF]/20 shadow-md backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         )}
       </section>
 
-      {/* 2. Clean Quick-Apply Strip (1 single row on md+ desktop, structured 2-row grid on <md mobile) */}
-      <div className="w-full bg-white border-b border-slate-200/90 shadow-2xs">
-        <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)]">
-          {/* Desktop (md+): Single clean horizontal row */}
-          <div className="hidden md:flex md:items-center md:justify-between gap-4 py-2.5">
-            <div className="inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap">
-              <span className="inline-flex items-center gap-1.5 text-xs lg:text-[13px] font-semibold text-slate-800">
-                <CalendarClock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
-                <span>Paper Submission: Apr 08, 2027</span>
-              </span>
-              <span
-                aria-live="off"
-                className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0066FF] text-white font-mono tabular-nums text-[11px] font-bold leading-tight shadow-2xs"
-              >
-                {countdownBadgeLabel}
-              </span>
+      {/* 2. Editable Quick-Apply Strip */}
+      {showQuickBar && (
+        <div className="w-full bg-white border-b border-slate-200/90 shadow-2xs">
+          <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)]">
+            {/* Desktop (md+): Single clean horizontal row */}
+            <div className="hidden md:flex md:items-center md:justify-between gap-4 py-2.5">
+              <div className="inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+                {quickDeadlineLabel && (
+                  <span className="inline-flex items-center gap-1.5 text-xs lg:text-[13px] font-semibold text-[#004776]">
+                    <CalendarClock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                    <span>{quickDeadlineLabel}</span>
+                  </span>
+                )}
+                <span
+                  aria-live="off"
+                  className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0066FF] text-white tabular-nums text-[11px] font-bold leading-tight shadow-2xs"
+                >
+                  {countdownBadgeLabel}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2 lg:gap-2.5 shrink-0">
+                {resolvedQuickLinks.map((item, idx) => {
+                  const Icon =
+                    item.iconType === "download"
+                      ? FileDown
+                      : item.iconType === "file"
+                        ? FileText
+                        : Layers;
+                  const resolvedHref =
+                    item.iconType === "download" &&
+                    item.href === "/cfp-ieee-smc-2027.pdf"
+                      ? cfpPdfHref
+                      : item.href || "#";
+                  const isNewTab =
+                    resolvedHref.endsWith(".pdf") ||
+                    resolvedHref.startsWith("http");
+
+                  return (
+                    <a
+                      key={idx}
+                      {...subItemAttr(["quickLinks", idx])}
+                      href={resolvedHref}
+                      onClick={(e) => handleQuickLinkClick(e, resolvedHref)}
+                      target={isNewTab ? "_blank" : undefined}
+                      rel={isNewTab ? "noopener noreferrer" : undefined}
+                      className={
+                        item.highlight
+                          ? "inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#EBF3FF]/75 hover:bg-[#EBF3FF] border border-[#0066FF]/25 text-[#0066FF] text-xs font-bold whitespace-nowrap transition-colors"
+                          : "inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#F5F9FF] hover:bg-[#EBF3FF] border border-[#0066FF]/20 hover:border-[#0066FF]/40 text-[#004776] hover:text-[#0066FF] text-xs font-semibold whitespace-nowrap transition-colors"
+                      }
+                    >
+                      <Icon className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                      <span>{item.label}</span>
+                      {item.iconType === "layers" && (
+                        <ArrowUpRight className="w-3 h-3 text-[#0066FF]/80 shrink-0" />
+                      )}
+                    </a>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="flex items-center gap-2 lg:gap-2.5 shrink-0">
-              <a
-                href="#tracks"
-                onClick={handleTracksJump}
-                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#F5F9FF] hover:bg-[#EBF3FF] border border-[#0066FF]/20 hover:border-[#0066FF]/40 text-slate-800 hover:text-[#0066FF] text-xs font-semibold whitespace-nowrap transition-colors"
-              >
-                <Layers className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
-                <span>69 CFP Topics</span>
-                <ArrowUpRight className="w-3 h-3 text-[#0066FF]/80 shrink-0" />
-              </a>
+            {/* Mobile (< md): Clean structured 2-row layout */}
+            <div className="md:hidden py-2.5 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                {quickMobileDeadlineLabel && (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#004776] tracking-tight whitespace-nowrap">
+                    <CalendarClock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                    <span>{quickMobileDeadlineLabel}</span>
+                  </span>
+                )}
+                <span
+                  aria-live="off"
+                  className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0066FF] text-white tabular-nums text-[11px] font-bold leading-tight shrink-0"
+                >
+                  {countdownBadgeLabel}
+                </span>
+              </div>
 
-              <a
-                href="#templates"
-                onClick={handleTemplatesJump}
-                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-slate-50 hover:bg-[#EBF3FF]/70 border border-slate-200 hover:border-[#0066FF]/35 text-slate-800 hover:text-[#0066FF] text-xs font-semibold whitespace-nowrap transition-colors"
-              >
-                <FileText className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
-                <span>LaTeX &amp; Word Templates</span>
-              </a>
+              {resolvedQuickLinks.length > 0 && (
+                <div className="grid grid-cols-3 gap-1.5">
+                  {resolvedQuickLinks.map((item, idx) => {
+                    const Icon =
+                      item.iconType === "download"
+                        ? FileDown
+                        : item.iconType === "file"
+                          ? FileText
+                          : Layers;
+                    const resolvedHref =
+                      item.iconType === "download" &&
+                      item.href === "/cfp-ieee-smc-2027.pdf"
+                        ? cfpPdfHref
+                        : item.href || "#";
+                    const isNewTab =
+                      resolvedHref.endsWith(".pdf") ||
+                      resolvedHref.startsWith("http");
 
-              <a
-                href={cfpPdfHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#EBF3FF]/75 hover:bg-[#EBF3FF] border border-[#0066FF]/25 text-[#0066FF] text-xs font-bold whitespace-nowrap transition-colors"
-              >
-                <FileDown className="w-3.5 h-3.5 shrink-0" />
-                <span>Official CFP PDF</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Mobile (< md): Clean structured 2-row layout (~76px total height) */}
-          <div className="md:hidden py-2.5 space-y-2">
-            {/* Row 1: Full-width flex-between deadline & countdown */}
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 tracking-tight whitespace-nowrap">
-                <CalendarClock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
-                <span>Full Paper: Apr 08, 2027</span>
-              </span>
-              <span
-                aria-live="off"
-                className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0066FF] text-white font-mono tabular-nums text-[11px] font-bold leading-tight shrink-0"
-              >
-                {countdownBadgeLabel}
-              </span>
-            </div>
-
-            {/* Row 2: Symmetrical 3-column equal-width quick links */}
-            <div className="grid grid-cols-3 gap-1.5">
-              <a
-                href="#tracks"
-                onClick={handleTracksJump}
-                className="inline-flex items-center justify-center gap-1 h-7 px-2 rounded-md bg-[#F5F9FF] active:bg-[#EBF3FF] border border-[#0066FF]/20 text-slate-800 text-[11.5px] font-semibold whitespace-nowrap transition-colors"
-              >
-                <Layers className="w-3 h-3 text-[#0066FF] shrink-0" />
-                <span>69 Topics</span>
-              </a>
-
-              <a
-                href="#templates"
-                onClick={handleTemplatesJump}
-                className="inline-flex items-center justify-center gap-1 h-7 px-2 rounded-md bg-slate-50 active:bg-[#EBF3FF] border border-slate-200 text-slate-800 text-[11.5px] font-semibold whitespace-nowrap transition-colors"
-              >
-                <FileText className="w-3 h-3 text-[#0066FF] shrink-0" />
-                <span>Templates</span>
-              </a>
-
-              <a
-                href={cfpPdfHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1 h-7 px-2 rounded-md bg-[#EBF3FF]/80 active:bg-[#EBF3FF] border border-[#0066FF]/25 text-[#0066FF] text-[11.5px] font-bold whitespace-nowrap transition-colors"
-              >
-                <FileDown className="w-3 h-3 shrink-0" />
-                <span>CFP PDF</span>
-              </a>
+                    return (
+                      <a
+                        key={idx}
+                        {...subItemAttr(["quickLinks", idx])}
+                        href={resolvedHref}
+                        onClick={(e) => handleQuickLinkClick(e, resolvedHref)}
+                        target={isNewTab ? "_blank" : undefined}
+                        rel={isNewTab ? "noopener noreferrer" : undefined}
+                        className={
+                          item.highlight
+                            ? "inline-flex items-center justify-center gap-1 h-7 px-2 rounded-md bg-[#EBF3FF]/80 active:bg-[#EBF3FF] border border-[#0066FF]/25 text-[#0066FF] text-[11.5px] font-bold whitespace-nowrap transition-colors"
+                            : "inline-flex items-center justify-center gap-1 h-7 px-2 rounded-md bg-[#F5F9FF] active:bg-[#EBF3FF] border border-[#0066FF]/20 text-[#004776] text-[11.5px] font-semibold whitespace-nowrap transition-colors"
+                        }
+                      >
+                        <Icon className="w-3 h-3 text-[#0066FF] shrink-0" />
+                        <span>{item.mobileLabel || item.label}</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

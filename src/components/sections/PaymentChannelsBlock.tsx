@@ -113,90 +113,6 @@ export const DEFAULT_PAYMENT_CHANNELS: PaymentChannelItem[] = [
   },
 ];
 
-const LEGACY_WIRE_FOOTERS = new Set([
-  "VAT e-Invoice Supported",
-  "VAT e-Invoice Available",
-  "Vietcombank Ho Chi Minh City",
-  "Currency: USD",
-]);
-
-function normalizeChannelItem(ch: PaymentChannelItem): PaymentChannelItem {
-  const titleTrimmed = (ch.title || "").trim();
-
-  // Normalize legacy stored Payoo card channel so all 3 cards have 3 matching detail rows & identical height
-  if (
-    ch.iconType === "card" &&
-    /^Payoo\s+(Credit Card Gateway|&\s*International Cards)$/i.test(titleTrimmed)
-  ) {
-    const rawDetails = Array.isArray(ch.details) ? ch.details : [];
-    let nextDetails = rawDetails;
-    if (rawDetails.length === 0) {
-      nextDetails = DEFAULT_PAYMENT_CHANNELS[2].details;
-    } else if (
-      rawDetails.length === 2 &&
-      !rawDetails.some((d) => /Accepted Cards/i.test(d.label))
-    ) {
-      nextDetails = [
-        ...rawDetails,
-        {
-          label: "Accepted Cards",
-          value: "Visa, MasterCard & JCB International",
-        },
-      ];
-    }
-
-    return {
-      ...ch,
-      details: nextDetails,
-      tags: [],
-      ctaUrl: ch.ctaUrl === "/registration" ? undefined : ch.ctaUrl,
-      footerLeft: ch.footerLeft || "PCI-DSS 3D-Secure Gateway",
-      footerRight: ch.footerRight || "Currency: USD / VND",
-    };
-  }
-
-  // Normalize legacy stored domestic/international wire channels to clarify HCM-UTE Official Treasury • Vietcombank without () clutter
-  if (
-    (ch.iconType === "bank" || ch.iconType === "globe") &&
-    /^(VietQR & NAPAS 24\/7|Domestic Bank Transfer|USD SWIFT Bank Transfer|International Wire Transfer)$/i.test(
-      titleTrimmed
-    )
-  ) {
-    const fallbackChannel =
-      ch.iconType === "bank"
-        ? DEFAULT_PAYMENT_CHANNELS[0]
-        : DEFAULT_PAYMENT_CHANNELS[1];
-    const rawDetails = Array.isArray(ch.details) ? ch.details : [];
-    const cleanedDetails = (
-      rawDetails.length === 3 ? rawDetails : fallbackChannel.details
-    ).map((d) => ({
-      ...d,
-      value: d.value.replace(/\s*\([^)]*\)/g, "").trim(),
-    }));
-
-    const useTreasuryFooter =
-      !ch.footerLeft ||
-      LEGACY_WIRE_FOOTERS.has(ch.footerLeft.trim()) ||
-      /\(/.test(ch.footerLeft);
-
-    return {
-      ...ch,
-      details: cleanedDetails,
-      footerLeft: useTreasuryFooter ? OFFICIAL_TREASURY_FOOTER : ch.footerLeft,
-      footerRight:
-        ch.iconType === "bank"
-          ? ch.footerRight === "Automated Reconciliation" || !ch.footerRight
-            ? "Currency: VND"
-            : ch.footerRight
-          : ch.footerRight === "SWIFT Verified" || !ch.footerRight
-            ? "Currency: USD"
-            : ch.footerRight,
-    };
-  }
-
-  return ch;
-}
-
 export interface PaymentChannelsBlockProps {
   title?: string;
   subtitle?: string;
@@ -206,14 +122,10 @@ export interface PaymentChannelsBlockProps {
 export function PaymentChannelsBlock({
   title = "Official Payment Channels",
   subtitle = "Instant Payoo card checkout, USD SWIFT bank wire, and domestic VietQR 24/7.",
-  channels = DEFAULT_PAYMENT_CHANNELS,
+  channels,
 }: PaymentChannelsBlockProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const rawList =
-    Array.isArray(channels) && channels.length > 0
-      ? channels
-      : DEFAULT_PAYMENT_CHANNELS;
-  const list = rawList.map(normalizeChannelItem);
+  const list = Array.isArray(channels) ? channels : DEFAULT_PAYMENT_CHANNELS;
 
   const handleCopy = (key: string, value: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -226,12 +138,12 @@ export function PaymentChannelsBlock({
   return (
     <SectionContainer id="payment-channels" fullWidthBg="bg-white">
       <ViewportReveal className="py-8 sm:py-10 space-y-5">
-        <div className="space-y-1 max-w-2xl">
-          <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900">
+        <div className="space-y-1.5 max-w-3xl">
+          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776] whitespace-pre-line">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-xs sm:text-sm text-slate-600">{subtitle}</p>
+            <p className="text-sm sm:text-base text-slate-600 whitespace-pre-line leading-relaxed">{subtitle}</p>
           )}
         </div>
 
@@ -255,18 +167,22 @@ export function PaymentChannelsBlock({
                     <div className="w-9 h-9 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
                       <Icon className="w-4.5 h-4.5" />
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-slate-700">
-                      {ch.badge}
-                    </span>
+                    {ch.badge && (
+                      <span className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-[#004776]">
+                        {ch.badge}
+                      </span>
+                    )}
                   </div>
 
                   <div>
-                    <h3 className="text-base font-extrabold text-slate-900">
+                    <h3 className="text-lg font-extrabold text-[#004776] whitespace-pre-line">
                       {ch.title}
                     </h3>
-                    <p className="mt-1 text-xs text-slate-600 leading-relaxed min-h-[38px]">
-                      {ch.description}
-                    </p>
+                    {ch.description && (
+                      <p className="mt-1 text-sm text-slate-600 leading-relaxed min-h-[42px] whitespace-pre-line">
+                        {ch.description}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-2 pt-1">
@@ -276,17 +192,18 @@ export function PaymentChannelsBlock({
                       return (
                         <div
                           key={dIdx}
+                          {...subItemAttr(["channels", idx, "details", dIdx])}
                           className="rounded-xl bg-white border border-slate-200/80 px-3 py-2 min-h-[52px] flex items-center justify-between gap-2"
                         >
                           <div className="min-w-0">
-                            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 whitespace-pre-line">
                               {det.label}
                             </div>
                             <div
                               className={
                                 det.copyValue
-                                  ? "text-xs font-mono font-bold text-slate-900 truncate"
-                                  : "text-xs font-semibold text-slate-800"
+                                  ? "text-sm font-bold text-[#004776] tabular-nums whitespace-pre-line break-words"
+                                  : "text-sm font-semibold text-[#004776] whitespace-pre-line"
                               }
                             >
                               {det.value}
@@ -330,7 +247,8 @@ export function PaymentChannelsBlock({
                         {ch.tags.map((t, tIdx) => (
                           <span
                             key={tIdx}
-                            className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-mono font-bold text-slate-700"
+                            {...subItemAttr(["channels", idx, "tags", tIdx])}
+                            className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-[#004776]"
                           >
                             {t.label}
                           </span>
@@ -342,7 +260,7 @@ export function PaymentChannelsBlock({
                       <div className="flex items-center justify-between gap-2 text-[11.5px] font-semibold text-slate-500">
                         <span>{ch.footerLeft}</span>
                         {ch.footerRight && (
-                          <span className="font-mono font-bold text-[#0066FF]">
+                          <span className="font-bold text-[#0066FF]">
                             {ch.footerRight}
                           </span>
                         )}

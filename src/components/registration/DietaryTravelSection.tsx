@@ -24,7 +24,7 @@ export function DietaryTravelSection({
           <Plane className="size-4.5" />
         </div>
         <div>
-          <h3 className="text-base font-bold text-[#0F172A]">
+          <h3 className="text-base font-bold text-[#004776]">
             Dietary Preferences & Travel Logistics
           </h3>
           <p className="text-xs text-slate-600">
@@ -35,13 +35,13 @@ export function DietaryTravelSection({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">Dietary Preference</Label>
+          <Label className="text-[#004776]">Dietary Preference</Label>
           <select
             value={formData.dietaryRequirement || "Normal"}
             onChange={(e) =>
               onChange({ ...formData, dietaryRequirement: e.target.value })
             }
-            className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#0F172A] outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15 transition-colors"
+            className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#004776] outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15 transition-colors"
           >
             <option value="Normal">Standard Menu</option>
             <option value="Vegetarian">Vegetarian</option>
@@ -53,7 +53,7 @@ export function DietaryTravelSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">Allergy / Special Catering Notes</Label>
+          <Label className="text-[#004776]">Allergy / Special Catering Notes</Label>
           <Input
             placeholder="Peanut allergy, lactose intolerance..."
             value={formData.allergyDetails || ""}
@@ -64,7 +64,7 @@ export function DietaryTravelSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">Arrival Flight Number</Label>
+          <Label className="text-[#004776]">Arrival Flight Number</Label>
           <Input
             placeholder="VN210 / NH891"
             value={formData.arrivalFlight || ""}
@@ -75,7 +75,7 @@ export function DietaryTravelSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">Arrival Date & Time</Label>
+          <Label className="text-[#004776]">Arrival Date & Time</Label>
           <Input
             type="datetime-local"
             value={formData.arrivalDateTime || ""}
@@ -86,7 +86,7 @@ export function DietaryTravelSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#0F172A]">Hotel in Ho Chi Minh City</Label>
+          <Label className="text-[#004776]">Hotel in Ho Chi Minh City</Label>
           <Input
             placeholder="Sheraton Saigon Grand Opera Hotel..."
             value={formData.hotelName || ""}
@@ -97,7 +97,7 @@ export function DietaryTravelSection({
         </div>
 
         <div className="flex items-end">
-          <label className="inline-flex items-center gap-2.5 w-full h-10 px-3.5 rounded-xl bg-[#F5F9FF] border border-[#0066FF]/20 hover:border-[#0066FF]/45 text-xs font-bold text-[#0F172A] cursor-pointer transition-colors">
+          <label className="inline-flex items-center gap-2.5 w-full h-10 px-3.5 rounded-xl bg-[#F5F9FF] border border-[#0066FF]/20 hover:border-[#0066FF]/45 text-xs font-bold text-[#004776] cursor-pointer transition-colors">
             <input
               type="checkbox"
               checked={Boolean(formData.airportShuttleRequired)}
@@ -114,7 +114,7 @@ export function DietaryTravelSection({
         </div>
 
         <div className="sm:col-span-2 space-y-1.5">
-          <Label className="text-[#0F172A]">Additional Travel Notes</Label>
+          <Label className="text-[#004776]">Additional Travel Notes</Label>
           <Textarea
             placeholder="Any special accessibility or arrival notes..."
             value={formData.travelNotes || ""}

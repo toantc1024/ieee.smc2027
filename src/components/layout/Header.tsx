@@ -251,7 +251,7 @@ export const PromoCardBlock = React.memo(function PromoCardBlock({
 
       {/* 6. Bottom Content Area */}
       <div className="relative z-[2] p-3.5 flex flex-col gap-1">
-        <h4 className="text-[13.5px] font-bold text-slate-900 group-hover/promo:text-white transition-colors duration-200 leading-snug">
+        <h4 className="text-[13.5px] font-bold text-[#004776] group-hover/promo:text-white transition-colors duration-200 leading-snug">
           {promoCard.title}
         </h4>
         {promoCard.description && (
@@ -313,7 +313,7 @@ const FeaturedPromoColumn = React.memo(function FeaturedPromoColumn({
       )}
     >
       <div className="group/col relative pb-2 mb-3">
-        <h3 className="text-[13px] font-bold text-slate-900 tracking-normal whitespace-nowrap">
+        <h3 className="text-[13px] font-bold text-[#004776] tracking-normal whitespace-nowrap">
           {promoCard.badge || "Spotlight"}
         </h3>
         <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-slate-200/80 rounded-full" />
@@ -455,7 +455,7 @@ const StripeMenuItem = React.memo(function StripeMenuItem({
         <div
           title={labelText}
           className={cn(
-            "text-[14px] xl:text-[14.5px] font-bold text-slate-900 group-hover/item:text-white transition-colors leading-snug min-w-0 flex flex-col text-left",
+            "text-[14px] xl:text-[14.5px] font-bold text-[#004776] group-hover/item:text-white transition-colors leading-snug min-w-0 flex flex-col text-left",
             !isWordWrap && "truncate"
           )}
         >
@@ -569,10 +569,7 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
     };
   }, [activeItem?.id, columns, resolvedPromoCard]);
 
-  const columnsHavePromo = columns.some(
-    (c) => Boolean(c.promoCard) || c.type === "promo-card"
-  );
-  const showFeaturedPromo = Boolean(resolvedPromoCard && !columnsHavePromo);
+  const showFeaturedPromo = Boolean(resolvedPromoCard);
   const promoOnLeft = activeItem.promoCardPosition === "left";
 
   return (
@@ -632,7 +629,7 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
                     >
                       {/* Fixed Title Header */}
                       <div className={cn("relative pb-2 mb-2 shrink-0", colPadding)}>
-                        <h3 className="text-[13.5px] font-extrabold text-slate-900 tracking-normal whitespace-pre-line transition-colors">
+                        <h3 className="text-[13.5px] font-extrabold text-[#004776] tracking-normal whitespace-pre-line transition-colors">
                           {col.title}
                         </h3>
                         <div
@@ -781,7 +778,7 @@ function NavItems({
           "group/btn inline-flex items-center justify-center gap-0.5 lg:gap-1 font-bold text-[12px] lg:text-[12.5px] xl:text-[13.5px] px-2.5 xl:px-3 h-9 rounded-lg transition-all duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
           isActive
             ? "bg-[#0066FF] text-white shadow-sm shadow-[#0066FF]/20 hover:bg-[#0052CC] hover:text-white"
-            : "text-slate-800 hover:bg-[#0066FF] hover:text-white hover:shadow-sm hover:shadow-[#0066FF]/20"
+            : "text-[#004776] hover:bg-[#0066FF] hover:text-white hover:shadow-sm hover:shadow-[#0066FF]/20"
         );
 
         return (
@@ -899,7 +896,7 @@ function MobilePromoCard({
         </div>
       )}
       <div className="p-2.5 flex flex-col gap-0.5">
-        <h4 className="text-sm font-bold text-slate-900 group-hover/promo:text-[#0066FF] transition-colors line-clamp-1">
+        <h4 className="text-sm font-bold text-[#004776] group-hover/promo:text-[#0066FF] transition-colors line-clamp-1">
           {promo.title}
         </h4>
         {promo.description && (
@@ -961,7 +958,7 @@ function MobileLinkItem({
         <div className="size-1.5 rounded-full bg-[#0066FF]/50 group-hover/item:bg-white mt-2 shrink-0 ml-1 transition-colors" />
       )}
       <div className="flex items-center gap-1.5 min-w-0 flex-1">
-        <span className="text-[14.5px] sm:text-[15px] font-bold text-slate-900 group-hover/item:text-white transition-colors leading-snug flex-1 min-w-0">
+        <span className="text-[14.5px] sm:text-[15px] font-bold text-[#004776] group-hover/item:text-white transition-colors leading-snug flex-1 min-w-0">
           {link.title}
         </span>
         {(link.badge || link.featured) && (
@@ -1013,7 +1010,7 @@ function MobileCategoryBranch({
         <div className="flex items-center justify-between px-2 pt-1 pb-0.5">
           <div className="flex items-center gap-1.5 min-w-0 flex-1 pr-2">
             <div className="w-1.5 h-3.5 rounded-full bg-[#0066FF] shrink-0" />
-            <span className="text-xs font-extrabold uppercase tracking-wide text-slate-800 truncate">
+            <span className="text-xs font-extrabold uppercase tracking-wide text-[#004776] truncate">
               {column.title}
             </span>
           </div>
@@ -1248,28 +1245,11 @@ export function Header({
   );
 
   const navLinks = useMemo(() => {
-    const rawLinks =
-      Array.isArray(effectiveConfig.navLinks) &&
+    return Array.isArray(effectiveConfig.navLinks) &&
       effectiveConfig.navLinks.length > 0
-        ? effectiveConfig.navLinks
-        : DEFAULT_HEADER_DATA.navLinks;
-    const hasHome = rawLinks.some(
-      (l) => l.href === "/" || l.id === "nav-home"
-    );
-    if (!hasHome && !configOverride) {
-      return [
-        {
-          id: "nav-home",
-          name: "Home",
-          href: "/",
-          type: "link" as const,
-          position: "left" as const,
-        },
-        ...rawLinks,
-      ];
-    }
-    return rawLinks;
-  }, [effectiveConfig.navLinks, configOverride]);
+      ? effectiveConfig.navLinks
+      : DEFAULT_HEADER_DATA.navLinks;
+  }, [effectiveConfig.navLinks]);
 
   const mobileNavItems = useMemo(
     () => buildMobileNavItems(effectiveConfig),
@@ -1515,68 +1495,25 @@ export function Header({
 
   const resolvedActivePromoCard = useMemo(() => {
     if (!activeItem) return undefined;
-    if (activeItem.promoCard) return activeItem.promoCard;
-    if (previewInBuilder || builderCtx || configOverride) return undefined;
-    return DEFAULT_NAV_PROMO_CARDS[activeItem.id];
-  }, [activeItem, previewInBuilder, builderCtx, configOverride]);
+    return activeItem.promoCard;
+  }, [activeItem]);
 
   const activeColumns: NavColumnItem[] = useMemo(() => {
     if (!activeItem) return [];
     if (activeItem.columns && activeItem.columns.length > 0) {
-      // Split single oversized legacy dropdown column (>= 4 links) into 2 balanced mega-menu columns on public view
-      if (
-        activeItem.columns.length === 1 &&
-        !previewInBuilder &&
-        !builderCtx &&
-        !configOverride &&
-        (activeItem.columns[0].links?.length || 0) >= 4
-      ) {
-        const single = activeItem.columns[0];
-        const mid = Math.ceil(single.links.length / 2);
-        return [
-          {
-            ...single,
-            id: `${single.id}-a`,
-            title: single.title || activeItem.name,
-            links: single.links.slice(0, mid),
-          },
-          {
-            id: `${single.id}-b`,
-            title: "Key Resources & Guides",
-            type: "category-links",
-            links: single.links.slice(mid),
-          },
-        ];
-      }
       return activeItem.columns;
     }
     if (activeItem.children && activeItem.children.length > 0) {
-      const all = activeItem.children;
-      if (all.length <= 3) {
-        return [
-          {
-            id: `${activeItem.id}-col-1`,
-            title: activeItem.name,
-            links: all,
-          },
-        ];
-      }
-      const mid = Math.ceil(all.length / 2);
       return [
         {
           id: `${activeItem.id}-col-1`,
           title: activeItem.name,
-          links: all.slice(0, mid),
-        },
-        {
-          id: `${activeItem.id}-col-2`,
-          title: "Key Resources & Portals",
-          links: all.slice(mid),
+          links: activeItem.children,
         },
       ];
     }
     return [];
-  }, [activeItem, previewInBuilder, builderCtx, configOverride]);
+  }, [activeItem]);
 
   const hasRegistrationNav = useMemo(
     () =>
@@ -1790,7 +1727,7 @@ export function Header({
                     className="h-9.5 sm:h-11 w-auto max-w-[175px] sm:max-w-[230px] object-contain"
                   />
                 ) : (
-                  <span className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
+                  <span className="font-extrabold text-base sm:text-lg text-[#004776] tracking-tight">
                     {brandTitle}
                   </span>
                 )}
@@ -1836,7 +1773,7 @@ export function Header({
                     "relative flex items-center justify-center w-10 h-9 rounded-xl transition-all duration-200 focus:outline-none cursor-pointer border active:scale-95 shrink-0",
                     mobileMenuOpen
                       ? "bg-[#0066FF] text-white border-[#0066FF]"
-                      : "bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100"
+                      : "bg-slate-50 text-[#004776] border-slate-200 hover:bg-slate-100"
                   )}
                   aria-label={
                     mobileMenuOpen
@@ -1931,7 +1868,7 @@ export function Header({
                   <Link
                     href={logoHref}
                     onClick={closeMenu}
-                    className="font-extrabold text-base xl:text-lg text-slate-900 tracking-tight whitespace-nowrap px-2 shrink-0"
+                    className="font-extrabold text-base xl:text-lg text-[#004776] tracking-tight whitespace-nowrap px-2 shrink-0"
                   >
                     {brandTitle}
                   </Link>
@@ -1956,7 +1893,7 @@ export function Header({
                     <Link
                       href={portalHref}
                       onClick={closeMenu}
-                      className="inline-flex items-center justify-center gap-1 h-9 px-2.5 text-xs font-bold text-slate-800 hover:bg-[#0066FF] hover:text-white rounded-lg transition-all whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1 h-9 px-2.5 text-xs font-bold text-[#004776] hover:bg-[#0066FF] hover:text-white rounded-lg transition-all whitespace-nowrap"
                     >
                       <User className="size-3.5 shrink-0" />
                       <span>{portalLabel}</span>
@@ -1996,7 +1933,7 @@ export function Header({
                         className="h-12 xl:h-14 w-auto object-contain"
                       />
                     ) : (
-                      <span className="font-extrabold text-lg text-slate-900 tracking-tight">
+                      <span className="font-extrabold text-lg text-[#004776] tracking-tight">
                         {brandTitle}
                       </span>
                     )}
@@ -2006,7 +1943,7 @@ export function Header({
                       <Link
                         href={portalHref}
                         onClick={closeMenu}
-                        className="inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold text-slate-800 hover:bg-[#0066FF] hover:text-white rounded-lg transition-all duration-150 select-none whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold text-[#004776] hover:bg-[#0066FF] hover:text-white rounded-lg transition-all duration-150 select-none whitespace-nowrap"
                       >
                         <User className="size-3.5 shrink-0" />
                         <span>{portalLabel}</span>
@@ -2063,7 +2000,7 @@ export function Header({
                       className="h-11 xl:h-12 w-auto max-w-[255px] xl:max-w-[295px] object-contain"
                     />
                   ) : (
-                    <span className="font-extrabold text-base xl:text-lg text-slate-900 tracking-tight whitespace-nowrap">
+                    <span className="font-extrabold text-base xl:text-lg text-[#004776] tracking-tight whitespace-nowrap">
                       {brandTitle}
                     </span>
                   )}
@@ -2088,7 +2025,7 @@ export function Header({
                   <Link
                     href={portalHref}
                     onClick={closeMenu}
-                    className="inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold text-slate-800 hover:bg-[#0066FF] hover:text-white rounded-lg transition-all duration-150 select-none whitespace-nowrap shrink-0"
+                    className="inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold text-[#004776] hover:bg-[#0066FF] hover:text-white rounded-lg transition-all duration-150 select-none whitespace-nowrap shrink-0"
                   >
                     <User className="size-3.5 shrink-0" />
                     <span>{portalLabel}</span>
@@ -2228,8 +2165,7 @@ export function Header({
                             ]
                           : [];
                   const hasCols = cols.length > 0;
-                  const resolvedMobPromo =
-                    item.promoCard || DEFAULT_NAV_PROMO_CARDS[item.id];
+                  const resolvedMobPromo = item.promoCard;
                   const hasDirectPromo =
                     item.type !== "link" && Boolean(resolvedMobPromo);
                   const isDirectLink =
@@ -2261,7 +2197,7 @@ export function Header({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => setMobileMenuOpen(false)}
-                          className="group/btn relative flex items-center justify-between px-4 py-2.5 rounded-xl text-[14px] font-bold text-slate-800 hover:bg-slate-100 transition-all border-b border-slate-100"
+                          className="group/btn relative flex items-center justify-between px-4 py-2.5 rounded-xl text-[14px] font-bold text-[#004776] hover:bg-slate-100 transition-all border-b border-slate-100"
                         >
                           <span>{item.name}</span>
                           <ArrowUpRight className="size-3.5 text-slate-400 group-hover/btn:text-slate-700 shrink-0" />
@@ -2277,7 +2213,7 @@ export function Header({
                           "group/btn relative flex items-center justify-between px-4 py-2.5 rounded-xl text-[14px] font-bold transition-all border-b border-slate-100",
                           isItemRouteActive
                             ? "bg-[#0066FF] text-white"
-                            : "text-slate-800 hover:bg-slate-100"
+                            : "text-[#004776] hover:bg-slate-100"
                         )}
                       >
                         <span>{item.name}</span>
@@ -2307,16 +2243,16 @@ export function Header({
                           isItemRouteActive
                             ? "bg-[#0066FF] text-white"
                             : isExpanded
-                              ? "bg-slate-100 text-slate-900"
-                              : "text-slate-800 hover:bg-slate-100"
+                              ? "bg-slate-100 text-[#004776]"
+                              : "text-[#004776] hover:bg-slate-100"
                         )}
                       >
-                        <span className="truncate">{item.name}</span>
+                        <span className="whitespace-pre-line">{item.name}</span>
                         <div className="flex items-center gap-2 shrink-0">
                           {totalSubLinks > 0 && (
                             <span
                               className={cn(
-                                "text-[11px] font-mono",
+                                "text-[11px] tabular-nums font-semibold",
                                 isItemRouteActive
                                   ? "text-white/90"
                                   : isExpanded
@@ -2383,7 +2319,7 @@ export function Header({
                 <Link
                   href={portalHref}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="h-10 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-[#0066FF] text-slate-800 hover:text-white border border-slate-200 hover:border-[#0066FF] font-bold text-xs rounded-xl transition-colors"
+                  className="h-10 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-[#0066FF] text-[#004776] hover:text-white border border-slate-200 hover:border-[#0066FF] font-bold text-xs rounded-xl transition-colors"
                 >
                   <User className="w-3.5 h-3.5 shrink-0" />
                   <span>{portalLabel}</span>
@@ -2394,7 +2330,7 @@ export function Header({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="h-10 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-[#0066FF] text-slate-800 hover:text-white border border-slate-200 hover:border-[#0066FF] font-bold text-xs rounded-xl transition-colors"
+                  className="h-10 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-[#0066FF] text-[#004776] hover:text-white border border-slate-200 hover:border-[#0066FF] font-bold text-xs rounded-xl transition-colors"
                 >
                   <FileDown className="w-3.5 h-3.5 shrink-0" />
                   <span>CFP PDF</span>
@@ -2433,7 +2369,7 @@ export function Header({
                   <Search className="w-4 h-4 text-[#0066FF]" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 text-base">
+                  <h3 className="font-bold text-[#004776] text-base">
                     Search IEEE SMC 2027
                   </h3>
                   <p className="text-xs text-slate-500 font-normal">
@@ -2478,7 +2414,7 @@ export function Header({
                     );
                   }
                 }}
-                className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl text-sm sm:text-base focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition-all text-slate-900 placeholder:text-slate-400"
+                className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl text-sm sm:text-base focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition-all text-[#004776] placeholder:text-slate-400"
                 autoFocus
               />
             </div>
@@ -2496,7 +2432,7 @@ export function Header({
                   const rowInner = (
                     <>
                       <div className="min-w-0 flex-1">
-                        <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover/omni:text-white truncate flex items-center gap-1.5">
+                        <div className="text-xs sm:text-sm font-bold text-[#004776] group-hover/omni:text-white truncate flex items-center gap-1.5">
                           {isFile && (
                             <FileDown className="w-3.5 h-3.5 text-[#0066FF] group-hover/omni:text-white shrink-0" />
                           )}

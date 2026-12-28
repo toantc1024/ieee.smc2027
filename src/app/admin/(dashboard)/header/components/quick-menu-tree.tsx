@@ -80,23 +80,60 @@ export function QuickMenuTree({
   };
 
   const setItemSubLinks = (triggerId: string, nextLinks: NavSubItem[]) => {
-    updateNavItem(triggerId, (item) => ({
-      ...item,
-      type: nextLinks.length > 0 ? "dropdown" : "link",
-      promoCard: undefined,
-      children: undefined,
-      columns:
-        nextLinks.length > 0
-          ? [
-              {
-                id: item.columns?.[0]?.id || `col-${item.id}`,
-                title: item.name,
-                type: "category-links",
-                links: nextLinks,
-              },
-            ]
-          : [],
-    }));
+    updateNavItem(triggerId, (item) => {
+      if (
+        item.type === "mega" &&
+        Array.isArray(item.columns) &&
+        item.columns.length > 1
+      ) {
+        if (nextLinks.length === 0) {
+          return {
+            ...item,
+            columns: item.columns.map((col) =>
+              col.type === "promo-card" ? col : { ...col, links: [] }
+            ),
+          };
+        }
+        const linkCols = item.columns.filter((c) => c.type !== "promo-card");
+        const perCol = Math.ceil(nextLinks.length / Math.max(1, linkCols.length));
+        let cursor = 0;
+        return {
+          ...item,
+          children: undefined,
+          columns: item.columns.map((col) => {
+            if (col.type === "promo-card") return col;
+            const slice = nextLinks.slice(cursor, cursor + perCol);
+            cursor += perCol;
+            return { ...col, links: slice };
+          }),
+        };
+      }
+
+      return {
+        ...item,
+        type:
+          nextLinks.length > 0
+            ? item.type === "mega"
+              ? "mega"
+              : "dropdown"
+            : item.promoCard
+              ? "mega"
+              : "link",
+        children: undefined,
+        columns:
+          nextLinks.length > 0
+            ? [
+                {
+                  ...(item.columns?.[0] || {}),
+                  id: item.columns?.[0]?.id || `col-${item.id}`,
+                  title: item.columns?.[0]?.title || item.name,
+                  type: "category-links",
+                  links: nextLinks,
+                },
+              ]
+            : [],
+      };
+    });
   };
 
   const handleAddTopLevelLink = () => {
@@ -230,6 +267,20 @@ export function QuickMenuTree({
     subIndex: number,
     patch: Partial<NavSubItem>
   ) => {
+    if (Array.isArray(item.columns) && item.columns.length > 0) {
+      let flatCursor = 0;
+      const nextCols = item.columns.map((col) => {
+        if (col.type === "promo-card") return col;
+        const nextColLinks = (col.links || []).map((sub) => {
+          const isMatch = flatCursor === subIndex;
+          flatCursor += 1;
+          return isMatch ? { ...sub, ...patch } : sub;
+        });
+        return { ...col, links: nextColLinks };
+      });
+      updateNavItem(item.id, (curr) => ({ ...curr, columns: nextCols }));
+      return;
+    }
     const current = getFlatSubLinks(item);
     const nextLinks = current.map((sub, idx) =>
       idx === subIndex ? { ...sub, ...patch } : sub

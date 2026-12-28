@@ -106,20 +106,22 @@ function PromoCardInspector({
           <div className="grid grid-cols-2 gap-2">
             <div>
               <Label className="text-[11px] text-slate-600 mb-1 block">Title</Label>
-              <Input
+              <Textarea
                 value={promoCard.title}
                 onChange={(e) => onChange({ ...promoCard, title: e.target.value })}
+                rows={Math.min(4, Math.max(1, (promoCard.title || "").split("\n").length))}
                 placeholder="Call for Papers Open"
-                className="h-8 text-xs bg-white"
+                className="min-h-[34px] py-1.5 text-xs bg-white resize-y"
               />
             </div>
             <div>
               <Label className="text-[11px] text-slate-600 mb-1 block">Badge Label</Label>
-              <Input
+              <Textarea
                 value={promoCard.badge || ""}
                 onChange={(e) => onChange({ ...promoCard, badge: e.target.value })}
+                rows={1}
                 placeholder="CFP 2027"
-                className="h-8 text-xs bg-white"
+                className="min-h-[34px] py-1.5 text-xs bg-white resize-y"
               />
             </div>
           </div>
@@ -137,11 +139,12 @@ function PromoCardInspector({
           <div className="grid grid-cols-2 gap-2">
             <div>
               <Label className="text-[11px] text-slate-600 mb-1 block">Button Text</Label>
-              <Input
+              <Textarea
                 value={promoCard.ctaText || ""}
                 onChange={(e) => onChange({ ...promoCard, ctaText: e.target.value })}
+                rows={1}
                 placeholder="Explore Track"
-                className="h-8 text-xs bg-white"
+                className="min-h-[34px] py-1.5 text-xs bg-white resize-y"
               />
             </div>
             <div>
@@ -335,7 +338,15 @@ function LinksListEditor({
                           nextLines[lineIdx] = e.target.value;
                           updateLink(link.id, { title: nextLines.join("\n") });
                         }}
-                        placeholder={lineIdx === 0 ? "Link title" : "Line continuation"}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            const nextLines = [...titleLines];
+                            nextLines.splice(lineIdx + 1, 0, "");
+                            updateLink(link.id, { title: nextLines.join("\n") });
+                          }
+                        }}
+                        placeholder={lineIdx === 0 ? "Link title (press Enter for new line)" : "Line continuation"}
                         className="h-8 text-xs font-semibold bg-white"
                       />
                       {titleLines.length > 1 && (
@@ -673,11 +684,12 @@ function TriggerInspector({
           <Label className="text-xs font-semibold text-slate-700 mb-1 block">
             Trigger Label
           </Label>
-          <Input
+          <Textarea
             value={trigger.name}
             onChange={(e) => onUpdateTrigger({ name: e.target.value })}
+            rows={Math.min(3, Math.max(1, (trigger.name || "").split("\n").length))}
             placeholder="Conference"
-            className="h-9 text-xs font-semibold"
+            className="min-h-[36px] py-1.5 text-xs font-semibold resize-y"
           />
         </div>
 
@@ -1350,7 +1362,7 @@ function GeneralInspector({
 
           <div>
             <Label className="text-[11px] text-slate-600 mb-1 block">Button Label</Label>
-            <Input
+            <Textarea
               value={cta.label || ""}
               onChange={(e) =>
                 onUpdateConfig((prev) => ({
@@ -1358,8 +1370,9 @@ function GeneralInspector({
                   ctaButton: { ...prev.ctaButton, label: e.target.value },
                 }))
               }
+              rows={Math.min(3, Math.max(1, (cta.label || "").split("\n").length))}
               placeholder="Submit Paper"
-              className="h-8 text-xs bg-white font-semibold"
+              className="min-h-[34px] py-1.5 text-xs bg-white font-semibold resize-y"
             />
           </div>
 

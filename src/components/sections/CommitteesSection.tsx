@@ -2,7 +2,6 @@
 
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import {
   Carousel,
@@ -324,8 +323,8 @@ function CommitteeCard({
   const name = member.name?.trim() || "Committee Member";
   const resolvedBadge = member.badgeLabel?.trim() || cardBadgeLabel.trim();
   const rawPhoto =
-    typeof member.photo === "string" && member.photo.trim().length > 0
-      ? member.photo.trim()
+    typeof member.photo === "string"
+      ? member.photo.trim() || undefined
       : CHAIR_PHOTO_MAP[name];
   const photo = optimizePortraitSrc(rawPhoto);
 
@@ -370,7 +369,7 @@ function CommitteeCard({
             <span className="inline-block text-[10.5px] font-bold uppercase tracking-wider text-[#0066FF] mb-0.5 line-clamp-1">
               {member.role || "Committee Member"}
             </span>
-            <h4 className="text-sm font-bold text-slate-900 group-hover/card:text-[#0066FF] tracking-tight leading-snug transition-colors duration-200 line-clamp-1">
+            <h4 className="text-sm font-bold text-[#004776] group-hover/card:text-[#0066FF] tracking-tight leading-snug transition-colors duration-200 line-clamp-1">
               {name}
             </h4>
             <p className="text-[11.5px] text-slate-600 mt-0.5 font-normal leading-snug line-clamp-2 min-h-[32px]">
@@ -379,7 +378,7 @@ function CommitteeCard({
           </div>
 
           <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 gap-1">
-            <span className="font-semibold text-slate-900 truncate">
+            <span className="font-semibold text-[#004776] truncate">
               {member.country || "Vietnam"}
             </span>
             {resolvedBadge && (
@@ -583,11 +582,11 @@ function CommitteeGroupCarousel({
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-2 border-b border-slate-200 gap-2">
         <div className="flex items-center gap-2.5">
           <span className="w-4 h-[2px] bg-[#0066FF] shrink-0" />
-          <GroupHeadingTag className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
+          <GroupHeadingTag className="text-base sm:text-lg font-bold text-[#004776] tracking-tight">
             {groupName}
           </GroupHeadingTag>
         </div>
-        <span className="font-mono tabular-nums text-xs font-medium text-slate-500 pl-6.5 sm:pl-0">
+        <span className="tabular-nums text-xs font-medium text-slate-500 pl-6.5 sm:pl-0">
           {memberCount} {memberCount === 1 ? "Member" : "Members"}
         </span>
       </div>
@@ -679,10 +678,8 @@ export function CommitteesSection({
   cardBadgeLabel = "IEEE SMC 2027",
   groups,
 }: CommitteesSectionProps) {
-  const pathname = usePathname();
-  const isStandaloneCommitteesPage = pathname === "/committees";
-  const SectionHeadingTag = isStandaloneCommitteesPage ? "h1" : "h2";
-  const groupHeadingTag = isStandaloneCommitteesPage ? "h2" : "h3";
+  const SectionHeadingTag = "h2";
+  const groupHeadingTag = "h3";
 
   const safeGroups =
     groups === undefined
@@ -704,7 +701,7 @@ export function CommitteesSection({
       {/* 1. Page / Section Header */}
       <div className="pt-7 sm:pt-9 pb-4 w-full border-b border-slate-200">
         <div className="space-y-1 max-w-3xl">
-          <SectionHeadingTag className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-slate-900">
+          <SectionHeadingTag className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004776]">
             {hasCustomAccent ? (
               <>
                 <span>{title} </span>

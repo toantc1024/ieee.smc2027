@@ -203,8 +203,15 @@ function parseStartMinutes(timeSlot?: string): number {
 
 function normalizeTechnicalSessions(
   list: SessionItem[],
-  isInsideBuilder: boolean
+  preserveExactList: boolean
 ): SessionItem[] {
+  if (preserveExactList) {
+    return list.map((s) => ({
+      ...s,
+      day: resolveCanonicalDay(s.day, s.dayLabel),
+    }));
+  }
+
   const hasPlaceholderData = list.some(
     (s) =>
       /Nguyen Van B|Pham Thi C|Le Hoang D/i.test(`${s.chair || ""} ${s.coChair || ""}`) ||
@@ -224,10 +231,6 @@ function normalizeTechnicalSessions(
       authors: fixManuscriptCopy(p.authors),
     })),
   }));
-
-  if (isInsideBuilder) {
-    return cleaned;
-  }
 
   const presentDays = new Set(cleaned.map((s) => s.day));
   for (const [confDay] of OFFICIAL_CONFERENCE_DAYS) {
@@ -293,7 +296,7 @@ export function TechnicalSessionsBlock({
   showCta = true,
 }: TechnicalSessionsBlockProps) {
   const isInsideBuilder = Boolean(useContext(BuilderBlockContext));
-  const hasExplicitSessions = Array.isArray(sessionsProp) && sessionsProp.length > 0;
+  const hasExplicitSessions = Array.isArray(sessionsProp);
   const [fetchedSessions, setFetchedSessions] = useState<SessionItem[] | null>(null);
   const [isFetching, setIsFetching] = useState(
     Boolean(!isInsideBuilder && syncFromDatabase && !hasExplicitSessions)
@@ -304,15 +307,21 @@ export function TechnicalSessionsBlock({
     ? hasExplicitSessions
       ? sessionsProp!
       : DEFAULT_TECHNICAL_SESSIONS
-    : fetchedSessions && fetchedSessions.length > 0
-      ? fetchedSessions
-      : hasExplicitSessions
-        ? sessionsProp!
-        : DEFAULT_TECHNICAL_SESSIONS;
+    : hasExplicitSessions && !syncFromDatabase
+      ? sessionsProp!
+      : fetchedSessions && fetchedSessions.length > 0
+        ? fetchedSessions
+        : hasExplicitSessions
+          ? sessionsProp!
+          : DEFAULT_TECHNICAL_SESSIONS;
 
   const sessions = useMemo(
-    () => normalizeTechnicalSessions(rawSessions, isInsideBuilder),
-    [rawSessions, isInsideBuilder]
+    () =>
+      normalizeTechnicalSessions(
+        rawSessions,
+        isInsideBuilder || hasExplicitSessions
+      ),
+    [rawSessions, isInsideBuilder, hasExplicitSessions]
   );
 
   const loading =
@@ -465,7 +474,7 @@ export function TechnicalSessionsBlock({
               <CalendarClock className="size-3.5" />
               October 6–10, 2027 · Sheraton Saigon
             </span>
-            <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight leading-tight text-slate-900">
+            <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight leading-tight text-[#004776]">
               {title}
             </h1>
             {subtitle && (
@@ -495,7 +504,7 @@ export function TechnicalSessionsBlock({
       >
         <div className="space-y-4">
           {/* Crisp Active Blue Pre-Acceptance Notice Banner */}
-          <div className="rounded-2xl bg-[#EBF3FF] text-slate-900 p-4 sm:p-5 border border-[#0066FF]/25 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="rounded-2xl bg-[#EBF3FF] text-[#004776] p-4 sm:p-5 border border-[#0066FF]/25 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
               <div className="size-10 rounded-xl bg-white border border-[#0066FF]/20 shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
                 <FileCheck2 className="size-5 text-[#0066FF]" />
@@ -505,13 +514,13 @@ export function TechnicalSessionsBlock({
                   <span className="px-2 py-0.5 rounded-md bg-[#0066FF] text-white text-[11px] font-bold uppercase tracking-wider">
                     Call for Papers Active
                   </span>
-                  <span className="text-xs text-[#0066FF] font-mono font-bold">
+                  <span className="text-xs text-[#0066FF] font-bold">
                     Full Paper Deadline: April 08, 2027
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                   Final PaperCept presentation IDs and room assignments publish after{" "}
-                  <strong className="text-slate-950">May 30, 2027</strong> acceptance
+                  <strong className="text-[#004776]">May 30, 2027</strong> acceptance
                   notifications. Indicative track architecture is previewed below.
                 </p>
               </div>
@@ -576,7 +585,7 @@ export function TechnicalSessionsBlock({
           {showCta && (
             <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1 max-w-2xl">
-                <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                <h3 className="text-base sm:text-lg font-bold text-[#004776]">
                   {ctaTitle}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">

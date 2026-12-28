@@ -77,6 +77,7 @@ export interface RegistrationWizardBlockProps {
   title?: string;
   subtitle?: string;
   continueLabel?: string;
+  footerNote?: string;
   defaultCurrency?: "VND" | "USD";
   extraPageVnd?: number;
   extraPageUsd?: number;
@@ -89,12 +90,13 @@ export function RegistrationWizardBlock({
   title = "Online Registration Checkout",
   subtitle,
   continueLabel = "Continue to Delegate Details",
+  footerNote,
   defaultCurrency = "USD",
   extraPageVnd = 3750000,
   extraPageUsd = 150,
   extraBanquetVnd = 2250000,
   extraBanquetUsd = 90,
-  tiers = DEFAULT_EDITABLE_REGISTRATION_TIERS,
+  tiers,
 }: RegistrationWizardBlockProps) {
   const [currentStep, setCurrentStep] = useState<RegistrationStep>("TIER");
   const [selectedTier, setSelectedTier] = useState<FeeTier["id"]>("AUTHOR");
@@ -104,28 +106,33 @@ export function RegistrationWizardBlock({
   const currency = currencyOverride ?? defaultCurrency;
 
   const normalizedTiers = useMemo<FeeTier[]>(() => {
-    if (!Array.isArray(tiers) || tiers.length === 0) {
+    if (!Array.isArray(tiers)) {
       return (Object.values(REGISTRATION_FEES) as FeeTier[]).map((tier) => ({
         ...tier,
         label: normalizeStudentLifeTierLabel(tier.id, tier.label),
         description: normalizeStudentLifeTierDesc(tier.id, tier.description),
       }));
     }
+    if (tiers.length === 0) return [];
     return tiers.map((t, index) => {
       const fallback =
         REGISTRATION_FEES[t.id] ||
         (Object.values(REGISTRATION_FEES)[index] as FeeTier) ||
         REGISTRATION_FEES.AUTHOR;
       const resolvedId = t.id || fallback.id;
-      const rawLabel = t.label || fallback.label;
-      const rawDesc = t.description ?? fallback.description;
       return {
         id: resolvedId,
-        label: normalizeStudentLifeTierLabel(resolvedId, rawLabel),
-        badge: t.badge || fallback.badge,
-        vnd: Number(t.vnd) || fallback.vnd,
-        usd: Number(t.usd) || fallback.usd,
-        description: normalizeStudentLifeTierDesc(resolvedId, rawDesc),
+        label: t.label ?? fallback.label,
+        badge: t.badge ?? fallback.badge,
+        vnd:
+          t.vnd !== undefined && t.vnd !== null && !Number.isNaN(Number(t.vnd))
+            ? Number(t.vnd)
+            : fallback.vnd,
+        usd:
+          t.usd !== undefined && t.usd !== null && !Number.isNaN(Number(t.usd))
+            ? Number(t.usd)
+            : fallback.usd,
+        description: t.description ?? fallback.description,
         requiresPaper: t.requiresPaper ?? fallback.requiresPaper,
         features: Array.isArray(t.features)
           ? t.features
@@ -379,6 +386,7 @@ export function RegistrationWizardBlock({
       <RegistrationStepperHeader
         currentStep={currentStep}
         title={title}
+        subtitle={subtitle}
         currency={currentStep === "TIER" ? currency : undefined}
         onChangeCurrency={currentStep === "TIER" ? handleCurrencyChange : undefined}
         onStepSelect={(step) => {
@@ -412,6 +420,7 @@ export function RegistrationWizardBlock({
             heading={title}
             subheading={subtitle}
             continueLabel={continueLabel}
+            footerNote={footerNote}
             hideHeader
             onSelectTier={setSelectedTier}
             onChangeCurrency={handleCurrencyChange}

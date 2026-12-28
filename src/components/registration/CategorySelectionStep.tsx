@@ -24,20 +24,11 @@ interface CategorySelectionStepProps {
   heading?: string;
   subheading?: string;
   continueLabel?: string;
+  footerNote?: string;
   hideHeader?: boolean;
   onSelectTier: (tier: FeeTier["id"]) => void;
   onChangeCurrency: (currency: "VND" | "USD") => void;
   onNext: () => void;
-}
-
-function resolveTierLabel(tier: FeeTier): string {
-  if (
-    tier.id === "STUDENT" &&
-    /^Student Delegate(\s+or\s+IEEE\s+Life\s+Member)?$/i.test(tier.label.trim())
-  ) {
-    return "Student or IEEE Life Member";
-  }
-  return tier.label;
 }
 
 export function CategorySelectionStep({
@@ -47,16 +38,16 @@ export function CategorySelectionStep({
   heading = "1. Select Delegate Category",
   subheading,
   continueLabel = "Continue to Delegate Details",
+  footerNote,
   hideHeader = false,
   onSelectTier,
   onChangeCurrency,
   onNext,
 }: CategorySelectionStepProps) {
   const motionSafe = useMotionSafe();
-  const tierList =
-    Array.isArray(tiers) && tiers.length > 0
-      ? tiers
-      : (Object.values(REGISTRATION_FEES) as FeeTier[]);
+  const tierList = Array.isArray(tiers)
+    ? tiers
+    : (Object.values(REGISTRATION_FEES) as FeeTier[]);
 
   return (
     <div className="space-y-5">
@@ -64,15 +55,15 @@ export function CategorySelectionStep({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A] tracking-tight">
+              <h3 className="text-lg sm:text-xl font-extrabold text-[#004776] tracking-tight">
                 {heading}
               </h3>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-[11px] font-bold">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs font-bold">
                 Early Bird • Closes Jul 05
               </span>
             </div>
             {subheading && (
-              <p className="text-xs sm:text-sm text-slate-600 mt-1">{subheading}</p>
+              <p className="text-sm sm:text-base text-slate-600 mt-1">{subheading}</p>
             )}
           </div>
 
@@ -85,7 +76,7 @@ export function CategorySelectionStep({
                   type="button"
                   onClick={() => onChangeCurrency(curr)}
                   className={`relative px-3.5 py-1.5 rounded-lg cursor-pointer transition-colors ${
-                    active ? "text-white" : "text-slate-600 hover:text-[#0F172A]"
+                    active ? "text-white" : "text-slate-600 hover:text-[#004776]"
                   }`}
                 >
                   {active && (
@@ -107,11 +98,10 @@ export function CategorySelectionStep({
         {tierList.map((tier, idx) => {
           const isSelected = selectedTier === tier.id;
           const isSmcsMember = tier.id === "IEEE_MEMBER" || tier.id === "AUTHOR";
-          const displayLabel = resolveTierLabel(tier);
 
           return (
             <motion.div
-              key={tier.id || idx}
+              key={`${tier.id}-${idx}`}
               {...subItemAttr(["tiers", idx])}
               whileHover={motionSafe ? { y: -3 } : undefined}
               transition={SPRING_LIFT}
@@ -131,7 +121,7 @@ export function CategorySelectionStep({
                         ? "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/30"
                         : isSmcsMember
                           ? "bg-[#EBF3FF]/75 text-[#0066FF] border-[#0066FF]/20"
-                          : "bg-slate-100 text-slate-700 border-slate-200"
+                          : "bg-slate-100 text-[#004776] border-slate-200"
                     }`}
                   >
                     {tier.badge}
@@ -141,10 +131,10 @@ export function CategorySelectionStep({
                   )}
                 </div>
 
-                <h3 className="text-[15px] leading-5 font-bold text-[#0F172A] min-h-[40px] mb-1.5">
-                  {displayLabel}
+                <h3 className="text-base sm:text-[17px] leading-snug font-bold text-[#004776] min-h-[44px] mb-1.5">
+                  {tier.label}
                 </h3>
-                <p className="text-xs text-slate-600 leading-[18px] min-h-[54px] mb-4">
+                <p className="text-[13.5px] text-slate-600 leading-relaxed min-h-[58px] mb-4">
                   {tier.description}
                 </p>
               </div>
@@ -153,14 +143,14 @@ export function CategorySelectionStep({
               <div className="pt-3.5 border-t border-slate-200/80 mb-3.5">
                 <div
                   className={`text-2xl font-extrabold tabular-nums tracking-tight ${
-                    isSelected ? "text-[#0066FF]" : "text-[#0F172A]"
+                    isSelected ? "text-[#0066FF]" : "text-[#004776]"
                   }`}
                 >
                   {currency === "VND"
                     ? formatVND(Number(tier.vnd) || 0)
                     : formatUSD(Number(tier.usd) || 0)}
                 </div>
-                <div className="text-xs text-slate-500 font-medium tabular-nums mt-0.5">
+                <div className="text-xs sm:text-[13px] text-slate-500 font-medium tabular-nums mt-0.5">
                   Approx.{" "}
                   {currency === "VND"
                     ? formatUSD(Number(tier.usd) || 0)
@@ -168,9 +158,13 @@ export function CategorySelectionStep({
                 </div>
               </div>
 
-              <ul className="space-y-1.5 text-xs text-slate-700 flex-1">
+              <ul className="space-y-1.5 text-[13.5px] text-[#004776]/95 flex-1">
                 {(tier.features || []).map((perk: string, i: number) => (
-                  <li key={i} className="flex items-start gap-2">
+                  <li
+                    key={i}
+                    {...subItemAttr(["tiers", idx, "features", i])}
+                    className="flex items-start gap-2"
+                  >
                     <Check className="size-3.5 text-[#0066FF] shrink-0 mt-0.5" />
                     <span>{perk}</span>
                   </li>
@@ -182,11 +176,15 @@ export function CategorySelectionStep({
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-        <p className="text-xs font-medium text-slate-600">
-          Early Bird rates active through{" "}
-          <strong className="font-bold text-[#0F172A]">July 05, 2027</strong> •
-          Includes IEEE Xplore® proceedings, kit &amp; official receipt
-        </p>
+        {footerNote !== undefined ? (
+          <p className="text-[13.5px] font-medium text-slate-600">{footerNote}</p>
+        ) : (
+          <p className="text-[13.5px] font-medium text-slate-600">
+            Early Bird rates active through{" "}
+            <strong className="font-bold text-[#004776]">July 05, 2027</strong> •
+            Includes IEEE Xplore® proceedings, kit &amp; official receipt
+          </p>
+        )}
         <Button
           type="button"
           variant="default"
