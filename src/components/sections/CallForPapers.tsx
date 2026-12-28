@@ -100,7 +100,7 @@ export const DEFAULT_CFP_WORKFLOW_STEPS: CfpWorkflowStepItem[] = [
 export const DEFAULT_CFP_AUTHOR_RULES: CfpAuthorRuleItem[] = [
   {
     label: "Page Budget",
-    value: "6 pages standard • up to +2 extra pages with $150/page fee",
+    value: "6 pages standard • up to +2 paid overlength pages",
   },
   {
     label: "Review Standard",

@@ -101,7 +101,7 @@ export const DEFAULT_PAYMENT_CHANNELS: PaymentChannelItem[] = [
       },
       {
         label: "Early Bird Cutoff",
-        value: "July 05, 2027 • From $580 Author",
+        value: "Before August 05, 2027 • Official USD Schedule",
       },
       {
         label: "Accepted Cards",

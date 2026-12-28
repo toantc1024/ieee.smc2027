@@ -473,6 +473,40 @@ function migrateSinglePage(page, sessionsFromDb) {
       nextProps.email = "ieeesmc2027@hcmute.edu.vn";
     }
     if (
+      (b.type === "FAQ" || b.type === "FaqAccordionSection") &&
+      typeof nextProps.title === "string" &&
+      /^Studio Live Synced Heading\s+[a-z0-9]+$/i.test(nextProps.title.trim())
+    ) {
+      nextProps.title = "Frequently Asked Questions";
+    }
+    if (
+      b.type === "SubmissionCountdown" &&
+      typeof nextProps.title === "string" &&
+      /^Workshop Proposal Deadline:?$/i.test(nextProps.title.trim())
+    ) {
+      if (slug === "submissions" || slug === "call-for-papers" || slug === "home") {
+        nextProps.title = "Paper Submission Deadline";
+        nextProps.deadlineText = "April 08, 2027";
+        nextProps.calendarEventTitle = "IEEE SMC 2027 Paper Submission Deadline";
+        nextProps.calendarDates = "20270408T000000Z/20270409T115959Z";
+        nextProps.secondaryButtonLabel = "CFP PDF";
+        nextProps.cfpPdfUrl = "/cfp-ieee-smc-2027.pdf";
+      } else if (slug === "call-for-special-sessions") {
+        nextProps.title = "Special Session Proposal Deadline";
+        nextProps.calendarEventTitle = "IEEE SMC 2027 Special Session Proposal Deadline";
+        if (/^CFW\s+PDF$/i.test(String(nextProps.secondaryButtonLabel || "").trim())) {
+          nextProps.secondaryButtonLabel = "CFSS PDF";
+        }
+      } else if (slug === "call-for-tutorials") {
+        nextProps.title = "Tutorial Proposal Deadline";
+        nextProps.calendarEventTitle = "IEEE SMC 2027 Tutorial Proposal Deadline";
+        if (/^CFW\s+PDF$/i.test(String(nextProps.secondaryButtonLabel || "").trim())) {
+          nextProps.secondaryButtonLabel = "CFT PDF";
+          nextProps.cfpPdfUrl = "/api/images/public/uploads/1797838568392-CALL_FOR_TUTORIALS.pdf";
+        }
+      }
+    }
+    if (
       b.type === "TechnicalSessionsBlock" &&
       Array.isArray(sessionsFromDb) &&
       sessionsFromDb.length > 0 &&

@@ -92,7 +92,7 @@ export default async function RegistrationPage({
                   <CalendarClock className="size-6" />
                 </div>
                 <div className="space-y-1.5">
-                  <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                  <h1 className="text-xl sm:text-2xl font-extrabold text-[#004776] tracking-tight">
                     Online Registration &amp; Fee Payment Is Currently Closed
                   </h1>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
