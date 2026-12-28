@@ -18,7 +18,7 @@ const inter = Inter({
 export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = {
-  themeColor: "#0066FF",
+  themeColor: "#023051",
   width: "device-width",
   initialScale: 1,
 };
@@ -174,7 +174,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdEvent) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-[#004776] font-sans selection:bg-[#0066FF] selection:text-white relative">
+      <body className="min-h-full flex flex-col bg-white text-[#023051] font-sans selection:bg-[#023051] selection:text-white relative">
         <Header initialConfig={layoutSettings.header} />
 
         {/* Main Content */}

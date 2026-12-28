@@ -62,11 +62,11 @@ export function CfpSubscribe({
         <ViewportReveal className="bg-white border border-slate-200 shadow-sm rounded-2xl p-6 sm:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-7 space-y-2.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0066FF] text-white text-[11px] font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#023051] text-white text-[11px] font-bold uppercase tracking-wider">
                 <BellRing className="size-3.5" />
                 Author Alert Service
               </span>
-              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#004776]">
+              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#023051]">
                 {title}
               </h3>
               {subtitle && (
@@ -85,16 +85,16 @@ export function CfpSubscribe({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.22 }}
-                    className="p-4 bg-slate-50 text-[#004776] border border-slate-200 rounded-xl flex items-start justify-between gap-3"
+                    className="p-4 bg-slate-50 text-[#023051] border border-slate-200 rounded-xl flex items-start justify-between gap-3"
                   >
                     <div className="flex items-start gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-[#0066FF] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-5 h-5 text-[#023051] shrink-0 mt-0.5" />
                       <div className="text-xs sm:text-sm text-slate-600">
-                        <span className="font-extrabold text-[#004776] block text-sm">
+                        <span className="font-extrabold text-[#023051] block text-sm">
                           Alert Subscription Confirmed
                         </span>
                         {successMessage}{" "}
-                        <strong className="text-[#0066FF]">{email}</strong>.
+                        <strong className="text-[#023051]">{email}</strong>.
                       </div>
                     </div>
                     <button
@@ -103,7 +103,7 @@ export function CfpSubscribe({
                         setSubmitted(false);
                         setEmail("");
                       }}
-                      className="text-xs font-bold text-[#0066FF] hover:text-[#0052CC] underline shrink-0 cursor-pointer"
+                      className="text-xs font-bold text-[#023051] hover:text-[#03406B] underline shrink-0 cursor-pointer"
                     >
                       Change
                     </button>
@@ -133,12 +133,12 @@ export function CfpSubscribe({
                           setEmail(e.target.value);
                           if (errorMsg) setErrorMsg(null);
                         }}
-                        className="grow px-4 h-11 bg-white text-[#004776] text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0066FF] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/15 placeholder:text-slate-400 disabled:opacity-60 transition-colors"
+                        className="grow px-4 h-11 bg-white text-[#023051] text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#023051] focus:outline-none focus:ring-2 focus:ring-[#023051]/15 placeholder:text-slate-400 disabled:opacity-60 transition-colors"
                       />
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="h-11 px-5 bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shrink-0 flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer shadow-xs whitespace-nowrap"
+                        className="h-11 px-5 bg-[#023051] hover:bg-[#03406B] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shrink-0 flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer shadow-xs whitespace-nowrap"
                       >
                         {submitting ? (
                           <Loader2 className="w-4 h-4 animate-spin" />

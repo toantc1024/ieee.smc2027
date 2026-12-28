@@ -332,7 +332,7 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
       )}
       {/* ── 0. High-Resolution Hero Cover Image ── */}
       {coverImage && (
-        <section className="relative z-20 w-full overflow-hidden bg-[#EBF4FB] border-b border-[#D4E4F2] p-0 m-0">
+        <section className="relative z-20 w-full overflow-hidden bg-[#E8EFF5] border-b border-[#C8D7E3] p-0 m-0">
           <div className="relative w-full aspect-[21/9] max-h-[55vh]">
             <Image
               src={coverImage}
@@ -348,7 +348,7 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
       )}
 
       {/* ── 1. Sticky Breadcrumb Bar in IEEE Blue ── */}
-      <section className="sticky top-16 sm:top-[72px] z-40 w-full bg-[#00629B] text-white overflow-hidden border-b border-[#004F7C]">
+      <section className="sticky top-16 sm:top-[72px] z-40 w-full bg-[#023051] text-white overflow-hidden border-b border-[#03406B]">
         <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-2.5 relative z-10">
           <div className="flex items-center text-xs sm:text-sm">
             <nav
@@ -385,45 +385,45 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
           <div className="flex flex-wrap gap-2 mb-3">
             <Link
               href="/news"
-              className="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold text-[#00629B] bg-[#EBF4FB] border border-[#BFD5EA] hover:bg-[#00629B] hover:text-white transition-colors"
+              className="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold text-[#023051] bg-[#E8EFF5] border border-[#C8D7E3] hover:bg-[#023051] hover:text-white transition-colors"
             >
               {post.category}
             </Link>
           </div>
 
-          <h1 className="w-full text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#004B87] leading-tight mb-4">
+          <h1 className="w-full text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#023051] leading-tight mb-4">
             {post.title}
           </h1>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-y border-[#D4E4F2] text-xs sm:text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-y border-[#C8D7E3] text-xs sm:text-sm">
             <div className="flex items-center gap-2.5">
-              <div className="size-8 rounded-full bg-[#EBF4FB] text-[#00629B] flex items-center justify-center border border-[#BFD5EA] shrink-0 font-bold text-xs uppercase">
+              <div className="size-8 rounded-full bg-[#E8EFF5] text-[#023051] flex items-center justify-center border border-[#C8D7E3] shrink-0 font-bold text-xs uppercase">
                 {post.authorName.trim().charAt(0)}
               </div>
-              <span className="block text-xs sm:text-sm font-semibold text-[#004B87] leading-tight">
+              <span className="block text-xs sm:text-sm font-semibold text-[#023051] leading-tight">
                 {post.authorName}
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-[#3B5F8A] font-medium">
               <div className="flex items-center gap-1.5">
-                <Calendar className="size-3.5 text-[#00629B]" />
+                <Calendar className="size-3.5 text-[#023051]" />
                 <span>{formattedDate}</span>
               </div>
 
               {post.views > 0 && (
                 <>
-                  <div className="w-1 h-1 bg-[#BFD5EA] rounded-full hidden sm:block" />
+                  <div className="w-1 h-1 bg-[#C8D7E3] rounded-full hidden sm:block" />
                   <div className="flex items-center gap-1.5">
-                    <Eye className="size-3.5 text-[#00629B]" />
+                    <Eye className="size-3.5 text-[#023051]" />
                     <span>{post.views.toLocaleString("en-US")} views</span>
                   </div>
                 </>
               )}
 
-              <div className="w-1 h-1 bg-[#BFD5EA] rounded-full hidden sm:block" />
+              <div className="w-1 h-1 bg-[#C8D7E3] rounded-full hidden sm:block" />
               <div className="flex items-center gap-1.5">
-                <Clock className="size-3.5 text-[#00629B]" />
+                <Clock className="size-3.5 text-[#023051]" />
                 <span>{readingTimeMin} min read</span>
               </div>
             </div>
@@ -440,7 +440,7 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
 
           <article className="post-public-article flex-1 min-w-0 w-full max-w-3xl space-y-5 sm:space-y-6">
             {post.summary && (
-              <div className="rounded-md border-l-4 border-[#00629B] bg-[#F4F8FD] p-4">
+              <div className="rounded-md border-l-4 border-[#023051] bg-[#F4F8FD] p-4">
                 <p className="text-sm sm:text-[15px] font-normal text-[#2A4D77] leading-relaxed italic">
                   &ldquo;{post.summary}&rdquo;
                 </p>
@@ -449,7 +449,7 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
 
             <div className="tiptap-content-wrapper">
               <div
-                className="tiptap post-reader prose sm:prose-lg max-w-none text-[#2A4D77] leading-[1.78] font-sans prose-headings:font-bold prose-headings:text-[#004B87] prose-headings:tracking-tight prose-strong:text-[#004B87] prose-a:text-[#00629B] prose-a:font-semibold hover:prose-a:underline prose-img:rounded-md prose-img:border prose-img:border-[#D4E4F2] prose-blockquote:border-l-[#00629B] prose-blockquote:bg-[#F4F8FD] prose-blockquote:p-4 prose-blockquote:rounded-r-md prose-table:border prose-table:border-[#D4E4F2] prose-th:bg-[#EBF4FB] prose-th:text-[#004B87] prose-th:font-semibold"
+                className="tiptap post-reader prose sm:prose-lg max-w-none text-[#2A4D77] leading-[1.78] font-sans prose-headings:font-bold prose-headings:text-[#023051] prose-headings:tracking-tight prose-strong:text-[#023051] prose-a:text-[#023051] prose-a:font-semibold hover:prose-a:underline prose-img:rounded-md prose-img:border prose-img:border-[#C8D7E3] prose-blockquote:border-l-[#023051] prose-blockquote:bg-[#F4F8FD] prose-blockquote:p-4 prose-blockquote:rounded-r-md prose-table:border prose-table:border-[#C8D7E3] prose-th:bg-[#E8EFF5] prose-th:text-[#023051] prose-th:font-semibold"
                 dangerouslySetInnerHTML={{
                   __html:
                     post.content.includes("<") && post.content.includes(">")
@@ -459,16 +459,16 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
               />
             </div>
 
-            <div className="pt-5 border-t border-[#D4E4F2] flex flex-wrap items-center gap-2">
+            <div className="pt-5 border-t border-[#C8D7E3] flex flex-wrap items-center gap-2">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[#52739C] mr-1">
-                <Tag className="size-3.5 text-[#00629B]" />
+                <Tag className="size-3.5 text-[#023051]" />
                 <span>Tags:</span>
               </div>
               {["IEEE SMC 2027", "IEEE SMC Society", post.category, "Ho Chi Minh City"].map(
                 (tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium text-[#00629B] bg-[#EBF4FB] border border-[#BFD5EA]"
+                    className="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium text-[#023051] bg-[#E8EFF5] border border-[#C8D7E3]"
                   >
                     #{tag.replace(/\s+/g, "")}
                   </span>
@@ -476,27 +476,27 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
               )}
             </div>
 
-            <div className="rounded-lg border border-[#D4E4F2] bg-[#F4F8FD] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="rounded-lg border border-[#C8D7E3] bg-[#F4F8FD] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="size-9 rounded-md bg-[#00629B] text-white flex items-center justify-center shrink-0 font-bold text-xs">
+                <div className="size-9 rounded-md bg-[#023051] text-white flex items-center justify-center shrink-0 font-bold text-xs">
                   IEEE
                 </div>
                 <div>
-                  <h4 className="text-sm sm:text-[15px] font-bold text-[#004B87] leading-snug">
+                  <h4 className="text-sm sm:text-[15px] font-bold text-[#023051] leading-snug">
                     IEEE SMC 2027 Organizing Secretariat
                   </h4>
                   <p className="text-xs text-[#3B5F8A] mt-0.5">
-                    Contact: <span className="text-[#00629B] font-semibold">{contactEmail}</span>
+                    Contact: <span className="text-[#023051] font-semibold">{contactEmail}</span>
                   </p>
                 </div>
               </div>
 
               <Link
                 href="/#contact"
-                className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-md bg-white border border-[#BFD5EA] text-xs font-semibold text-[#004B87] hover:border-[#00629B] hover:text-[#00629B] transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-md bg-white border border-[#C8D7E3] text-xs font-semibold text-[#023051] hover:border-[#023051] hover:text-[#023051] transition-colors shrink-0"
               >
                 <span>Contact Secretariat</span>
-                <ChevronRight className="size-3.5 text-[#00629B]" />
+                <ChevronRight className="size-3.5 text-[#023051]" />
               </Link>
             </div>
 
@@ -509,20 +509,20 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
         </div>
       </div>
 
-      <div className="w-full border-t border-[#D4E4F2] my-6 sm:my-8" />
+      <div className="w-full border-t border-[#C8D7E3] my-6 sm:my-8" />
 
       {/* ── 4. Full Width Sections Under the Post ── */}
       <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] pb-12 sm:pb-16 space-y-8 sm:space-y-10">
         <section className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {/* Card 1: Important Conference Milestones */}
-          <div className="rounded-lg border border-[#D4E4F2] bg-white p-5 flex flex-col justify-between gap-4">
+          <div className="rounded-lg border border-[#C8D7E3] bg-white p-5 flex flex-col justify-between gap-4">
             <div className="space-y-3.5">
               <div className="flex items-center justify-between border-b border-[#E6F0FA] pb-2.5">
-                <h3 className="text-sm sm:text-base font-bold text-[#004B87] flex items-center gap-2">
-                  <Calendar className="size-4 text-[#00629B]" />
+                <h3 className="text-sm sm:text-base font-bold text-[#023051] flex items-center gap-2">
+                  <Calendar className="size-4 text-[#023051]" />
                   <span>Important Dates</span>
                 </h3>
-                <span className="text-xs font-bold text-[#00629B] bg-[#EBF4FB] px-2 py-0.5 rounded border border-[#BFD5EA]">
+                <span className="text-xs font-bold text-[#023051] bg-[#E8EFF5] px-2 py-0.5 rounded border border-[#C8D7E3]">
                   2027
                 </span>
               </div>
@@ -533,16 +533,16 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
                     key={mIdx}
                     className={`p-2.5 rounded-md flex flex-col gap-1 border ${
                       m.highlight
-                        ? "bg-[#EBF4FB] border-[#BFD5EA]"
-                        : "bg-[#F4F8FD] border-[#D4E4F2]"
+                        ? "bg-[#E8EFF5] border-[#C8D7E3]"
+                        : "bg-[#F4F8FD] border-[#C8D7E3]"
                     }`}
                   >
-                    <span className="font-bold line-clamp-1 text-[#004B87]">
+                    <span className="font-bold line-clamp-1 text-[#023051]">
                       {m.title}
                     </span>
                     <span className="flex items-center justify-between gap-2 text-[#3B5F8A]">
                       <span className="font-medium capitalize">{m.label}</span>
-                      <span className="font-bold text-[#00629B]">
+                      <span className="font-bold text-[#023051]">
                         {m.date}
                       </span>
                     </span>
@@ -553,7 +553,7 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
 
             <Link
               href="/submissions#dates"
-              className="inline-flex items-center justify-center gap-1.5 h-8.5 px-4 rounded-md bg-[#00629B] hover:bg-[#004F7C] text-white text-xs font-semibold transition-colors self-start"
+              className="inline-flex items-center justify-center gap-1.5 h-8.5 px-4 rounded-md bg-[#023051] hover:bg-[#03406B] text-white text-xs font-semibold transition-colors self-start"
             >
               <span>View Full Timeline</span>
               <ChevronRight className="size-3.5" />
@@ -561,11 +561,11 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
           </div>
 
           {/* Card 2: Key Resources & Downloads */}
-          <div className="rounded-lg border border-[#D4E4F2] bg-white p-5 flex flex-col justify-between gap-4">
+          <div className="rounded-lg border border-[#C8D7E3] bg-white p-5 flex flex-col justify-between gap-4">
             <div className="space-y-3.5">
               <div className="border-b border-[#E6F0FA] pb-2.5">
-                <h3 className="text-sm sm:text-base font-bold text-[#004B87] flex items-center gap-2">
-                  <Download className="size-4 text-[#00629B]" />
+                <h3 className="text-sm sm:text-base font-bold text-[#023051] flex items-center gap-2">
+                  <Download className="size-4 text-[#023051]" />
                   <span>Conference Resources</span>
                 </h3>
               </div>
@@ -575,53 +575,53 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
                   href={cfpPdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2.5 rounded-md border border-[#D4E4F2] hover:border-[#00629B] hover:bg-[#F4F8FD] transition-colors group"
+                  className="flex items-center justify-between p-2.5 rounded-md border border-[#C8D7E3] hover:border-[#023051] hover:bg-[#F4F8FD] transition-colors group"
                 >
-                  <div className="flex items-center gap-2 text-[#004B87] font-semibold">
-                    <FileText className="size-3.5 text-[#00629B]" />
+                  <div className="flex items-center gap-2 text-[#023051] font-semibold">
+                    <FileText className="size-3.5 text-[#023051]" />
                     <span>Call for Papers PDF</span>
                   </div>
-                  <Download className="size-3.5 text-[#52739C] group-hover:text-[#00629B] transition-colors" />
+                  <Download className="size-3.5 text-[#52739C] group-hover:text-[#023051] transition-colors" />
                 </a>
 
                 <Link
                   href="/travel"
-                  className="flex items-center justify-between p-2.5 rounded-md border border-[#D4E4F2] hover:border-[#00629B] hover:bg-[#F4F8FD] transition-colors group"
+                  className="flex items-center justify-between p-2.5 rounded-md border border-[#C8D7E3] hover:border-[#023051] hover:bg-[#F4F8FD] transition-colors group"
                 >
-                  <div className="flex items-center gap-2 text-[#004B87] font-semibold">
-                    <MapPin className="size-3.5 text-[#00629B]" />
+                  <div className="flex items-center gap-2 text-[#023051] font-semibold">
+                    <MapPin className="size-3.5 text-[#023051]" />
                     <span>Venue &amp; Travel Guide</span>
                   </div>
-                  <ChevronRight className="size-3.5 text-[#52739C] group-hover:text-[#00629B] transition-colors" />
+                  <ChevronRight className="size-3.5 text-[#52739C] group-hover:text-[#023051] transition-colors" />
                 </Link>
 
                 <Link
                   href="/submissions"
-                  className="flex items-center justify-between p-2.5 rounded-md border border-[#D4E4F2] hover:border-[#00629B] hover:bg-[#F4F8FD] transition-colors group"
+                  className="flex items-center justify-between p-2.5 rounded-md border border-[#C8D7E3] hover:border-[#023051] hover:bg-[#F4F8FD] transition-colors group"
                 >
-                  <div className="flex items-center gap-2 text-[#004B87] font-semibold">
-                    <GraduationCap className="size-3.5 text-[#00629B]" />
+                  <div className="flex items-center gap-2 text-[#023051] font-semibold">
+                    <GraduationCap className="size-3.5 text-[#023051]" />
                     <span>Submit Paper &amp; CFP</span>
                   </div>
-                  <ChevronRight className="size-3.5 text-[#52739C] group-hover:text-[#00629B] transition-colors" />
+                  <ChevronRight className="size-3.5 text-[#52739C] group-hover:text-[#023051] transition-colors" />
                 </Link>
 
                 <Link
                   href="/#contact"
-                  className="flex items-center justify-between p-2.5 rounded-md border border-[#D4E4F2] hover:border-[#00629B] hover:bg-[#F4F8FD] transition-colors group"
+                  className="flex items-center justify-between p-2.5 rounded-md border border-[#C8D7E3] hover:border-[#023051] hover:bg-[#F4F8FD] transition-colors group"
                 >
-                  <div className="flex items-center gap-2 text-[#004B87] font-semibold">
-                    <Building className="size-3.5 text-[#00629B]" />
+                  <div className="flex items-center gap-2 text-[#023051] font-semibold">
+                    <Building className="size-3.5 text-[#023051]" />
                     <span>Contact Secretariat</span>
                   </div>
-                  <ChevronRight className="size-3.5 text-[#52739C] group-hover:text-[#00629B] transition-colors" />
+                  <ChevronRight className="size-3.5 text-[#52739C] group-hover:text-[#023051] transition-colors" />
                 </Link>
               </div>
             </div>
 
             <Link
               href="/submissions"
-              className="inline-flex items-center justify-center gap-1.5 h-8.5 px-4 rounded-md border border-[#00629B] text-[#00629B] hover:bg-[#00629B] hover:text-white text-xs font-semibold transition-colors self-start"
+              className="inline-flex items-center justify-center gap-1.5 h-8.5 px-4 rounded-md border border-[#023051] text-[#023051] hover:bg-[#023051] hover:text-white text-xs font-semibold transition-colors self-start"
             >
               <span>Submission Guidelines</span>
               <ChevronRight className="size-3.5" />
@@ -631,9 +631,9 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
 
         {relatedPosts.length > 0 && (
           <section className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#D4E4F2] pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#C8D7E3] pb-3">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-[#004B87] tracking-tight">
+                <h3 className="text-lg sm:text-xl font-bold text-[#023051] tracking-tight">
                   More Announcements &amp; Updates
                 </h3>
                 <p className="text-xs text-[#3B5F8A] mt-0.5">
@@ -642,7 +642,7 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
               </div>
               <Link
                 href="/news"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#00629B] hover:underline transition-colors"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#023051] hover:underline transition-colors"
               >
                 <span>View all announcements</span>
                 <ChevronRight className="size-3.5" />
@@ -656,11 +656,11 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
                 return (
                   <article
                     key={news.id}
-                    className="group relative flex flex-col overflow-hidden rounded-lg bg-white border border-[#D4E4F2] hover:border-[#00629B] transition-colors"
+                    className="group relative flex flex-col overflow-hidden rounded-lg bg-white border border-[#C8D7E3] hover:border-[#023051] transition-colors"
                   >
                     <Link
                       href={detailUrl}
-                      className="block relative aspect-[16/9] w-full overflow-hidden bg-[#EBF4FB] border-b border-[#E6F0FA]"
+                      className="block relative aspect-[16/9] w-full overflow-hidden bg-[#E8EFF5] border-b border-[#E6F0FA]"
                     >
                       {news.coverImage ? (
                         <Image
@@ -686,7 +686,7 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
                     <div className="flex flex-1 flex-col p-4 justify-between gap-3">
                       <div className="space-y-1.5">
                         <Link href={detailUrl} className="block">
-                          <h4 className="line-clamp-2 text-sm sm:text-base font-bold leading-snug text-[#004B87] group-hover:text-[#00629B] transition-colors">
+                          <h4 className="line-clamp-2 text-sm sm:text-base font-bold leading-snug text-[#023051] group-hover:text-[#023051] transition-colors">
                             {news.title}
                           </h4>
                         </Link>
@@ -703,7 +703,7 @@ export default async function PublicPostDetailPage({ params, searchParams }: Pag
                         </span>
                         <Link
                           href={detailUrl}
-                          className="inline-flex items-center justify-center gap-1 h-7.5 px-3 bg-[#EBF4FB] hover:bg-[#00629B] text-[#00629B] hover:text-white text-xs font-semibold rounded transition-colors shrink-0"
+                          className="inline-flex items-center justify-center gap-1 h-7.5 px-3 bg-[#E8EFF5] hover:bg-[#023051] text-[#023051] hover:text-white text-xs font-semibold rounded transition-colors shrink-0"
                         >
                           <span>Read</span>
                           <ChevronRight className="size-3.5" />

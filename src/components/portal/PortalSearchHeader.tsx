@@ -21,11 +21,11 @@ export function PortalSearchHeader({
   onSearchSubmit,
 }: PortalSearchHeaderProps) {
   return (
-    <div className="bg-white border-b border-[#D4E4F2]">
+    <div className="bg-white border-b border-[#C8D7E3]">
       <SectionContainer id="portal-header" fullWidthBg="bg-white" borderBottom={false} className="py-7 sm:py-9">
         <div className="max-w-3xl space-y-2">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#004B87] tracking-tight">
-            Delegate Profile & <span className="text-[#00629B]">Digital Badge Portal</span>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#023051] tracking-tight">
+            Delegate Profile & <span className="text-[#023051]">Digital Badge Portal</span>
           </h1>
           <p className="text-xs sm:text-sm text-[#3B5F8A]">
             Manage your delegate profile, complete Payoo checkout, print your QR conference badge, and download your Official Receipt or Visa Support Letter.

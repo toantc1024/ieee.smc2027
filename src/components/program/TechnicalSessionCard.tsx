@@ -59,10 +59,10 @@ export function TechnicalSessionCard({
   return (
     <div
       className={cn(
-        "rounded-2xl bg-white border border-l-4 border-l-[#0066FF] transition-all overflow-hidden",
+        "rounded-2xl bg-white border border-l-4 border-l-[#023051] transition-all overflow-hidden",
         isExpanded
-          ? "border-[#0066FF]/35 shadow-sm"
-          : "border-slate-200/90 hover:border-[#0066FF]/35 shadow-xs hover:shadow-md"
+          ? "border-[#023051]/35 shadow-sm"
+          : "border-slate-200/90 hover:border-[#023051]/35 shadow-xs hover:shadow-md"
       )}
     >
       <button
@@ -73,38 +73,38 @@ export function TechnicalSessionCard({
       >
         <div className="space-y-2 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-md bg-[#0066FF] text-white text-xs font-bold tracking-tight">
+            <span className="px-2.5 py-0.5 rounded-md bg-[#023051] text-white text-xs font-bold tracking-tight">
               {session.code}
             </span>
-            <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-[#004776] border border-slate-200 text-xs font-semibold">
+            <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-[#023051] border border-slate-200 text-xs font-semibold">
               {session.trackName}
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-              <Calendar className="size-3.5 text-[#0066FF]" />
+              <Calendar className="size-3.5 text-[#023051]" />
               {session.dayLabel}
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-medium tabular-nums text-slate-600">
-              <Clock className="size-3.5 text-[#0066FF]" />
+              <Clock className="size-3.5 text-[#023051]" />
               {session.timeSlot}
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-              <MapPin className="size-3.5 text-[#0066FF]" />
+              <MapPin className="size-3.5 text-[#023051]" />
               {session.room}
             </span>
           </div>
 
-          <h3 className="text-base sm:text-lg font-bold text-[#004776] group-hover:text-[#0066FF] transition-colors tracking-tight leading-snug">
+          <h3 className="text-base sm:text-lg font-bold text-[#023051] group-hover:text-[#023051] transition-colors tracking-tight leading-snug">
             {session.title}
           </h3>
 
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
             <span className="inline-flex items-center gap-1.5">
-              <Users className="size-3.5 text-[#0066FF]" />
-              <strong className="text-[#004776]">Chair:</strong> {session.chair}
+              <Users className="size-3.5 text-[#023051]" />
+              <strong className="text-[#023051]">Chair:</strong> {session.chair}
             </span>
             {session.coChair && (
               <span>
-                <strong className="text-[#004776]">Co-Chair:</strong>{" "}
+                <strong className="text-[#023051]">Co-Chair:</strong>{" "}
                 {session.coChair}
               </span>
             )}
@@ -121,8 +121,8 @@ export function TechnicalSessionCard({
             className={cn(
               "size-8 rounded-full flex items-center justify-center border transition-colors",
               isExpanded
-                ? "bg-[#0066FF] border-[#0066FF] text-white shadow-xs shadow-[#0066FF]/25"
-                : "bg-white border-slate-200 text-slate-500 group-hover:border-[#0066FF]/40 group-hover:bg-[#EBF3FF] group-hover:text-[#0066FF]"
+                ? "bg-[#023051] border-[#023051] text-white shadow-xs shadow-[#023051]/25"
+                : "bg-white border-slate-200 text-slate-500 group-hover:border-[#023051]/40 group-hover:bg-[#E8EFF5] group-hover:text-[#023051]"
             )}
           >
             <ChevronDown className="size-4" />
@@ -150,19 +150,19 @@ export function TechnicalSessionCard({
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-bold text-[#0066FF] bg-white px-2 py-0.5 rounded-md border border-slate-200">
+                      <span className="font-bold text-[#023051] bg-white px-2 py-0.5 rounded-md border border-slate-200">
                         {paper.id}
                       </span>
-                      <span className="font-semibold text-[#004776] text-xs sm:text-sm leading-snug">
+                      <span className="font-semibold text-[#023051] text-xs sm:text-sm leading-snug">
                         {paper.title}
                       </span>
                     </div>
                     <p className="text-slate-600 flex items-center gap-1.5">
-                      <BookOpen className="size-3.5 text-[#0066FF] shrink-0" />
+                      <BookOpen className="size-3.5 text-[#023051] shrink-0" />
                       <span>{paper.authors}</span>
                     </p>
                   </div>
-                  <span className="font-semibold tabular-nums text-[#004776] bg-white px-2.5 py-1 rounded-md border border-slate-200 self-start sm:self-center shrink-0">
+                  <span className="font-semibold tabular-nums text-[#023051] bg-white px-2.5 py-1 rounded-md border border-slate-200 self-start sm:self-center shrink-0">
                     {paper.time}
                   </span>
                 </div>

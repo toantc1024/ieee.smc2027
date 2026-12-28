@@ -23,7 +23,7 @@ export function CompoundHeading({
         className
       )}
     >
-      <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#004776]">
+      <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#023051]">
         {title}
       </h2>
       {subtitle && (

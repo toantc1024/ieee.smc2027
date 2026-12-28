@@ -187,7 +187,7 @@ const OMNIBOX_QUICK_ITEMS: OmniboxItem[] = [
   },
 ];
 
-/* ─── Reusable HCM-UTE Promo Card Block (Dot Pattern Default, Vibrant #0066FF Gradient + White UTE Flower on Hover) ─── */
+/* ─── Reusable HCM-UTE Promo Card Block (Dot Pattern Default, Vibrant #023051 Gradient + White UTE Flower on Hover) ─── */
 export const PromoCardBlock = React.memo(function PromoCardBlock({
   promoCard,
   closeMenu,
@@ -242,7 +242,7 @@ export const PromoCardBlock = React.memo(function PromoCardBlock({
             className="w-full h-full object-cover transition-transform duration-300 group-hover/promo:scale-105"
           />
           {promoCard.badge && (
-            <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#0066FF] backdrop-blur-sm shadow-sm group-hover/promo:bg-white group-hover/promo:text-[#0066FF] transition-colors">
+            <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#023051] backdrop-blur-sm shadow-sm group-hover/promo:bg-white group-hover/promo:text-[#023051] transition-colors">
               {promoCard.badge}
             </div>
           )}
@@ -251,7 +251,7 @@ export const PromoCardBlock = React.memo(function PromoCardBlock({
 
       {/* 6. Bottom Content Area */}
       <div className="relative z-[2] p-3.5 flex flex-col gap-1">
-        <h4 className="text-[13.5px] font-bold text-[#004776] group-hover/promo:text-white transition-colors duration-200 leading-snug">
+        <h4 className="text-[13.5px] font-bold text-[#023051] group-hover/promo:text-white transition-colors duration-200 leading-snug">
           {promoCard.title}
         </h4>
         {promoCard.description && (
@@ -259,7 +259,7 @@ export const PromoCardBlock = React.memo(function PromoCardBlock({
             {promoCard.description}
           </p>
         )}
-        <span className="text-[12px] font-bold text-[#0066FF] group-hover/promo:text-white transition-colors duration-200 inline-flex items-center gap-1 mt-1 group-hover/promo:gap-1.5">
+        <span className="text-[12px] font-bold text-[#023051] group-hover/promo:text-white transition-colors duration-200 inline-flex items-center gap-1 mt-1 group-hover/promo:gap-1.5">
           {promoCard.ctaText || "Explore now"}
           <span aria-hidden="true">›</span>
         </span>
@@ -269,8 +269,8 @@ export const PromoCardBlock = React.memo(function PromoCardBlock({
 
   const sharedClasses = cn(
     "group/promo relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90",
-    "bg-white hover:bg-gradient-to-br hover:from-[#0066FF] hover:to-[#0052CC] hover:border-[#0066FF]",
-    "shadow-sm hover:shadow-xl hover:shadow-[#0066FF]/25 transition-all duration-300 transform-gpu cursor-pointer no-underline",
+    "bg-white hover:bg-gradient-to-br hover:from-[#023051] hover:to-[#03406B] hover:border-[#023051]",
+    "shadow-sm hover:shadow-xl hover:shadow-[#023051]/25 transition-all duration-300 transform-gpu cursor-pointer no-underline",
     className
   );
 
@@ -313,11 +313,11 @@ const FeaturedPromoColumn = React.memo(function FeaturedPromoColumn({
       )}
     >
       <div className="group/col relative pb-2 mb-3">
-        <h3 className="text-[13px] font-bold text-[#004776] tracking-normal whitespace-nowrap">
+        <h3 className="text-[13px] font-bold text-[#023051] tracking-normal whitespace-nowrap">
           {promoCard.badge || "Spotlight"}
         </h3>
         <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-slate-200/80 rounded-full" />
-        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#0066FF] via-indigo-500 to-red-500 rounded-full scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)]" />
+        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#023051] via-[#023051] to-[#03406B] rounded-full scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)]" />
       </div>
 
       <PromoCardBlock promoCard={promoCard} closeMenu={closeMenu} />
@@ -367,7 +367,7 @@ function MegaMenuColumnScroll({
             e.stopPropagation();
             scrollRef.current?.scrollBy({ top: -140, behavior: "smooth" });
           }}
-          className="group/chevron flex items-center justify-center size-5 rounded-full bg-white shadow-xs border border-slate-200 text-[#0066FF] hover:bg-[#0066FF] hover:text-white transition-all duration-150 cursor-pointer"
+          className="group/chevron flex items-center justify-center size-5 rounded-full bg-white shadow-xs border border-slate-200 text-[#023051] hover:bg-[#023051] hover:text-white transition-all duration-150 cursor-pointer"
           aria-label="Scroll up"
         >
           <ChevronUp className="size-3 transition-transform group-hover/chevron:-translate-y-0.5" />
@@ -397,7 +397,7 @@ function MegaMenuColumnScroll({
             e.stopPropagation();
             scrollRef.current?.scrollBy({ top: 140, behavior: "smooth" });
           }}
-          className="group/chevron flex items-center justify-center size-6 rounded-full bg-white shadow-xs border border-slate-200 text-[#0066FF] hover:bg-[#0066FF] hover:text-white transition-all duration-150 cursor-pointer animate-bounce"
+          className="group/chevron flex items-center justify-center size-6 rounded-full bg-white shadow-xs border border-slate-200 text-[#023051] hover:bg-[#023051] hover:text-white transition-all duration-150 cursor-pointer animate-bounce"
           aria-label="Scroll down"
         >
           <ChevronDown className="size-3.5 transition-transform group-hover/chevron:translate-y-0.5" />
@@ -407,7 +407,7 @@ function MegaMenuColumnScroll({
   );
 }
 
-/* ─── Mega Menu Item (Full-width row, solid Active Blue #0066FF background & white text on hover) ─── */
+/* ─── Mega Menu Item (Full-width row, solid Active Blue #023051 background & white text on hover) ─── */
 const StripeMenuItem = React.memo(function StripeMenuItem({
   link,
   closeMenu,
@@ -437,12 +437,12 @@ const StripeMenuItem = React.memo(function StripeMenuItem({
       className={cn(
         "group/item w-full flex items-start gap-2.5 py-2.5 rounded-xl transition-colors duration-150 cursor-pointer min-w-0 select-none",
         colPadding,
-        "hover:bg-[#0066FF] hover:text-white",
-        link.featured && "bg-[#0066FF]/[0.05] border-l-2 border-[#0066FF]"
+        "hover:bg-[#023051] hover:text-white",
+        link.featured && "bg-[#023051]/[0.05] border-l-2 border-[#023051]"
       )}
     >
       {hasIcon ? (
-        <div className="size-6 rounded-lg bg-[#0066FF]/10 text-[#0066FF] group-hover/item:bg-white/20 group-hover/item:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+        <div className="size-6 rounded-lg bg-[#023051]/10 text-[#023051] group-hover/item:bg-white/20 group-hover/item:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors">
           {React.createElement(getNavIcon(link.icon), {
             className: "w-3.5 h-3.5",
           })}
@@ -455,7 +455,7 @@ const StripeMenuItem = React.memo(function StripeMenuItem({
         <div
           title={labelText}
           className={cn(
-            "text-[14px] xl:text-[14.5px] font-bold text-[#004776] group-hover/item:text-white transition-colors leading-snug min-w-0 flex flex-col text-left",
+            "text-[14px] xl:text-[14.5px] font-bold text-[#023051] group-hover/item:text-white transition-colors leading-snug min-w-0 flex flex-col text-left",
             !isWordWrap && "truncate"
           )}
         >
@@ -485,7 +485,7 @@ const StripeMenuItem = React.memo(function StripeMenuItem({
       </div>
 
       {(link.badge || link.featured) && (
-        <span className="shrink-0 text-[9.5px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-[#0066FF]/10 text-[#0066FF] group-hover/item:bg-white group-hover/item:text-[#0066FF] transition-colors mt-0.5">
+        <span className="shrink-0 text-[9.5px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-[#023051]/10 text-[#023051] group-hover/item:bg-white group-hover/item:text-[#023051] transition-colors mt-0.5">
           {link.badge || "Open"}
         </span>
       )}
@@ -629,7 +629,7 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
                     >
                       {/* Fixed Title Header */}
                       <div className={cn("relative pb-2 mb-2 shrink-0", colPadding)}>
-                        <h3 className="text-[13.5px] font-extrabold text-[#004776] tracking-normal whitespace-pre-line transition-colors">
+                        <h3 className="text-[13.5px] font-extrabold text-[#023051] tracking-normal whitespace-pre-line transition-colors">
                           {col.title}
                         </h3>
                         <div
@@ -644,7 +644,7 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
                         />
                         <div
                           className={cn(
-                            "absolute bottom-0 h-[1.5px] bg-gradient-to-r from-[#0066FF] via-indigo-500 to-red-500 rounded-full scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)]",
+                            "absolute bottom-0 h-[1.5px] bg-gradient-to-r from-[#023051] via-[#023051] to-[#03406B] rounded-full scale-x-0 group-hover/col:scale-x-100 origin-left transition-transform duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)]",
                             isFirst
                               ? "left-3.5 xl:left-5 right-4 xl:right-6"
                               : isLast
@@ -708,7 +708,7 @@ const DynamicHeightMenu = React.memo(function DynamicHeightMenu({
   );
 });
 
-/* ─── Top Nav Items (Exact HCM-UTE Solid Vibrant Active Blue #0066FF Trigger Pills) ─── */
+/* ─── Top Nav Items (Exact HCM-UTE Solid Vibrant Active Blue #023051 Trigger Pills) ─── */
 function NavItems({
   items,
   allItems,
@@ -777,8 +777,8 @@ function NavItems({
         const triggerClasses = cn(
           "group/btn inline-flex items-center justify-center gap-0.5 lg:gap-1 font-bold text-[12px] lg:text-[12.5px] xl:text-[13.5px] px-2.5 xl:px-3 h-9 rounded-lg transition-all duration-150 cursor-pointer select-none whitespace-nowrap z-10 focus:outline-none",
           isActive
-            ? "bg-[#0066FF] text-white shadow-sm shadow-[#0066FF]/20 hover:bg-[#0052CC] hover:text-white"
-            : "text-[#004776] hover:bg-[#0066FF] hover:text-white hover:shadow-sm hover:shadow-[#0066FF]/20"
+            ? "bg-[#023051] text-white shadow-sm shadow-[#023051]/20 hover:bg-[#03406B] hover:text-white"
+            : "text-[#023051] hover:bg-[#023051] hover:text-white hover:shadow-sm hover:shadow-[#023051]/20"
         );
 
         return (
@@ -876,7 +876,7 @@ function MobilePromoCard({
   const isExt = isExternalOrFileHref(resolvedHref);
 
   const cardContent = (
-    <div className="group/promo relative flex flex-col overflow-hidden rounded-2xl border border-[#0066FF]/20 bg-gradient-to-br from-[#0066FF]/[0.04] to-[#0066FF]/[0.1] shadow-sm hover:shadow-md transition-all my-1">
+    <div className="group/promo relative flex flex-col overflow-hidden rounded-2xl border border-[#023051]/20 bg-gradient-to-br from-[#023051]/[0.04] to-[#023051]/[0.1] shadow-sm hover:shadow-md transition-all my-1">
       {promo.image && (
         <div className="relative w-full h-24 overflow-hidden bg-slate-100">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -886,17 +886,17 @@ function MobilePromoCard({
             className="w-full h-full object-cover group-hover/promo:scale-105 transition-transform duration-500"
           />
           {promo.badge && (
-            <span className="absolute top-2 left-2 z-10 px-2 py-0.5 text-[10px] font-bold rounded-md bg-[#0066FF] text-white shadow-xs">
+            <span className="absolute top-2 left-2 z-10 px-2 py-0.5 text-[10px] font-bold rounded-md bg-[#023051] text-white shadow-xs">
               {promo.badge}
             </span>
           )}
-          <div className="absolute bottom-2 right-2 p-1.5 rounded-full bg-white/95 text-[#0066FF] shadow-xs">
+          <div className="absolute bottom-2 right-2 p-1.5 rounded-full bg-white/95 text-[#023051] shadow-xs">
             <ArrowUpRight className="size-3.5" />
           </div>
         </div>
       )}
       <div className="p-2.5 flex flex-col gap-0.5">
-        <h4 className="text-sm font-bold text-[#004776] group-hover/promo:text-[#0066FF] transition-colors line-clamp-1">
+        <h4 className="text-sm font-bold text-[#023051] group-hover/promo:text-[#023051] transition-colors line-clamp-1">
           {promo.title}
         </h4>
         {promo.description && (
@@ -944,25 +944,25 @@ function MobileLinkItem({
     <div
       className={cn(
         "w-full flex items-start gap-2.5 p-2 rounded-xl text-left transition-colors group/item select-none",
-        "hover:bg-[#0066FF] hover:text-white",
-        link.featured && "ring-1 ring-[#0066FF]/30 bg-[#0066FF]/[0.05]"
+        "hover:bg-[#023051] hover:text-white",
+        link.featured && "ring-1 ring-[#023051]/30 bg-[#023051]/[0.05]"
       )}
     >
       {hasIcon ? (
-        <div className="size-7 rounded-lg bg-[#0066FF]/10 text-[#0066FF] group-hover/item:bg-white/20 group-hover/item:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+        <div className="size-7 rounded-lg bg-[#023051]/10 text-[#023051] group-hover/item:bg-white/20 group-hover/item:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors">
           {React.createElement(getNavIcon(link.icon), {
             className: "size-3.5",
           })}
         </div>
       ) : (
-        <div className="size-1.5 rounded-full bg-[#0066FF]/50 group-hover/item:bg-white mt-2 shrink-0 ml-1 transition-colors" />
+        <div className="size-1.5 rounded-full bg-[#023051]/50 group-hover/item:bg-white mt-2 shrink-0 ml-1 transition-colors" />
       )}
       <div className="flex items-center gap-1.5 min-w-0 flex-1">
-        <span className="text-[14.5px] sm:text-[15px] font-bold text-[#004776] group-hover/item:text-white transition-colors leading-snug flex-1 min-w-0">
+        <span className="text-[14.5px] sm:text-[15px] font-bold text-[#023051] group-hover/item:text-white transition-colors leading-snug flex-1 min-w-0">
           {link.title}
         </span>
         {(link.badge || link.featured) && (
-          <span className="shrink-0 text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-[#0066FF]/10 text-[#0066FF] group-hover/item:bg-white group-hover/item:text-[#0066FF] transition-colors">
+          <span className="shrink-0 text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-[#023051]/10 text-[#023051] group-hover/item:bg-white group-hover/item:text-[#023051] transition-colors">
             {link.badge || "Open"}
           </span>
         )}
@@ -1009,8 +1009,8 @@ function MobileCategoryBranch({
       {showParentTitle && (
         <div className="flex items-center justify-between px-2 pt-1 pb-0.5">
           <div className="flex items-center gap-1.5 min-w-0 flex-1 pr-2">
-            <div className="w-1.5 h-3.5 rounded-full bg-[#0066FF] shrink-0" />
-            <span className="text-xs font-extrabold uppercase tracking-wide text-[#004776] truncate">
+            <div className="w-1.5 h-3.5 rounded-full bg-[#023051] shrink-0" />
+            <span className="text-xs font-extrabold uppercase tracking-wide text-[#023051] truncate">
               {column.title}
             </span>
           </div>
@@ -1030,7 +1030,7 @@ function MobileCategoryBranch({
       )}
 
       {column.links.length > 0 && (
-        <div className="flex flex-col gap-0.5 pl-1.5 border-l-2 border-[#0066FF]/20 ml-2 my-1">
+        <div className="flex flex-col gap-0.5 pl-1.5 border-l-2 border-[#023051]/20 ml-2 my-1">
           {column.links.map((link) => (
             <MobileLinkItem key={link.id} link={link} onClose={onClose} />
           ))}
@@ -1581,7 +1581,7 @@ export function Header({
     <>
       {/* ── Signature HCM-UTE Vibrant Active Blue TopBar ── */}
       {showTopbar && (
-        <div className="navbar-topbar page-border-x-light hidden lg:block bg-[#0066FF] py-1.5 text-white relative z-50">
+        <div className="navbar-topbar page-border-x-light hidden lg:block bg-[#023051] py-1.5 text-white relative z-50">
           <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] flex h-8 items-center justify-between text-xs gap-3">
             {/* Left Side: Hotline, Email & Quick Links */}
             <div className="flex items-center gap-3.5 min-w-0 flex-1 overflow-hidden">
@@ -1675,7 +1675,7 @@ export function Header({
                     <Search className="w-3.5 h-3.5 text-white shrink-0" />
                     <span className="truncate">{searchPlaceholder}</span>
                   </span>
-                  <kbd className="hidden lg:inline-flex items-center text-[10px] font-bold text-white bg-[#0052CC]/80 border border-white/20 rounded px-1.5 py-0.5 ml-1 shrink-0">
+                  <kbd className="hidden lg:inline-flex items-center text-[10px] font-bold text-white bg-[#03406B]/80 border border-white/20 rounded px-1.5 py-0.5 ml-1 shrink-0">
                     ⌘K
                   </kbd>
                 </button>
@@ -1684,7 +1684,7 @@ export function Header({
               <Link
                 href={portalHref}
                 onClick={closeMenu}
-                className="inline-flex items-center justify-center gap-1.5 h-8 px-3.5 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#0066FF] border border-white/25 hover:border-white text-xs font-bold transition-all shrink-0 select-none whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 h-8 px-3.5 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#023051] border border-white/25 hover:border-white text-xs font-bold transition-all shrink-0 select-none whitespace-nowrap"
                 title={portalLabel}
               >
                 <User className="w-3.5 h-3.5 shrink-0" />
@@ -1727,7 +1727,7 @@ export function Header({
                     className="h-9.5 sm:h-11 w-auto max-w-[175px] sm:max-w-[230px] object-contain"
                   />
                 ) : (
-                  <span className="font-extrabold text-base sm:text-lg text-[#004776] tracking-tight">
+                  <span className="font-extrabold text-base sm:text-lg text-[#023051] tracking-tight">
                     {brandTitle}
                   </span>
                 )}
@@ -1738,7 +1738,7 @@ export function Header({
                   <button
                     type="button"
                     onClick={() => setSearchOpen(true)}
-                    className="flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-[#0066FF] hover:text-white hover:border-[#0066FF] cursor-pointer transition-colors"
+                    className="flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-[#023051] hover:text-white hover:border-[#023051] cursor-pointer transition-colors"
                     aria-label="Search conference"
                   >
                     <Search className="size-4" />
@@ -1748,7 +1748,7 @@ export function Header({
                 <Link
                   href={portalHref}
                   onClick={closeMenu}
-                  className="hidden sm:flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-[#0066FF] hover:text-white hover:border-[#0066FF] transition-colors"
+                  className="hidden sm:flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-[#023051] hover:text-white hover:border-[#023051] transition-colors"
                   aria-label={portalLabel}
                   title={portalLabel}
                 >
@@ -1759,7 +1759,7 @@ export function Header({
                   <Link
                     href={ctaHref}
                     onClick={closeMenu}
-                    className="inline-flex items-center gap-1 h-9 px-3 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-sm shadow-[#0066FF]/25 transition-colors"
+                    className="inline-flex items-center gap-1 h-9 px-3 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs font-bold shadow-sm shadow-[#023051]/25 transition-colors"
                   >
                     <span>{ctaLabel}</span>
                   </Link>
@@ -1772,8 +1772,8 @@ export function Header({
                   className={cn(
                     "relative flex items-center justify-center w-10 h-9 rounded-xl transition-all duration-200 focus:outline-none cursor-pointer border active:scale-95 shrink-0",
                     mobileMenuOpen
-                      ? "bg-[#0066FF] text-white border-[#0066FF]"
-                      : "bg-slate-50 text-[#004776] border-slate-200 hover:bg-slate-100"
+                      ? "bg-[#023051] text-white border-[#023051]"
+                      : "bg-slate-50 text-[#023051] border-slate-200 hover:bg-slate-100"
                   )}
                   aria-label={
                     mobileMenuOpen
@@ -1868,7 +1868,7 @@ export function Header({
                   <Link
                     href={logoHref}
                     onClick={closeMenu}
-                    className="font-extrabold text-base xl:text-lg text-[#004776] tracking-tight whitespace-nowrap px-2 shrink-0"
+                    className="font-extrabold text-base xl:text-lg text-[#023051] tracking-tight whitespace-nowrap px-2 shrink-0"
                   >
                     {brandTitle}
                   </Link>
@@ -1893,7 +1893,7 @@ export function Header({
                     <Link
                       href={portalHref}
                       onClick={closeMenu}
-                      className="inline-flex items-center justify-center gap-1 h-9 px-2.5 text-xs font-bold text-[#004776] hover:bg-[#0066FF] hover:text-white rounded-lg transition-all whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1 h-9 px-2.5 text-xs font-bold text-[#023051] hover:bg-[#023051] hover:text-white rounded-lg transition-all whitespace-nowrap"
                     >
                       <User className="size-3.5 shrink-0" />
                       <span>{portalLabel}</span>
@@ -1903,7 +1903,7 @@ export function Header({
                     <Link
                       href={ctaHref}
                       onClick={closeMenu}
-                      className="inline-flex items-center justify-center gap-1 h-9 px-3.5 text-xs font-bold text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-xl shadow-sm shadow-[#0066FF]/25 transition-all shrink-0 whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1 h-9 px-3.5 text-xs font-bold text-white bg-[#023051] hover:bg-[#03406B] rounded-xl shadow-sm shadow-[#023051]/25 transition-all shrink-0 whitespace-nowrap"
                     >
                       <span>{ctaLabel}</span>
                       <ArrowUpRight className="size-3.5 shrink-0" />
@@ -1933,7 +1933,7 @@ export function Header({
                         className="h-12 xl:h-14 w-auto object-contain"
                       />
                     ) : (
-                      <span className="font-extrabold text-lg text-[#004776] tracking-tight">
+                      <span className="font-extrabold text-lg text-[#023051] tracking-tight">
                         {brandTitle}
                       </span>
                     )}
@@ -1943,7 +1943,7 @@ export function Header({
                       <Link
                         href={portalHref}
                         onClick={closeMenu}
-                        className="inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold text-[#004776] hover:bg-[#0066FF] hover:text-white rounded-lg transition-all duration-150 select-none whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold text-[#023051] hover:bg-[#023051] hover:text-white rounded-lg transition-all duration-150 select-none whitespace-nowrap"
                       >
                         <User className="size-3.5 shrink-0" />
                         <span>{portalLabel}</span>
@@ -1953,7 +1953,7 @@ export function Header({
                       <Link
                         href={ctaHref}
                         onClick={closeMenu}
-                        className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-bold text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-xl shadow-sm shadow-[#0066FF]/25 transition-all"
+                        className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-bold text-white bg-[#023051] hover:bg-[#03406B] rounded-xl shadow-sm shadow-[#023051]/25 transition-all"
                       >
                         <span>{ctaLabel}</span>
                         <ArrowUpRight className="size-3.5" />
@@ -2000,7 +2000,7 @@ export function Header({
                       className="h-11 xl:h-12 w-auto max-w-[255px] xl:max-w-[295px] object-contain"
                     />
                   ) : (
-                    <span className="font-extrabold text-base xl:text-lg text-[#004776] tracking-tight whitespace-nowrap">
+                    <span className="font-extrabold text-base xl:text-lg text-[#023051] tracking-tight whitespace-nowrap">
                       {brandTitle}
                     </span>
                   )}
@@ -2025,7 +2025,7 @@ export function Header({
                   <Link
                     href={portalHref}
                     onClick={closeMenu}
-                    className="inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold text-[#004776] hover:bg-[#0066FF] hover:text-white rounded-lg transition-all duration-150 select-none whitespace-nowrap shrink-0"
+                    className="inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold text-[#023051] hover:bg-[#023051] hover:text-white rounded-lg transition-all duration-150 select-none whitespace-nowrap shrink-0"
                   >
                     <User className="size-3.5 shrink-0" />
                     <span>{portalLabel}</span>
@@ -2040,7 +2040,7 @@ export function Header({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={closeMenu}
-                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-xl shadow-sm shadow-[#0066FF]/25 transition-all duration-150 select-none whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#023051] hover:bg-[#03406B] rounded-xl shadow-sm shadow-[#023051]/25 transition-all duration-150 select-none whitespace-nowrap"
                       >
                         <span>{ctaLabel}</span>
                         <ArrowUpRight className="size-3.5 shrink-0" />
@@ -2049,7 +2049,7 @@ export function Header({
                       <Link
                         href={ctaHref}
                         onClick={closeMenu}
-                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#0066FF] hover:bg-[#0052CC] rounded-xl shadow-sm shadow-[#0066FF]/25 transition-all duration-150 select-none whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 h-9.5 px-4 text-xs xl:text-[13px] font-bold text-white bg-[#023051] hover:bg-[#03406B] rounded-xl shadow-sm shadow-[#023051]/25 transition-all duration-150 select-none whitespace-nowrap"
                       >
                         <span>{ctaLabel}</span>
                         <ArrowUpRight className="size-3.5 shrink-0" />
@@ -2085,7 +2085,7 @@ export function Header({
                     y: -4,
                     transition: { duration: 0.08, ease: "easeOut" },
                   }}
-                  className="w-full bg-white border-x border-b border-slate-200/90 border-t-2 border-t-[#0066FF] rounded-b-2xl shadow-[0_20px_40px_-10px_rgba(0,102,255,0.12),-8px_15px_25px_-10px_rgba(0,0,0,0.05),8px_15px_25px_-10px_rgba(0,0,0,0.05)] overflow-hidden will-change-[transform,opacity] max-h-[calc(100vh-5.5rem)] flex flex-col"
+                  className="w-full bg-white border-x border-b border-slate-200/90 border-t-2 border-t-[#023051] rounded-b-2xl shadow-[0_20px_40px_-10px_rgba(2, 48, 81,0.12),-8px_15px_25px_-10px_rgba(0,0,0,0.05),8px_15px_25px_-10px_rgba(0,0,0,0.05)] overflow-hidden will-change-[transform,opacity] max-h-[calc(100vh-5.5rem)] flex flex-col"
                 >
                   <DynamicHeightMenu
                     activeItem={activeItem}
@@ -2141,7 +2141,7 @@ export function Header({
                   value={mobileSearchFilter}
                   onChange={(e) => setMobileSearchFilter(e.target.value)}
                   placeholder={mobileSearchPlaceholder}
-                  className="w-full h-9 pl-9 pr-4 text-sm rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15"
+                  className="w-full h-9 pl-9 pr-4 text-sm rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#023051] focus:ring-2 focus:ring-[#023051]/15"
                 />
               </div>
             </div>
@@ -2197,7 +2197,7 @@ export function Header({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => setMobileMenuOpen(false)}
-                          className="group/btn relative flex items-center justify-between px-4 py-2.5 rounded-xl text-[14px] font-bold text-[#004776] hover:bg-slate-100 transition-all border-b border-slate-100"
+                          className="group/btn relative flex items-center justify-between px-4 py-2.5 rounded-xl text-[14px] font-bold text-[#023051] hover:bg-slate-100 transition-all border-b border-slate-100"
                         >
                           <span>{item.name}</span>
                           <ArrowUpRight className="size-3.5 text-slate-400 group-hover/btn:text-slate-700 shrink-0" />
@@ -2212,8 +2212,8 @@ export function Header({
                         className={cn(
                           "group/btn relative flex items-center justify-between px-4 py-2.5 rounded-xl text-[14px] font-bold transition-all border-b border-slate-100",
                           isItemRouteActive
-                            ? "bg-[#0066FF] text-white"
-                            : "text-[#004776] hover:bg-slate-100"
+                            ? "bg-[#023051] text-white"
+                            : "text-[#023051] hover:bg-slate-100"
                         )}
                       >
                         <span>{item.name}</span>
@@ -2241,10 +2241,10 @@ export function Header({
                         className={cn(
                           "group/btn relative flex items-center justify-between px-4 py-2.5 rounded-xl text-[14px] font-bold text-left transition-all cursor-pointer",
                           isItemRouteActive
-                            ? "bg-[#0066FF] text-white"
+                            ? "bg-[#023051] text-white"
                             : isExpanded
-                              ? "bg-slate-100 text-[#004776]"
-                              : "text-[#004776] hover:bg-slate-100"
+                              ? "bg-slate-100 text-[#023051]"
+                              : "text-[#023051] hover:bg-slate-100"
                         )}
                       >
                         <span className="whitespace-pre-line">{item.name}</span>
@@ -2319,7 +2319,7 @@ export function Header({
                 <Link
                   href={portalHref}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="h-10 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-[#0066FF] text-[#004776] hover:text-white border border-slate-200 hover:border-[#0066FF] font-bold text-xs rounded-xl transition-colors"
+                  className="h-10 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-[#023051] text-[#023051] hover:text-white border border-slate-200 hover:border-[#023051] font-bold text-xs rounded-xl transition-colors"
                 >
                   <User className="w-3.5 h-3.5 shrink-0" />
                   <span>{portalLabel}</span>
@@ -2330,7 +2330,7 @@ export function Header({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="h-10 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-[#0066FF] text-[#004776] hover:text-white border border-slate-200 hover:border-[#0066FF] font-bold text-xs rounded-xl transition-colors"
+                  className="h-10 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-[#023051] text-[#023051] hover:text-white border border-slate-200 hover:border-[#023051] font-bold text-xs rounded-xl transition-colors"
                 >
                   <FileDown className="w-3.5 h-3.5 shrink-0" />
                   <span>CFP PDF</span>
@@ -2341,7 +2341,7 @@ export function Header({
                 <Link
                   href={ctaHref}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full h-11 inline-flex items-center justify-center gap-2 bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-sm rounded-xl shadow-sm shadow-[#0066FF]/25 transition-colors cursor-pointer"
+                  className="w-full h-11 inline-flex items-center justify-center gap-2 bg-[#023051] hover:bg-[#03406B] text-white font-bold text-sm rounded-xl shadow-sm shadow-[#023051]/25 transition-colors cursor-pointer"
                 >
                   <FileText className="w-4 h-4 shrink-0" />
                   <span>{ctaLabel}</span>
@@ -2353,7 +2353,7 @@ export function Header({
         )}
       </AnimatePresence>
 
-      {/* ── Live ⌘K Omnibox Search Modal (Crisp White + #0066FF Active Blue) ── */}
+      {/* ── Live ⌘K Omnibox Search Modal (Crisp White + #023051 Active Blue) ── */}
       {searchOpen && (
         <div
           className="fixed inset-0 z-[100] bg-slate-900/45 backdrop-blur-[2px] flex items-start justify-center pt-16 sm:pt-20 px-4"
@@ -2361,15 +2361,15 @@ export function Header({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 border-t-4 border-t-[#0066FF] animate-in fade-in zoom-in-95 duration-150 space-y-4"
+            className="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 border-t-4 border-t-[#023051] animate-in fade-in zoom-in-95 duration-150 space-y-4"
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-200/80">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#0066FF]/10 flex items-center justify-center shrink-0">
-                  <Search className="w-4 h-4 text-[#0066FF]" />
+                <div className="w-8 h-8 rounded-full bg-[#023051]/10 flex items-center justify-center shrink-0">
+                  <Search className="w-4 h-4 text-[#023051]" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-[#004776] text-base">
+                  <h3 className="font-bold text-[#023051] text-base">
                     Search IEEE SMC 2027
                   </h3>
                   <p className="text-xs text-slate-500 font-normal">
@@ -2380,7 +2380,7 @@ export function Header({
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#0066FF] transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#023051] transition-colors cursor-pointer"
                 aria-label="Close search"
               >
                 <X className="w-4 h-4" />
@@ -2388,7 +2388,7 @@ export function Header({
             </div>
 
             <div className="relative">
-              <Search className="w-4.5 h-4.5 text-[#0066FF] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4.5 h-4.5 text-[#023051] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 placeholder="Search 69 CFP topics, .zip LaTeX, .docx Word, registration, e-Visa..."
@@ -2414,7 +2414,7 @@ export function Header({
                     );
                   }
                 }}
-                className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl text-sm sm:text-base focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition-all text-[#004776] placeholder:text-slate-400"
+                className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl text-sm sm:text-base focus:outline-none focus:border-[#023051] focus:ring-2 focus:ring-[#023051]/20 transition-all text-[#023051] placeholder:text-slate-400"
                 autoFocus
               />
             </div>
@@ -2432,9 +2432,9 @@ export function Header({
                   const rowInner = (
                     <>
                       <div className="min-w-0 flex-1">
-                        <div className="text-xs sm:text-sm font-bold text-[#004776] group-hover/omni:text-white truncate flex items-center gap-1.5">
+                        <div className="text-xs sm:text-sm font-bold text-[#023051] group-hover/omni:text-white truncate flex items-center gap-1.5">
                           {isFile && (
-                            <FileDown className="w-3.5 h-3.5 text-[#0066FF] group-hover/omni:text-white shrink-0" />
+                            <FileDown className="w-3.5 h-3.5 text-[#023051] group-hover/omni:text-white shrink-0" />
                           )}
                           <span className="truncate">{item.title}</span>
                         </div>
@@ -2444,7 +2444,7 @@ export function Header({
                           </div>
                         )}
                       </div>
-                      <span className="px-2 py-0.5 rounded-md bg-[#0066FF]/10 text-[#0066FF] group-hover/omni:bg-white group-hover/omni:text-[#0066FF] text-[10.5px] font-bold shrink-0 transition-colors">
+                      <span className="px-2 py-0.5 rounded-md bg-[#023051]/10 text-[#023051] group-hover/omni:bg-white group-hover/omni:text-[#023051] text-[10.5px] font-bold shrink-0 transition-colors">
                         {item.tag}
                       </span>
                     </>
@@ -2458,7 +2458,7 @@ export function Header({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setSearchOpen(false)}
-                        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#0066FF] transition-colors cursor-pointer group/omni no-underline"
+                        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#023051] transition-colors cursor-pointer group/omni no-underline"
                       >
                         {rowInner}
                       </a>
@@ -2473,7 +2473,7 @@ export function Header({
                         setSearchOpen(false);
                         router.push(item.href);
                       }}
-                      className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#0066FF] transition-colors cursor-pointer group/omni"
+                      className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#023051] transition-colors cursor-pointer group/omni"
                     >
                       {rowInner}
                     </button>
@@ -2509,7 +2509,7 @@ export function Header({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setSearchOpen(false)}
-                      className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#0066FF] hover:text-white text-slate-700 font-semibold transition-colors cursor-pointer no-underline"
+                      className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#023051] hover:text-white text-slate-700 font-semibold transition-colors cursor-pointer no-underline"
                     >
                       {tag.label}
                     </a>
@@ -2521,7 +2521,7 @@ export function Header({
                         setSearchOpen(false);
                         router.push(tag.href);
                       }}
-                      className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#0066FF] hover:text-white text-slate-700 font-semibold transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#023051] hover:text-white text-slate-700 font-semibold transition-colors cursor-pointer"
                     >
                       {tag.label}
                     </button>
@@ -2539,7 +2539,7 @@ export function Header({
                       : "/submissions#tracks"
                   );
                 }}
-                className="px-4 py-2 bg-[#0066FF] text-white font-bold text-xs sm:text-sm rounded-xl hover:bg-[#0052CC] shadow-sm shadow-[#0066FF]/25 cursor-pointer shrink-0 transition-colors self-end sm:self-auto"
+                className="px-4 py-2 bg-[#023051] text-white font-bold text-xs sm:text-sm rounded-xl hover:bg-[#03406B] shadow-sm shadow-[#023051]/25 cursor-pointer shrink-0 transition-colors self-end sm:self-auto"
               >
                 Explore 69 Topics
               </button>

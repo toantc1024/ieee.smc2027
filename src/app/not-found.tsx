@@ -7,10 +7,10 @@ import { ArrowLeft, Home, Users, Mail, Search } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[85vh] flex items-center justify-center bg-gradient-to-b from-slate-50 via-blue-50/25 to-slate-100 font-sans p-4 sm:p-6 relative overflow-hidden select-none">
+    <div className="min-h-[85vh] flex items-center justify-center bg-gradient-to-b from-slate-50 via-[#F8FAFC] to-slate-100 font-sans p-4 sm:p-6 relative overflow-hidden select-none">
       {/* Ambient background glow matching HCMUTE Royal Blue */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#115eff]/10 rounded-full blur-[140px]" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#023051]/10 rounded-full blur-[140px]" />
         <div className="corner-grid-tr opacity-40 pointer-events-none" />
         <div className="corner-dot-bl opacity-30 pointer-events-none" />
       </div>
@@ -18,7 +18,7 @@ export default function NotFound() {
       <div className="max-w-lg w-full text-center space-y-6 bg-white/90 backdrop-blur-2xl p-8 sm:p-12 rounded-3xl border border-slate-200/90 shadow-2xl shadow-blue-950/5 relative z-10 animate-in fade-in zoom-in-95 duration-200">
         {/* Floating 3D 404 Visual Stage */}
         <div className="relative flex flex-col items-center justify-center pt-2">
-          <div className="absolute top-1/2 -left-4 text-[#115eff] text-xs select-none pointer-events-none animate-bounce">
+          <div className="absolute top-1/2 -left-4 text-[#023051] text-xs select-none pointer-events-none animate-bounce">
             ◆
           </div>
 
@@ -40,11 +40,11 @@ export default function NotFound() {
 
         {/* 404 Heading & Description */}
         <div className="space-y-2.5">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#115eff] text-xs font-extrabold">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8EFF5] border border-[#C8D7E3] text-[#023051] text-xs font-extrabold">
             <span>Error 404 • Not Found</span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#004776] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#023051] tracking-tight">
             Page Not Found
           </h1>
 
@@ -57,7 +57,7 @@ export default function NotFound() {
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#115eff] hover:bg-[#0a4de6] text-white font-bold text-xs sm:text-sm rounded-xl shadow-md hover:shadow-lg transition-all active:scale-95"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#023051] hover:bg-[#03406B] text-white font-bold text-xs sm:text-sm rounded-xl shadow-md hover:shadow-lg transition-all active:scale-95"
           >
             <Home className="w-4 h-4" />
             <span>Return to Homepage</span>
@@ -65,9 +65,9 @@ export default function NotFound() {
 
           <Link
             href="/committees"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-slate-50 text-[#004776] border border-slate-200 hover:border-blue-300 font-bold text-xs sm:text-sm rounded-xl shadow-2xs transition-all active:scale-95"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-slate-50 text-[#023051] border border-slate-200 hover:border-[#023051]/35 font-bold text-xs sm:text-sm rounded-xl shadow-2xs transition-all active:scale-95"
           >
-            <Users className="w-4 h-4 text-[#115eff]" />
+            <Users className="w-4 h-4 text-[#023051]" />
             <span>Committees</span>
           </Link>
         </div>
@@ -77,7 +77,7 @@ export default function NotFound() {
           <button
             type="button"
             onClick={() => window.history.back()}
-            className="inline-flex items-center gap-1 hover:text-[#115eff] font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 hover:text-[#023051] font-semibold transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Go Back</span>
@@ -85,7 +85,7 @@ export default function NotFound() {
 
           <a
             href="mailto:ieeesmc2027@hcmute.edu.vn"
-            className="inline-flex items-center gap-1 hover:text-[#115eff] transition-colors"
+            className="inline-flex items-center gap-1 hover:text-[#023051] transition-colors"
           >
             <Mail className="w-3.5 h-3.5 text-slate-400" />
             <span>Contact Support Desk</span>

@@ -206,14 +206,14 @@ function AbstractGlassSquareFallback({
       className="relative w-full h-full overflow-hidden pointer-events-none select-none"
     >
       {/* Layer 1: Top-transparent ambient fade dissolving cleanly on card hover */}
-      <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-blue-100/55 transition-opacity duration-300 group-hover/card:opacity-0" />
+      <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-[#023051]/12 transition-opacity duration-300 group-hover/card:opacity-0" />
 
       {/* Layer 2a: Masked 18px dot matrix fading smoothly down from top */}
       <div
         className="absolute inset-0 opacity-100 group-hover/card:opacity-0 transition-opacity duration-300"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(0, 102, 255, 0.30) 1.5px, transparent 1.5px)",
+            "radial-gradient(rgba(2, 48, 81, 0.30) 1.5px, transparent 1.5px)",
           backgroundSize: "18px 18px",
           maskImage:
             "linear-gradient(to bottom, transparent 18%, rgba(0,0,0,0.45) 52%, black 92%)",
@@ -238,7 +238,7 @@ function AbstractGlassSquareFallback({
         className="absolute inset-0 opacity-100 group-hover/card:opacity-0 transition-opacity duration-300"
         style={{
           background:
-            "radial-gradient(circle at 65% 78%, rgba(17, 94, 255, 0.20), rgba(56, 189, 248, 0.08) 50%, transparent 75%)",
+            "radial-gradient(circle at 65% 78%, rgba(2, 48, 81, 0.20), rgba(2, 48, 81, 0.08) 50%, transparent 75%)",
         }}
       />
 
@@ -247,7 +247,7 @@ function AbstractGlassSquareFallback({
         className={cn(
           "absolute top-[18%] w-[42%] aspect-square rounded-sm border bg-linear-to-b transition-all duration-300",
           mirrored ? "left-[13%]" : "right-[13%]",
-          "from-white/10 to-blue-400/20 border-blue-400/20",
+          "from-white/10 to-[#023051]/20 border-[#023051]/20",
           "group-hover/card:from-white/5 group-hover/card:to-white/18 group-hover/card:border-white/30"
         )}
         style={{
@@ -261,7 +261,7 @@ function AbstractGlassSquareFallback({
         className={cn(
           "absolute top-[33%] w-[46%] aspect-square rounded-sm backdrop-blur-[3px] border bg-linear-to-br transition-all duration-300 group-hover/card:-translate-y-0.5",
           mirrored ? "right-[12%]" : "left-[12%]",
-          "from-[#115eff]/18 via-sky-300/12 to-white/30 border-[#115eff]/25",
+          "from-[#023051]/18 via-[#023051]/10 to-white/30 border-[#023051]/25",
           "group-hover/card:from-white/22 group-hover/card:via-white/12 group-hover/card:to-white/5 group-hover/card:border-white/40"
         )}
       />
@@ -270,23 +270,23 @@ function AbstractGlassSquareFallback({
       <div className="absolute -bottom-[22%] left-1/2 -translate-x-1/2 w-[78%] aspect-square rounded-sm backdrop-blur-xs bg-linear-to-b from-white/35 to-white/65 border-t border-x border-white/85 group-hover/card:from-white/18 group-hover/card:to-white/8 group-hover/card:border-white/35 transition-all duration-300" />
 
       {/* Layer 3d: Foreground crystal frosted-glass square + nested geometric accent */}
-      <div className="absolute bottom-[15%] left-1/2 -translate-x-1/2 w-[56%] aspect-square rounded-sm backdrop-blur-md bg-linear-to-b from-white/35 via-white/68 to-white/88 border border-white/95 transition-all duration-300 group-hover/card:-translate-y-1 group-hover/card:from-white/28 group-hover/card:via-white/20 group-hover/card:to-white/12 group-hover/card:border-white/55 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_10px_24px_-6px_rgba(17,94,255,0.18)]">
-        <div className="absolute inset-[20%] rounded-[2px] border bg-linear-to-br transition-colors duration-300 from-[#115eff]/14 to-sky-300/6 border-[#115eff]/22 group-hover/card:from-white/20 group-hover/card:to-white/5 group-hover/card:border-white/45">
+      <div className="absolute bottom-[15%] left-1/2 -translate-x-1/2 w-[56%] aspect-square rounded-sm backdrop-blur-md bg-linear-to-b from-white/35 via-white/68 to-white/88 border border-white/95 transition-all duration-300 group-hover/card:-translate-y-1 group-hover/card:from-white/28 group-hover/card:via-white/20 group-hover/card:to-white/12 group-hover/card:border-white/55 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_10px_24px_-6px_rgba(2, 48, 81,0.18)]">
+        <div className="absolute inset-[20%] rounded-[2px] border bg-linear-to-br transition-colors duration-300 from-[#023051]/14 to-[#023051]/6 border-[#023051]/22 group-hover/card:from-white/20 group-hover/card:to-white/5 group-hover/card:border-white/45">
           <span
             aria-hidden="true"
-            className="absolute top-0 left-0 size-1.5 border-t border-l transition-colors duration-300 group-hover/card:border-white/80 border-[#115eff]/50"
+            className="absolute top-0 left-0 size-1.5 border-t border-l transition-colors duration-300 group-hover/card:border-white/80 border-[#023051]/50"
           />
           <span
             aria-hidden="true"
-            className="absolute top-0 right-0 size-1.5 border-t border-r transition-colors duration-300 group-hover/card:border-white/80 border-[#115eff]/50"
+            className="absolute top-0 right-0 size-1.5 border-t border-r transition-colors duration-300 group-hover/card:border-white/80 border-[#023051]/50"
           />
           <span
             aria-hidden="true"
-            className="absolute bottom-0 left-0 size-1.5 border-b border-l transition-colors duration-300 group-hover/card:border-white/80 border-[#115eff]/50"
+            className="absolute bottom-0 left-0 size-1.5 border-b border-l transition-colors duration-300 group-hover/card:border-white/80 border-[#023051]/50"
           />
           <span
             aria-hidden="true"
-            className="absolute bottom-0 right-0 size-1.5 border-b border-r transition-colors duration-300 group-hover/card:border-white/80 border-[#115eff]/50"
+            className="absolute bottom-0 right-0 size-1.5 border-b border-r transition-colors duration-300 group-hover/card:border-white/80 border-[#023051]/50"
           />
         </div>
       </div>
@@ -336,7 +336,7 @@ function CommitteeCard({
       className="group/card relative flex flex-col w-full h-full select-none cursor-grab active:cursor-grabbing"
     >
       {/* The Card Box */}
-      <div className="relative rounded-lg bg-white border border-slate-200 group-hover/card:border-[#0066FF] transition-colors duration-200 flex flex-col flex-1 overflow-hidden h-full">
+      <div className="relative rounded-lg bg-white border border-slate-200 group-hover/card:border-[#023051] transition-colors duration-200 flex flex-col flex-1 overflow-hidden h-full">
         {/* Top: Portrait Canvas */}
         <div
           className={cn(
@@ -366,10 +366,10 @@ function CommitteeCard({
         {/* Bottom Details Section */}
         <div className="relative z-20 w-full p-3 bg-white border-t border-slate-100 flex flex-col justify-between flex-1 min-h-[104px] sm:min-h-[112px]">
           <div className="relative z-10">
-            <span className="inline-block text-[10.5px] font-bold uppercase tracking-wider text-[#0066FF] mb-0.5 line-clamp-1">
+            <span className="inline-block text-[10.5px] font-bold uppercase tracking-wider text-[#023051] mb-0.5 line-clamp-1">
               {member.role || "Committee Member"}
             </span>
-            <h4 className="text-sm font-bold text-[#004776] group-hover/card:text-[#0066FF] tracking-tight leading-snug transition-colors duration-200 line-clamp-1">
+            <h4 className="text-sm font-bold text-[#023051] group-hover/card:text-[#023051] tracking-tight leading-snug transition-colors duration-200 line-clamp-1">
               {name}
             </h4>
             <p className="text-[11.5px] text-slate-600 mt-0.5 font-normal leading-snug line-clamp-2 min-h-[32px]">
@@ -378,7 +378,7 @@ function CommitteeCard({
           </div>
 
           <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 gap-1">
-            <span className="font-semibold text-[#004776] truncate">
+            <span className="font-semibold text-[#023051] truncate">
               {member.country || "Vietnam"}
             </span>
             {resolvedBadge && (
@@ -581,8 +581,8 @@ function CommitteeGroupCarousel({
       {/* Group Header */}
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-2 border-b border-slate-200 gap-2">
         <div className="flex items-center gap-2.5">
-          <span className="w-4 h-[2px] bg-[#0066FF] shrink-0" />
-          <GroupHeadingTag className="text-base sm:text-lg font-bold text-[#004776] tracking-tight">
+          <span className="w-4 h-[2px] bg-[#023051] shrink-0" />
+          <GroupHeadingTag className="text-base sm:text-lg font-bold text-[#023051] tracking-tight">
             {groupName}
           </GroupHeadingTag>
         </div>
@@ -701,18 +701,18 @@ export function CommitteesSection({
       {/* 1. Page / Section Header */}
       <div className="pt-7 sm:pt-9 pb-4 w-full border-b border-slate-200">
         <div className="space-y-1 max-w-3xl">
-          <SectionHeadingTag className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#004776]">
+          <SectionHeadingTag className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#023051]">
             {hasCustomAccent ? (
               <>
                 <span>{title} </span>
-                <span className="text-[#0066FF]">{trimmedAccent}</span>
+                <span className="text-[#023051]">{trimmedAccent}</span>
               </>
             ) : title.includes("&") ? (
               <>
                 <span>
                   {title.split("&")[0].trim()}{" "}
                 </span>
-                <span className="text-[#0066FF]">
+                <span className="text-[#023051]">
                   &amp; {title.split("&").slice(1).join("&").trim()}
                 </span>
               </>
@@ -720,7 +720,7 @@ export function CommitteesSection({
               <>
                 <span>{title}</span>
                 {resolvedAccent && (
-                  <span className="text-[#0066FF]"> {resolvedAccent}</span>
+                  <span className="text-[#023051]"> {resolvedAccent}</span>
                 )}
               </>
             )}

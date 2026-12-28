@@ -142,7 +142,7 @@ export function TravelAccommodationSection({
     <SectionContainer id="travel-guide" fullWidthBg="bg-white">
       <ViewportReveal className="py-8 sm:py-10 space-y-5">
         <div className="space-y-1.5 max-w-3xl">
-          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
+          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#023051]">
             {title}
           </h2>
           {subtitle && (
@@ -161,19 +161,19 @@ export function TravelAccommodationSection({
                 {...subItemAttr(["cards", idx])}
                 whileHover={{ y: -2 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#0066FF]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-4"
+                className="rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#023051]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[#023051]/10 text-[#023051] flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
                     {card.subtitle && (
-                      <div className="text-xs font-bold uppercase tracking-wider text-[#0066FF]">
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#023051]">
                         {card.subtitle}
                       </div>
                     )}
-                    <h3 className="text-lg font-extrabold text-[#004776] mt-0.5">
+                    <h3 className="text-lg font-extrabold text-[#023051] mt-0.5">
                       {card.title}
                     </h3>
                   </div>
@@ -185,7 +185,7 @@ export function TravelAccommodationSection({
                 {(card.buttonUrl || card.footerNote) && (
                   <div className="pt-3 border-t border-slate-200/70 space-y-2">
                     {card.footerNote && (
-                      <div className="text-xs sm:text-sm font-bold text-[#004776]">
+                      <div className="text-xs sm:text-sm font-bold text-[#023051]">
                         {card.footerNote}
                       </div>
                     )}
@@ -194,7 +194,7 @@ export function TravelAccommodationSection({
                         href={card.buttonUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shadow-2xs transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs sm:text-sm font-bold shadow-2xs transition-colors"
                       >
                         <span>{card.buttonLabel || "Book Hotel"}</span>
                         <ExternalLink className="w-3.5 h-3.5" />

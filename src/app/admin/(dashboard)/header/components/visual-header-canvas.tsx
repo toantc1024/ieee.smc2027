@@ -49,7 +49,7 @@ export type SelectedInspectorTarget =
 /* ─── Crisp Square Hover / Selection Bounding Box for Admin Canvas ─── */
 function AdminSquareFrame({
   selected,
-  groupHoverClass = "group-hover/slot:border-[#115eff]/85 group-hover/slot:opacity-100",
+  groupHoverClass = "group-hover/slot:border-[#023051]/85 group-hover/slot:opacity-100",
   cornerHoverClass = "group-hover/slot:opacity-100",
 }: {
   selected?: boolean;
@@ -62,7 +62,7 @@ function AdminSquareFrame({
       className={cn(
         "pointer-events-none absolute inset-0 z-20 rounded-none border-2 transition-all duration-150",
         selected
-          ? "border-[#115eff] opacity-100"
+          ? "border-[#023051] opacity-100"
           : cn("border-dashed border-transparent opacity-0", groupHoverClass)
       )}
     >
@@ -71,7 +71,7 @@ function AdminSquareFrame({
           <span
             key={pos}
             className={cn(
-              "absolute size-2 rounded-none bg-white border-2 border-[#115eff] transition-opacity duration-150",
+              "absolute size-2 rounded-none bg-white border-2 border-[#023051] transition-opacity duration-150",
               pos,
               selected ? "opacity-100" : cn("opacity-0", cornerHoverClass)
             )}
@@ -304,13 +304,13 @@ export function VisualHeaderCanvas({
         }}
         className={cn(
           "group/trig relative p-1 cursor-grab active:cursor-grabbing shrink-0",
-          dragOverTriggerIdx === navIdx && "border-l-2 border-l-[#115eff]"
+          dragOverTriggerIdx === navIdx && "border-l-2 border-l-[#023051]"
         )}
       >
         {/* Admin Square Hover/Selected Frame */}
         <AdminSquareFrame
           selected={isEditingThis}
-          groupHoverClass="group-hover/trig:border-[#115eff]/85 group-hover/trig:opacity-100"
+          groupHoverClass="group-hover/trig:border-[#023051]/85 group-hover/trig:opacity-100"
           cornerHoverClass="group-hover/trig:opacity-100"
         />
 
@@ -364,7 +364,7 @@ export function VisualHeaderCanvas({
           >
             <AdminSquareFrame
               selected={isGeneralSelected}
-              groupHoverClass="group-hover/mbar:border-[#115eff]/85 group-hover/mbar:opacity-100"
+              groupHoverClass="group-hover/mbar:border-[#023051]/85 group-hover/mbar:opacity-100"
               cornerHoverClass="group-hover/mbar:opacity-100"
             />
             {showLogo && mobileLogo ? (
@@ -419,7 +419,7 @@ export function VisualHeaderCanvas({
                   >
                     <AdminSquareFrame
                       selected={isExtraQuickLink ? isGeneralSelected : isEditingTrig}
-                      groupHoverClass="group-hover/mtrig:border-[#115eff]/85 group-hover/mtrig:opacity-100"
+                      groupHoverClass="group-hover/mtrig:border-[#023051]/85 group-hover/mtrig:opacity-100"
                       cornerHoverClass="group-hover/mtrig:opacity-100"
                     />
                     <button
@@ -471,7 +471,7 @@ export function VisualHeaderCanvas({
                           >
                             <AdminSquareFrame
                               selected={selectedColumnId === col.id && !selectedLinkId}
-                              groupHoverClass="group-hover/mcol:border-[#115eff]/85 group-hover/mcol:opacity-100"
+                              groupHoverClass="group-hover/mcol:border-[#023051]/85 group-hover/mcol:opacity-100"
                               cornerHoverClass="group-hover/mcol:opacity-100"
                             />
                             <div className="flex items-center gap-1.5 px-2 pt-1 pb-1.5">
@@ -505,7 +505,7 @@ export function VisualHeaderCanvas({
                                     >
                                       <AdminSquareFrame
                                         selected={isThisLink}
-                                        groupHoverClass="group-hover/mlink:border-[#115eff] group-hover/mlink:opacity-100"
+                                        groupHoverClass="group-hover/mlink:border-[#023051] group-hover/mlink:opacity-100"
                                         cornerHoverClass="group-hover/mlink:opacity-100"
                                       />
                                       <div className="group/item flex items-center gap-2 p-2 rounded-xl text-xs font-bold text-foreground hover:bg-primary hover:text-white transition-colors cursor-pointer">
@@ -649,10 +649,10 @@ export function VisualHeaderCanvas({
         ) : (
           <div
             onClick={() => onSelectTarget({ type: "general" })}
-            className="bg-slate-100 border-b border-slate-200 px-6 py-1.5 text-[11px] text-slate-500 flex items-center justify-between cursor-pointer hover:bg-blue-50"
+            className="bg-slate-100 border-b border-slate-200 px-6 py-1.5 text-[11px] text-slate-500 flex items-center justify-between cursor-pointer hover:bg-[#E8EFF5]"
           >
             <span>Top Bar is currently hidden</span>
-            <span className="font-semibold text-[#115eff]">Enable in General Settings</span>
+            <span className="font-semibold text-[#023051]">Enable in General Settings</span>
           </div>
         )}
 
@@ -683,7 +683,7 @@ export function VisualHeaderCanvas({
               >
                 <AdminSquareFrame
                   selected={isGeneralSelected}
-                  groupHoverClass="group-hover/logo:border-[#115eff]/85 group-hover/logo:opacity-100"
+                  groupHoverClass="group-hover/logo:border-[#023051]/85 group-hover/logo:opacity-100"
                   cornerHoverClass="group-hover/logo:opacity-100"
                 />
                 {showLogo ? (
@@ -728,7 +728,7 @@ export function VisualHeaderCanvas({
                 >
                   <AdminSquareFrame
                     selected={isGeneralSelected}
-                    groupHoverClass="group-hover/logo:border-[#115eff]/85 group-hover/logo:opacity-100"
+                    groupHoverClass="group-hover/logo:border-[#023051]/85 group-hover/logo:opacity-100"
                     cornerHoverClass="group-hover/logo:opacity-100"
                   />
                   {showLogo ? (
@@ -780,7 +780,7 @@ export function VisualHeaderCanvas({
               >
                 <AdminSquareFrame
                   selected={isGeneralSelected}
-                  groupHoverClass="group-hover/logo:border-[#115eff]/85 group-hover/logo:opacity-100"
+                  groupHoverClass="group-hover/logo:border-[#023051]/85 group-hover/logo:opacity-100"
                   cornerHoverClass="group-hover/logo:opacity-100"
                 />
                 {showLogo ? (
@@ -843,7 +843,7 @@ export function VisualHeaderCanvas({
             onDrop={(e) => handleCanvasDrop(e)}
             className={cn(
               "bg-slate-50/60 transition-colors",
-              canvasDropActive && "bg-blue-50/60 ring-2 ring-inset ring-[#115eff]/40"
+              canvasDropActive && "bg-[#E8EFF5]/60 ring-2 ring-inset ring-[#023051]/40"
             )}
           >
             {/* Artboard Control Sub-header */}
@@ -877,8 +877,8 @@ export function VisualHeaderCanvas({
                           className={cn(
                             "h-6 w-6 rounded text-xs font-bold transition-colors cursor-pointer",
                             columns.length === count
-                              ? "bg-[#115eff] text-white shadow-2xs"
-                              : "text-slate-600 hover:bg-slate-100 hover:text-[#115eff]"
+                              ? "bg-[#023051] text-white shadow-2xs"
+                              : "text-slate-600 hover:bg-slate-100 hover:text-[#023051]"
                           )}
                         >
                           {count}
@@ -892,9 +892,9 @@ export function VisualHeaderCanvas({
                           type="button"
                           size="sm"
                           variant="outline"
-                          className="h-7 text-xs font-semibold border-blue-200 text-foreground bg-white hover:bg-blue-50"
+                          className="h-7 text-xs font-semibold border-[#C8D7E3] text-foreground bg-white hover:bg-[#E8EFF5]"
                         >
-                          <Plus className="w-3.5 h-3.5 mr-1 text-[#115eff]" />
+                          <Plus className="w-3.5 h-3.5 mr-1 text-[#023051]" />
                           Add Block
                         </Button>
                       </DropdownMenuTrigger>
@@ -903,14 +903,14 @@ export function VisualHeaderCanvas({
                           onClick={() => onAddColumn(activeTrigger.id, "category-links")}
                           className="text-xs cursor-pointer gap-2"
                         >
-                          <Columns3 className="w-3.5 h-3.5 text-[#115eff]" />
+                          <Columns3 className="w-3.5 h-3.5 text-[#023051]" />
                           Category Links Column
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           onClick={() => onAddColumn(activeTrigger.id, "promo-card")}
                           className="text-xs cursor-pointer gap-2"
                         >
-                          <ImageIcon className="w-3.5 h-3.5 text-[#115eff]" />
+                          <ImageIcon className="w-3.5 h-3.5 text-[#023051]" />
                           Promo Card Column
                         </DropdownMenuItem>
                       </DropdownMenuContent>
@@ -928,7 +928,7 @@ export function VisualHeaderCanvas({
                   className={cn(
                     "h-7 text-xs font-semibold",
                     isTriggerSelected
-                      ? "bg-[#115eff] hover:bg-blue-700 text-white"
+                      ? "bg-[#023051] hover:bg-[#03406B] text-white"
                       : "bg-white border-slate-200 text-slate-700"
                   )}
                 >
@@ -980,7 +980,7 @@ export function VisualHeaderCanvas({
                       type="button"
                       size="sm"
                       onClick={() => onConvertTriggerToMega(activeTrigger.id)}
-                      className="h-8 text-xs bg-[#115eff] hover:bg-[#0a4de6] text-white"
+                      className="h-8 text-xs bg-[#023051] hover:bg-[#03406B] text-white"
                     >
                       <Columns3 className="w-3.5 h-3.5 mr-1.5" />
                       Convert to Mega Menu
@@ -1013,7 +1013,7 @@ export function VisualHeaderCanvas({
                       type="button"
                       size="sm"
                       onClick={() => onAddColumn(activeTrigger.id, "category-links")}
-                      className="h-8 text-xs bg-[#115eff] hover:bg-[#0a4de6] text-white shrink-0"
+                      className="h-8 text-xs bg-[#023051] hover:bg-[#03406B] text-white shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5 mr-1" />
                       Add First Column
@@ -1051,8 +1051,8 @@ export function VisualHeaderCanvas({
                     }}
                     className={cn(
                       "flex items-stretch w-full divide-x divide-slate-200/80 border border-border rounded-b-2xl overflow-hidden relative bg-white shadow-sm",
-                      promoDropSide === "left" && "border-l-4 border-l-[#115eff]",
-                      promoDropSide === "right" && "border-r-4 border-r-[#115eff]"
+                      promoDropSide === "left" && "border-l-4 border-l-[#023051]",
+                      promoDropSide === "right" && "border-r-4 border-r-[#023051]"
                     )}
                   >
                     {/* Left Featured Promo Card */}
@@ -1084,7 +1084,7 @@ export function VisualHeaderCanvas({
                         >
                           <AdminSquareFrame
                             selected={isTriggerSelected}
-                            groupHoverClass="group-hover/promo:border-[#115eff]/85 group-hover/promo:opacity-100"
+                            groupHoverClass="group-hover/promo:border-[#023051]/85 group-hover/promo:opacity-100"
                             cornerHoverClass="group-hover/promo:opacity-100"
                           />
                           <div
@@ -1095,7 +1095,7 @@ export function VisualHeaderCanvas({
                               type="button"
                               onClick={() => onSetPromoPosition(activeTrigger.id, "right")}
                               title="Move to right"
-                              className="p-1 text-slate-500 hover:text-[#115eff] hover:bg-blue-50 cursor-pointer"
+                              className="p-1 text-slate-500 hover:text-[#023051] hover:bg-[#E8EFF5] cursor-pointer"
                             >
                               <ArrowRight className="w-3 h-3" />
                             </button>
@@ -1166,13 +1166,13 @@ export function VisualHeaderCanvas({
                           }
                           className={cn(
                             "group/col relative flex-1 min-w-0 py-6 px-0 flex flex-col cursor-pointer transition-all",
-                            dragOverColIdx === colIdx && "border-l-4 border-l-[#115eff]"
+                            dragOverColIdx === colIdx && "border-l-4 border-l-[#023051]"
                           )}
                         >
                           {/* Admin Square Hover/Selected Frame on Column */}
                           <AdminSquareFrame
                             selected={isColSelected}
-                            groupHoverClass="group-hover/col:border-[#115eff]/75 group-hover/col:opacity-100"
+                            groupHoverClass="group-hover/col:border-[#023051]/75 group-hover/col:opacity-100"
                             cornerHoverClass="group-hover/col:opacity-100"
                           />
 
@@ -1218,7 +1218,7 @@ export function VisualHeaderCanvas({
                                 })
                               }
                               title="Inspect column"
-                              className="p-1 text-[#115eff] hover:bg-blue-50 cursor-pointer"
+                              className="p-1 text-[#023051] hover:bg-[#E8EFF5] cursor-pointer"
                             >
                               <SlidersHorizontal className="w-3 h-3" />
                             </button>
@@ -1240,7 +1240,7 @@ export function VisualHeaderCanvas({
                             <div className="absolute bottom-0 left-5 right-5 h-[1.5px] bg-slate-200/80 rounded-full" />
                             <div
                               className={cn(
-                                "absolute bottom-0 left-5 right-5 h-[1.5px] bg-gradient-to-r from-blue-600 via-indigo-500 to-red-500 rounded-full origin-left transition-transform duration-300",
+                                "absolute bottom-0 left-5 right-5 h-[1.5px] bg-gradient-to-r from-blue-600 via-[#023051] to-[#03406B] rounded-full origin-left transition-transform duration-300",
                                 selectedColumnId === col.id
                                   ? "scale-x-100"
                                   : "scale-x-0 group-hover/col:scale-x-100"
@@ -1334,7 +1334,7 @@ export function VisualHeaderCanvas({
                                     }}
                                     className={cn(
                                       "group/linkslot relative w-full cursor-grab active:cursor-grabbing",
-                                      isLinkDragOver && "border-t-2 border-t-[#115eff]"
+                                      isLinkDragOver && "border-t-2 border-t-[#023051]"
                                     )}
                                   >
                                     <AdminSquareFrame
@@ -1454,7 +1454,7 @@ export function VisualHeaderCanvas({
                         >
                           <AdminSquareFrame
                             selected={isTriggerSelected}
-                            groupHoverClass="group-hover/promo:border-[#115eff]/85 group-hover/promo:opacity-100"
+                            groupHoverClass="group-hover/promo:border-[#023051]/85 group-hover/promo:opacity-100"
                             cornerHoverClass="group-hover/promo:opacity-100"
                           />
                           <div
@@ -1465,7 +1465,7 @@ export function VisualHeaderCanvas({
                               type="button"
                               onClick={() => onSetPromoPosition(activeTrigger.id, "left")}
                               title="Move to left"
-                              className="p-1 text-slate-500 hover:text-[#115eff] hover:bg-blue-50 cursor-pointer"
+                              className="p-1 text-slate-500 hover:text-[#023051] hover:bg-[#E8EFF5] cursor-pointer"
                             >
                               <ArrowLeft className="w-3 h-3" />
                             </button>

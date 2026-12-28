@@ -51,7 +51,7 @@ export function ManagementPageHeader({
                 />
               </div>
             ) : icon ? (
-              <div className="grid size-11 shrink-0 place-items-center rounded-sm bg-[#0066FF] text-white">
+              <div className="grid size-11 shrink-0 place-items-center rounded-sm bg-[#023051] text-white">
                 {icon}
               </div>
             ) : null}
@@ -84,7 +84,7 @@ export function ManagementPageHeader({
       )}
     >
       {/* Background Graphic Pattern */}
-      <div className="absolute inset-0 pointer-events-none select-none bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#0066FF]/30 via-transparent to-transparent" />
+      <div className="absolute inset-0 pointer-events-none select-none bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#023051]/30 via-transparent to-transparent" />
       {effectiveBg && (
         <div
           className="absolute inset-0 select-none pointer-events-none opacity-30 bg-cover bg-right"

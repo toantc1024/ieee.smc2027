@@ -277,11 +277,11 @@ export function CallForPapers({
         {/* Top Header + 1-Click Author Workbench Bar */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF3FF] border border-[#0066FF]/20 text-[#0066FF] text-xs font-bold">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0066FF] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8EFF5] border border-[#023051]/20 text-[#023051] text-xs font-bold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#023051] animate-pulse" />
               <span>Paper Deadline: {submissionDeadline} • 23:59 AoE</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#004776]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#023051]">
               {title}
             </h2>
             {subtitle && (
@@ -301,18 +301,18 @@ export function CallForPapers({
             <a
               href="/templates/IEEE-SMC-2027-LaTeX-Template.zip"
               download
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white hover:bg-[#F4F8FF] border border-slate-200 hover:border-[#0066FF]/40 text-[#004776] text-xs font-semibold shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white hover:bg-[#F8FAFC] border border-slate-200 hover:border-[#023051]/40 text-[#023051] text-xs font-semibold shadow-2xs transition-colors"
             >
-              <FileArchive className="w-3.5 h-3.5 text-[#0066FF]" />
+              <FileArchive className="w-3.5 h-3.5 text-[#023051]" />
               <span>LaTeX .zip</span>
             </a>
 
             <a
               href="/templates/IEEE-SMC-2027-Word-Template.docx"
               download
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white hover:bg-[#F4F8FF] border border-slate-200 hover:border-[#0066FF]/40 text-[#004776] text-xs font-semibold shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white hover:bg-[#F8FAFC] border border-slate-200 hover:border-[#023051]/40 text-[#023051] text-xs font-semibold shadow-2xs transition-colors"
             >
-              <FileText className="w-3.5 h-3.5 text-[#0066FF]" />
+              <FileText className="w-3.5 h-3.5 text-[#023051]" />
               <span>Word .docx</span>
             </a>
 
@@ -321,9 +321,9 @@ export function CallForPapers({
                 href={resolvedPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white hover:bg-[#F4F8FF] border border-slate-200 hover:border-[#0066FF]/40 text-[#004776] text-xs font-semibold shadow-2xs transition-colors"
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white hover:bg-[#F8FAFC] border border-slate-200 hover:border-[#023051]/40 text-[#023051] text-xs font-semibold shadow-2xs transition-colors"
               >
-                <FileDown className="w-3.5 h-3.5 text-[#0066FF]" />
+                <FileDown className="w-3.5 h-3.5 text-[#023051]" />
                 <span>{downloadButtonLabel}</span>
               </a>
             )}
@@ -338,7 +338,7 @@ export function CallForPapers({
                   href={submissionUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-sm shadow-[#0066FF]/25 transition-colors"
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs font-bold shadow-sm shadow-[#023051]/25 transition-colors"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Submit via PaperCept</span>
@@ -349,7 +349,7 @@ export function CallForPapers({
                   type="button"
                   onClick={() => setShowPortalDrawer((v) => !v)}
                   aria-expanded={showPortalDrawer}
-                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-sm shadow-[#0066FF]/25 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs font-bold shadow-sm shadow-[#023051]/25 transition-colors cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Submit via PaperCept</span>
@@ -375,25 +375,25 @@ export function CallForPapers({
               transition={ACCORDION_TRANSITION}
               className="overflow-hidden"
             >
-              <div className="relative rounded-2xl bg-gradient-to-r from-[#EBF3FF] via-[#F4F8FF] to-white p-4 sm:p-5 border-2 border-[#0066FF]/25 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="relative rounded-2xl bg-gradient-to-r from-[#E8EFF5] via-[#F8FAFC] to-white p-4 sm:p-5 border-2 border-[#023051]/25 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <BorderBeam
                   size={85}
                   duration={8}
-                  colorFrom="#38BDF8"
-                  colorTo="#0066FF"
+                  colorFrom="#03406B"
+                  colorTo="#023051"
                 />
                 <div className="space-y-1 max-w-2xl">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#0066FF] uppercase tracking-wider">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#023051] uppercase tracking-wider">
                     <Bell className="w-3.5 h-3.5" />
                     <span>PaperCept Submission Workspace</span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-extrabold text-[#004776]">
+                  <h3 className="text-base sm:text-lg font-extrabold text-[#023051]">
                     Official IEEE SMC 2027 PaperCept portal opens shortly
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
                     Prepare your 6-page IEEE two-column PDF with our LaTeX or Word
                     starter kits. Save the{" "}
-                    <strong className="text-[#004776]">{submissionDeadline}</strong>{" "}
+                    <strong className="text-[#023051]">{submissionDeadline}</strong>{" "}
                     deadline or get an instant email alert when uploads open.
                   </p>
                 </div>
@@ -401,15 +401,15 @@ export function CallForPapers({
                   <button
                     type="button"
                     onClick={handleSaveDeadlineIcs}
-                    className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-white hover:bg-[#F4F8FF] border border-[#0066FF]/25 text-[#004776] text-xs font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#023051]/25 text-[#023051] text-xs font-semibold transition-colors cursor-pointer"
                   >
-                    <CalendarPlus className="w-3.5 h-3.5 text-[#0066FF]" />
+                    <CalendarPlus className="w-3.5 h-3.5 text-[#023051]" />
                     <span>Save Apr 08 .ics</span>
                   </button>
                   <Link
                     href="/#subscribe"
                     onClick={() => setShowPortalDrawer(false)}
-                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs shadow-[#0066FF]/25 transition-colors"
+                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs font-bold shadow-xs shadow-[#023051]/25 transition-colors"
                   >
                     <span>Notify When Open</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -422,7 +422,7 @@ export function CallForPapers({
 
         {/* Editable 4-Step Interactive CFP Apply Workflow */}
         {showWorkflowSteps && resolvedSteps.length > 0 && (
-          <div className="rounded-2xl bg-[#F4F8FF] border border-[#0066FF]/15 p-3 sm:p-4 space-y-3">
+          <div className="rounded-2xl bg-[#F8FAFC] border border-[#023051]/15 p-3 sm:p-4 space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
               {resolvedSteps.map((item, idx) => {
                 const StepIcon =
@@ -443,35 +443,35 @@ export function CallForPapers({
                     aria-pressed={isActive}
                     className={`relative rounded-xl p-3 text-left transition-colors cursor-pointer border flex flex-col justify-between gap-2 ${
                       isActive
-                        ? "bg-white border-[#0066FF] shadow-sm shadow-[#0066FF]/10"
-                        : "bg-white/80 hover:bg-white border-slate-200/80 hover:border-[#0066FF]/35"
+                        ? "bg-white border-[#023051] shadow-sm shadow-[#023051]/10"
+                        : "bg-white/80 hover:bg-white border-slate-200/80 hover:border-[#023051]/35"
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="cfp-active-step-bar"
                         transition={SPRING_PILL}
-                        className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-[#0066FF]"
+                        className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-[#023051]"
                       />
                     )}
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-extrabold tabular-nums ${
                           isActive
-                            ? "bg-[#0066FF] text-white"
-                            : "bg-[#EBF3FF] text-[#0066FF]"
+                            ? "bg-[#023051] text-white"
+                            : "bg-[#E8EFF5] text-[#023051]"
                         }`}
                       >
                         Step {idx + 1}
                       </span>
                       <StepIcon
                         className={`w-4 h-4 ${
-                          isActive ? "text-[#0066FF]" : "text-slate-400"
+                          isActive ? "text-[#023051]" : "text-slate-400"
                         }`}
                       />
                     </div>
                     <div>
-                      <div className="text-sm sm:text-[15px] font-extrabold text-[#004776] leading-snug">
+                      <div className="text-sm sm:text-[15px] font-extrabold text-[#023051] leading-snug">
                         {idx + 1}. {item.title}
                       </div>
                       <div className="text-xs text-slate-500 font-medium mt-0.5">
@@ -492,12 +492,12 @@ export function CallForPapers({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.15 }}
-                  className="rounded-xl bg-white border border-[#0066FF]/15 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  className="rounded-xl bg-white border border-[#023051]/15 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-xs sm:text-sm text-slate-700 min-w-0">
                     <div className="inline-flex items-center gap-2 shrink-0 whitespace-nowrap">
-                      <span className="w-2 h-2 rounded-full bg-[#0066FF] shrink-0" />
-                      <span className="font-bold text-[#004776] shrink-0 whitespace-nowrap">
+                      <span className="w-2 h-2 rounded-full bg-[#023051] shrink-0" />
+                      <span className="font-bold text-[#023051] shrink-0 whitespace-nowrap">
                         {activeStepIdx + 1}. {activeStep.title}:
                       </span>
                     </div>
@@ -506,7 +506,7 @@ export function CallForPapers({
                   {activeStep.cta && (
                     <Link
                       href={activeStep.href || "#cfp"}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#0066FF] hover:text-[#0052CC] shrink-0 whitespace-nowrap transition-colors"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#023051] hover:text-[#03406B] shrink-0 whitespace-nowrap transition-colors"
                     >
                       <span>{activeStep.cta}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -535,14 +535,14 @@ export function CallForPapers({
                     <>
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#023051]">
                             Submission Categories
                           </span>
                         </div>
                         <LayoutGroup id="cfp-category-tabs">
                           <div
                             role="tablist"
-                            className="grid grid-cols-2 sm:flex sm:flex-nowrap sm:items-center gap-1 p-1 rounded-xl bg-[#F4F8FF] border border-[#0066FF]/15"
+                            className="grid grid-cols-2 sm:flex sm:flex-nowrap sm:items-center gap-1 p-1 rounded-xl bg-[#F8FAFC] border border-[#023051]/15"
                           >
                             {resolvedTracks.map((cat, idx) => {
                               const isActive = idx === activeCatIdx;
@@ -557,14 +557,14 @@ export function CallForPapers({
                                   className={`relative z-10 inline-flex items-center justify-center sm:flex-1 px-2.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer select-none ${
                                     isActive
                                       ? "text-white"
-                                      : "text-slate-600 hover:text-[#004776]"
+                                      : "text-slate-600 hover:text-[#023051]"
                                   }`}
                                 >
                                   {isActive && (
                                     <motion.span
                                       layoutId="cfp-category-tabs-active-pill"
                                       transition={SPRING_PILL}
-                                      className="absolute inset-0 -z-10 rounded-lg bg-[#0066FF] shadow-md shadow-[#0066FF]/25"
+                                      className="absolute inset-0 -z-10 rounded-lg bg-[#023051] shadow-md shadow-[#023051]/25"
                                     />
                                   )}
                                   <span>{cat.badge || cat.title}</span>
@@ -584,7 +584,7 @@ export function CallForPapers({
                             exit={{ opacity: 0, y: -5 }}
                             transition={{ duration: 0.16 }}
                             {...subItemAttr(["trackCards", activeCatIdx])}
-                            className="rounded-xl bg-[#F4F8FF] border border-[#0066FF]/15 p-4 space-y-3"
+                            className="rounded-xl bg-[#F8FAFC] border border-[#023051]/15 p-4 space-y-3"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2.5">
                               <div className="flex items-center gap-2.5">
@@ -593,19 +593,19 @@ export function CallForPapers({
                                   <img
                                     src={selectedTrack.image}
                                     alt={selectedTrack.title}
-                                    className="w-9 h-9 rounded-xl object-cover border border-[#0066FF]/20 bg-white shrink-0"
+                                    className="w-9 h-9 rounded-xl object-cover border border-[#023051]/20 bg-white shrink-0"
                                   />
                                 ) : (
-                                  <div className="w-9 h-9 rounded-xl bg-[#0066FF] text-white flex items-center justify-center shrink-0 shadow-xs shadow-[#0066FF]/25">
+                                  <div className="w-9 h-9 rounded-xl bg-[#023051] text-white flex items-center justify-center shrink-0 shadow-xs shadow-[#023051]/25">
                                     <ActiveIcon className="w-4.5 h-4.5" />
                                   </div>
                                 )}
-                                <h3 className="text-base sm:text-lg font-extrabold text-[#004776] leading-tight">
+                                <h3 className="text-base sm:text-lg font-extrabold text-[#023051] leading-tight">
                                   {selectedTrack.title}
                                 </h3>
                               </div>
                               {selectedTrack.deadline && (
-                                <span className="px-2.5 py-1 rounded-lg bg-white text-[#0066FF] border border-[#0066FF]/25 text-xs font-bold">
+                                <span className="px-2.5 py-1 rounded-lg bg-white text-[#023051] border border-[#023051]/25 text-xs font-bold">
                                   Due {selectedTrack.deadline}
                                 </span>
                               )}
@@ -627,13 +627,13 @@ export function CallForPapers({
                                         "checklist",
                                         cIdx,
                                       ])}
-                                      className="flex items-center gap-1.5 rounded-lg bg-white border border-slate-200/80 px-3 py-2 text-xs sm:text-[13.5px] font-semibold text-[#004776]"
+                                      className="flex items-center gap-1.5 rounded-lg bg-white border border-slate-200/80 px-3 py-2 text-xs sm:text-[13.5px] font-semibold text-[#023051]"
                                     >
-                                      <Check className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                                      <Check className="w-3.5 h-3.5 text-[#023051] shrink-0" />
                                       {item.url ? (
                                         <a
                                           href={item.url}
-                                          className="leading-snug text-[#0066FF] hover:underline"
+                                          className="leading-snug text-[#023051] hover:underline"
                                         >
                                           {item.text}
                                         </a>
@@ -663,12 +663,12 @@ export function CallForPapers({
                           <div
                             key={rIdx}
                             {...subItemAttr(["authorRules", rIdx])}
-                            className="rounded-xl bg-[#F4F8FF]/80 border border-slate-200/70 px-3 py-2"
+                            className="rounded-xl bg-[#F8FAFC]/80 border border-slate-200/70 px-3 py-2"
                           >
-                            <div className="text-xs font-bold uppercase tracking-wider text-[#0066FF]">
+                            <div className="text-xs font-bold uppercase tracking-wider text-[#023051]">
                               {rule.label}
                             </div>
-                            <div className="text-[13.5px] font-semibold text-[#004776] leading-snug mt-0.5">
+                            <div className="text-[13.5px] font-semibold text-[#023051] leading-snug mt-0.5">
                               {rule.value}
                             </div>
                           </div>
@@ -682,7 +682,7 @@ export function CallForPapers({
                       </span>
                       <Link
                         href="/submissions#tracks"
-                        className="inline-flex items-center gap-1 font-bold text-[#0066FF] hover:text-[#0052CC] transition-colors"
+                        className="inline-flex items-center gap-1 font-bold text-[#023051] hover:text-[#03406B] transition-colors"
                       >
                         <span>Browse 69 Topics</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -704,7 +704,7 @@ export function CallForPapers({
               >
                 {showPolicyCards && resolvedPolicies.length > 0 && (
                   <div className="rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 shadow-2xs space-y-3 flex-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#023051]">
                       <ShieldCheck className="w-4 h-4" />
                       <span>IEEE Publication Compliance</span>
                     </div>
@@ -721,7 +721,7 @@ export function CallForPapers({
                           <div
                             key={idx}
                             {...subItemAttr(["policyCards", idx])}
-                            className="p-3 rounded-xl bg-[#F4F8FF] border border-[#0066FF]/15 space-y-1"
+                            className="p-3 rounded-xl bg-[#F8FAFC] border border-[#023051]/15 space-y-1"
                           >
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2 min-w-0">
@@ -733,11 +733,11 @@ export function CallForPapers({
                                     className="w-6 h-6 rounded-md object-contain shrink-0"
                                   />
                                 )}
-                                <span className="text-sm sm:text-[15px] font-bold text-[#004776]">
+                                <span className="text-sm sm:text-[15px] font-bold text-[#023051]">
                                   {policy.title}
                                 </span>
                               </div>
-                              <span className="text-xs font-bold text-[#0066FF] uppercase tracking-wide shrink-0">
+                              <span className="text-xs font-bold text-[#023051] uppercase tracking-wide shrink-0">
                                 {policy.eyebrow}
                               </span>
                             </div>
@@ -745,8 +745,8 @@ export function CallForPapers({
                               {policy.description}
                             </p>
                             {policy.footerText && (
-                              <div className="pt-1 flex items-center gap-1.5 text-xs font-semibold text-[#004776]">
-                                <PolicyIcon className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                              <div className="pt-1 flex items-center gap-1.5 text-xs font-semibold text-[#023051]">
+                                <PolicyIcon className="w-3.5 h-3.5 text-[#023051] shrink-0" />
                                 <span>{policy.footerText}</span>
                               </div>
                             )}
@@ -759,14 +759,14 @@ export function CallForPapers({
 
                 {/* Bright Active Blue CFP PDF Brochure & Direct Apply Card */}
                 {showBrochureBanner && resolvedPdfUrl && (
-                  <div className="rounded-2xl bg-gradient-to-br from-[#EBF3FF] via-[#F4F8FF] to-white p-4 border-2 border-[#0066FF]/25 shadow-xs space-y-3">
+                  <div className="rounded-2xl bg-gradient-to-br from-[#E8EFF5] via-[#F8FAFC] to-white p-4 border-2 border-[#023051]/25 shadow-xs space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-2.5 min-w-0">
-                        <div className="w-9 h-9 rounded-xl bg-[#0066FF] text-white flex items-center justify-center shrink-0 shadow-xs shadow-[#0066FF]/25">
+                        <div className="w-9 h-9 rounded-xl bg-[#023051] text-white flex items-center justify-center shrink-0 shadow-xs shadow-[#023051]/25">
                           <FileDown className="w-4.5 h-4.5" />
                         </div>
                         <div className="min-w-0">
-                          <div className="text-sm sm:text-base font-extrabold text-[#004776]">
+                          <div className="text-sm sm:text-base font-extrabold text-[#023051]">
                             {brochureBanner?.title ||
                               "Official CFP PDF Brochure & Apply"}
                           </div>
@@ -782,7 +782,7 @@ export function CallForPapers({
                       <button
                         type="button"
                         onClick={() => setShowPdfViewer((v) => !v)}
-                        className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/30 text-xs font-bold text-[#0066FF] whitespace-nowrap transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg bg-white hover:bg-[#E8EFF5] border border-[#023051]/30 text-xs font-bold text-[#023051] whitespace-nowrap transition-colors cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>
@@ -796,15 +796,15 @@ export function CallForPapers({
                         href={resolvedPdfUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1 h-8 px-3 rounded-lg bg-white hover:bg-[#EBF3FF] border border-slate-200 hover:border-[#0066FF]/30 text-xs font-semibold text-[#004776] whitespace-nowrap transition-colors"
+                        className="inline-flex items-center justify-center gap-1 h-8 px-3 rounded-lg bg-white hover:bg-[#E8EFF5] border border-slate-200 hover:border-[#023051]/30 text-xs font-semibold text-[#023051] whitespace-nowrap transition-colors"
                       >
                         <span>{brochureBanner?.openButtonLabel || "Open PDF"}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#0066FF]" />
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#023051]" />
                       </a>
 
                       <Link
                         href="/submissions"
-                        className="inline-flex items-center justify-center gap-1 h-8 px-3.5 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs shadow-[#0066FF]/20 whitespace-nowrap transition-colors"
+                        className="inline-flex items-center justify-center gap-1 h-8 px-3.5 rounded-lg bg-[#023051] hover:bg-[#03406B] text-white text-xs font-bold shadow-xs shadow-[#023051]/20 whitespace-nowrap transition-colors"
                       >
                         <span>Submit Paper</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -828,14 +828,14 @@ export function CallForPapers({
               transition={ACCORDION_TRANSITION}
               className="overflow-hidden"
             >
-              <div className="border border-[#0066FF]/20 rounded-2xl overflow-hidden bg-[#F4F8FF] shadow-md">
-                <div className="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between text-xs font-semibold text-[#004776]">
+              <div className="border border-[#023051]/20 rounded-2xl overflow-hidden bg-[#F8FAFC] shadow-md">
+                <div className="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between text-xs font-semibold text-[#023051]">
                   <span>Official IEEE SMC 2027 Call for Papers Brochure</span>
                   <a
                     href={resolvedPdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0066FF] hover:text-[#0052CC] hover:underline inline-flex items-center gap-1 font-bold"
+                    className="text-[#023051] hover:text-[#03406B] hover:underline inline-flex items-center gap-1 font-bold"
                   >
                     <span>Open full screen</span>
                     <ExternalLink className="w-3.5 h-3.5" />

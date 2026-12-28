@@ -57,8 +57,8 @@ export function ScrollToTop() {
         className={cn(
           "group/scrolltop relative flex items-center justify-center",
           "size-9 sm:size-10 rounded-full",
-          "bg-white text-[#0066FF] border border-slate-200 shadow-lg",
-          "hover:bg-[#0066FF] hover:text-white hover:border-white",
+          "bg-white text-[#023051] border border-slate-200 shadow-lg",
+          "hover:bg-[#023051] hover:text-white hover:border-white",
           "cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95"
         )}
       >

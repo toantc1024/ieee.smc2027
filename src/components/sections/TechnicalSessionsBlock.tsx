@@ -470,11 +470,11 @@ export function TechnicalSessionsBlock({
       >
         <ViewportReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="max-w-3xl space-y-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/20 text-[11px] font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E8EFF5] text-[#023051] border border-[#023051]/20 text-[11px] font-bold uppercase tracking-wider">
               <CalendarClock className="size-3.5" />
               October 6–10, 2027 · Sheraton Saigon
             </span>
-            <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight leading-tight text-[#004776]">
+            <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight leading-tight text-[#023051]">
               {title}
             </h1>
             {subtitle && (
@@ -487,9 +487,9 @@ export function TechnicalSessionsBlock({
             <button
               type="button"
               onClick={handleExportSessionsCsv}
-              className="group inline-flex items-center gap-1.5 h-9.5 px-4 rounded-xl bg-white hover:bg-[#EBF3FF] border border-slate-200 hover:border-[#0066FF]/35 text-slate-800 hover:text-[#0066FF] text-xs font-bold shadow-2xs transition-colors cursor-pointer self-start md:self-auto shrink-0"
+              className="group inline-flex items-center gap-1.5 h-9.5 px-4 rounded-xl bg-white hover:bg-[#E8EFF5] border border-slate-200 hover:border-[#023051]/35 text-slate-800 hover:text-[#023051] text-xs font-bold shadow-2xs transition-colors cursor-pointer self-start md:self-auto shrink-0"
             >
-              <Download className="w-3.5 h-3.5 text-[#0066FF]" />
+              <Download className="w-3.5 h-3.5 text-[#023051]" />
               <span>Export Schedule CSV</span>
             </button>
           )}
@@ -504,30 +504,30 @@ export function TechnicalSessionsBlock({
       >
         <div className="space-y-4">
           {/* Crisp Active Blue Pre-Acceptance Notice Banner */}
-          <div className="rounded-2xl bg-[#EBF3FF] text-[#004776] p-4 sm:p-5 border border-[#0066FF]/25 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="rounded-2xl bg-[#E8EFF5] text-[#023051] p-4 sm:p-5 border border-[#023051]/25 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="size-10 rounded-xl bg-white border border-[#0066FF]/20 shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
-                <FileCheck2 className="size-5 text-[#0066FF]" />
+              <div className="size-10 rounded-xl bg-white border border-[#023051]/20 shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
+                <FileCheck2 className="size-5 text-[#023051]" />
               </div>
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2 py-0.5 rounded-md bg-[#0066FF] text-white text-[11px] font-bold uppercase tracking-wider">
+                  <span className="px-2 py-0.5 rounded-md bg-[#023051] text-white text-[11px] font-bold uppercase tracking-wider">
                     Call for Papers Active
                   </span>
-                  <span className="text-xs text-[#0066FF] font-bold">
+                  <span className="text-xs text-[#023051] font-bold">
                     Full Paper Deadline: April 08, 2027
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                   Final PaperCept presentation IDs and room assignments publish after{" "}
-                  <strong className="text-[#004776]">May 30, 2027</strong> acceptance
+                  <strong className="text-[#023051]">May 30, 2027</strong> acceptance
                   notifications. Indicative track architecture is previewed below.
                 </p>
               </div>
             </div>
             <Link
               href="/submissions"
-              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-xs sm:text-sm shadow-sm shadow-[#0066FF]/25 transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white font-bold text-xs sm:text-sm shadow-sm shadow-[#023051]/25 transition-colors shrink-0"
             >
               <span>Submit Paper</span>
               <ArrowRight className="size-4" />
@@ -546,7 +546,7 @@ export function TechnicalSessionsBlock({
 
           {loading ? (
             <Card className="p-12 items-center justify-center text-slate-500 bg-white border-slate-200 rounded-2xl">
-              <Loader2 className="size-6 animate-spin text-[#0066FF]" />
+              <Loader2 className="size-6 animate-spin text-[#023051]" />
               <span className="text-xs font-medium">Loading technical sessions...</span>
             </Card>
           ) : filteredSessions.length === 0 ? (
@@ -585,7 +585,7 @@ export function TechnicalSessionsBlock({
           {showCta && (
             <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1 max-w-2xl">
-                <h3 className="text-base sm:text-lg font-bold text-[#004776]">
+                <h3 className="text-base sm:text-lg font-bold text-[#023051]">
                   {ctaTitle}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -599,7 +599,7 @@ export function TechnicalSessionsBlock({
                       ? "/submissions"
                       : ctaButtonUrl || "/submissions"
                   }
-                  className="inline-flex items-center gap-1.5 h-10 px-5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shadow-sm shadow-[#0066FF]/20 transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 h-10 px-5 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs sm:text-sm font-bold shadow-sm shadow-[#023051]/20 transition-colors shrink-0"
                 >
                   <span>{ctaButtonLabel}</span>
                   <ArrowRight className="size-4" />

@@ -20,11 +20,11 @@ export function DietaryTravelSection({
   return (
     <Card className="rounded-2xl border-slate-200/90 shadow-2xs">
       <div className="flex items-center gap-3 pb-3 border-b border-slate-200/80">
-        <div className="size-9 rounded-xl bg-[#EBF3FF] border border-[#0066FF]/25 text-[#0066FF] flex items-center justify-center shrink-0">
+        <div className="size-9 rounded-xl bg-[#E8EFF5] border border-[#023051]/25 text-[#023051] flex items-center justify-center shrink-0">
           <Plane className="size-4.5" />
         </div>
         <div>
-          <h3 className="text-base font-bold text-[#004776]">
+          <h3 className="text-base font-bold text-[#023051]">
             Dietary Preferences & Travel Logistics
           </h3>
           <p className="text-xs text-slate-600">
@@ -35,13 +35,13 @@ export function DietaryTravelSection({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <Label className="text-[#004776]">Dietary Preference</Label>
+          <Label className="text-[#023051]">Dietary Preference</Label>
           <select
             value={formData.dietaryRequirement || "Normal"}
             onChange={(e) =>
               onChange({ ...formData, dietaryRequirement: e.target.value })
             }
-            className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#004776] outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15 transition-colors"
+            className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#023051] outline-none focus:border-[#023051] focus:ring-2 focus:ring-[#023051]/15 transition-colors"
           >
             <option value="Normal">Standard Menu</option>
             <option value="Vegetarian">Vegetarian</option>
@@ -53,7 +53,7 @@ export function DietaryTravelSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#004776]">Allergy / Special Catering Notes</Label>
+          <Label className="text-[#023051]">Allergy / Special Catering Notes</Label>
           <Input
             placeholder="Peanut allergy, lactose intolerance..."
             value={formData.allergyDetails || ""}
@@ -64,7 +64,7 @@ export function DietaryTravelSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#004776]">Arrival Flight Number</Label>
+          <Label className="text-[#023051]">Arrival Flight Number</Label>
           <Input
             placeholder="VN210 / NH891"
             value={formData.arrivalFlight || ""}
@@ -75,7 +75,7 @@ export function DietaryTravelSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#004776]">Arrival Date & Time</Label>
+          <Label className="text-[#023051]">Arrival Date & Time</Label>
           <Input
             type="datetime-local"
             value={formData.arrivalDateTime || ""}
@@ -86,7 +86,7 @@ export function DietaryTravelSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#004776]">Hotel in Ho Chi Minh City</Label>
+          <Label className="text-[#023051]">Hotel in Ho Chi Minh City</Label>
           <Input
             placeholder="Sheraton Saigon Grand Opera Hotel..."
             value={formData.hotelName || ""}
@@ -97,7 +97,7 @@ export function DietaryTravelSection({
         </div>
 
         <div className="flex items-end">
-          <label className="inline-flex items-center gap-2.5 w-full h-10 px-3.5 rounded-xl bg-[#F5F9FF] border border-[#0066FF]/20 hover:border-[#0066FF]/45 text-xs font-bold text-[#004776] cursor-pointer transition-colors">
+          <label className="inline-flex items-center gap-2.5 w-full h-10 px-3.5 rounded-xl bg-[#F8FAFC] border border-[#023051]/20 hover:border-[#023051]/45 text-xs font-bold text-[#023051] cursor-pointer transition-colors">
             <input
               type="checkbox"
               checked={Boolean(formData.airportShuttleRequired)}
@@ -107,14 +107,14 @@ export function DietaryTravelSection({
                   airportShuttleRequired: e.target.checked,
                 })
               }
-              className="size-4 accent-[#0066FF] rounded"
+              className="size-4 accent-[#023051] rounded"
             />
             <span>Request Tan Son Nhat Airport Shuttle Info</span>
           </label>
         </div>
 
         <div className="sm:col-span-2 space-y-1.5">
-          <Label className="text-[#004776]">Additional Travel Notes</Label>
+          <Label className="text-[#023051]">Additional Travel Notes</Label>
           <Textarea
             placeholder="Any special accessibility or arrival notes..."
             value={formData.travelNotes || ""}

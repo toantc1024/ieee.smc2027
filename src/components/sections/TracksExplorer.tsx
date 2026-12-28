@@ -199,7 +199,7 @@ export function TracksExplorer({
         {/* Header & Cross-Pillar Instant Search */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3.5">
           <div className="space-y-1 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#004776]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#023051]">
               {title}
             </h2>
             {subtitle && (
@@ -224,7 +224,7 @@ export function TracksExplorer({
                   setSelectedTab("all");
                 }
               }}
-              className="w-full pl-9.5 pr-8.5 h-10 text-xs sm:text-sm bg-white border border-slate-200/90 rounded-xl shadow-2xs focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15 transition-all text-[#004776] placeholder:text-slate-400"
+              className="w-full pl-9.5 pr-8.5 h-10 text-xs sm:text-sm bg-white border border-slate-200/90 rounded-xl shadow-2xs focus:outline-none focus:border-[#023051] focus:ring-2 focus:ring-[#023051]/15 transition-all text-[#023051] placeholder:text-slate-400"
             />
             {searchQuery && (
               <button
@@ -254,14 +254,14 @@ export function TracksExplorer({
                 "relative z-10 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer select-none",
                 resolvedTab === "all"
                   ? "text-white"
-                  : "text-slate-600 hover:text-[#004776] hover:bg-slate-100/80"
+                  : "text-slate-600 hover:text-[#023051] hover:bg-slate-100/80"
               )}
             >
               {resolvedTab === "all" && (
                 <motion.span
                   layoutId="tracks-active-pillar-pill"
                   transition={SPRING_PILL}
-                  className="absolute inset-0 -z-10 rounded-xl bg-[#0066FF] shadow-md shadow-[#0066FF]/25"
+                  className="absolute inset-0 -z-10 rounded-xl bg-[#023051] shadow-md shadow-[#023051]/25"
                 />
               )}
               <LayoutGrid
@@ -301,14 +301,14 @@ export function TracksExplorer({
                     "relative z-10 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer select-none",
                     isActive
                       ? "text-white"
-                      : "text-slate-600 hover:text-[#004776] hover:bg-slate-100/80"
+                      : "text-slate-600 hover:text-[#023051] hover:bg-slate-100/80"
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="tracks-active-pillar-pill"
                       transition={SPRING_PILL}
-                      className="absolute inset-0 -z-10 rounded-xl bg-[#0066FF] shadow-md shadow-[#0066FF]/25"
+                      className="absolute inset-0 -z-10 rounded-xl bg-[#023051] shadow-md shadow-[#023051]/25"
                     />
                   )}
                   <Icon
@@ -339,11 +339,11 @@ export function TracksExplorer({
         {activePillar && (activePillar.subtitle || activePillar.description) && (
           <div className="rounded-xl bg-white border border-slate-200/85 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-bold text-[#0066FF]">
+              <span className="font-bold text-[#023051]">
                 {activePillar.code}
               </span>
               {activePillar.subtitle && (
-                <span className="font-semibold text-[#004776]">
+                <span className="font-semibold text-[#023051]">
                   {activePillar.subtitle}
                 </span>
               )}
@@ -363,17 +363,17 @@ export function TracksExplorer({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
-              className="rounded-2xl bg-[#EBF3FF] border border-[#0066FF]/30 text-[#004776] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
+              className="rounded-2xl bg-[#E8EFF5] border border-[#023051]/30 text-[#023051] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="px-2.5 py-0.5 rounded-md bg-[#0066FF] text-white text-xs font-bold shrink-0 shadow-2xs">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#023051] text-white text-xs font-bold shrink-0 shadow-2xs">
                   {selectedTopic.topic.code || selectedTopic.pillarCode}
                 </span>
                 <div className="min-w-0">
-                  <div className="text-sm sm:text-base font-bold text-[#004776]">
+                  <div className="text-sm sm:text-base font-bold text-[#023051]">
                     {selectedTopic.topic.name}
                   </div>
-                  <div className="text-xs font-medium text-[#0066FF]">
+                  <div className="text-xs font-medium text-[#023051]">
                     {selectedTopic.pillarCode} · {selectedTopic.pillarTitle}
                   </div>
                 </div>
@@ -383,26 +383,26 @@ export function TracksExplorer({
                 <button
                   type="button"
                   onClick={handleCopySelectedTopic}
-                  className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-lg bg-white hover:bg-white/80 border border-[#0066FF]/25 text-xs font-semibold text-[#0066FF] shadow-2xs transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-lg bg-white hover:bg-white/80 border border-[#023051]/25 text-xs font-semibold text-[#023051] shadow-2xs transition-colors cursor-pointer"
                 >
                   {copiedKey === "selected-bar" ? (
                     <Check className="w-3.5 h-3.5 text-emerald-600" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5 text-[#0066FF]" />
+                    <Copy className="w-3.5 h-3.5 text-[#023051]" />
                   )}
                   <span>{copiedKey === "selected-bar" ? "Copied" : "Copy Code"}</span>
                 </button>
                 <a
                   href="/templates/IEEE-SMC-2027-LaTeX-Template.zip"
                   download
-                  className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-lg bg-white hover:bg-white/80 border border-[#0066FF]/20 text-xs font-semibold text-slate-700 hover:text-[#0066FF] shadow-2xs transition-colors"
+                  className="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-lg bg-white hover:bg-white/80 border border-[#023051]/20 text-xs font-semibold text-slate-700 hover:text-[#023051] shadow-2xs transition-colors"
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#0066FF]" />
+                  <FileText className="w-3.5 h-3.5 text-[#023051]" />
                   <span>LaTeX</span>
                 </a>
                 <Link
                   href="/submissions#cfp"
-                  className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-sm shadow-[#0066FF]/20 transition-colors"
+                  className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-lg bg-[#023051] hover:bg-[#03406B] text-white text-xs font-bold shadow-sm shadow-[#023051]/20 transition-colors"
                 >
                   <span>Apply to This Topic</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -411,7 +411,7 @@ export function TracksExplorer({
                   type="button"
                   onClick={() => setSelectedTopic(null)}
                   aria-label="Clear selected topic"
-                  className="p-1.5 rounded-lg text-slate-500 hover:text-[#004776] hover:bg-[#0066FF]/10 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg text-slate-500 hover:text-[#023051] hover:bg-[#023051]/10 transition-colors cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -432,7 +432,7 @@ export function TracksExplorer({
                 setSearchQuery("");
                 setSelectedTab("0");
               }}
-              className="text-xs font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline cursor-pointer"
+              className="text-xs font-bold text-[#023051] hover:text-[#03406B] hover:underline cursor-pointer"
             >
               Reset filter &amp; show all topics
             </button>
@@ -463,8 +463,8 @@ export function TracksExplorer({
                       className={cn(
                         "group rounded-xl border bg-white transition-all duration-150 flex items-center justify-between gap-1.5 px-2.5 py-2",
                         isSelected
-                          ? "border-[#0066FF] ring-2 ring-[#0066FF]/15 bg-[#EBF3FF]/55"
-                          : "border-slate-200/85 shadow-2xs hover:shadow-xs hover:border-[#0066FF]/45"
+                          ? "border-[#023051] ring-2 ring-[#023051]/15 bg-[#E8EFF5]/55"
+                          : "border-slate-200/85 shadow-2xs hover:shadow-xs hover:border-[#023051]/45"
                       )}
                     >
                       <button
@@ -486,11 +486,11 @@ export function TracksExplorer({
                           className={cn(
                             "w-1.5 h-4.5 rounded-full shrink-0 transition-all group-hover:scale-y-110",
                             isSelected
-                              ? "bg-[#0066FF]"
-                              : "bg-slate-300 group-hover:bg-[#0066FF]"
+                              ? "bg-[#023051]"
+                              : "bg-slate-300 group-hover:bg-[#023051]"
                           )}
                         />
-                        <span className="text-[13.5px] sm:text-sm font-semibold text-[#004776] group-hover:text-[#0066FF] leading-snug">
+                        <span className="text-[13.5px] sm:text-sm font-semibold text-[#023051] group-hover:text-[#023051] leading-snug">
                           {topic.name}
                         </span>
                       </button>
@@ -507,8 +507,8 @@ export function TracksExplorer({
                           isCodeCopied
                             ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                             : isSelected
-                              ? "bg-[#0066FF] text-white border-[#0066FF]"
-                              : "bg-slate-50 text-slate-600 border-slate-200/85 group-hover:bg-[#EBF3FF] group-hover:text-[#0066FF] group-hover:border-[#0066FF]/30"
+                              ? "bg-[#023051] text-white border-[#023051]"
+                              : "bg-slate-50 text-slate-600 border-slate-200/85 group-hover:bg-[#E8EFF5] group-hover:text-[#023051] group-hover:border-[#023051]/30"
                         )}
                       >
                         <span>{topicCode}</span>
@@ -538,7 +538,7 @@ export function TracksExplorer({
                 <button
                   type="button"
                   onClick={() => setIsHomepageExpanded((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold shadow-xs shadow-[#0066FF]/20 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs font-bold shadow-xs shadow-[#023051]/20 transition-colors cursor-pointer"
                 >
                   <span>
                     {isHomepageExpanded

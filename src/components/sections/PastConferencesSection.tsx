@@ -83,7 +83,7 @@ export function PastConferencesSection({
     <SectionContainer id="past-conferences" fullWidthBg="bg-white">
       <ViewportReveal className="py-8 sm:py-10 space-y-5">
         <div className="space-y-1.5 max-w-3xl">
-          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
+          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#023051]">
             {title}
           </h2>
           {subtitle && (
@@ -94,7 +94,7 @@ export function PastConferencesSection({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
           {/* Editable Active 2027 Destination Anchor */}
           {showHostCard && (
-            <div className="rounded-2xl bg-gradient-to-br from-[#0052CC] via-[#0066FF] to-[#0284C7] text-white p-4 border border-[#0066FF]/40 shadow-md shadow-[#0066FF]/15 flex flex-col justify-between gap-2.5">
+            <div className="rounded-2xl bg-gradient-to-br from-[#03406B] via-[#023051] to-[#023051] text-white p-4 border border-[#023051]/40 shadow-md shadow-[#023051]/15 flex flex-col justify-between gap-2.5">
               <div>
                 {hostBadge && (
                   <span className="inline-block px-2 py-0.5 rounded bg-white/20 text-white text-[11px] font-bold mb-1.5">
@@ -134,27 +134,27 @@ export function PastConferencesSection({
                 {...subItemAttr(["conferences", idx])}
                 whileHover={{ y: -3 }}
                 transition={SPRING_LIFT}
-                className="group rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#0066FF]/45 p-4 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-2.5"
+                className="group rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#023051]/45 p-4 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-2.5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-xl sm:text-2xl font-extrabold tabular-nums text-[#004776] group-hover:text-[#0066FF] transition-colors leading-none">
+                    <span className="text-xl sm:text-2xl font-extrabold tabular-nums text-[#023051] group-hover:text-[#023051] transition-colors leading-none">
                       {conf.year}
                     </span>
-                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0066FF] transition-colors" />
+                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#023051] transition-colors" />
                   </div>
-                  <div className="text-sm font-bold text-[#004776] mt-1.5">
+                  <div className="text-sm font-bold text-[#023051] mt-1.5">
                     {conf.city}
                   </div>
                   <p className="text-xs text-slate-600 mt-1 line-clamp-3 leading-snug">
                     {conf.theme}
                   </p>
                 </div>
-                <div className="text-xs font-semibold text-slate-500 group-hover:text-[#0066FF] transition-colors pt-2 border-t border-slate-200/70 space-y-0.5">
+                <div className="text-xs font-semibold text-slate-500 group-hover:text-[#023051] transition-colors pt-2 border-t border-slate-200/70 space-y-0.5">
                   {conf.dates && <div>{conf.dates}</div>}
                   {conf.proceedingsLabel &&
                     conf.proceedingsLabel !== conf.dates && (
-                      <div className="text-[11px] text-[#0066FF]">
+                      <div className="text-[11px] text-[#023051]">
                         {conf.proceedingsLabel}
                       </div>
                     )}

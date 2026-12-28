@@ -59,7 +59,7 @@ export function TransitLogisticsBlock({
         {(title || subtitle) && (
           <div className="space-y-1.5 max-w-3xl">
             {title && (
-              <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold text-[#004776] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold text-[#023051] tracking-tight">
                 {title}
               </h2>
             )}
@@ -82,7 +82,7 @@ export function TransitLogisticsBlock({
                 {...subItemAttr(["cards", idx])}
                 whileHover={{ y: -2 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-4"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#023051]/40 p-5 shadow-2xs transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2.5">
                   {showCustomImage ? (
@@ -93,11 +93,11 @@ export function TransitLogisticsBlock({
                       className="w-10 h-10 rounded-xl object-cover border border-slate-200"
                     />
                   ) : (
-                    <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#023051]/10 text-[#023051] flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
                   )}
-                  <h3 className="text-lg font-extrabold text-[#004776]">
+                  <h3 className="text-lg font-extrabold text-[#023051]">
                     {card.title}
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
@@ -108,7 +108,7 @@ export function TransitLogisticsBlock({
                 {(card.footerText || card.linkUrl) && (
                   <div className="pt-3 border-t border-slate-100 space-y-1.5">
                     {card.footerText && (
-                      <div className="text-xs sm:text-sm font-bold text-[#004776]">
+                      <div className="text-xs sm:text-sm font-bold text-[#023051]">
                         {card.footerText}
                       </div>
                     )}
@@ -117,7 +117,7 @@ export function TransitLogisticsBlock({
                         href={card.linkUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#023051] hover:text-[#03406B] hover:underline"
                       >
                         <span>{card.linkLabel || card.linkUrl}</span>
                         <ExternalLink className="w-3.5 h-3.5" />

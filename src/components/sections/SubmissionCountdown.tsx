@@ -150,7 +150,7 @@ export function SubmissionCountdown({
       borderColor="border-slate-200/80"
     >
       <div className="py-5 sm:py-6">
-        <div className="relative overflow-hidden bg-gradient-to-br from-white via-[#F5F9FF] to-[#EBF3FF] border border-[#0066FF]/20 rounded-2xl shadow-sm px-5 py-5 sm:px-7 sm:py-6">
+        <div className="relative overflow-hidden bg-gradient-to-br from-white via-[#F8FAFC] to-[#E8EFF5] border border-[#023051]/20 rounded-2xl shadow-sm px-5 py-5 sm:px-7 sm:py-6">
           <div className="corner-dot-br opacity-60" />
 
           <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-5">
@@ -161,23 +161,23 @@ export function SubmissionCountdown({
                 <img
                   src={iconImage}
                   alt={cleanTitle}
-                  className="size-12 rounded-xl object-contain bg-white border border-[#0066FF]/20 p-1.5 shrink-0"
+                  className="size-12 rounded-xl object-contain bg-white border border-[#023051]/20 p-1.5 shrink-0"
                 />
               ) : (
-                <div className="size-12 rounded-xl bg-[#0066FF] text-white shadow-sm shadow-[#0066FF]/25 shrink-0 flex items-center justify-center">
+                <div className="size-12 rounded-xl bg-[#023051] text-white shadow-sm shadow-[#023051]/25 shrink-0 flex items-center justify-center">
                   <CalendarClock className="w-6 h-6" />
                 </div>
               )}
 
               <div className="min-w-0 space-y-1.5">
-                <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0066FF]">
+                <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#023051]">
                   {cleanTitle}
                 </div>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h2 className="text-2xl sm:text-[28px] font-extrabold text-[#004776] tracking-tight leading-none">
+                  <h2 className="text-2xl sm:text-[28px] font-extrabold text-[#023051] tracking-tight leading-none">
                     {deadlineText}
                   </h2>
-                  <span className="px-2.5 py-1 rounded-full bg-[#0066FF]/10 border border-[#0066FF]/20 text-[#0066FF] text-xs sm:text-[13px] font-bold leading-none">
+                  <span className="px-2.5 py-1 rounded-full bg-[#023051]/10 border border-[#023051]/20 text-[#023051] text-xs sm:text-[13px] font-bold leading-none">
                     23:59 AoE
                   </span>
                 </div>
@@ -187,10 +187,10 @@ export function SubmissionCountdown({
                     <button
                       type="button"
                       onClick={handleDownloadIcs}
-                      className="inline-flex items-center gap-1.5 px-3 h-8.5 rounded-lg bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/20 text-[13px] sm:text-sm font-semibold text-[#0066FF] whitespace-nowrap transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 h-8.5 rounded-lg bg-white hover:bg-[#E8EFF5] border border-[#023051]/20 text-[13px] sm:text-sm font-semibold text-[#023051] whitespace-nowrap transition-colors cursor-pointer"
                       title="Download .ics Calendar Event"
                     >
-                      <CalendarPlus className="w-4 h-4 text-[#0066FF] shrink-0" />
+                      <CalendarPlus className="w-4 h-4 text-[#023051] shrink-0" />
                       <span>Save .ics</span>
                     </button>
 
@@ -198,7 +198,7 @@ export function SubmissionCountdown({
                       href={googleCalendarUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 h-8.5 rounded-lg bg-white hover:bg-[#EBF3FF] border border-[#0066FF]/20 text-[13px] sm:text-sm font-semibold text-[#004776] hover:text-[#0066FF] whitespace-nowrap transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 h-8.5 rounded-lg bg-white hover:bg-[#E8EFF5] border border-[#023051]/20 text-[13px] sm:text-sm font-semibold text-[#023051] hover:text-[#023051] whitespace-nowrap transition-colors"
                       title="Add to Google Calendar"
                     >
                       <GoogleCalendarIcon className="w-4 h-4 shrink-0" />
@@ -209,17 +209,17 @@ export function SubmissionCountdown({
               </div>
             </div>
 
-            {/* Center: Vibrant Active-Blue (#0066FF) Tabular Countdown Tiles */}
+            {/* Center: Vibrant Active-Blue (#023051) Tabular Countdown Tiles */}
             <div aria-live="off" className="flex items-center gap-1.5 sm:gap-2">
               {countdown?.expired ? (
-                <span className="px-4 py-2.5 rounded-xl bg-white border border-[#0066FF]/25 text-[#0066FF] text-sm font-bold shadow-2xs">
+                <span className="px-4 py-2.5 rounded-xl bg-white border border-[#023051]/25 text-[#023051] text-sm font-bold shadow-2xs">
                   Submission Window Closed
                 </span>
               ) : (
                 units.map((unit, idx) => (
                   <React.Fragment key={unit.label}>
-                    <div className="min-w-[66px] sm:min-w-[76px] rounded-xl bg-white border border-[#0066FF]/20 px-3 py-2.5 text-center shadow-2xs">
-                      <div className="text-2xl sm:text-[28px] font-extrabold tabular-nums text-[#0066FF] leading-none">
+                    <div className="min-w-[66px] sm:min-w-[76px] rounded-xl bg-white border border-[#023051]/20 px-3 py-2.5 text-center shadow-2xs">
+                      <div className="text-2xl sm:text-[28px] font-extrabold tabular-nums text-[#023051] leading-none">
                         {unit.value}
                       </div>
                       <div className="mt-1.5 text-xs font-bold tracking-wider text-slate-500 leading-none">
@@ -227,7 +227,7 @@ export function SubmissionCountdown({
                       </div>
                     </div>
                     {idx < units.length - 1 && (
-                      <span className="text-[#0066FF]/45 font-bold text-base select-none">
+                      <span className="text-[#023051]/45 font-bold text-base select-none">
                         :
                       </span>
                     )}
@@ -246,7 +246,7 @@ export function SubmissionCountdown({
                 >
                   <Link
                     href={resolvedPrimaryUrl}
-                    className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-sm sm:text-[15px] font-bold shadow-sm shadow-[#0066FF]/25 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 h-11 px-5 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-sm sm:text-[15px] font-bold shadow-sm shadow-[#023051]/25 transition-colors whitespace-nowrap"
                   >
                     <span>{primaryButtonLabel}</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -259,7 +259,7 @@ export function SubmissionCountdown({
                   href={resolvedPdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 h-11 px-4.5 rounded-xl bg-white hover:bg-[#0066FF] text-[#0066FF] hover:text-white border border-[#0066FF]/30 text-sm sm:text-[15px] font-bold shadow-2xs transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 h-11 px-4.5 rounded-xl bg-white hover:bg-[#023051] text-[#023051] hover:text-white border border-[#023051]/30 text-sm sm:text-[15px] font-bold shadow-2xs transition-colors whitespace-nowrap"
                 >
                   <FileDown className="w-4 h-4" />
                   <span>{cleanSecondaryLabel}</span>

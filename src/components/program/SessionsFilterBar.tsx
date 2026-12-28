@@ -90,14 +90,14 @@ export function SessionsFilterBar({
                     "relative z-10 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors cursor-pointer select-none",
                     isActive
                       ? "text-white"
-                      : "bg-slate-100/90 text-slate-600 hover:bg-[#EBF3FF] hover:text-[#0066FF]"
+                      : "bg-slate-100/90 text-slate-600 hover:bg-[#E8EFF5] hover:text-[#023051]"
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="sessions-day-active-pill"
                       transition={SPRING_PILL}
-                      className="absolute inset-0 -z-10 rounded-lg bg-[#0066FF] shadow-sm shadow-[#0066FF]/25"
+                      className="absolute inset-0 -z-10 rounded-lg bg-[#023051] shadow-sm shadow-[#023051]/25"
                     />
                   )}
                   <span>{dayLabel}</span>
@@ -114,14 +114,14 @@ export function SessionsFilterBar({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search session, topic, room..."
-            className="w-full h-9.5 pl-9.5 pr-8 text-xs sm:text-sm bg-[#F8FAFC] focus:bg-white border border-slate-200 rounded-xl text-[#004776] placeholder:text-slate-400 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15 transition-all"
+            className="w-full h-9.5 pl-9.5 pr-8 text-xs sm:text-sm bg-[#F8FAFC] focus:bg-white border border-slate-200 rounded-xl text-[#023051] placeholder:text-slate-400 focus:outline-none focus:border-[#023051] focus:ring-2 focus:ring-[#023051]/15 transition-all"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange("")}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-[#0066FF] hover:bg-[#EBF3FF] transition-colors cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-[#023051] hover:bg-[#E8EFF5] transition-colors cursor-pointer"
             >
               <X className="size-3.5" />
             </button>
@@ -150,14 +150,14 @@ export function SessionsFilterBar({
                     "relative z-10 inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-bold whitespace-nowrap transition-colors cursor-pointer select-none",
                     isActive
                       ? "text-white"
-                      : "text-slate-600 hover:text-[#0066FF] hover:bg-[#EBF3FF]/80"
+                      : "text-slate-600 hover:text-[#023051] hover:bg-[#E8EFF5]/80"
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="sessions-track-active-pill"
                       transition={SPRING_PILL}
-                      className="absolute inset-0 -z-10 rounded-lg bg-[#0066FF] shadow-sm shadow-[#0066FF]/25"
+                      className="absolute inset-0 -z-10 rounded-lg bg-[#023051] shadow-sm shadow-[#023051]/25"
                     />
                   )}
                   <span>{tab.label}</span>

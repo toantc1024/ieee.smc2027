@@ -51,7 +51,7 @@ function RichTextBlockRender({
     background === "slate"
       ? "bg-slate-50 border-y border-slate-200/80"
       : background === "blue"
-        ? "bg-blue-50/50 border-y border-blue-100"
+        ? "bg-[#E8EFF5]/50 border-y border-[#C8D7E3]"
         : "bg-white";
 
   const widthClass =
@@ -76,7 +76,7 @@ function RichTextBlockRender({
           </h2>
         )}
         {subheading && (
-          <p className="text-base sm:text-lg font-medium text-[#0066FF]">
+          <p className="text-base sm:text-lg font-medium text-[#023051]">
             {subheading}
           </p>
         )}
@@ -245,7 +245,7 @@ function DataSheetBlockRender({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Filter rows..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#0066FF]"
+                className="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-[#023051]"
               />
             </div>
           )}
@@ -255,7 +255,7 @@ function DataSheetBlockRender({
           <table className="w-full text-left border-collapse text-sm">
             {headerList.length > 0 && (
               <thead>
-                <tr className="bg-[#004776] text-white">
+                <tr className="bg-[#023051] text-white">
                   {headerList.map((col, idx) => (
                     <th
                       key={idx}
@@ -284,7 +284,7 @@ function DataSheetBlockRender({
                     key={origIdx}
                     {...(usingStructuredRows ? subItemAttr(["rowsList", origIdx]) : {})}
                     className={cn(
-                      "transition-colors hover:bg-blue-50/40",
+                      "transition-colors hover:bg-[#E8EFF5]/40",
                       striped && rIdx % 2 === 1 ? "bg-slate-50/70" : "bg-white"
                     )}
                   >
@@ -328,10 +328,10 @@ function CalloutBlockRender({
 }) {
   const styles = {
     info: {
-      box: "bg-blue-50/70 border-blue-200 text-slate-800",
-      iconWrap: "bg-[#0066FF] text-white",
+      box: "bg-[#E8EFF5]/70 border-[#C8D7E3] text-slate-800",
+      iconWrap: "bg-[#023051] text-white",
       title: "text-slate-900",
-      btn: "bg-[#0066FF] hover:bg-[#0052CC] text-white",
+      btn: "bg-[#023051] hover:bg-[#03406B] text-white",
       Icon: Info,
     },
     warning: {
@@ -440,9 +440,9 @@ function StatsRowBlockRender({
               <div
                 key={idx}
                 {...subItemAttr(["items", idx])}
-                className="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#0066FF] transition-colors"
+                className="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#023051] transition-colors"
               >
-                <div className="text-2xl sm:text-3xl font-black text-[#0066FF]">
+                <div className="text-2xl sm:text-3xl font-black text-[#023051]">
                   {item.value}
                 </div>
                 <div className="text-sm sm:text-base font-bold text-slate-900 mt-1">
@@ -527,7 +527,7 @@ function CardGridBlockRender({
             <div
               key={idx}
               {...subItemAttr(["cards", idx])}
-              className="p-5 sm:p-6 rounded-xl bg-white border border-slate-200 hover:border-[#0066FF] shadow-2xs transition-all flex flex-col justify-between"
+              className="p-5 sm:p-6 rounded-xl bg-white border border-slate-200 hover:border-[#023051] shadow-2xs transition-all flex flex-col justify-between"
             >
               <div className="space-y-2">
                 <h4 className="text-base sm:text-lg font-bold text-slate-900">
@@ -541,7 +541,7 @@ function CardGridBlockRender({
                 <div className="pt-4 mt-4 border-t border-slate-100">
                   <a
                     href={card.linkUrl || "#"}
-                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#0066FF] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#023051] hover:underline"
                   >
                     <span>{card.linkText}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -603,7 +603,7 @@ function TwoColumnBlockRender({
             <div className="pt-1">
               <a
                 href={buttonUrl || "#"}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#023051] hover:bg-[#03406B] text-white text-sm font-bold transition-colors"
               >
                 <span>{buttonText}</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -682,8 +682,8 @@ function ButtonsBlockRender({
                   className={cn(
                     "inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold transition-colors",
                     isPrimary
-                      ? "bg-[#0066FF] hover:bg-[#0052CC] text-white"
-                      : "bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-[#0066FF]"
+                      ? "bg-[#023051] hover:bg-[#03406B] text-white"
+                      : "bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-[#023051]"
                   )}
                 >
                   <span>{btn.label}</span>
@@ -697,7 +697,7 @@ function ButtonsBlockRender({
             {primaryLabel && (
               <a
                 href={primaryUrl || "#"}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#023051] hover:bg-[#03406B] text-white text-sm font-bold transition-colors"
               >
                 <span>{primaryLabel}</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -706,7 +706,7 @@ function ButtonsBlockRender({
             {secondaryLabel && (
               <a
                 href={secondaryUrl || "#"}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-[#0066FF] text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-[#023051] text-sm font-bold transition-colors"
               >
                 <span>{secondaryLabel}</span>
               </a>
@@ -781,7 +781,7 @@ function CompactFaqBlockRender({
                   >
                     <span>{item.question}</span>
                     {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-[#0066FF] shrink-0" />
+                      <ChevronUp className="w-4 h-4 text-[#023051] shrink-0" />
                     ) : (
                       <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
                     )}
@@ -846,7 +846,7 @@ function CompactTimelineBlockRender({
                 <span className="text-sm sm:text-base font-semibold text-slate-900">
                   {item.title}
                 </span>
-                <span className="inline-flex items-center px-3 py-1 rounded-md bg-blue-50 text-[#0066FF] font-bold text-xs sm:text-sm shrink-0">
+                <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#E8EFF5] text-[#023051] font-bold text-xs sm:text-sm shrink-0">
                   {item.date}
                 </span>
               </div>

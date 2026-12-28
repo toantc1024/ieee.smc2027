@@ -57,7 +57,7 @@ const TableRow = React.forwardRef<
   <tr
     ref={ref}
     className={cn(
-      "transition-colors hover:bg-slate-50/80 data-[state=selected]:bg-[#EBF3FF]/60",
+      "transition-colors hover:bg-slate-50/80 data-[state=selected]:bg-[#E8EFF5]/60",
       className
     )}
     {...props}
@@ -72,7 +72,7 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      "h-11 px-4 text-left align-middle font-bold text-[#004776] text-xs sm:text-sm select-none bg-slate-50/90",
+      "h-11 px-4 text-left align-middle font-bold text-[#023051] text-xs sm:text-sm select-none bg-slate-50/90",
       className
     )}
     {...props}
@@ -87,7 +87,7 @@ const TableCell = React.forwardRef<
   <td
     ref={ref}
     className={cn(
-      "px-4 py-3 align-middle text-sm text-[#004776]",
+      "px-4 py-3 align-middle text-sm text-[#023051]",
       className
     )}
     {...props}

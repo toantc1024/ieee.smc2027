@@ -93,7 +93,7 @@ export function FooterPalette({
   return (
     <aside className="w-[272px] shrink-0 bg-white border-r border-slate-200 flex flex-col h-full select-none">
       <div className="px-3.5 py-2.5 border-b border-slate-100 flex items-center justify-between">
-        <span className="text-xs font-extrabold text-[#004776]">
+        <span className="text-xs font-extrabold text-[#023051]">
           Footer Layers
         </span>
         <span className="text-[10px] font-semibold text-slate-400">
@@ -117,11 +117,11 @@ export function FooterPalette({
                 className={cn(
                   "w-full text-left px-3 py-2.5 rounded-lg border transition-all cursor-pointer",
                   isSelected
-                    ? "bg-blue-50/70 border-[#115eff] shadow-2xs"
-                    : "bg-white border-slate-200 hover:border-blue-300 hover:bg-slate-50"
+                    ? "bg-[#E8EFF5]/70 border-[#023051] shadow-2xs"
+                    : "bg-white border-slate-200 hover:border-[#023051]/35 hover:bg-slate-50"
                 )}
               >
-                <div className="text-xs font-bold text-[#004776] truncate">
+                <div className="text-xs font-bold text-[#023051] truncate">
                   {sec.title}
                 </div>
                 <p className="text-[11px] text-slate-500 leading-snug mt-0.5 line-clamp-2">
@@ -147,8 +147,8 @@ export function FooterPalette({
                   className={cn(
                     "h-5 w-5 rounded text-[11px] font-bold transition-colors cursor-pointer",
                     config.linkGroups.length === count
-                      ? "bg-[#115eff] text-white"
-                      : "text-slate-600 hover:bg-white hover:text-[#115eff]"
+                      ? "bg-[#023051] text-white"
+                      : "text-slate-600 hover:bg-white hover:text-[#023051]"
                   )}
                   title={`Set ${count} columns`}
                 >
@@ -197,13 +197,13 @@ export function FooterPalette({
                   className={cn(
                     "group flex items-center gap-2 px-2.5 py-2 rounded-md border transition-all cursor-grab active:cursor-grabbing",
                     isSelected
-                      ? "bg-blue-50/80 border-[#115eff] shadow-2xs"
-                      : "bg-white border-slate-200 hover:border-blue-200 hover:bg-slate-50",
-                    dragOverColIdx === idx && "border-t-2 border-t-[#115eff]"
+                      ? "bg-[#E8EFF5]/80 border-[#023051] shadow-2xs"
+                      : "bg-white border-slate-200 hover:border-[#C8D7E3] hover:bg-slate-50",
+                    dragOverColIdx === idx && "border-t-2 border-t-[#023051]"
                   )}
                 >
                   <div className="flex-1 min-w-0">
-                    <div className="text-xs font-semibold text-[#004776] truncate">
+                    <div className="text-xs font-semibold text-[#023051] truncate">
                       {group.heading || `Column ${idx + 1}`}
                     </div>
                     <div className="text-[10px] text-slate-400">
@@ -236,7 +236,7 @@ export function FooterPalette({
           type="button"
           size="sm"
           onClick={onAddLinkGroup}
-          className="w-full h-8 text-xs bg-[#115eff] hover:bg-[#0a4de6] text-white font-semibold"
+          className="w-full h-8 text-xs bg-[#023051] hover:bg-[#03406B] text-white font-semibold"
         >
           <Plus className="w-3.5 h-3.5 mr-1.5" />
           Add Link Column
@@ -307,7 +307,7 @@ function FooterSquareFrame({
           <span
             key={pos}
             className={cn(
-              "absolute size-2 rounded-none bg-white border-2 border-[#115eff] transition-opacity duration-150",
+              "absolute size-2 rounded-none bg-white border-2 border-[#023051] transition-opacity duration-150",
               pos,
               selected ? "opacity-100" : cn("opacity-0", cornerHoverClass)
             )}
@@ -358,7 +358,7 @@ export function VisualFooterCanvas({
 
   return (
     <div className={cn(frameClass, "mx-auto py-6 px-4 select-none")}>
-      <div className="rounded-xl border border-blue-200/80 shadow-2xl overflow-hidden bg-blue-600 text-white relative">
+      <div className="rounded-xl border border-[#C8D7E3] shadow-2xl overflow-hidden bg-[#023051] text-white relative">
         {/* Giant HCM-UTE white flower watermark matching hcmute-website-frontend */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -419,8 +419,8 @@ export function VisualFooterCanvas({
               )}
             >
               {config.cfpButtonLabel && (
-                <div className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white text-blue-700 font-bold text-sm rounded-lg shadow-sm">
-                  <FileDown className="w-4 h-4 text-blue-700" />
+                <div className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white text-[#023051] font-bold text-sm rounded-lg shadow-sm">
+                  <FileDown className="w-4 h-4 text-[#023051]" />
                   <span>{config.cfpButtonLabel}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
@@ -908,7 +908,7 @@ export function FooterInspector({
                 variant="outline"
                 onClick={() => setFilePickerTarget({ kind: "cfp" })}
                 title="Select from File Manager"
-                className="h-8 w-8 p-0 bg-white border-slate-200 hover:bg-blue-50 hover:border-blue-300 text-slate-600 hover:text-[#115eff] shrink-0"
+                className="h-8 w-8 p-0 bg-white border-slate-200 hover:bg-[#E8EFF5] hover:border-[#023051]/35 text-slate-600 hover:text-[#023051] shrink-0"
               >
                 <FolderOpen className="w-3.5 h-3.5" />
               </Button>
@@ -1061,7 +1061,7 @@ export function FooterInspector({
 
         <div className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-2.5">
           <div className="flex items-center justify-between">
-            <Label className="text-xs font-bold text-[#004776]">
+            <Label className="text-xs font-bold text-[#023051]">
               Social Links ({config.socialLinks.length})
             </Label>
             <button
@@ -1075,7 +1075,7 @@ export function FooterInspector({
                   ],
                 }))
               }
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#115eff] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#023051] hover:underline cursor-pointer"
             >
               <Plus className="w-3 h-3" />
               Add Social
@@ -1196,7 +1196,7 @@ export function FooterInspector({
                   links: [...group.links, { label: "New Link", href: "/" }],
                 })
               }
-              className="h-8 px-3 text-xs bg-[#115eff] hover:bg-[#0a4de6] text-white"
+              className="h-8 px-3 text-xs bg-[#023051] hover:bg-[#03406B] text-white"
             >
               <Plus className="w-3.5 h-3.5 mr-1" />
               Add Link
@@ -1247,7 +1247,7 @@ export function FooterInspector({
                   })
                 }
                 title="Select from File Manager"
-                className="h-8 w-8 p-0 bg-white border-slate-200 hover:bg-blue-50 hover:border-blue-300 text-slate-600 hover:text-[#115eff] shrink-0"
+                className="h-8 w-8 p-0 bg-white border-slate-200 hover:bg-[#E8EFF5] hover:border-[#023051]/35 text-slate-600 hover:text-[#023051] shrink-0"
               >
                 <FolderOpen className="w-3.5 h-3.5" />
               </Button>
@@ -1362,14 +1362,14 @@ export function FooterInspector({
           document.body.style.userSelect = "none";
         }}
         title="Drag to resize panel"
-        className="h-1.5 w-full cursor-row-resize bg-transparent hover:bg-[#115eff]/25 active:bg-[#115eff]/40 transition-colors shrink-0 flex items-center justify-center group"
+        className="h-1.5 w-full cursor-row-resize bg-transparent hover:bg-[#023051]/25 active:bg-[#023051]/40 transition-colors shrink-0 flex items-center justify-center group"
       >
-        <span className="w-10 h-0.5 rounded-full bg-slate-300 group-hover:bg-[#115eff] transition-colors" />
+        <span className="w-10 h-0.5 rounded-full bg-slate-300 group-hover:bg-[#023051] transition-colors" />
       </div>
       <div className="h-9 px-4 border-b border-slate-100 bg-slate-50/80 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2 min-w-0">
-          <HeaderIcon className="w-4 h-4 text-[#115eff] shrink-0" />
-          <h3 className="text-xs font-extrabold capitalize text-[#004776] truncate">
+          <HeaderIcon className="w-4 h-4 text-[#023051] shrink-0" />
+          <h3 className="text-xs font-extrabold capitalize text-[#023051] truncate">
             {headerTitle}
           </h3>
         </div>

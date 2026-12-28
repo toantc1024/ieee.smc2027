@@ -181,21 +181,21 @@ export function RegistrationFeeTableBlock({
     1 + (showStandardCol ? 1 : 0) + (showLateCol ? 1 : 0);
 
   return (
-    <SectionContainer id="registration-fees" fullWidthBg="bg-[#F5F9FF]">
+    <SectionContainer id="registration-fees" fullWidthBg="bg-[#F8FAFC]">
       <ViewportReveal className="py-8 sm:py-11 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-2 max-w-3xl">
             {includedBadge && (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs sm:text-[13px] font-bold whitespace-pre-line">
-                <ShieldCheck className="w-4 h-4 text-[#0066FF] shrink-0" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8EFF5] text-[#023051] border border-[#023051]/25 text-xs sm:text-[13px] font-bold whitespace-pre-line">
+                <ShieldCheck className="w-4 h-4 text-[#023051] shrink-0" />
                 <span>{includedBadge}</span>
               </div>
             )}
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-[#004776] whitespace-pre-line">
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-[#023051] whitespace-pre-line">
               {title}
             </h2>
             {showDistinctScheduleHeading && (
-              <p className="text-base sm:text-lg font-bold text-[#004776] whitespace-pre-line">
+              <p className="text-base sm:text-lg font-bold text-[#023051] whitespace-pre-line">
                 {scheduleHeading}
               </p>
             )}
@@ -205,7 +205,7 @@ export function RegistrationFeeTableBlock({
               </p>
             )}
             {showDistinctEarlyBirdNote && (
-              <p className="text-sm font-medium text-[#0066FF] whitespace-pre-line">
+              <p className="text-sm font-medium text-[#023051] whitespace-pre-line">
                 {earlyBirdNote}
               </p>
             )}
@@ -216,7 +216,7 @@ export function RegistrationFeeTableBlock({
               <button
                 type="button"
                 onClick={handleSaveEarlyBirdIcs}
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-[#E8EFF5] text-[#023051] border border-[#023051]/25 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
               >
                 <CalendarPlus className="w-4 h-4 shrink-0" />
                 <span>{icsButtonLabel}</span>
@@ -227,7 +227,7 @@ export function RegistrationFeeTableBlock({
               <a
                 href={registerButtonUrl || "#registration-wizard"}
                 onClick={handleScrollToWizard}
-                className="inline-flex items-center gap-1.5 h-10 px-4.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shadow-2xs transition-colors"
+                className="inline-flex items-center gap-1.5 h-10 px-4.5 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs sm:text-sm font-bold shadow-2xs transition-colors"
               >
                 <span>{registerButtonLabel}</span>
                 <ArrowDown className="w-4 h-4 shrink-0" />
@@ -240,8 +240,8 @@ export function RegistrationFeeTableBlock({
         <div className="hidden sm:block rounded-2xl bg-white border border-slate-200/90 shadow-2xs overflow-hidden">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#F5F9FF] border-b border-slate-200 text-sm sm:text-[15px] font-extrabold uppercase tracking-wide text-[#004776]">
-                <th className="py-4 px-6 text-[#004776] whitespace-pre-line leading-snug align-middle">
+              <tr className="bg-[#F8FAFC] border-b border-slate-200 text-sm sm:text-[15px] font-extrabold uppercase tracking-wide text-[#023051]">
+                <th className="py-4 px-6 text-[#023051] whitespace-pre-line leading-snug align-middle">
                   <span>{colCategory}</span>
                   {showDistinctEntitlementsHeader && (
                     <span className="ml-2 text-xs font-semibold normal-case text-slate-500">
@@ -249,16 +249,16 @@ export function RegistrationFeeTableBlock({
                     </span>
                   )}
                 </th>
-                <th className="py-4 px-5 text-[#0066FF] bg-[#EBF3FF]/80 whitespace-pre-line leading-snug align-middle">
+                <th className="py-4 px-5 text-[#023051] bg-[#E8EFF5]/80 whitespace-pre-line leading-snug align-middle">
                   {colEarlyBird}
                 </th>
                 {showStandardCol && (
-                  <th className="py-4 px-5 text-[#004776] whitespace-pre-line leading-snug align-middle">
+                  <th className="py-4 px-5 text-[#023051] whitespace-pre-line leading-snug align-middle">
                     {colStandard}
                   </th>
                 )}
                 {showLateCol && (
-                  <th className="py-4 px-5 text-[#004776] whitespace-pre-line leading-snug align-middle">
+                  <th className="py-4 px-5 text-[#023051] whitespace-pre-line leading-snug align-middle">
                     {colLate}
                   </th>
                 )}
@@ -277,21 +277,21 @@ export function RegistrationFeeTableBlock({
                     {...subItemAttr(["rates", idx])}
                     className={`transition-colors ${
                       row.popular
-                        ? "bg-[#EBF3FF]/35 hover:bg-[#EBF3FF]/55"
-                        : "hover:bg-[#F5F9FF]"
+                        ? "bg-[#E8EFF5]/35 hover:bg-[#E8EFF5]/55"
+                        : "hover:bg-[#F8FAFC]"
                     }`}
                   >
                     <td
                       className={`py-4 px-6 ${
-                        row.popular ? "border-l-4 border-l-[#0066FF]" : ""
+                        row.popular ? "border-l-4 border-l-[#023051]" : ""
                       }`}
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-base sm:text-[18px] font-bold text-[#004776] whitespace-pre-line leading-snug">
+                        <span className="text-base sm:text-[18px] font-bold text-[#023051] whitespace-pre-line leading-snug">
                           {row.category}
                         </span>
                         {row.popular ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs font-bold tracking-tight">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E8EFF5] text-[#023051] border border-[#023051]/25 text-xs font-bold tracking-tight">
                             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                             Recommended
                             {cleanEarlyBird
@@ -299,7 +299,7 @@ export function RegistrationFeeTableBlock({
                               : ""}
                           </span>
                         ) : highlighted ? (
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs font-bold tracking-tight">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#E8EFF5] text-[#023051] border border-[#023051]/25 text-xs font-bold tracking-tight">
                             IEEE SMCS Member
                           </span>
                         ) : null}
@@ -310,16 +310,16 @@ export function RegistrationFeeTableBlock({
                         </div>
                       )}
                     </td>
-                    <td className="py-4 px-5 font-extrabold text-xl sm:text-[22px] tabular-nums text-[#0066FF] bg-[#EBF3FF]/45 whitespace-pre-line">
+                    <td className="py-4 px-5 font-extrabold text-xl sm:text-[22px] tabular-nums text-[#023051] bg-[#E8EFF5]/45 whitespace-pre-line">
                       {cleanEarlyBird}
                     </td>
                     {showStandardCol && (
-                      <td className="py-4 px-5 font-bold text-lg sm:text-xl tabular-nums text-[#004776] whitespace-pre-line">
+                      <td className="py-4 px-5 font-bold text-lg sm:text-xl tabular-nums text-[#023051] whitespace-pre-line">
                         {(row.standard || "").replace(/\s*USD$/i, "")}
                       </td>
                     )}
                     {showLateCol && (
-                      <td className="py-4 px-5 font-semibold text-lg sm:text-xl tabular-nums text-[#004776]/85 whitespace-pre-line">
+                      <td className="py-4 px-5 font-semibold text-lg sm:text-xl tabular-nums text-[#023051]/85 whitespace-pre-line">
                         {(row.late || "").replace(/\s*USD$/i, "")}
                       </td>
                     )}
@@ -340,17 +340,17 @@ export function RegistrationFeeTableBlock({
                 {...subItemAttr(["rates", idx])}
                 className={`rounded-2xl bg-white p-4 space-y-3 shadow-2xs ${
                   row.popular
-                    ? "border-2 border-[#0066FF]"
+                    ? "border-2 border-[#023051]"
                     : "border border-slate-200"
                 }`}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-base font-extrabold text-[#004776] whitespace-pre-line">
+                    <span className="text-base font-extrabold text-[#023051] whitespace-pre-line">
                       {row.category}
                     </span>
                     {highlighted && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs font-bold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#E8EFF5] text-[#023051] border border-[#023051]/25 text-xs font-bold">
                         {row.popular ? "Author Rate" : "IEEE SMCS Member"}
                       </span>
                     )}
@@ -370,30 +370,30 @@ export function RegistrationFeeTableBlock({
                         : "grid-cols-3"
                   }`}
                 >
-                  <div className="rounded-xl p-2.5 border bg-[#EBF3FF] border-[#0066FF]/30">
-                    <div className="text-[11px] font-bold text-[#0066FF] whitespace-pre-line leading-tight">
+                  <div className="rounded-xl p-2.5 border bg-[#E8EFF5] border-[#023051]/30">
+                    <div className="text-[11px] font-bold text-[#023051] whitespace-pre-line leading-tight">
                       {colEarlyBird || "Early Bird"}
                     </div>
-                    <div className="text-base font-extrabold tabular-nums text-[#0066FF] mt-1">
+                    <div className="text-base font-extrabold tabular-nums text-[#023051] mt-1">
                       {(row.earlyBird || "").replace(/\s*USD$/i, "")}
                     </div>
                   </div>
                   {showStandardCol && (
-                    <div className="rounded-xl p-2.5 border bg-[#F5F9FF] border-slate-200/80">
-                      <div className="text-[11px] font-semibold text-[#004776] whitespace-pre-line leading-tight">
+                    <div className="rounded-xl p-2.5 border bg-[#F8FAFC] border-slate-200/80">
+                      <div className="text-[11px] font-semibold text-[#023051] whitespace-pre-line leading-tight">
                         {colStandard || "Regular"}
                       </div>
-                      <div className="text-sm font-bold tabular-nums text-[#004776] mt-1">
+                      <div className="text-sm font-bold tabular-nums text-[#023051] mt-1">
                         {(row.standard || "").replace(/\s*USD$/i, "")}
                       </div>
                     </div>
                   )}
                   {showLateCol && (
-                    <div className="rounded-xl bg-[#F5F9FF] border border-slate-200/80 p-2.5">
+                    <div className="rounded-xl bg-[#F8FAFC] border border-slate-200/80 p-2.5">
                       <div className="text-[11px] font-semibold text-slate-600 whitespace-pre-line leading-tight">
                         {colLate || "Late"}
                       </div>
-                      <div className="text-sm font-semibold tabular-nums text-[#004776]/80 mt-1">
+                      <div className="text-sm font-semibold tabular-nums text-[#023051]/80 mt-1">
                         {(row.late || "").replace(/\s*USD$/i, "")}
                       </div>
                     </div>
@@ -428,11 +428,11 @@ export function RegistrationFeeTableBlock({
                   {...subItemAttr(["surcharges", idx])}
                   className="px-5 py-4 flex items-start gap-3.5"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-[#EBF3FF] text-[#0066FF] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-xl bg-[#E8EFF5] text-[#023051] flex items-center justify-center shrink-0 mt-0.5">
                     <Icon className="w-4.5 h-4.5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-base sm:text-[17px] font-extrabold text-[#004776] whitespace-pre-line leading-snug">
+                    <div className="text-base sm:text-[17px] font-extrabold text-[#023051] whitespace-pre-line leading-snug">
                       {item.label}
                     </div>
                     <div className="text-sm sm:text-[15px] font-medium text-slate-600 mt-1 whitespace-pre-line leading-relaxed">

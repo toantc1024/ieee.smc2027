@@ -381,7 +381,7 @@ export function RegistrationWizardBlock({
   return (
     <div
       id="registration-wizard"
-      className="w-full bg-[#F5F9FF] border-b border-slate-200/80 pb-9 scroll-mt-16"
+      className="w-full bg-[#F8FAFC] border-b border-slate-200/80 pb-9 scroll-mt-16"
     >
       <RegistrationStepperHeader
         currentStep={currentStep}

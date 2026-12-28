@@ -39,15 +39,15 @@ export interface ConferenceHighlightsProps {
 function resolveIndexingIcon(badge: IndexingBadgeItem) {
   const key = (badge.iconType || badge.label || "").toLowerCase();
   if (key.includes("scopus")) {
-    return <Globe className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />;
+    return <Globe className="w-3.5 h-3.5 text-[#023051] shrink-0" />;
   }
   if (key.includes("ei") || key.includes("compendex")) {
-    return <Layers className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />;
+    return <Layers className="w-3.5 h-3.5 text-[#023051] shrink-0" />;
   }
   if (key.includes("wos") || key.includes("science")) {
-    return <Award className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />;
+    return <Award className="w-3.5 h-3.5 text-[#023051] shrink-0" />;
   }
-  return <BookOpen className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />;
+  return <BookOpen className="w-3.5 h-3.5 text-[#023051] shrink-0" />;
 }
 
 const CONCISE_INDEXING_DESCRIPTION =
@@ -101,7 +101,7 @@ export function ConferenceHighlights({
     <SectionContainer id="highlights" fullWidthBg="bg-white">
       <div className="py-6 sm:py-8 space-y-4">
         {statList.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#0066FF]/30 bg-[#F5F9FF] p-5 text-center text-sm text-slate-600">
+          <div className="rounded-xl border border-dashed border-[#023051]/30 bg-[#F8FAFC] p-5 text-center text-sm text-slate-600">
             No highlight statistics configured.
           </div>
         ) : (
@@ -114,20 +114,20 @@ export function ConferenceHighlights({
                     {...subItemAttr(["items", i])}
                     whileHover={{ y: -2 }}
                     transition={SPRING_LIFT}
-                    className="group relative overflow-hidden h-full rounded-2xl bg-gradient-to-b from-white to-[#F5F9FF] hover:from-white hover:to-[#EBF3FF]/75 border border-[#0066FF]/15 hover:border-[#0066FF]/40 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
+                    className="group relative overflow-hidden h-full rounded-2xl bg-gradient-to-b from-white to-[#F8FAFC] hover:from-white hover:to-[#E8EFF5]/75 border border-[#023051]/15 hover:border-[#023051]/40 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
                   >
                     <div>
-                      <div className="h-1 w-8 rounded-full bg-[#0066FF] group-hover:w-12 transition-all mb-3" />
-                      <div className="tabular-nums text-3xl sm:text-4xl font-extrabold text-[#0066FF] tracking-tight leading-none">
+                      <div className="h-1 w-8 rounded-full bg-[#023051] group-hover:w-12 transition-all mb-3" />
+                      <div className="tabular-nums text-3xl sm:text-4xl font-extrabold text-[#023051] tracking-tight leading-none">
                         {parsed ? (
                           <>
                             <NumberTicker
                               value={parsed.num}
                               isEditor={Boolean(builderCtx)}
-                              className="text-[#0066FF] dark:text-[#0066FF]"
+                              className="text-[#023051] dark:text-[#023051]"
                             />
                             {parsed.suffix && (
-                              <span className="text-[#0066FF]">
+                              <span className="text-[#023051]">
                                 {parsed.suffix}
                               </span>
                             )}
@@ -138,7 +138,7 @@ export function ConferenceHighlights({
                           </span>
                         )}
                       </div>
-                      <div className="text-base sm:text-[17px] font-bold text-[#004776] mt-2.5 leading-snug">
+                      <div className="text-base sm:text-[17px] font-bold text-[#023051] mt-2.5 leading-snug">
                         {stat.label}
                       </div>
                     </div>
@@ -153,7 +153,7 @@ export function ConferenceHighlights({
         )}
 
         {showIndexingBanner && badgeList.length > 0 && (
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0052CC] via-[#0066FF] to-[#0284C7] text-white px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-sm shadow-[#0066FF]/15">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#03406B] via-[#023051] to-[#023051] text-white px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-sm shadow-[#023051]/15">
             <div className="flex items-start sm:items-center gap-2 text-sm sm:text-[15px] font-semibold text-white/95">
               <CheckCircle2 className="w-4 h-4 text-white shrink-0 mt-0.5 sm:mt-0" />
               <p className="leading-snug">
@@ -162,7 +162,7 @@ export function ConferenceHighlights({
                   {resolvedIndexingDescription ? ":" : ""}
                 </span>
                 {resolvedIndexingDescription && (
-                  <span className="text-sky-100 font-medium ml-1.5">
+                  <span className="text-white/90 font-medium ml-1.5">
                     {resolvedIndexingDescription}
                   </span>
                 )}
@@ -174,7 +174,7 @@ export function ConferenceHighlights({
                 <div
                   key={bIdx}
                   {...subItemAttr(["indexingBadges", bIdx])}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white text-[#0052CC] text-xs font-bold shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white text-[#03406B] text-xs font-bold shadow-2xs"
                 >
                   {resolveIndexingIcon(badge)}
                   <span>{badge.label}</span>

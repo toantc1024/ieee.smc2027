@@ -29,11 +29,11 @@ export function DelegateIdentitySection({
   return (
     <Card className="rounded-2xl border-slate-200/90 shadow-2xs">
       <div className="flex items-center gap-3 pb-3 border-b border-slate-200/80">
-        <div className="size-9 rounded-xl bg-[#EBF3FF] border border-[#0066FF]/25 text-[#0066FF] flex items-center justify-center shrink-0">
+        <div className="size-9 rounded-xl bg-[#E8EFF5] border border-[#023051]/25 text-[#023051] flex items-center justify-center shrink-0">
           <User className="size-4.5" />
         </div>
         <div>
-          <h3 className="text-base font-bold text-[#004776]">
+          <h3 className="text-base font-bold text-[#023051]">
             Delegate Identity & Badge Photo
           </h3>
           <p className="text-xs text-slate-600">
@@ -55,7 +55,7 @@ export function DelegateIdentitySection({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <Label className="text-[#004776]">Full Name *</Label>
+          <Label className="text-[#023051]">Full Name *</Label>
           <Input
             required
             placeholder="Prof. Nguyen Van A"
@@ -65,7 +65,7 @@ export function DelegateIdentitySection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#004776]">Email Address *</Label>
+          <Label className="text-[#023051]">Email Address *</Label>
           <Input
             type="email"
             required
@@ -76,7 +76,7 @@ export function DelegateIdentitySection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#004776]">Phone / Mobile</Label>
+          <Label className="text-[#023051]">Phone / Mobile</Label>
           <Input
             placeholder="+84 901 234 567"
             value={value.phone}
@@ -85,7 +85,7 @@ export function DelegateIdentitySection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#004776]">Country / Region *</Label>
+          <Label className="text-[#023051]">Country / Region *</Label>
           <Input
             required
             placeholder="Vietnam, Japan, Germany, USA..."
@@ -95,7 +95,7 @@ export function DelegateIdentitySection({
         </div>
 
         <div className="sm:col-span-2 space-y-1.5">
-          <Label className="text-[#004776]">University / Organization Affiliation *</Label>
+          <Label className="text-[#023051]">University / Organization Affiliation *</Label>
           <Input
             required
             placeholder="Ho Chi Minh City University of Technology and Engineering"

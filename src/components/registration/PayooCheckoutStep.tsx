@@ -61,7 +61,7 @@ export function PayooCheckoutStep({
               <Badge variant={isPaid ? "success" : "warning"}>
                 {isPaid ? "PAYMENT CONFIRMED" : "AWAITING PAYOO PAYMENT"}
               </Badge>
-              <h2 className="text-lg font-extrabold text-[#004776] mt-2">
+              <h2 className="text-lg font-extrabold text-[#023051] mt-2">
                 Payoo Payment Gateway — {registration.registrationCode}
               </h2>
             </div>
@@ -69,7 +69,7 @@ export function PayooCheckoutStep({
               <p className="text-xs text-slate-500 font-bold">
                 Amount Due
               </p>
-              <p className="text-xl font-extrabold text-[#0066FF] tabular-nums">
+              <p className="text-xl font-extrabold text-[#023051] tabular-nums">
                 {registration.currency === "VND"
                   ? formatVND(registration.feeAmount)
                   : formatUSD(registration.feeAmount)}
@@ -95,7 +95,7 @@ export function PayooCheckoutStep({
                 >
                   <Button
                     variant="default"
-                    className="rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold"
+                    className="rounded-xl bg-[#023051] hover:bg-[#03406B] text-white font-bold"
                   >
                     Open Delegate Portal & Download Receipt
                     <ArrowRight className="size-4" />
@@ -106,7 +106,7 @@ export function PayooCheckoutStep({
           ) : (
             <div className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-                <div className="flex flex-col items-center p-4 rounded-2xl border border-[#0066FF]/20 bg-[#F5F9FF]">
+                <div className="flex flex-col items-center p-4 rounded-2xl border border-[#023051]/20 bg-[#F8FAFC]">
                   <img
                     src={payment.vietQrUrl}
                     alt="Payoo VietQR"
@@ -116,28 +116,28 @@ export function PayooCheckoutStep({
                     Scan with any banking app or Payoo QR
                   </span>
                   {registration.currency === "USD" && (
-                    <span className="text-[11px] font-semibold text-[#0066FF] mt-0.5">
+                    <span className="text-[11px] font-semibold text-[#023051] mt-0.5">
                       VietQR settlement: {formatVND(Math.round(registration.feeAmount * USD_TO_VND_RATE))}
                     </span>
                   )}
                 </div>
 
                 <div className="space-y-3 text-xs">
-                  <div className="p-3 rounded-xl bg-[#F5F9FF] border border-slate-200/90">
+                  <div className="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/90">
                     <span className="text-slate-500 block font-bold text-[10px] uppercase tracking-wider">
                       Beneficiary Bank
                     </span>
-                    <span className="font-bold text-[#004776] text-sm mt-0.5 block">
+                    <span className="font-bold text-[#023051] text-sm mt-0.5 block">
                       {CONFERENCE_BANK_INFO.bankName}
                     </span>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-[#F5F9FF] border border-slate-200/90 flex items-center justify-between gap-2">
+                  <div className="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/90 flex items-center justify-between gap-2">
                     <div>
                       <span className="text-slate-500 block font-bold text-[10px] uppercase tracking-wider">
                         Account Number
                       </span>
-                      <span className="font-bold text-[#004776] text-sm mt-0.5 block">
+                      <span className="font-bold text-[#023051] text-sm mt-0.5 block">
                         {CONFERENCE_BANK_INFO.accountNo}
                       </span>
                     </div>
@@ -146,7 +146,7 @@ export function PayooCheckoutStep({
                       onClick={() =>
                         handleCopy("acc", CONFERENCE_BANK_INFO.accountNo)
                       }
-                      className="p-2 rounded-lg bg-white hover:bg-[#0066FF] border border-[#0066FF]/25 text-[#0066FF] hover:text-white transition-colors cursor-pointer"
+                      className="p-2 rounded-lg bg-white hover:bg-[#023051] border border-[#023051]/25 text-[#023051] hover:text-white transition-colors cursor-pointer"
                     >
                       {copiedKey === "acc" ? (
                         <Check className="size-3.5" />
@@ -156,19 +156,19 @@ export function PayooCheckoutStep({
                     </button>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-[#EBF3FF] border border-[#0066FF]/25 flex items-center justify-between gap-2">
+                  <div className="p-3 rounded-xl bg-[#E8EFF5] border border-[#023051]/25 flex items-center justify-between gap-2">
                     <div>
-                      <span className="text-[#0066FF] block font-bold text-[10px] uppercase tracking-wider">
+                      <span className="text-[#023051] block font-bold text-[10px] uppercase tracking-wider">
                         Required Transfer Memo
                       </span>
-                      <span className="font-extrabold text-[#004776] text-sm mt-0.5 block">
+                      <span className="font-extrabold text-[#023051] text-sm mt-0.5 block">
                         {payment.transferSyntax}
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleCopy("memo", payment.transferSyntax)}
-                      className="p-2 rounded-lg bg-white hover:bg-[#0066FF] border border-[#0066FF]/25 text-[#0066FF] hover:text-white transition-colors cursor-pointer"
+                      className="p-2 rounded-lg bg-white hover:bg-[#023051] border border-[#023051]/25 text-[#023051] hover:text-white transition-colors cursor-pointer"
                     >
                       {copiedKey === "memo" ? (
                         <Check className="size-3.5" />
@@ -194,7 +194,7 @@ export function PayooCheckoutStep({
                   variant="default"
                   disabled={simulatingPayoo}
                   onClick={onSimulatePayoo}
-                  className="rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold shrink-0"
+                  className="rounded-xl bg-[#023051] hover:bg-[#03406B] text-white font-bold shrink-0"
                 >
                   {simulatingPayoo ? (
                     <Loader2 className="size-4 animate-spin" />
@@ -210,11 +210,11 @@ export function PayooCheckoutStep({
       </div>
 
       <div className="lg:col-span-5 space-y-6">
-        <Card className="rounded-2xl border-2 border-[#0066FF]/25 text-center items-center shadow-2xs">
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs font-bold">
+        <Card className="rounded-2xl border-2 border-[#023051]/25 text-center items-center shadow-2xs">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#E8EFF5] text-[#023051] border border-[#023051]/25 text-xs font-bold">
             Digital Conference Badge
           </span>
-          <h3 className="text-lg font-extrabold text-[#004776]">
+          <h3 className="text-lg font-extrabold text-[#023051]">
             {registration.fullName}
           </h3>
           <p className="text-xs text-slate-600 -mt-3">
@@ -229,7 +229,7 @@ export function PayooCheckoutStep({
             />
           )}
 
-          <div className="text-base font-extrabold text-[#0066FF] bg-[#EBF3FF] px-4 py-1.5 rounded-xl border border-[#0066FF]/25">
+          <div className="text-base font-extrabold text-[#023051] bg-[#E8EFF5] px-4 py-1.5 rounded-xl border border-[#023051]/25">
             {registration.registrationCode}
           </div>
 
@@ -241,7 +241,7 @@ export function PayooCheckoutStep({
           >
             <Button
               variant="outline"
-              className="w-full rounded-xl border-[#0066FF]/30 text-[#0066FF] hover:bg-[#EBF3FF] hover:text-[#0052CC] font-bold"
+              className="w-full rounded-xl border-[#023051]/30 text-[#023051] hover:bg-[#E8EFF5] hover:text-[#03406B] font-bold"
             >
               Go to Delegate Profile Portal
               <ArrowRight className="size-4" />

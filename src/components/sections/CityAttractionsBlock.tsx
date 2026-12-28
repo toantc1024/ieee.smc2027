@@ -118,7 +118,7 @@ export function CityAttractionsBlock({
       <ViewportReveal className="py-8 sm:py-11 space-y-5">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-3xl">
-            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
+            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#023051]">
               {title}
             </h2>
             {subtitle && (
@@ -153,7 +153,7 @@ export function CityAttractionsBlock({
                 {...subItemAttr(["attractions", origIdx])}
                 whileHover={{ y: -3 }}
                 transition={SPRING_LIFT}
-                className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF]/40 shadow-2xs hover:shadow-md transition-colors overflow-hidden flex flex-col"
+                className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#023051]/40 shadow-2xs hover:shadow-md transition-colors overflow-hidden flex flex-col"
               >
                 <div className="relative w-full aspect-[16/10] bg-slate-100 overflow-hidden">
                   {item.image && (
@@ -169,7 +169,7 @@ export function CityAttractionsBlock({
                     />
                   )}
                   {item.badge && (
-                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#004776]/85 backdrop-blur-md text-white text-xs font-semibold">
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#023051]/85 backdrop-blur-md text-white text-xs font-semibold">
                       {item.badge}
                     </span>
                   )}
@@ -177,11 +177,11 @@ export function CityAttractionsBlock({
 
                 <div className="p-5 flex-1 flex flex-col justify-between gap-3.5">
                   <div className="space-y-1">
-                    <h3 className="text-lg font-extrabold text-[#004776] leading-snug">
+                    <h3 className="text-lg font-extrabold text-[#023051] leading-snug">
                       {item.name}
                     </h3>
                     {item.vietnameseName && (
-                      <div className="text-xs font-semibold text-[#0066FF]">
+                      <div className="text-xs font-semibold text-[#023051]">
                         {item.vietnameseName}
                       </div>
                     )}
@@ -193,8 +193,8 @@ export function CityAttractionsBlock({
                   <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-500">
                     <div className="flex flex-col gap-0.5 min-w-0">
                       {item.distanceFromVenue && (
-                        <span className="inline-flex items-center gap-1 font-semibold text-[#004776] truncate">
-                          <Navigation className="w-3 h-3 text-[#0066FF] shrink-0" />
+                        <span className="inline-flex items-center gap-1 font-semibold text-[#023051] truncate">
+                          <Navigation className="w-3 h-3 text-[#023051] shrink-0" />
                           <span>
                             {item.distanceFromVenue.replace(/~/g, "")}
                           </span>
@@ -220,7 +220,7 @@ export function CityAttractionsBlock({
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#0066FF] text-[#004776] hover:text-white font-semibold transition-colors shrink-0"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#023051] text-[#023051] hover:text-white font-semibold transition-colors shrink-0"
                     >
                       <span>Map</span>
                       <ExternalLink className="w-3 h-3" />
@@ -237,7 +237,7 @@ export function CityAttractionsBlock({
             <p className="text-sm text-slate-600 font-medium">{calloutText}</p>
             <Link
               href={calloutButtonUrl}
-              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shrink-0 transition-colors self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs sm:text-sm font-bold shrink-0 transition-colors self-start sm:self-auto"
             >
               <span>{calloutButtonLabel}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

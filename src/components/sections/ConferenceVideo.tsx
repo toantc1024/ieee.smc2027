@@ -102,7 +102,7 @@ export function ConferenceVideo({
       <ViewportReveal className="py-8 sm:py-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5">
           <div className="space-y-1.5 max-w-3xl">
-            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
+            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#023051]">
               {title}
             </h2>
             {subtitle && (
@@ -161,9 +161,9 @@ export function ConferenceVideo({
                       whileHover={{ scale: 1.08 }}
                       whileTap={{ scale: 0.95 }}
                       transition={SPRING_LIFT}
-                      className="w-16 h-16 rounded-full bg-white text-[#004776] shadow-2xl flex items-center justify-center"
+                      className="w-16 h-16 rounded-full bg-white text-[#023051] shadow-2xl flex items-center justify-center"
                     >
-                      <Play className="w-6 h-6 fill-current ml-0.5 text-[#0066FF]" />
+                      <Play className="w-6 h-6 fill-current ml-0.5 text-[#023051]" />
                     </motion.span>
                   </div>
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs sm:text-sm font-semibold">
@@ -182,7 +182,7 @@ export function ConferenceVideo({
             <div className="p-5 sm:p-6 bg-white border border-slate-200/90 rounded-2xl shadow-sm flex flex-col justify-between h-full gap-4">
               <div className="space-y-3.5">
                 <div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-[#004776] tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#023051] tracking-tight">
                     {cardTitle}
                   </h3>
                   <p className="text-sm text-slate-600 mt-1 leading-relaxed">
@@ -210,11 +210,11 @@ export function ConferenceVideo({
                             className={`w-4.5 h-4.5 mt-0.5 shrink-0 ${
                               hl.iconType === "plane"
                                 ? "text-emerald-600"
-                                : "text-[#0066FF]"
+                                : "text-[#023051]"
                             }`}
                           />
                           <div>
-                            <div className="text-sm font-bold text-[#004776]">
+                            <div className="text-sm font-bold text-[#023051]">
                               {hl.title}
                             </div>
                             <div className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -231,7 +231,7 @@ export function ConferenceVideo({
               {buttonLabel && (
                 <Link
                   href={safeViewDetailsUrl}
-                  className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors w-full shadow-xs"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#023051] hover:bg-[#03406B] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors w-full shadow-xs"
                 >
                   <span>{buttonLabel}</span>
                   <ArrowRight className="size-4" />

@@ -85,14 +85,14 @@ export default async function RegistrationPage({
         {visibleBlocks.length > 0 ? (
           <PublicPageRenderer blocks={blocks} />
         ) : (
-          <SectionContainer id="registration-closed" fullWidthBg="bg-[#F5F9FF]">
+          <SectionContainer id="registration-closed" fullWidthBg="bg-[#F8FAFC]">
             <div className="py-16 sm:py-20">
               <div className="max-w-xl mx-auto rounded-2xl bg-white border border-slate-200/90 p-6 sm:p-8 text-center space-y-4 shadow-2xs">
-                <div className="size-12 rounded-2xl bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/20 flex items-center justify-center mx-auto">
+                <div className="size-12 rounded-2xl bg-[#E8EFF5] text-[#023051] border border-[#023051]/20 flex items-center justify-center mx-auto">
                   <CalendarClock className="size-6" />
                 </div>
                 <div className="space-y-1.5">
-                  <h1 className="text-xl sm:text-2xl font-extrabold text-[#004776] tracking-tight">
+                  <h1 className="text-xl sm:text-2xl font-extrabold text-[#023051] tracking-tight">
                     Online Registration &amp; Fee Payment Is Currently Closed
                   </h1>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -102,7 +102,7 @@ export default async function RegistrationPage({
                 <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
                   <Link
                     href="/submissions"
-                    className="inline-flex items-center gap-1.5 h-10 px-5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold transition-colors"
+                    className="inline-flex items-center gap-1.5 h-10 px-5 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs sm:text-sm font-bold transition-colors"
                   >
                     <FileText className="size-4" />
                     <span>Call for Papers &amp; Dates</span>

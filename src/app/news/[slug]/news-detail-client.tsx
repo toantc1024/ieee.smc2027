@@ -207,7 +207,7 @@ export function NewsDetailToolbar({
       {/* ── 1. Reading Progress Bar at Top of Viewport ── */}
       <div className="fixed top-0 left-0 w-full h-1 bg-transparent z-[60] pointer-events-none">
         <div
-          className="h-full bg-primary shadow-[0_0_12px_rgba(17,94,255,0.7)] transition-all duration-100 ease-out"
+          className="h-full bg-primary shadow-[0_0_12px_rgba(2, 48, 81,0.7)] transition-all duration-100 ease-out"
           style={{ width: `${readingProgress}%` }}
         />
       </div>
@@ -218,11 +218,11 @@ export function NewsDetailToolbar({
         className="hidden lg:flex flex-col gap-3 sticky top-28 lg:top-32 shrink-0 py-2 z-20 select-none"
       >
         {/* Block 1: Text Size Zoom Controls */}
-        <div className="w-11 flex flex-col rounded-md bg-white text-[#004B87] border border-[#D4E4F2] overflow-hidden box-border">
+        <div className="w-11 flex flex-col rounded-md bg-white text-[#023051] border border-[#C8D7E3] overflow-hidden box-border">
           <button
             type="button"
             onClick={() => handleZoom("in")}
-            className="h-11 w-full flex items-center justify-center text-[#004776] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
+            className="h-11 w-full flex items-center justify-center text-[#023051] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
             title="Zoom In"
             aria-label="Zoom in"
           >
@@ -232,7 +232,7 @@ export function NewsDetailToolbar({
           <button
             type="button"
             onClick={() => handleZoom("out")}
-            className="h-11 w-full flex items-center justify-center text-[#004776] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
+            className="h-11 w-full flex items-center justify-center text-[#023051] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
             title="Zoom Out"
             aria-label="Zoom out"
           >
@@ -241,11 +241,11 @@ export function NewsDetailToolbar({
         </div>
 
         {/* Block 2: Share & Action Controls */}
-        <div className="w-11 flex flex-col rounded-md bg-white text-[#004B87] border border-[#D4E4F2] overflow-hidden box-border">
+        <div className="w-11 flex flex-col rounded-md bg-white text-[#023051] border border-[#C8D7E3] overflow-hidden box-border">
           <button
             type="button"
             onClick={handleNativeShare}
-            className="h-11 w-full flex items-center justify-center text-[#004776] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
+            className="h-11 w-full flex items-center justify-center text-[#023051] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
             title="Share Announcement"
             aria-label="Share announcement"
           >
@@ -259,7 +259,7 @@ export function NewsDetailToolbar({
               "h-11 w-full flex items-center justify-center transition-colors cursor-pointer",
               copied
                 ? "bg-primary text-white"
-                : "text-[#004776] hover:bg-primary hover:text-white active:bg-primary/90"
+                : "text-[#023051] hover:bg-primary hover:text-white active:bg-primary/90"
             )}
             title={copied ? "Copied" : "Copy Link"}
             aria-label="Copy link"
@@ -274,7 +274,7 @@ export function NewsDetailToolbar({
           <button
             type="button"
             onClick={handlePrint}
-            className="h-11 w-full flex items-center justify-center text-[#004776] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
+            className="h-11 w-full flex items-center justify-center text-[#023051] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
             title="Print Announcement"
             aria-label="Print announcement"
           >
@@ -283,10 +283,10 @@ export function NewsDetailToolbar({
         </div>
 
         {/* Block 3: Scroll Navigation Controls (Top & Bottom) */}
-        <div className="w-11 flex flex-col rounded-md bg-white text-[#004B87] border border-[#D4E4F2] overflow-hidden box-border">
+        <div className="w-11 flex flex-col rounded-md bg-white text-[#023051] border border-[#C8D7E3] overflow-hidden box-border">
           <button
             type="button"
-            className="h-11 w-full flex items-center justify-center text-[#004776] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
+            className="h-11 w-full flex items-center justify-center text-[#023051] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
             onClick={scrollToTop}
             title="Back to Top"
             aria-label="Back to top"
@@ -296,7 +296,7 @@ export function NewsDetailToolbar({
           <div className="h-px bg-slate-200/80 mx-1.5" />
           <button
             type="button"
-            className="h-11 w-full flex items-center justify-center text-[#004776] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
+            className="h-11 w-full flex items-center justify-center text-[#023051] hover:bg-primary hover:text-white active:bg-primary/90 transition-colors cursor-pointer"
             onClick={scrollToBottom}
             title="Scroll to Bottom"
             aria-label="Scroll to bottom"
@@ -311,7 +311,7 @@ export function NewsDetailToolbar({
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg select-none">
           <Link
             href="/#news"
-            className="size-9 rounded-sm flex items-center justify-center text-[#004776] hover:text-white hover:bg-primary transition-colors"
+            className="size-9 rounded-sm flex items-center justify-center text-[#023051] hover:text-white hover:bg-primary transition-colors"
             title="Back to announcements"
           >
             <ArrowLeft className="size-4" />
@@ -335,7 +335,7 @@ export function NewsDetailToolbar({
               "size-9 rounded-sm flex items-center justify-center transition-colors cursor-pointer",
               copied
                 ? "bg-primary text-white"
-                : "text-[#004776] hover:text-white hover:bg-primary"
+                : "text-[#023051] hover:text-white hover:bg-primary"
             )}
             title="Copy Link"
           >
@@ -417,11 +417,11 @@ export function NewsDetailShareBar({ title, slug, summary }: NewsDetailClientPro
   }, []);
 
   return (
-    <div className="mt-8 pt-5 border-t border-[#D4E4F2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="mt-8 pt-5 border-t border-[#C8D7E3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       {/* Back Link */}
       <Link
         href="/news"
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#D4E4F2] bg-white hover:bg-[#00629B] text-xs sm:text-sm font-semibold text-[#004B87] hover:text-white hover:border-[#00629B] transition-colors whitespace-nowrap w-fit group"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#C8D7E3] bg-white hover:bg-[#023051] text-xs sm:text-sm font-semibold text-[#023051] hover:text-white hover:border-[#023051] transition-colors whitespace-nowrap w-fit group"
       >
         <ArrowLeft className="size-4 text-primary group-hover:text-white transition-transform group-hover:-translate-x-0.5" />
         <span>Back to All Announcements</span>
@@ -429,7 +429,7 @@ export function NewsDetailShareBar({ title, slug, summary }: NewsDetailClientPro
 
       {/* Share Buttons Group */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold text-[#004776] mr-1 hidden md:inline">
+        <span className="text-xs font-bold text-[#023051] mr-1 hidden md:inline">
           Share:
         </span>
 
@@ -455,7 +455,7 @@ export function NewsDetailShareBar({ title, slug, summary }: NewsDetailClientPro
         <button
           type="button"
           onClick={() => handleShareSocial("facebook")}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-slate-200 bg-white hover:bg-primary hover:border-primary text-xs font-semibold text-[#004776] hover:text-white transition-colors whitespace-nowrap shadow-2xs cursor-pointer group"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-slate-200 bg-white hover:bg-primary hover:border-primary text-xs font-semibold text-[#023051] hover:text-white transition-colors whitespace-nowrap shadow-2xs cursor-pointer group"
           title="Share to Facebook"
         >
           <svg className="size-4 fill-current" viewBox="0 0 24 24">
@@ -467,7 +467,7 @@ export function NewsDetailShareBar({ title, slug, summary }: NewsDetailClientPro
         <button
           type="button"
           onClick={() => handleShareSocial("linkedin")}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-slate-200 bg-white hover:bg-primary hover:border-primary text-xs font-semibold text-[#004776] hover:text-white transition-colors whitespace-nowrap shadow-2xs cursor-pointer group"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-slate-200 bg-white hover:bg-primary hover:border-primary text-xs font-semibold text-[#023051] hover:text-white transition-colors whitespace-nowrap shadow-2xs cursor-pointer group"
           title="Share to LinkedIn"
         >
           <svg className="size-4 fill-current" viewBox="0 0 24 24">
@@ -479,7 +479,7 @@ export function NewsDetailShareBar({ title, slug, summary }: NewsDetailClientPro
         <button
           type="button"
           onClick={() => handleShareSocial("twitter")}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-slate-200 bg-white hover:bg-primary hover:border-primary text-xs font-semibold text-[#004776] hover:text-white transition-colors whitespace-nowrap shadow-2xs cursor-pointer group"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-slate-200 bg-white hover:bg-primary hover:border-primary text-xs font-semibold text-[#023051] hover:text-white transition-colors whitespace-nowrap shadow-2xs cursor-pointer group"
           title="Share to X"
         >
           <svg className="size-4 fill-current" viewBox="0 0 24 24">
@@ -491,10 +491,10 @@ export function NewsDetailShareBar({ title, slug, summary }: NewsDetailClientPro
         <button
           type="button"
           onClick={handlePrint}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-slate-200 bg-white hover:bg-primary hover:border-primary text-xs font-semibold text-[#004776] hover:text-white transition-colors whitespace-nowrap shadow-2xs cursor-pointer group"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-slate-200 bg-white hover:bg-primary hover:border-primary text-xs font-semibold text-[#023051] hover:text-white transition-colors whitespace-nowrap shadow-2xs cursor-pointer group"
           title="Print announcement"
         >
-          <Printer className="size-4 text-[#004776] group-hover:text-white transition-colors" />
+          <Printer className="size-4 text-[#023051] group-hover:text-white transition-colors" />
           <span className="hidden sm:inline">Print</span>
         </button>
       </div>

@@ -76,7 +76,7 @@ export function WorkshopTutorialSection({
     <SectionContainer id="workshops" fullWidthBg="bg-white">
       <ViewportReveal className="py-8 sm:py-10 space-y-5">
         <div className="space-y-1.5 max-w-3xl">
-          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776] whitespace-pre-line">
+          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#023051] whitespace-pre-line">
             {title}
           </h2>
           {subtitle && (
@@ -99,11 +99,11 @@ export function WorkshopTutorialSection({
                 {...subItemAttr(["cards", idx])}
                 whileHover={{ y: -3 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#0066FF]/45 p-5 sm:p-6 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-4"
+                className="rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-[#023051]/45 p-5 sm:p-6 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#023051]/10 text-[#023051] flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
                     {(card.footerLabel || card.footerValue) && (
@@ -115,7 +115,7 @@ export function WorkshopTutorialSection({
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-extrabold text-[#004776] whitespace-pre-line">
+                    <h3 className="text-lg font-extrabold text-[#023051] whitespace-pre-line">
                       {card.title}
                     </h3>
                     <p className="mt-1 text-sm text-slate-600 leading-relaxed whitespace-pre-line">
@@ -128,9 +128,9 @@ export function WorkshopTutorialSection({
                       <li
                         key={bIdx}
                         {...subItemAttr(["cards", idx, "bullets", bIdx])}
-                        className="flex items-start gap-2 text-sm text-[#004776]/90 font-medium"
+                        className="flex items-start gap-2 text-sm text-[#023051]/90 font-medium"
                       >
-                        <Check className="w-4 h-4 text-[#0066FF] mt-0.5 shrink-0" />
+                        <Check className="w-4 h-4 text-[#023051] mt-0.5 shrink-0" />
                         <span>{b.text}</span>
                       </li>
                     ))}
@@ -143,7 +143,7 @@ export function WorkshopTutorialSection({
                   </span>
                   <a
                     href={mailHref}
-                    className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shadow-2xs transition-colors shrink-0"
+                    className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs sm:text-sm font-bold shadow-2xs transition-colors shrink-0"
                   >
                     <span>Submit Proposal</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />

@@ -107,15 +107,15 @@ export function FAQ({
   };
 
   return (
-    <SectionContainer id="faq" fullWidthBg="bg-[#F5F9FF]">
+    <SectionContainer id="faq" fullWidthBg="bg-[#F8FAFC]">
       <div className="py-10 sm:py-14 space-y-6">
         <ViewportReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-2 max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] text-[11px] font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E8EFF5] text-[#023051] text-[11px] font-bold uppercase tracking-wider">
               <HelpCircle className="size-3.5" />
               Author &amp; Delegate Helpdesk
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
+            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#023051]">
               {resolvedTitle}
             </h2>
             {subtitle && (
@@ -157,8 +157,8 @@ export function FAQ({
                       <span
                         className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold shrink-0 transition-colors ${
                           openIndex === faq.origIdx
-                            ? "bg-[#0066FF] text-white"
-                            : "bg-slate-100 text-[#004776] border border-slate-200"
+                            ? "bg-[#023051] text-white"
+                            : "bg-slate-100 text-[#023051] border border-slate-200"
                         }`}
                       >
                         <span className="sr-only">Category: </span>
@@ -179,15 +179,15 @@ export function FAQ({
 
         {shouldShowFooterPrompt && (
           <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 text-sm text-[#004776] font-medium">
-              <div className="size-8 rounded-lg bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-2.5 text-sm text-[#023051] font-medium">
+              <div className="size-8 rounded-lg bg-[#023051]/10 text-[#023051] flex items-center justify-center shrink-0">
                 <HelpCircle className="size-4" />
               </div>
               <span>{footerPrompt}</span>
             </div>
             <a
               href={`mailto:${contactEmail || CONFERENCE_INFO.contactEmail}`}
-              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-colors shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 bg-[#023051] hover:bg-[#03406B] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-colors shrink-0"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>{contactButtonLabel}</span>

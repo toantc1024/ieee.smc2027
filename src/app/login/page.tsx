@@ -277,10 +277,10 @@ function LoginView() {
   };
 
   return (
-    <section className="min-h-[calc(100dvh-120px)] w-full bg-[#F5F9FF] flex items-center justify-center px-4 py-6 sm:py-10">
-      <div className="w-full max-w-[940px] rounded-2xl border border-[#D6E6FF] bg-white shadow-[0_14px_40px_-18px_rgba(0,102,255,0.16)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+    <section className="min-h-[calc(100dvh-120px)] w-full bg-[#F8FAFC] flex items-center justify-center px-4 py-6 sm:py-10">
+      <div className="w-full max-w-[940px] rounded-2xl border border-[#C8D7E3] bg-white shadow-[0_14px_40px_-18px_rgba(2, 48, 81,0.16)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left Column: Vibrant Active Blue Delegate Brand Panel */}
-        <div className="relative overflow-hidden lg:col-span-5 bg-gradient-to-br from-[#0052CC] via-[#0066FF] to-[#0284C7] text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div className="relative overflow-hidden lg:col-span-5 bg-gradient-to-br from-[#03406B] via-[#023051] to-[#023051] text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
           <img
             src="/assets/flower-ute-white.png"
             alt=""
@@ -291,7 +291,7 @@ function LoginView() {
           <div className="relative z-10 space-y-5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 px-3 py-1 text-[11px] font-bold tracking-wide text-white">
-                <ShieldCheck className="size-3.5 text-[#0066FF] bg-white rounded-full p-0.5 shrink-0" />
+                <ShieldCheck className="size-3.5 text-[#023051] bg-white rounded-full p-0.5 shrink-0" />
                 <span>IEEE SMC 2027</span>
               </span>
               <span className="inline-flex items-center rounded-full bg-white/15 backdrop-blur-xs border border-white/25 px-3 py-1 text-[11px] font-bold tracking-wide text-white">
@@ -316,7 +316,7 @@ function LoginView() {
                     key={item.title}
                     className="flex items-start gap-3 rounded-xl bg-white/12 backdrop-blur-xs border border-white/20 p-3"
                   >
-                    <div className="size-8 rounded-lg bg-white text-[#0066FF] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                    <div className="size-8 rounded-lg bg-white text-[#023051] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                       <Icon className="size-4" />
                     </div>
                     <div className="min-w-0">
@@ -349,23 +349,23 @@ function LoginView() {
         <div className="lg:col-span-7 bg-white p-6 sm:p-8 flex flex-col justify-center">
           <div className="w-full max-w-[430px] mx-auto space-y-4">
             {sessionUser && (
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF] px-3.5 py-2.5 text-xs">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#C8D7E3] bg-[#F8FAFC] px-3.5 py-2.5 text-xs">
                 <div className="min-w-0 truncate text-slate-600">
                   Signed in as{" "}
-                  <strong className="text-[#004776]">{sessionUser.name}</strong>
+                  <strong className="text-[#023051]">{sessionUser.name}</strong>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {sessionUser.role === "ADMIN" && (
                     <Link
                       href="/admin"
-                      className="font-semibold text-[#0052CC] hover:text-[#0066FF] underline-offset-4 hover:underline"
+                      className="font-semibold text-[#03406B] hover:text-[#023051] underline-offset-4 hover:underline"
                     >
                       Admin
                     </Link>
                   )}
                   <Link
                     href="/portal"
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] px-2.5 py-1 font-semibold text-white transition-colors"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#023051] hover:bg-[#03406B] px-2.5 py-1 font-semibold text-white transition-colors"
                   >
                     <span>Open Portal</span>
                     <ArrowRight className="size-3" />
@@ -378,7 +378,7 @@ function LoginView() {
             <div
               role="tablist"
               aria-label="Authentication mode"
-              className="grid grid-cols-2 rounded-xl bg-[#F5F9FF] p-1 border border-[#D6E6FF]"
+              className="grid grid-cols-2 rounded-xl bg-[#F8FAFC] p-1 border border-[#C8D7E3]"
             >
               {(
                 [
@@ -400,14 +400,14 @@ function LoginView() {
                     className={`relative py-2 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
                       isActive
                         ? "text-white"
-                        : "text-slate-600 hover:text-[#0066FF]"
+                        : "text-slate-600 hover:text-[#023051]"
                     }`}
                   >
                     {isActive && (
                       <motion.div
                         layoutId="login-primary-mode-pill"
                         transition={{ type: "spring", stiffness: 450, damping: 34 }}
-                        className="absolute inset-0 rounded-lg bg-[#0066FF] shadow-2xs"
+                        className="absolute inset-0 rounded-lg bg-[#023051] shadow-2xs"
                       />
                     )}
                     <span className="relative z-10">{tab.label}</span>
@@ -436,11 +436,11 @@ function LoginView() {
             {/* SIGN IN VIEW */}
             {primaryTab === "signin" && (
               <div className="space-y-3.5">
-                {/* Crisp #0066FF Active Auth Tabs: Password, Email OTP, Google */}
+                {/* Crisp #023051 Active Auth Tabs: Password, Email OTP, Google */}
                 <div
                   role="tablist"
                   aria-label="Sign-in method"
-                  className="grid grid-cols-3 rounded-xl bg-[#F5F9FF] p-1 border border-[#D6E6FF]"
+                  className="grid grid-cols-3 rounded-xl bg-[#F8FAFC] p-1 border border-[#C8D7E3]"
                 >
                   {(
                     [
@@ -463,7 +463,7 @@ function LoginView() {
                         className={`relative py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
                           isActive
                             ? "text-white"
-                            : "text-slate-600 hover:text-[#0066FF]"
+                            : "text-slate-600 hover:text-[#023051]"
                         }`}
                       >
                         {isActive && (
@@ -474,7 +474,7 @@ function LoginView() {
                               stiffness: 450,
                               damping: 34,
                             }}
-                            className="absolute inset-0 rounded-lg bg-[#0066FF] shadow-2xs"
+                            className="absolute inset-0 rounded-lg bg-[#023051] shadow-2xs"
                           />
                         )}
                         <span className="relative z-10">{method.label}</span>
@@ -489,7 +489,7 @@ function LoginView() {
                       <div className="space-y-1">
                         <Label
                           htmlFor="signin-email"
-                          className="text-xs font-semibold text-[#004776]"
+                          className="text-xs font-semibold text-[#023051]"
                         >
                           Email Address
                         </Label>
@@ -502,7 +502,7 @@ function LoginView() {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="author@university.edu"
-                            className="pl-9 h-10 text-sm border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                            className="pl-9 h-10 text-sm border-slate-200 focus:border-[#023051] focus:ring-[#023051]/15"
                           />
                           <Mail className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
                         </div>
@@ -512,14 +512,14 @@ function LoginView() {
                         <div className="flex items-center justify-between">
                           <Label
                             htmlFor="signin-password"
-                            className="text-xs font-semibold text-[#004776]"
+                            className="text-xs font-semibold text-[#023051]"
                           >
                             Password
                           </Label>
                           <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
-                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0066FF] hover:text-[#0052CC] cursor-pointer"
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#023051] hover:text-[#03406B] cursor-pointer"
                           >
                             {showPassword ? (
                               <>
@@ -543,7 +543,7 @@ function LoginView() {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="Minimum 6 characters"
-                            className="pl-9 h-10 text-sm border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                            className="pl-9 h-10 text-sm border-slate-200 focus:border-[#023051] focus:ring-[#023051]/15"
                           />
                           <KeyRound className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
                         </div>
@@ -552,7 +552,7 @@ function LoginView() {
                       <Button
                         type="submit"
                         disabled={loading}
-                        className="w-full h-10 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-sm shadow-2xs"
+                        className="w-full h-10 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white font-semibold text-sm shadow-2xs"
                       >
                         {loading ? (
                           <>
@@ -580,7 +580,7 @@ function LoginView() {
                       type="button"
                       onClick={handleGoogleLogin}
                       disabled={googleLoading || loading}
-                      className="w-full h-10 flex items-center justify-center gap-2.5 px-4 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF]/60 hover:bg-[#EBF3FF] text-[#004776] font-semibold text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50"
+                      className="w-full h-10 flex items-center justify-center gap-2.5 px-4 rounded-xl border border-[#C8D7E3] bg-[#F8FAFC]/60 hover:bg-[#E8EFF5] text-[#023051] font-semibold text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50"
                     >
                       <GoogleLogo className="size-4 shrink-0" />
                       <span>
@@ -597,7 +597,7 @@ function LoginView() {
                         <div className="space-y-1">
                           <Label
                             htmlFor="otp-email"
-                            className="text-xs font-semibold text-[#004776]"
+                            className="text-xs font-semibold text-[#023051]"
                           >
                             Email Address
                           </Label>
@@ -610,7 +610,7 @@ function LoginView() {
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
                               placeholder="author@university.edu"
-                              className="pl-9 h-10 text-sm border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                              className="pl-9 h-10 text-sm border-slate-200 focus:border-[#023051] focus:ring-[#023051]/15"
                             />
                             <Mail className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
                           </div>
@@ -619,7 +619,7 @@ function LoginView() {
                         <Button
                           type="submit"
                           disabled={loading}
-                          className="w-full h-10 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-sm shadow-2xs"
+                          className="w-full h-10 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white font-semibold text-sm shadow-2xs"
                         >
                           {loading ? (
                             <>
@@ -636,10 +636,10 @@ function LoginView() {
                       </form>
                     ) : (
                       <div className="space-y-3">
-                        <div className="flex items-center justify-between rounded-xl bg-[#F5F9FF] border border-[#D6E6FF] px-3 py-2 text-xs text-slate-600">
+                        <div className="flex items-center justify-between rounded-xl bg-[#F8FAFC] border border-[#C8D7E3] px-3 py-2 text-xs text-slate-600">
                           <span className="truncate">
                             Code sent to{" "}
-                            <strong className="text-[#004776]">{email}</strong>
+                            <strong className="text-[#023051]">{email}</strong>
                           </span>
                           <button
                             type="button"
@@ -648,7 +648,7 @@ function LoginView() {
                               setOtpCode("");
                               clearMessages();
                             }}
-                            className="font-bold text-[#0066FF] hover:underline cursor-pointer ml-2 shrink-0"
+                            className="font-bold text-[#023051] hover:underline cursor-pointer ml-2 shrink-0"
                           >
                             Change
                           </button>
@@ -657,7 +657,7 @@ function LoginView() {
                         <div className="space-y-1">
                           <Label
                             htmlFor="otp-code"
-                            className="text-xs font-semibold text-[#004776]"
+                            className="text-xs font-semibold text-[#023051]"
                           >
                             6-Digit Verification Code
                           </Label>
@@ -679,7 +679,7 @@ function LoginView() {
                               }
                             }}
                             placeholder="000000"
-                            className="h-11 tracking-[0.35em] text-center tabular-nums font-bold text-lg border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                            className="h-11 tracking-[0.35em] text-center tabular-nums font-bold text-lg border-slate-200 focus:border-[#023051] focus:ring-[#023051]/15"
                           />
                         </div>
 
@@ -687,7 +687,7 @@ function LoginView() {
                           type="button"
                           onClick={() => verifyOtpCode(otpCode)}
                           disabled={loading || otpCode.length !== 6}
-                          className="w-full h-10 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-sm shadow-2xs"
+                          className="w-full h-10 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white font-semibold text-sm shadow-2xs"
                         >
                           {loading ? (
                             <>
@@ -704,7 +704,7 @@ function LoginView() {
                             type="button"
                             onClick={handleSendOtp}
                             disabled={loading}
-                            className="text-xs font-semibold text-slate-500 hover:text-[#0066FF] cursor-pointer"
+                            className="text-xs font-semibold text-slate-500 hover:text-[#023051] cursor-pointer"
                           >
                             Resend verification code
                           </button>
@@ -715,13 +715,13 @@ function LoginView() {
                 )}
 
                 {signInMethod === "google" && (
-                  <div className="rounded-xl border border-[#D6E6FF] bg-[#F5F9FF] p-4 space-y-3.5">
+                  <div className="rounded-xl border border-[#C8D7E3] bg-[#F8FAFC] p-4 space-y-3.5">
                     <div className="flex items-start gap-3">
-                      <div className="size-9 rounded-xl bg-white border border-[#D6E6FF] flex items-center justify-center shrink-0 shadow-2xs">
+                      <div className="size-9 rounded-xl bg-white border border-[#C8D7E3] flex items-center justify-center shrink-0 shadow-2xs">
                         <GoogleLogo className="size-4" />
                       </div>
                       <div className="space-y-0.5">
-                        <p className="text-xs font-bold text-[#004776]">
+                        <p className="text-xs font-bold text-[#023051]">
                           One-Click Google Workspace & Academic Sign-In
                         </p>
                         <p className="text-[11px] text-slate-600 leading-relaxed">
@@ -734,7 +734,7 @@ function LoginView() {
                       type="button"
                       onClick={handleGoogleLogin}
                       disabled={googleLoading || loading}
-                      className="w-full h-10 flex items-center justify-center gap-2.5 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer shadow-2xs disabled:opacity-50"
+                      className="w-full h-10 flex items-center justify-center gap-2.5 px-4 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer shadow-2xs disabled:opacity-50"
                     >
                       <span className="size-5 rounded-md bg-white flex items-center justify-center shrink-0">
                         <GoogleLogo className="size-3.5" />
@@ -755,7 +755,7 @@ function LoginView() {
                   type="button"
                   onClick={handleGoogleLogin}
                   disabled={googleLoading || loading}
-                  className="w-full h-10 flex items-center justify-center gap-2.5 px-4 rounded-xl border border-[#D6E6FF] bg-[#F5F9FF]/60 hover:bg-[#EBF3FF] text-[#004776] font-semibold text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50"
+                  className="w-full h-10 flex items-center justify-center gap-2.5 px-4 rounded-xl border border-[#C8D7E3] bg-[#F8FAFC]/60 hover:bg-[#E8EFF5] text-[#023051] font-semibold text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <GoogleLogo className="size-4 shrink-0" />
                   <span>
@@ -776,7 +776,7 @@ function LoginView() {
                     <div className="space-y-1">
                       <Label
                         htmlFor="signup-name"
-                        className="text-xs font-semibold text-[#004776]"
+                        className="text-xs font-semibold text-[#023051]"
                       >
                         Full Name
                       </Label>
@@ -788,7 +788,7 @@ function LoginView() {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Dr. Minh Nguyen"
-                          className="pl-9 h-10 text-sm border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                          className="pl-9 h-10 text-sm border-slate-200 focus:border-[#023051] focus:ring-[#023051]/15"
                         />
                         <User className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
                       </div>
@@ -797,7 +797,7 @@ function LoginView() {
                     <div className="space-y-1">
                       <Label
                         htmlFor="signup-affiliation"
-                        className="text-xs font-semibold text-[#004776]"
+                        className="text-xs font-semibold text-[#023051]"
                       >
                         Affiliation
                       </Label>
@@ -808,7 +808,7 @@ function LoginView() {
                           value={affiliation}
                           onChange={(e) => setAffiliation(e.target.value)}
                           placeholder="HCM-UTE / IEEE"
-                          className="pl-9 h-10 text-sm border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                          className="pl-9 h-10 text-sm border-slate-200 focus:border-[#023051] focus:ring-[#023051]/15"
                         />
                         <Building2 className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
                       </div>
@@ -819,7 +819,7 @@ function LoginView() {
                     <div className="space-y-1">
                       <Label
                         htmlFor="signup-email"
-                        className="text-xs font-semibold text-[#004776]"
+                        className="text-xs font-semibold text-[#023051]"
                       >
                         Email Address
                       </Label>
@@ -831,7 +831,7 @@ function LoginView() {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="author@university.edu"
-                          className="pl-9 h-10 text-sm border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                          className="pl-9 h-10 text-sm border-slate-200 focus:border-[#023051] focus:ring-[#023051]/15"
                         />
                         <Mail className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
                       </div>
@@ -841,14 +841,14 @@ function LoginView() {
                       <div className="flex items-center justify-between">
                         <Label
                           htmlFor="signup-password"
-                          className="text-xs font-semibold text-[#004776]"
+                          className="text-xs font-semibold text-[#023051]"
                         >
                           Password
                         </Label>
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0066FF] hover:text-[#0052CC] cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#023051] hover:text-[#03406B] cursor-pointer"
                         >
                           {showPassword ? (
                             <>
@@ -872,7 +872,7 @@ function LoginView() {
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                           placeholder="6+ characters"
-                          className="pl-9 h-10 text-sm border-slate-200 focus:border-[#0066FF] focus:ring-[#0066FF]/15"
+                          className="pl-9 h-10 text-sm border-slate-200 focus:border-[#023051] focus:ring-[#023051]/15"
                         />
                         <KeyRound className="absolute left-3 top-3 size-4 text-slate-400 pointer-events-none" />
                       </div>
@@ -880,10 +880,10 @@ function LoginView() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-[#004776]">
+                    <Label className="text-xs font-semibold text-[#023051]">
                       Participation Track
                     </Label>
-                    <div className="grid grid-cols-3 rounded-xl bg-[#F5F9FF] p-1 border border-[#D6E6FF]">
+                    <div className="grid grid-cols-3 rounded-xl bg-[#F8FAFC] p-1 border border-[#C8D7E3]">
                       {ROLE_OPTIONS.map((role) => {
                         const isActive = conferenceRole === role.id;
                         return (
@@ -894,7 +894,7 @@ function LoginView() {
                             className={`relative py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
                               isActive
                                 ? "text-white"
-                                : "text-slate-600 hover:text-[#0066FF]"
+                                : "text-slate-600 hover:text-[#023051]"
                             }`}
                           >
                             {isActive && (
@@ -905,7 +905,7 @@ function LoginView() {
                                   stiffness: 450,
                                   damping: 34,
                                 }}
-                                className="absolute inset-0 rounded-lg bg-[#0066FF] shadow-2xs"
+                                className="absolute inset-0 rounded-lg bg-[#023051] shadow-2xs"
                               />
                             )}
                             <span className="relative z-10">{role.label}</span>
@@ -918,7 +918,7 @@ function LoginView() {
                   <Button
                     type="submit"
                     disabled={loading}
-                    className="w-full h-10 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-sm shadow-2xs"
+                    className="w-full h-10 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white font-semibold text-sm shadow-2xs"
                   >
                     {loading ? (
                       <>
@@ -941,7 +941,7 @@ function LoginView() {
               <span>Need a conference ticket?</span>
               <Link
                 href="/registration"
-                className="font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline"
+                className="font-bold text-[#023051] hover:text-[#03406B] hover:underline"
               >
                 Register for IEEE SMC 2027
               </Link>
@@ -957,8 +957,8 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-[calc(100dvh-120px)] flex items-center justify-center bg-[#F5F9FF] p-4">
-          <Loader2 className="size-7 animate-spin text-[#0066FF]" />
+        <div className="min-h-[calc(100dvh-120px)] flex items-center justify-center bg-[#F8FAFC] p-4">
+          <Loader2 className="size-7 animate-spin text-[#023051]" />
         </div>
       }
     >

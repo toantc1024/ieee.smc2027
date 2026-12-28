@@ -82,7 +82,7 @@ function SponsorLogoBadge({ type }: { type: SponsorItem["logoType"] }) {
 
   if (type === "ieee" || type === "ieee-smc") {
     return (
-      <div className="size-12 rounded-xl bg-[#0066FF]/10 border border-[#0066FF]/20 flex items-center justify-center text-[#0066FF] group-hover:bg-[#0066FF] group-hover:text-white transition-colors">
+      <div className="size-12 rounded-xl bg-[#023051]/10 border border-[#023051]/20 flex items-center justify-center text-[#023051] group-hover:bg-[#023051] group-hover:text-white transition-colors">
         <IeeeIcon className="w-6 h-6" />
       </div>
     );
@@ -133,11 +133,11 @@ export function Sponsors({
       <div className="py-10 sm:py-14 space-y-6">
         <ViewportReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] text-[11px] font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E8EFF5] text-[#023051] text-[11px] font-bold uppercase tracking-wider">
               <ShieldCheck className="size-3.5" />
               Institutional Backing
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
+            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#023051]">
               {displayTitle}
             </h2>
             {subtitle && (
@@ -150,7 +150,7 @@ export function Sponsors({
           {prospectusLabel && (
             <a
               href={prospectusUrl || `mailto:${CONFERENCE_INFO.contactEmail}`}
-              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-xs sm:text-sm rounded-xl shadow-xs transition-colors self-start md:self-auto shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 bg-[#023051] hover:bg-[#03406B] text-white font-semibold text-xs sm:text-sm rounded-xl shadow-xs transition-colors self-start md:self-auto shrink-0"
             >
               <span>{prospectusLabel}</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -200,7 +200,7 @@ export function Sponsors({
                   </div>
 
                   <div className="w-full pt-3 border-t border-slate-100">
-                    <div className="text-sm font-bold text-[#004776] group-hover:text-[#0066FF] transition-colors leading-snug">
+                    <div className="text-sm font-bold text-[#023051] group-hover:text-[#023051] transition-colors leading-snug">
                       {normalizedShortName}
                     </div>
                     {s.name && s.name !== normalizedShortName && (
@@ -221,7 +221,7 @@ export function Sponsors({
                       target="_blank"
                       rel="noopener noreferrer"
                       title={s.name || normalizedShortName}
-                      className="h-full p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#0066FF]/40 hover:shadow-md text-center flex flex-col items-center justify-between min-h-[158px] transition-all group"
+                      className="h-full p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#023051]/40 hover:shadow-md text-center flex flex-col items-center justify-between min-h-[158px] transition-all group"
                     >
                       {cardInner}
                     </a>

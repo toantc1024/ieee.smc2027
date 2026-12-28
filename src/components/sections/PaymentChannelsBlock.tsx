@@ -139,7 +139,7 @@ export function PaymentChannelsBlock({
     <SectionContainer id="payment-channels" fullWidthBg="bg-white">
       <ViewportReveal className="py-8 sm:py-10 space-y-5">
         <div className="space-y-1.5 max-w-3xl">
-          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776] whitespace-pre-line">
+          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#023051] whitespace-pre-line">
             {title}
           </h2>
           {subtitle && (
@@ -160,22 +160,22 @@ export function PaymentChannelsBlock({
               <div
                 key={idx}
                 {...subItemAttr(["channels", idx])}
-                className="rounded-2xl bg-slate-50/90 border border-slate-200/90 hover:border-[#0066FF]/35 p-5 flex flex-col justify-between gap-4 transition-colors"
+                className="rounded-2xl bg-slate-50/90 border border-slate-200/90 hover:border-[#023051]/35 p-5 flex flex-col justify-between gap-4 transition-colors"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-xl bg-[#023051]/10 text-[#023051] flex items-center justify-center">
                       <Icon className="w-4.5 h-4.5" />
                     </div>
                     {ch.badge && (
-                      <span className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-[#004776]">
+                      <span className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-[#023051]">
                         {ch.badge}
                       </span>
                     )}
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-extrabold text-[#004776] whitespace-pre-line">
+                    <h3 className="text-lg font-extrabold text-[#023051] whitespace-pre-line">
                       {ch.title}
                     </h3>
                     {ch.description && (
@@ -202,8 +202,8 @@ export function PaymentChannelsBlock({
                             <div
                               className={
                                 det.copyValue
-                                  ? "text-sm font-bold text-[#004776] tabular-nums whitespace-pre-line break-words"
-                                  : "text-sm font-semibold text-[#004776] whitespace-pre-line"
+                                  ? "text-sm font-bold text-[#023051] tabular-nums whitespace-pre-line break-words"
+                                  : "text-sm font-semibold text-[#023051] whitespace-pre-line"
                               }
                             >
                               {det.value}
@@ -217,7 +217,7 @@ export function PaymentChannelsBlock({
                               className={
                                 isCopied
                                   ? "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold shrink-0 cursor-pointer transition-colors"
-                                  : "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0066FF]/10 hover:bg-[#0066FF] text-[#0066FF] hover:text-white text-[11px] font-bold shrink-0 cursor-pointer transition-colors"
+                                  : "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#023051]/10 hover:bg-[#023051] text-[#023051] hover:text-white text-[11px] font-bold shrink-0 cursor-pointer transition-colors"
                               }
                               title={`Copy ${det.label}`}
                             >
@@ -248,7 +248,7 @@ export function PaymentChannelsBlock({
                           <span
                             key={tIdx}
                             {...subItemAttr(["channels", idx, "tags", tIdx])}
-                            className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-[#004776]"
+                            className="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-[#023051]"
                           >
                             {t.label}
                           </span>
@@ -260,7 +260,7 @@ export function PaymentChannelsBlock({
                       <div className="flex items-center justify-between gap-2 text-[11.5px] font-semibold text-slate-500">
                         <span>{ch.footerLeft}</span>
                         {ch.footerRight && (
-                          <span className="font-bold text-[#0066FF]">
+                          <span className="font-bold text-[#023051]">
                             {ch.footerRight}
                           </span>
                         )}
@@ -270,7 +270,7 @@ export function PaymentChannelsBlock({
                     {ch.ctaUrl && (
                       <a
                         href={ch.ctaUrl}
-                        className="inline-flex items-center justify-center gap-1.5 w-full h-9 px-3.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 w-full h-9 px-3.5 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs font-bold transition-colors"
                       >
                         <span>{ch.ctaLabel || "Proceed"}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />

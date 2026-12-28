@@ -253,8 +253,8 @@ export function Footer(props: FooterProps = {}) {
   );
 
   return (
-    <footer className="page-border-x-light relative z-40 bg-[#0066FF] text-white">
-      <div className="relative overflow-hidden bg-[#0066FF]">
+    <footer className="page-border-x-light relative z-40 bg-[#023051] text-white">
+      <div className="relative overflow-hidden bg-[#023051]">
         {/* Giant HCM-UTE white flower watermark matching hcmute-website-frontend 1:1 */}
         <div className="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 w-[45rem] h-[45rem] sm:w-[60rem] sm:h-[60rem] opacity-[0.08] pointer-events-none rotate-[30deg]">
           <Image src={FLOWER_WHITE} alt="" fill className="object-contain" />
@@ -295,18 +295,18 @@ export function Footer(props: FooterProps = {}) {
                         href={cfpPdfUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white text-[#0066FF] hover:bg-blue-50 font-bold text-sm rounded-xl transition-all shadow-sm hover:shadow-md group whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white text-[#023051] hover:bg-[#E8EFF5] font-bold text-sm rounded-xl transition-all shadow-sm hover:shadow-md group whitespace-nowrap"
                       >
                         <span>{cfpButtonLabel}</span>
-                        <ArrowUpRight className="w-4 h-4 text-[#0066FF] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight className="w-4 h-4 text-[#023051] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </a>
                     ) : (
                       <Link
                         href={cfpPdfUrl || "/submissions"}
-                        className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white text-[#0066FF] hover:bg-blue-50 font-bold text-sm rounded-xl transition-all shadow-sm hover:shadow-md group whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white text-[#023051] hover:bg-[#E8EFF5] font-bold text-sm rounded-xl transition-all shadow-sm hover:shadow-md group whitespace-nowrap"
                       >
                         <span>{cfpButtonLabel}</span>
-                        <ArrowUpRight className="w-4 h-4 text-[#0066FF] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight className="w-4 h-4 text-[#023051] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </Link>
                     ))}
                   {portalButtonLabel &&
@@ -429,7 +429,7 @@ export function Footer(props: FooterProps = {}) {
                       target="_blank"
                       rel="noopener noreferrer"
                       {...subItemAttr(["socialLinks", sIdx])}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 border border-white/25 text-xs font-semibold text-white transition-all duration-200 backdrop-blur-sm hover:bg-white hover:text-[#0066FF]"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 border border-white/25 text-xs font-semibold text-white transition-all duration-200 backdrop-blur-sm hover:bg-white hover:text-[#023051]"
                       title={social.name}
                     >
                       {renderSocialIcon(social)}
@@ -511,7 +511,7 @@ export function Footer(props: FooterProps = {}) {
       </div>
 
       {/* Bottom Copyright Bar */}
-      <div className="relative border-t border-white/20 bg-[#0052CC]">
+      <div className="relative border-t border-white/20 bg-[#01223A]">
         <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-5">
           <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
             {copyrightText ? (

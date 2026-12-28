@@ -249,7 +249,7 @@ export function DateRangePicker({
             <CalendarIcon
               className={cn(
                 "size-3.5 shrink-0",
-                isGlass ? "text-sky-400" : "text-blue-500 dark:text-blue-400",
+                isGlass ? "text-white/90" : "text-[#023051] dark:text-white/90",
               )}
             />
             <span className="truncate max-w-[140px] sm:max-w-[200px] md:max-w-[260px]">

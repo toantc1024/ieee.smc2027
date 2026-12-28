@@ -38,7 +38,7 @@ export function DotPattern({
       aria-hidden="true"
       className={cn(
         "pointer-events-none absolute inset-0 h-full w-full fill-slate-400/25",
-        glow && "[filter:drop-shadow(0_0_1px_rgba(17,94,255,0.4))]",
+        glow && "[filter:drop-shadow(0_0_1px_rgba(2, 48, 81,0.4))]",
         className
       )}
       {...props}

@@ -71,10 +71,10 @@ export function SubmissionPortalsBlock({
       <ViewportReveal className="py-6 sm:py-9 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
           <div className="space-y-1 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EBF3FF] border border-[#0066FF]/20 text-[#0066FF] text-[11px] font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E8EFF5] border border-[#023051]/20 text-[#023051] text-[11px] font-bold uppercase tracking-wider">
               Electronic Portals
             </span>
-            <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#004776]">
+            <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#023051]">
               {title}
             </h2>
             {subtitle && (
@@ -84,7 +84,7 @@ export function SubmissionPortalsBlock({
             )}
           </div>
           {list.length > 0 && (
-            <span className="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-[#F4F8FF] border border-[#0066FF]/20 text-[#0066FF] text-[11px] font-bold shrink-0">
+            <span className="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-[#F8FAFC] border border-[#023051]/20 text-[#023051] text-[11px] font-bold shrink-0">
               Feb 15 Proposals • Apr 08 Papers • Jul 15 Final
             </span>
           )}
@@ -98,8 +98,8 @@ export function SubmissionPortalsBlock({
               portal.url?.startsWith("http") || portal.url?.startsWith("mailto:");
 
             const ctaClassName = isPrimary
-              ? "inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-[#F4F8FF] text-[#0066FF] text-xs font-extrabold shadow-sm transition-colors"
-              : "inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-[#F4F8FF] hover:bg-[#0066FF] border border-[#0066FF]/20 hover:border-[#0066FF] text-[#0066FF] hover:text-white text-xs font-bold transition-colors";
+              ? "inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-white hover:bg-[#F8FAFC] text-[#023051] text-xs font-extrabold shadow-sm transition-colors"
+              : "inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-[#F8FAFC] hover:bg-[#023051] border border-[#023051]/20 hover:border-[#023051] text-[#023051] hover:text-white text-xs font-bold transition-colors";
 
             return (
               <motion.div
@@ -109,8 +109,8 @@ export function SubmissionPortalsBlock({
                 transition={SPRING_LIFT}
                 className={
                   isPrimary
-                    ? "relative rounded-2xl bg-gradient-to-br from-[#0066FF] to-[#0052CC] text-white p-5 border border-[#0066FF] shadow-lg shadow-[#0066FF]/20 flex flex-col justify-between gap-5 overflow-hidden"
-                    : "rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF] p-5 shadow-2xs hover:shadow-md hover:shadow-[#0066FF]/10 transition-all flex flex-col justify-between gap-5"
+                    ? "relative rounded-2xl bg-gradient-to-br from-[#023051] to-[#03406B] text-white p-5 border border-[#023051] shadow-lg shadow-[#023051]/20 flex flex-col justify-between gap-5 overflow-hidden"
+                    : "rounded-2xl bg-white border border-slate-200/90 hover:border-[#023051] p-5 shadow-2xs hover:shadow-md hover:shadow-[#023051]/10 transition-all flex flex-col justify-between gap-5"
                 }
               >
                 {isPrimary && (
@@ -126,7 +126,7 @@ export function SubmissionPortalsBlock({
                       className={
                         isPrimary
                           ? "w-9 h-9 rounded-xl bg-white/15 border border-white/25 text-white flex items-center justify-center"
-                          : "w-9 h-9 rounded-xl bg-[#EBF3FF] text-[#0066FF] flex items-center justify-center"
+                          : "w-9 h-9 rounded-xl bg-[#E8EFF5] text-[#023051] flex items-center justify-center"
                       }
                     >
                       <Icon className="w-4.5 h-4.5" />
@@ -136,7 +136,7 @@ export function SubmissionPortalsBlock({
                         className={
                           isPrimary
                             ? "px-2.5 py-0.5 rounded-full bg-white/15 border border-white/30 text-white text-[11px] font-bold"
-                            : "px-2.5 py-0.5 rounded-full bg-[#F4F8FF] border border-[#0066FF]/20 text-[#0066FF] text-[11px] font-bold"
+                            : "px-2.5 py-0.5 rounded-full bg-[#F8FAFC] border border-[#023051]/20 text-[#023051] text-[11px] font-bold"
                         }
                       >
                         {portal.badge}
@@ -149,7 +149,7 @@ export function SubmissionPortalsBlock({
                       className={
                         isPrimary
                           ? "text-xs font-bold text-white/85"
-                          : "text-xs font-bold text-[#0066FF]"
+                          : "text-xs font-bold text-[#023051]"
                       }
                     >
                       {portal.system}
@@ -158,7 +158,7 @@ export function SubmissionPortalsBlock({
                       className={
                         isPrimary
                           ? "text-lg font-extrabold text-white mt-0.5 leading-snug"
-                          : "text-lg font-extrabold text-[#004776] mt-0.5 leading-snug"
+                          : "text-lg font-extrabold text-[#023051] mt-0.5 leading-snug"
                       }
                     >
                       {portal.name}

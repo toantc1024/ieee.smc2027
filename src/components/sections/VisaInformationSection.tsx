@@ -82,7 +82,7 @@ export function VisaInformationSection({
     <SectionContainer id="visa" fullWidthBg="bg-[#F8FAFC]">
       <ViewportReveal className="py-8 sm:py-10 space-y-5">
         <div className="space-y-1.5 max-w-3xl">
-          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
+          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#023051]">
             {title}
           </h2>
           {subtitle && (
@@ -101,15 +101,15 @@ export function VisaInformationSection({
               <div
                 key={idx}
                 {...subItemAttr(["cards", idx])}
-                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF]/35 p-5 sm:p-6 shadow-2xs transition-colors flex flex-col justify-between gap-5"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#023051]/35 p-5 sm:p-6 shadow-2xs transition-colors flex flex-col justify-between gap-5"
               >
                 <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[#023051]/10 text-[#023051] flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-extrabold text-[#004776]">
+                    <h3 className="text-lg font-extrabold text-[#023051]">
                       {card.title}
                     </h3>
                     <p className="mt-1 text-sm text-slate-600 leading-relaxed">
@@ -118,7 +118,7 @@ export function VisaInformationSection({
                   </div>
 
                   {card.bulletsHeading && (
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#0066FF] pt-1">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#023051] pt-1">
                       {card.bulletsHeading}
                     </div>
                   )}
@@ -129,7 +129,7 @@ export function VisaInformationSection({
                         <li
                           key={bIdx}
                           {...subItemAttr(["cards", idx, "bullets", bIdx])}
-                          className="flex items-start gap-2 text-sm text-[#004776]/90 font-medium"
+                          className="flex items-start gap-2 text-sm text-[#023051]/90 font-medium"
                         >
                           <Check className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
                           <span>{b.text}</span>
@@ -146,7 +146,7 @@ export function VisaInformationSection({
                         href={card.buttonUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+                        className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
                       >
                         <span>{card.buttonLabel || "Apply at evisa.gov.vn"}</span>
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -158,8 +158,8 @@ export function VisaInformationSection({
                         href="/registration"
                         className={
                           card.buttonUrl
-                            ? "inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#0066FF] hover:underline"
-                            : "inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+                            ? "inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#023051] hover:underline"
+                            : "inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#023051] hover:bg-[#03406B] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
                         }
                       >
                         <span>
@@ -172,7 +172,7 @@ export function VisaInformationSection({
                     {card.contactEmail && (
                       <a
                         href={`mailto:${card.contactEmail}?subject=IEEE%20SMC%202027%20Visa%20Invitation%20Letter`}
-                        className="text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0066FF] transition-colors"
+                        className="text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#023051] transition-colors"
                       >
                         {card.contactEmail}
                       </a>

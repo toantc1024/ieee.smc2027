@@ -37,8 +37,8 @@ export function PortalProfileJsonEditor({
 }: PortalProfileJsonEditorProps) {
   return (
     <form onSubmit={onSubmit} className="space-y-6">
-      <Card className="border-[#D4E4F2]">
-        <h3 className="text-base font-bold text-[#004B87] border-b border-[#E6F0FA] pb-3">
+      <Card className="border-[#C8D7E3]">
+        <h3 className="text-base font-bold text-[#023051] border-b border-[#E6F0FA] pb-3">
           Identity & Media Library Uploads
         </h3>
 
@@ -76,7 +76,7 @@ export function PortalProfileJsonEditor({
 
         {/* Conference Track Selector */}
         <div className="space-y-2 pt-1 pb-2">
-          <Label className="text-xs font-bold text-[#004B87]">
+          <Label className="text-xs font-bold text-[#023051]">
             Conference Participation Track
           </Label>
           <div className="grid grid-cols-3 gap-2.5 max-w-lg">
@@ -85,8 +85,8 @@ export function PortalProfileJsonEditor({
               onClick={() => onChangeJson({ ...editJson, conferenceRole: "SUBMITTER" })}
               className={`py-2 px-3 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
                 (editJson.conferenceRole || "SUBMITTER") === "SUBMITTER"
-                  ? "border-[#00629B] bg-[#EBF4FB] text-[#00629B] ring-1 ring-[#00629B]"
-                  : "border-[#D4E4F2] text-[#3B5F8A] hover:border-[#00629B] bg-white"
+                  ? "border-[#023051] bg-[#E8EFF5] text-[#023051] ring-1 ring-[#023051]"
+                  : "border-[#C8D7E3] text-[#3B5F8A] hover:border-[#023051] bg-white"
               }`}
             >
               Submitter
@@ -96,8 +96,8 @@ export function PortalProfileJsonEditor({
               onClick={() => onChangeJson({ ...editJson, conferenceRole: "SPEAKER" })}
               className={`py-2 px-3 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
                 editJson.conferenceRole === "SPEAKER"
-                  ? "border-[#00629B] bg-[#EBF4FB] text-[#00629B] ring-1 ring-[#00629B]"
-                  : "border-[#D4E4F2] text-[#3B5F8A] hover:border-[#00629B] bg-white"
+                  ? "border-[#023051] bg-[#E8EFF5] text-[#023051] ring-1 ring-[#023051]"
+                  : "border-[#C8D7E3] text-[#3B5F8A] hover:border-[#023051] bg-white"
               }`}
             >
               Speaker
@@ -107,8 +107,8 @@ export function PortalProfileJsonEditor({
               onClick={() => onChangeJson({ ...editJson, conferenceRole: "ATTENDEE" })}
               className={`py-2 px-3 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
                 editJson.conferenceRole === "ATTENDEE"
-                  ? "border-[#00629B] bg-[#EBF4FB] text-[#00629B] ring-1 ring-[#00629B]"
-                  : "border-[#D4E4F2] text-[#3B5F8A] hover:border-[#00629B] bg-white"
+                  ? "border-[#023051] bg-[#E8EFF5] text-[#023051] ring-1 ring-[#023051]"
+                  : "border-[#C8D7E3] text-[#3B5F8A] hover:border-[#023051] bg-white"
               }`}
             >
               Attendee
@@ -185,13 +185,13 @@ export function PortalProfileJsonEditor({
               onChangeJson({ ...editJson, bio: e.target.value })
             }
             placeholder="Brief bio or presentation summary..."
-            className="w-full text-xs p-2.5 rounded-md border border-[#BFD5EA] bg-white text-[#004B87] focus:outline-none focus:ring-1 focus:ring-[#00629B]"
+            className="w-full text-xs p-2.5 rounded-md border border-[#C8D7E3] bg-white text-[#023051] focus:outline-none focus:ring-1 focus:ring-[#023051]"
           />
         </div>
       </Card>
 
-      <Card className="border-[#D4E4F2]">
-        <h3 className="text-base font-bold text-[#004B87] border-b border-[#E6F0FA] pb-3">
+      <Card className="border-[#C8D7E3]">
+        <h3 className="text-base font-bold text-[#023051] border-b border-[#E6F0FA] pb-3">
           Passport, Travel, Dietary & Tax Invoice Details
         </h3>
 

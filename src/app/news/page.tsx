@@ -87,13 +87,13 @@ export default async function NewsArchivePage({
   return (
     <div className="w-full bg-white font-sans text-[#2A4D77] min-h-screen">
       {/* Top Breadcrumb Bar */}
-      <div className="w-full border-b border-[#D4E4F2] bg-[#F4F8FD]">
+      <div className="w-full border-b border-[#C8D7E3] bg-[#F4F8FD]">
         <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] py-2.5 flex items-center gap-2 text-xs text-[#3B5F8A]">
-          <Link href="/" className="hover:text-[#00629B] transition-colors font-medium">
+          <Link href="/" className="hover:text-[#023051] transition-colors font-medium">
             Home
           </Link>
           <ChevronRight className="size-3.5 text-[#52739C]" />
-          <span className="text-[#004B87] font-semibold">News &amp; Announcements</span>
+          <span className="text-[#023051] font-semibold">News &amp; Announcements</span>
         </div>
       </div>
 

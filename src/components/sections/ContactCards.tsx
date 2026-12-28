@@ -280,14 +280,14 @@ export function ContactCards({
     <SectionContainer id="contact" fullWidthBg="bg-white">
       <div className="py-10 sm:py-14 space-y-6">
         <ViewportReveal className="space-y-2 max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3FF] text-[#0066FF] text-[11px] font-bold uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E8EFF5] text-[#023051] text-[11px] font-bold uppercase tracking-wider">
             <Headset className="size-3.5" />
             Direct Secretariat Support
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-[#004776]">
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-[#023051]">
             <span>{cleanedTitle}</span>
             {showAccent && (
-              <span className="text-[#0066FF]"> {trimmedAccent}</span>
+              <span className="text-[#023051]"> {trimmedAccent}</span>
             )}
           </h2>
           {subtitle && (
@@ -311,12 +311,12 @@ export function ContactCards({
                 <StaggerItem
                   key={idx}
                   {...subItemAttr(["cards", idx])}
-                  className="bg-white border border-slate-200 hover:border-[#0066FF]/40 hover:shadow-md rounded-2xl transition-all flex flex-col justify-between group overflow-hidden"
+                  className="bg-white border border-slate-200 hover:border-[#023051]/40 hover:shadow-md rounded-2xl transition-all flex flex-col justify-between group overflow-hidden"
                 >
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                     <div>
                       <div className="flex items-center justify-between mb-3.5">
-                        <div className="size-10 rounded-xl bg-[#0066FF]/10 text-[#0066FF] group-hover:bg-[#0066FF] group-hover:text-white flex items-center justify-center transition-colors">
+                        <div className="size-10 rounded-xl bg-[#023051]/10 text-[#023051] group-hover:bg-[#023051] group-hover:text-white flex items-center justify-center transition-colors">
                           {showCustomImage ? (
                             <Image
                               src={card.iconImage!}
@@ -337,7 +337,7 @@ export function ContactCards({
                         )}
                       </div>
 
-                      <h3 className="text-lg sm:text-[19px] font-bold text-[#004776] mb-1.5 leading-snug">
+                      <h3 className="text-lg sm:text-[19px] font-bold text-[#023051] mb-1.5 leading-snug">
                         {card.title}
                       </h3>
                       <p className="text-[14.5px] sm:text-[15px] leading-relaxed text-slate-600">
@@ -348,7 +348,7 @@ export function ContactCards({
                     {card.primaryValue && (
                       <div className="min-h-[72px] flex flex-col justify-center p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl text-[15px]">
                         <span
-                          className={`block font-bold text-[#004776] ${
+                          className={`block font-bold text-[#023051] ${
                             card.primaryValue.includes("@") ||
                             card.primaryValue.startsWith("http")
                               ? "break-all"
@@ -381,7 +381,7 @@ export function ContactCards({
                           ? "noopener noreferrer"
                           : undefined
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl text-[13px] sm:text-sm font-semibold whitespace-nowrap bg-[#0066FF] hover:bg-[#0052CC] text-white transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl text-[13px] sm:text-sm font-semibold whitespace-nowrap bg-[#023051] hover:bg-[#03406B] text-white transition-colors"
                     >
                       <span className="whitespace-nowrap">{card.actionLabel || "Open"}</span>
                       <ExternalLink className="size-3.5 shrink-0" />
@@ -395,7 +395,7 @@ export function ContactCards({
                           card.copyValue || card.primaryValue
                         )
                       }
-                      className="w-full inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl text-[13px] sm:text-sm font-semibold whitespace-nowrap bg-white text-[#004776] border border-slate-200 hover:border-[#0066FF] hover:text-[#0066FF] transition-colors cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl text-[13px] sm:text-sm font-semibold whitespace-nowrap bg-white text-[#023051] border border-slate-200 hover:border-[#023051] hover:text-[#023051] transition-colors cursor-pointer"
                     >
                       {copiedKey === copyKey ? (
                         <>

@@ -77,12 +77,12 @@ export function SubmissionCategoriesBlock({
   const fallbackIcons = [FileText, Layers, BookOpen];
 
   return (
-    <SectionContainer id="submission-categories" fullWidthBg="bg-[#F5F9FF]">
+    <SectionContainer id="submission-categories" fullWidthBg="bg-[#F8FAFC]">
       <ViewportReveal className="py-7 sm:py-9 space-y-5">
         {(title || subtitle) && (
           <div className="space-y-1 max-w-2xl">
             {title && (
-              <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#004776]">
+              <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#023051]">
                 {title}
               </h2>
             )}
@@ -101,7 +101,7 @@ export function SubmissionCategoriesBlock({
                 {...subItemAttr(["categories", idx])}
                 whileHover={{ y: -3 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF]/40 p-5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-4"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#023051]/40 p-5 shadow-2xs hover:shadow-md transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -114,25 +114,25 @@ export function SubmissionCategoriesBlock({
                           className="w-9 h-9 rounded-xl object-cover border border-slate-200 bg-white shrink-0"
                         />
                       ) : (
-                        <div className="w-9 h-9 rounded-xl bg-[#EBF3FF] text-[#0066FF] flex items-center justify-center shrink-0">
+                        <div className="w-9 h-9 rounded-xl bg-[#E8EFF5] text-[#023051] flex items-center justify-center shrink-0">
                           <Icon className="w-4.5 h-4.5" />
                         </div>
                       )}
                       {cat.badge && (
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#023051]">
                           {cat.badge}
                         </span>
                       )}
                     </div>
                     {cat.deadline && (
-                      <span className="px-2.5 py-0.5 rounded-lg bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/20 text-[11px] font-bold">
+                      <span className="px-2.5 py-0.5 rounded-lg bg-[#E8EFF5] text-[#023051] border border-[#023051]/20 text-[11px] font-bold">
                         {cat.deadline}
                       </span>
                     )}
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-extrabold text-[#004776] leading-snug">
+                    <h3 className="text-lg font-extrabold text-[#023051] leading-snug">
                       {cat.title}
                     </h3>
                     <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
@@ -147,13 +147,13 @@ export function SubmissionCategoriesBlock({
                       <li
                         key={cIdx}
                         {...subItemAttr(["categories", idx, "checklist", cIdx])}
-                        className="flex items-start gap-2 text-[13.5px] text-[#004776]/90 font-medium"
+                        className="flex items-start gap-2 text-[13.5px] text-[#023051]/90 font-medium"
                       >
                         <Check className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
                         {item.url ? (
                           <a
                             href={item.url}
-                            className="text-[#0066FF] hover:underline"
+                            className="text-[#023051] hover:underline"
                           >
                             {item.text}
                           </a>

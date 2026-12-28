@@ -38,37 +38,37 @@ export function PortalPayooStatusCard({
 
   return (
     <div className="space-y-6">
-      <Card className="border-[#D4E4F2]">
-        <h3 className="text-base font-bold text-[#004B87] border-b border-[#E6F0FA] pb-3">
+      <Card className="border-[#C8D7E3]">
+        <h3 className="text-base font-bold text-[#023051] border-b border-[#E6F0FA] pb-3">
           Payoo Payment & Milestone Status
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div className="p-3 rounded-lg bg-[#F4F8FD] border border-[#D4E4F2]">
+          <div className="p-3 rounded-lg bg-[#F4F8FD] border border-[#C8D7E3]">
             <span className="text-[#52739C] font-bold block">
               Registration Fee
             </span>
-            <span className="text-base font-extrabold text-[#004B87] mt-1 block">
+            <span className="text-base font-extrabold text-[#023051] mt-1 block">
               {regData.currency === "VND"
                 ? formatVND(regData.feeAmount)
                 : formatUSD(regData.feeAmount)}
             </span>
           </div>
 
-          <div className="p-3 rounded-lg bg-[#F4F8FD] border border-[#D4E4F2]">
+          <div className="p-3 rounded-lg bg-[#F4F8FD] border border-[#C8D7E3]">
             <span className="text-[#52739C] font-bold block">
               Payment Status
             </span>
-            <span className="text-base font-extrabold text-[#004B87] mt-1 block">
+            <span className="text-base font-extrabold text-[#023051] mt-1 block">
               {regData.paymentStatus}
             </span>
           </div>
 
-          <div className="p-3 rounded-lg bg-[#F4F8FD] border border-[#D4E4F2]">
+          <div className="p-3 rounded-lg bg-[#F4F8FD] border border-[#C8D7E3]">
             <span className="text-[#52739C] font-bold block">
               Visa Letter Status
             </span>
-            <span className="text-base font-extrabold text-[#00629B] mt-1 block">
+            <span className="text-base font-extrabold text-[#023051] mt-1 block">
               {visaStatus}
             </span>
           </div>
@@ -76,7 +76,7 @@ export function PortalPayooStatusCard({
 
         {!isPaid ? (
           <div className="space-y-4 pt-2">
-            <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl bg-[#F4F8FD] border border-[#D4E4F2]">
+            <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl bg-[#F4F8FD] border border-[#C8D7E3]">
               <img
                 src={getVietQrUrl(
                   regData.registrationCode,
@@ -84,10 +84,10 @@ export function PortalPayooStatusCard({
                   regData.currency
                 )}
                 alt="Payoo VietQR"
-                className="w-40 h-40 object-contain rounded-lg bg-white p-2 border border-[#D4E4F2]"
+                className="w-40 h-40 object-contain rounded-lg bg-white p-2 border border-[#C8D7E3]"
               />
               <div className="space-y-2 text-xs">
-                <p className="font-bold text-[#004B87] text-sm">
+                <p className="font-bold text-[#023051] text-sm">
                   Complete Payment via Payoo Gateway
                 </p>
                 <p className="text-[#2A4D77]">
@@ -131,8 +131,8 @@ export function PortalPayooStatusCard({
         )}
       </Card>
 
-      <Card className="border-[#D4E4F2]">
-        <h3 className="text-base font-bold text-[#004B87] border-b border-[#E6F0FA] pb-3">
+      <Card className="border-[#C8D7E3]">
+        <h3 className="text-base font-bold text-[#023051] border-b border-[#E6F0FA] pb-3">
           Delegate Profile Summary
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -140,7 +140,7 @@ export function PortalPayooStatusCard({
             <span className="text-[#52739C] font-bold block">
               PaperCept ID
             </span>
-            <span className="font-semibold text-[#004B87]">
+            <span className="font-semibold text-[#023051]">
               {formData.paperId || "None"}
             </span>
           </div>
@@ -148,7 +148,7 @@ export function PortalPayooStatusCard({
             <span className="text-[#52739C] font-bold block">
               Dietary Preference
             </span>
-            <span className="font-semibold text-[#004B87]">
+            <span className="font-semibold text-[#023051]">
               {formData.dietaryRequirement || "Normal"}
             </span>
           </div>
@@ -156,7 +156,7 @@ export function PortalPayooStatusCard({
             <span className="text-[#52739C] font-bold block">
               Passport Number
             </span>
-            <span className="font-semibold text-[#004B87]">
+            <span className="font-semibold text-[#023051]">
               {formData.passportNumber || "Not provided"}
             </span>
           </div>
@@ -164,7 +164,7 @@ export function PortalPayooStatusCard({
             <span className="text-[#52739C] font-bold block">
               Flight / Hotel
             </span>
-            <span className="font-semibold text-[#004B87]">
+            <span className="font-semibold text-[#023051]">
               {formData.arrivalFlight || "TBD"} · {formData.hotelName || "TBD"}
             </span>
           </div>

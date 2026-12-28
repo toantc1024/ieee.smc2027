@@ -55,10 +55,10 @@ export function CategorySelectionStep({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-lg sm:text-xl font-extrabold text-[#004776] tracking-tight">
+              <h3 className="text-lg sm:text-xl font-extrabold text-[#023051] tracking-tight">
                 {heading}
               </h3>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#EBF3FF] text-[#0066FF] border border-[#0066FF]/25 text-xs font-bold">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#E8EFF5] text-[#023051] border border-[#023051]/25 text-xs font-bold">
                 Early Bird • Closes Jul 05
               </span>
             </div>
@@ -67,7 +67,7 @@ export function CategorySelectionStep({
             )}
           </div>
 
-          <div className="inline-flex items-center bg-white border border-[#0066FF]/25 rounded-xl p-1 text-xs font-bold self-start sm:self-auto shadow-2xs">
+          <div className="inline-flex items-center bg-white border border-[#023051]/25 rounded-xl p-1 text-xs font-bold self-start sm:self-auto shadow-2xs">
             {(["USD", "VND"] as const).map((curr) => {
               const active = currency === curr;
               return (
@@ -76,14 +76,14 @@ export function CategorySelectionStep({
                   type="button"
                   onClick={() => onChangeCurrency(curr)}
                   className={`relative px-3.5 py-1.5 rounded-lg cursor-pointer transition-colors ${
-                    active ? "text-white" : "text-slate-600 hover:text-[#004776]"
+                    active ? "text-white" : "text-slate-600 hover:text-[#023051]"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId={motionSafe ? "reg-currency-pill" : undefined}
                       transition={SPRING_PILL}
-                      className="absolute inset-0 rounded-lg bg-[#0066FF] shadow-2xs"
+                      className="absolute inset-0 rounded-lg bg-[#023051] shadow-2xs"
                     />
                   )}
                   <span className="relative z-10">{curr}</span>
@@ -108,8 +108,8 @@ export function CategorySelectionStep({
               onClick={() => onSelectTier(tier.id)}
               className={`relative rounded-2xl p-5 cursor-pointer transition-all flex flex-col bg-white border-2 ${
                 isSelected
-                  ? "border-[#0066FF] ring-4 ring-[#0066FF]/10 shadow-md"
-                  : "border-slate-200/90 hover:border-[#0066FF]/50 shadow-2xs"
+                  ? "border-[#023051] ring-4 ring-[#023051]/10 shadow-md"
+                  : "border-slate-200/90 hover:border-[#023051]/50 shadow-2xs"
               }`}
             >
               {/* Fixed-height header + description so price dividers align pixel-for-pixel across all 4 cards */}
@@ -118,20 +118,20 @@ export function CategorySelectionStep({
                   <span
                     className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                       isSelected
-                        ? "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/30"
+                        ? "bg-[#E8EFF5] text-[#023051] border-[#023051]/30"
                         : isSmcsMember
-                          ? "bg-[#EBF3FF]/75 text-[#0066FF] border-[#0066FF]/20"
-                          : "bg-slate-100 text-[#004776] border-slate-200"
+                          ? "bg-[#E8EFF5]/75 text-[#023051] border-[#023051]/20"
+                          : "bg-slate-100 text-[#023051] border-slate-200"
                     }`}
                   >
                     {tier.badge}
                   </span>
                   {isSelected && (
-                    <CheckCircle2 className="size-5 text-[#0066FF] shrink-0" />
+                    <CheckCircle2 className="size-5 text-[#023051] shrink-0" />
                   )}
                 </div>
 
-                <h3 className="text-base sm:text-[17px] leading-snug font-bold text-[#004776] min-h-[44px] mb-1.5">
+                <h3 className="text-base sm:text-[17px] leading-snug font-bold text-[#023051] min-h-[44px] mb-1.5">
                   {tier.label}
                 </h3>
                 <p className="text-[13.5px] text-slate-600 leading-relaxed min-h-[58px] mb-4">
@@ -143,7 +143,7 @@ export function CategorySelectionStep({
               <div className="pt-3.5 border-t border-slate-200/80 mb-3.5">
                 <div
                   className={`text-2xl font-extrabold tabular-nums tracking-tight ${
-                    isSelected ? "text-[#0066FF]" : "text-[#004776]"
+                    isSelected ? "text-[#023051]" : "text-[#023051]"
                   }`}
                 >
                   {currency === "VND"
@@ -158,14 +158,14 @@ export function CategorySelectionStep({
                 </div>
               </div>
 
-              <ul className="space-y-1.5 text-[13.5px] text-[#004776]/95 flex-1">
+              <ul className="space-y-1.5 text-[13.5px] text-[#023051]/95 flex-1">
                 {(tier.features || []).map((perk: string, i: number) => (
                   <li
                     key={i}
                     {...subItemAttr(["tiers", idx, "features", i])}
                     className="flex items-start gap-2"
                   >
-                    <Check className="size-3.5 text-[#0066FF] shrink-0 mt-0.5" />
+                    <Check className="size-3.5 text-[#023051] shrink-0 mt-0.5" />
                     <span>{perk}</span>
                   </li>
                 ))}
@@ -181,7 +181,7 @@ export function CategorySelectionStep({
         ) : (
           <p className="text-[13.5px] font-medium text-slate-600">
             Early Bird rates active through{" "}
-            <strong className="font-bold text-[#004776]">July 05, 2027</strong> •
+            <strong className="font-bold text-[#023051]">July 05, 2027</strong> •
             Includes IEEE Xplore® proceedings, kit &amp; official receipt
           </p>
         )}
@@ -190,7 +190,7 @@ export function CategorySelectionStep({
           variant="default"
           size="lg"
           onClick={onNext}
-          className="rounded-xl px-6 bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold shadow-sm self-end sm:self-auto"
+          className="rounded-xl px-6 bg-[#023051] hover:bg-[#03406B] text-white font-bold shadow-sm self-end sm:self-auto"
         >
           {continueLabel}
           <ArrowRight className="size-4" />

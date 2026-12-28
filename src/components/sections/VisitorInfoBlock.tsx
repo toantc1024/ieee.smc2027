@@ -50,7 +50,7 @@ export function VisitorInfoBlock({
     <SectionContainer id="visitor-info" fullWidthBg="bg-white">
       <ViewportReveal className="py-8 sm:py-10 space-y-5">
         <div className="space-y-1.5">
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#004776] tracking-tight">
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#023051] tracking-tight">
             {title}
           </h3>
           {subtitle && (
@@ -67,13 +67,13 @@ export function VisitorInfoBlock({
               <div
                 key={idx}
                 {...subItemAttr(["items", idx])}
-                className="rounded-2xl bg-slate-50/90 border border-slate-200/90 hover:border-[#0066FF]/35 p-5 flex flex-col justify-between gap-3 transition-colors"
+                className="rounded-2xl bg-slate-50/90 border border-slate-200/90 hover:border-[#023051]/35 p-5 flex flex-col justify-between gap-3 transition-colors"
               >
                 <div className="space-y-2">
-                  <div className="w-9 h-9 rounded-lg bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-lg bg-[#023051]/10 text-[#023051] flex items-center justify-center">
                     <Icon className="w-4.5 h-4.5" />
                   </div>
-                  <div className="text-base font-extrabold text-[#004776]">
+                  <div className="text-base font-extrabold text-[#023051]">
                     {item.title}
                   </div>
                   <p className="text-sm text-slate-600 leading-relaxed">
@@ -86,7 +86,7 @@ export function VisitorInfoBlock({
                     href={item.linkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#0066FF] hover:text-[#0052CC] hover:underline pt-2 border-t border-slate-200/70"
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#023051] hover:text-[#03406B] hover:underline pt-2 border-t border-slate-200/70"
                   >
                     <span>{item.linkLabel || "Learn More"}</span>
                     <ExternalLink className="w-3.5 h-3.5" />

@@ -211,11 +211,11 @@ export function NewsList({
       <div className="py-10 sm:py-14 space-y-6">
         <ViewportReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0066FF]/10 text-[#0066FF] text-[11px] font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#023051]/10 text-[#023051] text-[11px] font-bold uppercase tracking-wider">
               <Newspaper className="size-3.5" />
               Conference Bulletin
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#004776]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#023051]">
               {title}
             </h2>
             {subtitle && (
@@ -228,10 +228,10 @@ export function NewsList({
           {!isNewsPage && (
             <Link
               href="/news"
-              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-slate-100 hover:bg-[#0066FF] border border-slate-200 hover:border-[#0066FF] text-[#004776] hover:text-white text-xs sm:text-sm font-semibold transition-colors self-start md:self-auto shrink-0 whitespace-nowrap group/all"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-slate-100 hover:bg-[#023051] border border-slate-200 hover:border-[#023051] text-[#023051] hover:text-white text-xs sm:text-sm font-semibold transition-colors self-start md:self-auto shrink-0 whitespace-nowrap group/all"
             >
               <span>View All Bulletins</span>
-              <ArrowUpRight className="size-4 text-[#0066FF] group-hover/all:text-white transition-colors" />
+              <ArrowUpRight className="size-4 text-[#023051] group-hover/all:text-white transition-colors" />
             </Link>
           )}
         </ViewportReveal>
@@ -260,7 +260,7 @@ export function NewsList({
                   placeholder="Search announcements..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9.5 pr-8 h-10 bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#0066FF] rounded-xl text-xs sm:text-sm text-[#004776] placeholder:text-slate-400 focus:outline-none transition-colors"
+                  className="w-full pl-9.5 pr-8 h-10 bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#023051] rounded-xl text-xs sm:text-sm text-[#023051] placeholder:text-slate-400 focus:outline-none transition-colors"
                 />
                 {searchQuery && (
                   <button
@@ -304,7 +304,7 @@ export function NewsList({
                   {...(hasExplicitItems ? subItemAttr(["items", origIdx]) : {})}
                   whileHover={motionSafe ? { y: -4 } : undefined}
                   transition={SPRING_LIFT}
-                  className="group flex flex-col overflow-hidden rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-lg hover:border-[#0066FF]/40 transition-shadow"
+                  className="group flex flex-col overflow-hidden rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-lg hover:border-[#023051]/40 transition-shadow"
                 >
                   <Link
                     href={detailUrl}
@@ -326,7 +326,7 @@ export function NewsList({
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center p-6 bg-gradient-to-br from-slate-50 via-white to-sky-50">
+                      <div className="flex h-full w-full items-center justify-center p-6 bg-gradient-to-br from-slate-50 via-white to-[#F8FAFC]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src="/logo/ieee-smc-2027-conference-lockup-transparent.png"
@@ -336,7 +336,7 @@ export function NewsList({
                       </div>
                     )}
                     {news.category && (
-                      <span className="absolute top-3 left-3 z-10 inline-flex items-center rounded-lg bg-[#004776]/85 backdrop-blur-md text-white px-2.5 py-1 text-[11px] font-semibold">
+                      <span className="absolute top-3 left-3 z-10 inline-flex items-center rounded-lg bg-[#023051]/85 backdrop-blur-md text-white px-2.5 py-1 text-[11px] font-semibold">
                         {news.category}
                       </span>
                     )}
@@ -345,12 +345,12 @@ export function NewsList({
                   <div className="flex flex-1 flex-col justify-between p-5 gap-4">
                     <div className="space-y-2">
                       <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                        <CalendarDays className="size-3.5 text-[#0066FF]" />
+                        <CalendarDays className="size-3.5 text-[#023051]" />
                         <span>{formattedDate}</span>
                       </div>
 
                       <Link href={detailUrl} className="block">
-                        <h3 className="line-clamp-2 text-base font-bold tracking-tight text-[#004776] group-hover:text-[#0066FF] transition-colors leading-snug">
+                        <h3 className="line-clamp-2 text-base font-bold tracking-tight text-[#023051] group-hover:text-[#023051] transition-colors leading-snug">
                           {news.title}
                         </h3>
                       </Link>
@@ -365,7 +365,7 @@ export function NewsList({
                     <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                       <Link
                         href={detailUrl}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#0066FF] group-hover:text-[#0052CC] transition-colors"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#023051] group-hover:text-[#03406B] transition-colors"
                       >
                         <span>Read Bulletin</span>
                         <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

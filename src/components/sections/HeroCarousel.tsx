@@ -244,7 +244,7 @@ export function HeroCarousel({
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative w-full overflow-hidden bg-[#EBF3FF] hero-carousel-height select-none group/carousel"
+        className="relative w-full overflow-hidden bg-[#E8EFF5] hero-carousel-height select-none group/carousel"
       >
         {slides.map((slide, index) => {
           const desktopSrc = slide.image || DEFAULT_CAROUSEL_SLIDES[0].image;
@@ -310,7 +310,7 @@ export function HeroCarousel({
               )}
 
               {shouldShowOverlay && (
-                <div className="absolute inset-0 bg-gradient-to-r from-[#003D99]/85 via-[#0052CC]/50 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#003D99]/85 via-[#03406B]/50 to-transparent pointer-events-none" />
               )}
             </motion.div>
           );
@@ -322,14 +322,14 @@ export function HeroCarousel({
             <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)]">
               <div className="max-w-2xl space-y-3 sm:space-y-4 pointer-events-auto">
                 {activeSlide.badge && (
-                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#0066FF] border border-white/30 text-xs font-bold text-white shadow-xs">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#023051] border border-white/30 text-xs font-bold text-white shadow-xs">
                     {activeSlide.badge}
                   </span>
                 )}
                 <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08] drop-shadow-sm">
                   {activeSlide.title}
                   {activeSlide.highlight && (
-                    <span className="block text-sky-100 text-xl sm:text-3xl font-bold mt-1">
+                    <span className="block text-white/90 text-xl sm:text-3xl font-bold mt-1">
                       {activeSlide.highlight}
                     </span>
                   )}
@@ -343,7 +343,7 @@ export function HeroCarousel({
                   {activeSlide.primaryAction?.label && (
                     <Link
                       href={activeSlide.primaryAction.href || "/submissions"}
-                      className="inline-flex items-center justify-center gap-2 h-11 px-6 bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-sm rounded-xl shadow-md transition-colors"
+                      className="inline-flex items-center justify-center gap-2 h-11 px-6 bg-[#023051] hover:bg-[#03406B] text-white font-bold text-sm rounded-xl shadow-md transition-colors"
                     >
                       <span>{activeSlide.primaryAction.label}</span>
                       <ArrowRight className="w-4 h-4" />
@@ -358,7 +358,7 @@ export function HeroCarousel({
                           ? "noopener noreferrer"
                           : undefined
                       }
-                      className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white/95 hover:bg-white text-[#0066FF] font-bold text-sm rounded-xl shadow-sm transition-colors"
+                      className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-white/95 hover:bg-white text-[#023051] font-bold text-sm rounded-xl shadow-sm transition-colors"
                     >
                       <span>{activeSlide.secondaryAction.label}</span>
                     </a>
@@ -375,7 +375,7 @@ export function HeroCarousel({
             <div className="w-full max-w-[var(--site-width)] mx-auto px-[var(--site-px)] lg:px-[var(--site-px-lg)] flex items-center justify-between gap-3">
               {(showIndicators || slides.length > 1) && (
                 <LayoutGroup id="hero-slide-indicators">
-                  <div className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-[#0066FF]/20 backdrop-blur-md px-2.5 py-1.5 shadow-sm">
+                  <div className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-[#023051]/20 backdrop-blur-md px-2.5 py-1.5 shadow-sm">
                     {slides.map((s, idx) => {
                       const isActive = idx === activeIdx;
                       return (
@@ -394,10 +394,10 @@ export function HeroCarousel({
                             <motion.span
                               layoutId="hero-active-dot"
                               transition={SPRING_PILL}
-                              className="block w-6 h-2 rounded-full bg-[#0066FF]"
+                              className="block w-6 h-2 rounded-full bg-[#023051]"
                             />
                           ) : (
-                            <span className="block w-2 h-2 rounded-full bg-[#0066FF]/30 hover:bg-[#0066FF]/60 transition-colors" />
+                            <span className="block w-2 h-2 rounded-full bg-[#023051]/30 hover:bg-[#023051]/60 transition-colors" />
                           )}
                         </button>
                       );
@@ -415,7 +415,7 @@ export function HeroCarousel({
                       prevSlide();
                     }}
                     aria-label="Previous slide"
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-[#0066FF] text-[#0066FF] hover:text-white border border-[#0066FF]/20 shadow-md backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-[#023051] text-[#023051] hover:text-white border border-[#023051]/20 shadow-md backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -426,7 +426,7 @@ export function HeroCarousel({
                       nextSlide();
                     }}
                     aria-label="Next slide"
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-[#0066FF] text-[#0066FF] hover:text-white border border-[#0066FF]/20 shadow-md backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-[#023051] text-[#023051] hover:text-white border border-[#023051]/20 shadow-md backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -445,14 +445,14 @@ export function HeroCarousel({
             <div className="hidden md:flex md:items-center md:justify-between gap-4 py-2.5">
               <div className="inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap">
                 {quickDeadlineLabel && (
-                  <span className="inline-flex items-center gap-1.5 text-xs lg:text-[13px] font-semibold text-[#004776]">
-                    <CalendarClock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                  <span className="inline-flex items-center gap-1.5 text-xs lg:text-[13px] font-semibold text-[#023051]">
+                    <CalendarClock className="w-3.5 h-3.5 text-[#023051] shrink-0" />
                     <span>{quickDeadlineLabel}</span>
                   </span>
                 )}
                 <span
                   aria-live="off"
-                  className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0066FF] text-white tabular-nums text-[11px] font-bold leading-tight shadow-2xs"
+                  className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#023051] text-white tabular-nums text-[11px] font-bold leading-tight shadow-2xs"
                 >
                   {countdownBadgeLabel}
                 </span>
@@ -485,14 +485,14 @@ export function HeroCarousel({
                       rel={isNewTab ? "noopener noreferrer" : undefined}
                       className={
                         item.highlight
-                          ? "inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#EBF3FF]/75 hover:bg-[#EBF3FF] border border-[#0066FF]/25 text-[#0066FF] text-xs font-bold whitespace-nowrap transition-colors"
-                          : "inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#F5F9FF] hover:bg-[#EBF3FF] border border-[#0066FF]/20 hover:border-[#0066FF]/40 text-[#004776] hover:text-[#0066FF] text-xs font-semibold whitespace-nowrap transition-colors"
+                          ? "inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#E8EFF5]/75 hover:bg-[#E8EFF5] border border-[#023051]/25 text-[#023051] text-xs font-bold whitespace-nowrap transition-colors"
+                          : "inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#F8FAFC] hover:bg-[#E8EFF5] border border-[#023051]/20 hover:border-[#023051]/40 text-[#023051] hover:text-[#023051] text-xs font-semibold whitespace-nowrap transition-colors"
                       }
                     >
-                      <Icon className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                      <Icon className="w-3.5 h-3.5 text-[#023051] shrink-0" />
                       <span>{item.label}</span>
                       {item.iconType === "layers" && (
-                        <ArrowUpRight className="w-3 h-3 text-[#0066FF]/80 shrink-0" />
+                        <ArrowUpRight className="w-3 h-3 text-[#023051]/80 shrink-0" />
                       )}
                     </a>
                   );
@@ -504,14 +504,14 @@ export function HeroCarousel({
             <div className="md:hidden py-2.5 space-y-2">
               <div className="flex items-center justify-between gap-2">
                 {quickMobileDeadlineLabel && (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#004776] tracking-tight whitespace-nowrap">
-                    <CalendarClock className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#023051] tracking-tight whitespace-nowrap">
+                    <CalendarClock className="w-3.5 h-3.5 text-[#023051] shrink-0" />
                     <span>{quickMobileDeadlineLabel}</span>
                   </span>
                 )}
                 <span
                   aria-live="off"
-                  className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0066FF] text-white tabular-nums text-[11px] font-bold leading-tight shrink-0"
+                  className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#023051] text-white tabular-nums text-[11px] font-bold leading-tight shrink-0"
                 >
                   {countdownBadgeLabel}
                 </span>
@@ -545,11 +545,11 @@ export function HeroCarousel({
                         rel={isNewTab ? "noopener noreferrer" : undefined}
                         className={
                           item.highlight
-                            ? "inline-flex items-center justify-center gap-1 h-7 px-2 rounded-md bg-[#EBF3FF]/80 active:bg-[#EBF3FF] border border-[#0066FF]/25 text-[#0066FF] text-[11.5px] font-bold whitespace-nowrap transition-colors"
-                            : "inline-flex items-center justify-center gap-1 h-7 px-2 rounded-md bg-[#F5F9FF] active:bg-[#EBF3FF] border border-[#0066FF]/20 text-[#004776] text-[11.5px] font-semibold whitespace-nowrap transition-colors"
+                            ? "inline-flex items-center justify-center gap-1 h-7 px-2 rounded-md bg-[#E8EFF5]/80 active:bg-[#E8EFF5] border border-[#023051]/25 text-[#023051] text-[11.5px] font-bold whitespace-nowrap transition-colors"
+                            : "inline-flex items-center justify-center gap-1 h-7 px-2 rounded-md bg-[#F8FAFC] active:bg-[#E8EFF5] border border-[#023051]/20 text-[#023051] text-[11.5px] font-semibold whitespace-nowrap transition-colors"
                         }
                       >
-                        <Icon className="w-3 h-3 text-[#0066FF] shrink-0" />
+                        <Icon className="w-3 h-3 text-[#023051] shrink-0" />
                         <span>{item.mobileLabel || item.label}</span>
                       </a>
                     );

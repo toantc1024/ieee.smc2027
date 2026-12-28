@@ -66,7 +66,7 @@ export async function GET(request: NextRequest) {
             width: "300px",
             height: "220px",
             display: "flex",
-            backgroundImage: "radial-gradient(#115eff 1.5px, transparent 1.5px)",
+            backgroundImage: "radial-gradient(#023051 1.5px, transparent 1.5px)",
             backgroundSize: "20px 20px",
             opacity: 0.25,
           }}
@@ -104,7 +104,7 @@ export async function GET(request: NextRequest) {
                 style={{
                   fontSize: "22px",
                   fontWeight: 900,
-                  color: "#004776",
+                  color: "#023051",
                   letterSpacing: "-0.02em",
                 }}
               >
@@ -132,8 +132,8 @@ export async function GET(request: NextRequest) {
                 alignItems: "center",
                 padding: "6px 14px",
                 borderRadius: "6px",
-                backgroundColor: "rgba(17, 94, 255, 0.08)",
-                border: "1px solid rgba(17, 94, 255, 0.2)",
+                backgroundColor: "rgba(2, 48, 81, 0.08)",
+                border: "1px solid rgba(2, 48, 81, 0.2)",
                 marginBottom: "16px",
               }}
             >
@@ -142,7 +142,7 @@ export async function GET(request: NextRequest) {
                   fontSize: "12px",
                   fontWeight: 800,
                   letterSpacing: "1.5px",
-                  color: "#115eff",
+                  color: "#023051",
                   textTransform: "uppercase",
                 }}
               >
@@ -157,7 +157,7 @@ export async function GET(request: NextRequest) {
                 fontWeight: 900,
                 lineHeight: 1.15,
                 letterSpacing: "-0.03em",
-                color: "#004776",
+                color: "#023051",
                 display: "flex",
                 marginBottom: "16px",
               }}
@@ -190,10 +190,10 @@ export async function GET(request: NextRequest) {
               borderTop: "1px solid #e2e8f0",
               fontSize: "13px",
               fontWeight: 600,
-              color: "#004776",
+              color: "#023051",
             }}
           >
-            <span style={{ color: "#115eff" }}>October 6–10, 2027</span>
+            <span style={{ color: "#023051" }}>October 6–10, 2027</span>
             <span style={{ color: "#cbd5e1" }}>•</span>
             <span>Ho Chi Minh City, Vietnam</span>
             <span style={{ color: "#cbd5e1" }}>•</span>
@@ -211,14 +211,14 @@ export async function GET(request: NextRequest) {
             justifyContent: "space-between",
             padding: "40px",
             boxSizing: "border-box",
-            backgroundColor: "#115eff",
+            backgroundColor: "#023051",
             borderRadius: "28px",
             position: "absolute",
             top: "22px",
             right: "24px",
             overflow: "hidden",
             boxShadow:
-              "-16px 0 40px -8px rgba(0, 24, 68, 0.28), 0 16px 40px -10px rgba(17, 94, 255, 0.35)",
+              "-16px 0 40px -8px rgba(0, 24, 68, 0.28), 0 16px 40px -10px rgba(2, 48, 81, 0.35)",
           }}
         >
           {cover ? (
@@ -252,7 +252,7 @@ export async function GET(request: NextRequest) {
                   height: "586px",
                   display: "flex",
                   background:
-                    "linear-gradient(to top, rgba(0, 34, 68, 0.95) 0%, rgba(17, 94, 255, 0.3) 50%, rgba(0, 0, 0, 0.1) 100%)",
+                    "linear-gradient(to top, rgba(0, 34, 68, 0.95) 0%, rgba(2, 48, 81, 0.3) 50%, rgba(0, 0, 0, 0.1) 100%)",
                 }}
               />
             </div>
@@ -267,7 +267,7 @@ export async function GET(request: NextRequest) {
                 height: "586px",
                 display: "flex",
                 background:
-                  "radial-gradient(circle at 80% 20%, #3b82f6 0%, #115eff 45%, #004776 100%)",
+                  "radial-gradient(circle at 80% 20%, #3b82f6 0%, #023051 45%, #023051 100%)",
               }}
             >
               <div

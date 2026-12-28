@@ -266,8 +266,8 @@ export function CyberneticScene() {
       {/* Top 3D Control Bar */}
       <div className="relative z-10 flex items-center justify-between border-b border-slate-200 pb-2.5">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#115eff]" />
-          <span className="text-xs font-semibold text-[#115eff]">
+          <span className="w-2 h-2 rounded-full bg-[#023051]" />
+          <span className="text-xs font-semibold text-[#023051]">
             3D Cybernetic Visualizer
           </span>
         </div>
@@ -279,8 +279,8 @@ export function CyberneticScene() {
             title="Systems Lattice Mode"
             className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
               activeMode === "lattice"
-                ? "bg-[#115eff] text-white shadow-2xs"
-                : "text-slate-600 hover:text-[#115eff]"
+                ? "bg-[#023051] text-white shadow-2xs"
+                : "text-slate-600 hover:text-[#023051]"
             }`}
           >
             Lattice
@@ -290,8 +290,8 @@ export function CyberneticScene() {
             title="Cybernetic Feedback Loop Mode"
             className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
               activeMode === "feedback"
-                ? "bg-[#115eff] text-white shadow-2xs"
-                : "text-slate-600 hover:text-[#115eff]"
+                ? "bg-[#023051] text-white shadow-2xs"
+                : "text-slate-600 hover:text-[#023051]"
             }`}
           >
             Feedback
@@ -301,8 +301,8 @@ export function CyberneticScene() {
             title="Neural Synapse Mode"
             className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
               activeMode === "synapse"
-                ? "bg-[#115eff] text-white shadow-2xs"
-                : "text-slate-600 hover:text-[#115eff]"
+                ? "bg-[#023051] text-white shadow-2xs"
+                : "text-slate-600 hover:text-[#023051]"
             }`}
           >
             Synapse
@@ -323,7 +323,7 @@ export function CyberneticScene() {
             onClick={() => setIsRotating(!isRotating)}
             className={`flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-medium transition-colors ${
               isRotating
-                ? "bg-blue-50 border-blue-200 text-[#115eff]"
+                ? "bg-[#E8EFF5] border-[#C8D7E3] text-[#023051]"
                 : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
             }`}
           >
@@ -335,7 +335,7 @@ export function CyberneticScene() {
             onClick={() => setWireframeOnly(!wireframeOnly)}
             className={`flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-medium transition-colors ${
               wireframeOnly
-                ? "bg-blue-50 border-blue-200 text-[#115eff]"
+                ? "bg-[#E8EFF5] border-[#C8D7E3] text-[#023051]"
                 : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
             }`}
           >
@@ -344,7 +344,7 @@ export function CyberneticScene() {
           </button>
         </div>
 
-        <div className="hidden sm:flex items-center gap-1 text-[#115eff] text-xs font-medium">
+        <div className="hidden sm:flex items-center gap-1 text-[#023051] text-xs font-medium">
           <span>Interactive 3D • Drag to rotate</span>
         </div>
       </div>

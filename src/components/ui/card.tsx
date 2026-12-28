@@ -9,7 +9,7 @@ export function Card({
     <div
       data-slot="card"
       className={cn(
-        "bg-white text-[#004776] flex flex-col gap-5 rounded-sm border border-slate-200/80 p-6 shadow-xs",
+        "bg-white text-[#023051] flex flex-col gap-5 rounded-sm border border-slate-200/80 p-6 shadow-xs",
         className
       )}
       {...props}
@@ -37,7 +37,7 @@ export function CardTitle({
   return (
     <div
       data-slot="card-title"
-      className={cn("leading-snug font-bold text-[#004776]", className)}
+      className={cn("leading-snug font-bold text-[#023051]", className)}
       {...props}
     />
   );

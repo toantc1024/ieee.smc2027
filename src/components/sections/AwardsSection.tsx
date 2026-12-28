@@ -82,7 +82,7 @@ export function AwardsSection({
     <SectionContainer id="awards" fullWidthBg="bg-[#F8FAFC]">
       <ViewportReveal className="py-8 sm:py-10 space-y-5">
         <div className="space-y-1.5 max-w-3xl">
-          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#004776]">
+          <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#023051]">
             {title}
           </h2>
           {subtitle && (
@@ -99,14 +99,14 @@ export function AwardsSection({
                 {...subItemAttr(["awards", idx])}
                 whileHover={{ y: -3 }}
                 transition={SPRING_LIFT}
-                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#0066FF]/40 p-5 shadow-2xs hover:shadow-md transition-colors flex items-start gap-4"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#023051]/40 p-5 shadow-2xs hover:shadow-md transition-colors flex items-start gap-4"
               >
                 <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-700 flex items-center justify-center shrink-0">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1 space-y-2">
                   <div>
-                    <h3 className="text-base sm:text-lg font-extrabold text-[#004776] leading-snug">
+                    <h3 className="text-base sm:text-lg font-extrabold text-[#023051] leading-snug">
                       {item.title}
                     </h3>
                     <p className="mt-1 text-sm text-slate-600 leading-relaxed">
@@ -115,7 +115,7 @@ export function AwardsSection({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-lg bg-[#0066FF]/8 text-[#0066FF] border border-[#0066FF]/20 text-xs font-bold">
+                    <span className="px-2.5 py-0.5 rounded-lg bg-[#023051]/8 text-[#023051] border border-[#023051]/20 text-xs font-bold">
                       {item.prize}
                     </span>
                     {item.recognitionLabel && (

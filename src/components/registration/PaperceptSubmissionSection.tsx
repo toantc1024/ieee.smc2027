@@ -26,11 +26,11 @@ export function PaperceptSubmissionSection({
   return (
     <Card className="rounded-2xl border-slate-200/90 shadow-2xs">
       <div className="flex items-center gap-3 pb-3 border-b border-slate-200/80">
-        <div className="size-9 rounded-xl bg-[#EBF3FF] border border-[#0066FF]/25 text-[#0066FF] flex items-center justify-center shrink-0">
+        <div className="size-9 rounded-xl bg-[#E8EFF5] border border-[#023051]/25 text-[#023051] flex items-center justify-center shrink-0">
           <FileText className="size-4.5" />
         </div>
         <div>
-          <h3 className="text-base font-bold text-[#004776]">
+          <h3 className="text-base font-bold text-[#023051]">
             PaperCept Manuscript & IEEE Proof
           </h3>
           <p className="text-xs text-slate-600">
@@ -41,7 +41,7 @@ export function PaperceptSubmissionSection({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <Label className="text-[#004776]">PaperCept Paper ID {isAuthorTier ? "*" : ""}</Label>
+          <Label className="text-[#023051]">PaperCept Paper ID {isAuthorTier ? "*" : ""}</Label>
           <Input
             required={isAuthorTier}
             placeholder="SMC27-1042"
@@ -51,7 +51,7 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#004776]">IEEE Membership Number</Label>
+          <Label className="text-[#023051]">IEEE Membership Number</Label>
           <Input
             placeholder="98765432"
             value={formData.ieeeMemberNumber || ""}
@@ -62,7 +62,7 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="sm:col-span-2 space-y-1.5">
-          <Label className="text-[#004776]">Accepted Paper Title</Label>
+          <Label className="text-[#023051]">Accepted Paper Title</Label>
           <Input
             placeholder="Cybernetic Human-Machine Teaming for Autonomous Systems..."
             value={formData.paperTitle || ""}
@@ -71,7 +71,7 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#004776]">
+          <Label className="text-[#023051]">
             Extra Pages Beyond 6 • +{extraPageRateLabel} / page, max 2
           </Label>
           <Input
@@ -89,7 +89,7 @@ export function PaperceptSubmissionSection({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-[#004776]">
+          <Label className="text-[#023051]">
             Extra Gala Banquet Tickets • +{extraBanquetRateLabel} / ticket
           </Label>
           <Input
